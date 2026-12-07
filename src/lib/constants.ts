@@ -5,6 +5,7 @@ export const PLACEHOLDER_IMAGE = '/projects/placeholder.svg'
 export const LINKS = {
   github: 'https://github.com/aMonteSl',
   linkedin: 'https://www.linkedin.com/in/adrianmonteslinares/',
+  urjcProfile: 'https://servicios.urjc.es/pdi/ver/adrian.montes',
   email: 'mailto:adrian.adyra@gmail.com',
   website: 'https://adrianmonteslinares.com',
 

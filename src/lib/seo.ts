@@ -198,7 +198,12 @@ export function buildHomeJsonLd(locale: Locale): Record<string, unknown> {
         url: SITE.url,
         email: LINKS.email,
         image: absoluteUrl('/images/profile/hero-320.jpg'),
-        sameAs: [LINKS.github, LINKS.linkedin],
+        sameAs: [LINKS.github, LINKS.linkedin, LINKS.urjcProfile],
+        worksFor: {
+          '@type': 'CollegeOrUniversity',
+          name: 'Universidad Rey Juan Carlos',
+          url: 'https://www.urjc.es',
+        },
         alumniOf: {
           '@type': 'EducationalOrganization',
           name: 'Universidad Rey Juan Carlos',
