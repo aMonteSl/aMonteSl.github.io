@@ -71,6 +71,8 @@ export interface ProjectReleaseFeature {
   bullets_en?: string[]
   bullets_es?: string[]
   videoUrl?: string
+  /** The feature's own page on the Code-XR site, linked from its card. */
+  docsUrl?: string
 }
 
 /** What the latest release brought, rendered above the project narrative. */
@@ -85,6 +87,8 @@ export interface ProjectRelease {
   intro_en: string
   intro_es: string
   tutorialUrl?: string
+  /** The written tutorial on the Code-XR site, beside the video one. */
+  writtenTutorialUrl?: string
   features: ProjectReleaseFeature[]
 }
 

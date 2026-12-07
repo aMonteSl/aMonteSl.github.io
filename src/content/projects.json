@@ -15,7 +15,7 @@
       "A-Frame",
       "BabiaXR"
     ],
-    "repoUrl": "https://github.com/aMonteSl/CodeXR",
+    "repoUrl": "https://github.com/Code-XR-Project/Code-XR",
     "demoUrl": "https://code-xr.adrianmonteslinares.com/",
     "imageDir": "/projects/code-xr",
     "images": [
@@ -123,6 +123,7 @@
       "intro_en": "Threads are the new dependency graph: the lines that tie a codebase together. Timelines are the two Git analyses, one that compares two points of the history and one that replays the whole thing. Global Networks are the sessions that can now be opened to someone who is not on your network at all.",
       "intro_es": "Threads es el nuevo grafo de dependencias: las líneas que atan una base de código. Timelines son los dos análisis de Git, uno que compara dos puntos de la historia y otro que la reproduce entera. Global Networks son las sesiones que ahora pueden abrirse a alguien que no está en tu red.",
       "tutorialUrl": "https://youtu.be/dtvFhUQ1uKY",
+      "writtenTutorialUrl": "https://code-xr.adrianmonteslinares.com/tutorial/",
       "features": [
         {
           "id": "dependency",
@@ -140,7 +141,8 @@
             "Siete métricas por nodo (fan-in, fan-out, grado, relaciones, radio de impacto, tamaño de ciclo, líneas totales) pueden mapear tamaño, altura, color o posición.",
             "Techo de 600 nodos y 2.000 aristas: por encima, el grafo se abre agrupado por carpeta y haces drill-down en un grupo."
           ],
-          "videoUrl": "https://youtu.be/42hIQTUD0-g"
+          "videoUrl": "https://youtu.be/42hIQTUD0-g",
+          "docsUrl": "https://code-xr.adrianmonteslinares.com/analysis/dependency-graph/"
         },
         {
           "id": "historical",
@@ -158,7 +160,8 @@
             "Nunca ejecuta checkout ni fetch, y nunca escribe dentro de .git: tu rama, tu índice y tus ficheros se quedan donde los dejaste.",
             "Habla con el binario local de git, así que GitHub, GitLab, Bitbucket o un servidor propio funcionan igual."
           ],
-          "videoUrl": "https://youtu.be/b37qDCQeZg0"
+          "videoUrl": "https://youtu.be/b37qDCQeZg0",
+          "docsUrl": "https://code-xr.adrianmonteslinares.com/analysis/historical-comparison/"
         },
         {
           "id": "evolution",
@@ -176,7 +179,8 @@
             "Play, pausa, salto al frame anterior o siguiente, cambio de velocidad y clic en cualquier punto de la línea para saltar.",
             "Cada frame es un análisis completo, etiquetado con la revisión, la fecha y el frame que estás viendo."
           ],
-          "videoUrl": "https://youtu.be/QDN8tcKx60w"
+          "videoUrl": "https://youtu.be/QDN8tcKx60w",
+          "docsUrl": "https://code-xr.adrianmonteslinares.com/analysis/project-evolution/"
         },
         {
           "id": "classic",
@@ -194,7 +198,8 @@
             "Todos los tipos de gráfico ya se presentan correctamente sobre la mesa, y los proyectos grandes siguen legibles mostrando los ficheros top por métrica.",
             "Un selector dentro de la escena enruta entre los cuatro análisis conservando el estado de cada uno."
           ],
-          "videoUrl": "https://youtu.be/76p1ibPaf3I"
+          "videoUrl": "https://youtu.be/76p1ibPaf3I",
+          "docsUrl": "https://code-xr.adrianmonteslinares.com/analysis/classic/"
         },
         {
           "id": "collaboration",

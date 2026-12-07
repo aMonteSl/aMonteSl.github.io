@@ -13,7 +13,7 @@ const messages = {
 } as const
 
 export const OG_IMAGE = '/images/og/portfolio.png'
-export const LAST_MODIFIED = '2026-10-05'
+export const LAST_MODIFIED = '2026-12-07'
 
 const PERSON_SUMMARY =
   "Telematics Engineer (URJC, 2026) and Master's student in Telecommunications Engineering at UPM, specializing in Machine Learning and Big Data. Author of Code-XR, an open-source VS Code extension for XR software visualization published at IEEE VISSOFT 2025."

@@ -8,7 +8,7 @@ export const LINKS = {
   email: 'mailto:adrian.adyra@gmail.com',
   website: 'https://adrianmonteslinares.com',
 
-  codeXrRepo: 'https://github.com/aMonteSl/CodeXR',
+  codeXrRepo: 'https://github.com/Code-XR-Project/Code-XR',
   codeXrDocs: 'https://code-xr.adrianmonteslinares.com/',
   codeXrMarketplace:
     'https://marketplace.visualstudio.com/items?itemName=aMonteSl.code-xr',

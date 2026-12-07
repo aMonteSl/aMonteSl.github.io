@@ -144,8 +144,10 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
                 release={content.release}
                 watchLabel={t('release.watch')}
                 tutorialLabel={t('release.tutorial')}
+                writtenTutorialLabel={t('release.writtenTutorial')}
                 closeLabel={t('release.close')}
                 youtubeLabel={t('release.youtube')}
+                docsLabel={t('release.docs')}
               />
             ) : undefined
           }

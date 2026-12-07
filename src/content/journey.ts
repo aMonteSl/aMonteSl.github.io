@@ -159,7 +159,7 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
       { id: 'v120Release', labelKey: 'journey.entries.codexr.highlights.v120Release', year: 2026, month: 7, day: 30 },
     ],
     tags: ['VS Code API', 'A-Frame', 'XR', 'TypeScript'],
-    link: 'https://github.com/aMonteSl/CodeXR',
+    link: 'https://github.com/Code-XR-Project/Code-XR',
   },
 
   // === ACHIEVEMENTS (Lane 4 - Discrete events) ===

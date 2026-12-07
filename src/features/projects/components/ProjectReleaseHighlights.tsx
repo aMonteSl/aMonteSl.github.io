@@ -9,8 +9,10 @@ interface ProjectReleaseHighlightsProps {
   release: LocalizedProjectRelease
   watchLabel: string
   tutorialLabel: string
+  writtenTutorialLabel: string
   closeLabel: string
   youtubeLabel: string
+  docsLabel: string
 }
 
 function PlayIcon({ className }: { className?: string }) {
@@ -35,6 +37,7 @@ interface ReleaseFeatureCardProps {
   watchLabel: string
   closeLabel: string
   youtubeLabel: string
+  docsLabel: string
 }
 
 function ReleaseFeatureCard({
@@ -45,6 +48,7 @@ function ReleaseFeatureCard({
   watchLabel,
   closeLabel,
   youtubeLabel,
+  docsLabel,
 }: ReleaseFeatureCardProps) {
   const videoId = feature.videoUrl ? getYoutubeId(feature.videoUrl) : null
 
@@ -91,6 +95,8 @@ function ReleaseFeatureCard({
             </ul>
           )}
 
+          {(videoId || feature.docsUrl) && (
+          <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2">
           {videoId && (
             <button
               type="button"
@@ -99,11 +105,26 @@ function ReleaseFeatureCard({
                 onFlip(feature.id)
               }}
               aria-label={`${watchLabel}: ${feature.title}`}
-              className="mt-auto inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors duration-200 group-hover:border-[var(--accent)]/50 group-hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 pointer-coarse:min-h-11"
+              className="inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors duration-200 group-hover:border-[var(--accent)]/50 group-hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 pointer-coarse:min-h-11"
             >
               <PlayIcon className="h-3 w-3 text-[var(--accent)]" />
               {watchLabel}
             </button>
+          )}
+          {feature.docsUrl && (
+            <a
+              href={feature.docsUrl}
+              target="_blank"
+              rel="noopener"
+              onClick={(event) => event.stopPropagation()}
+              aria-label={`${docsLabel}: ${feature.title}`}
+              className="inline-flex min-h-10 w-fit items-center gap-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 pointer-coarse:min-h-11"
+            >
+              <ExternalLinkIcon className="h-3 w-3" />
+              {docsLabel}
+            </a>
+          )}
+          </div>
           )}
         </article>
 
@@ -165,8 +186,10 @@ export function ProjectReleaseHighlights({
   release,
   watchLabel,
   tutorialLabel,
+  writtenTutorialLabel,
   closeLabel,
   youtubeLabel,
+  docsLabel,
 }: ProjectReleaseHighlightsProps) {
   // One card open at a time: four YouTube players at once is not a reading experience.
   const [flippedId, setFlippedId] = useState<string | null>(null)
@@ -210,16 +233,31 @@ export function ProjectReleaseHighlights({
         {release.intro}
       </p>
 
-      {release.tutorialUrl && (
-        <a
-          href={release.tutorialUrl}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
-        >
-          <ExternalLinkIcon className="h-3.5 w-3.5" />
-          {tutorialLabel}
-        </a>
+      {(release.tutorialUrl || release.writtenTutorialUrl) && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {release.tutorialUrl && (
+            <a
+              href={release.tutorialUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+            >
+              <ExternalLinkIcon className="h-3.5 w-3.5" />
+              {tutorialLabel}
+            </a>
+          )}
+          {release.writtenTutorialUrl && (
+            <a
+              href={release.writtenTutorialUrl}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+            >
+              <ExternalLinkIcon className="h-3.5 w-3.5" />
+              {writtenTutorialLabel}
+            </a>
+          )}
+        </div>
       )}
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -233,6 +271,7 @@ export function ProjectReleaseHighlights({
             watchLabel={watchLabel}
             closeLabel={closeLabel}
             youtubeLabel={youtubeLabel}
+            docsLabel={docsLabel}
           />
         ))}
       </div>

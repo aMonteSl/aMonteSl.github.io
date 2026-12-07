@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Adrián Montes - Portfolio",
+    "title": "Adrián Montes Linares | Software Engineer, author of Code-XR",
     "description": "Telematics Engineer and Master's student in Telecommunications Engineering at UPM. Author of Code-XR, an open-source VS Code extension for XR software visualization published at IEEE VISSOFT 2025."
   },
   "nav": {
@@ -748,7 +748,9 @@
       "watch": "Watch the demo",
       "tutorial": "Full tutorial (12:24)",
       "close": "Close the video",
-      "youtube": "Open on YouTube"
+      "youtube": "Open on YouTube",
+      "docs": "Read the guide",
+      "writtenTutorial": "Written tutorial"
     },
     "quickFacts": {
       "title": "Quick facts",

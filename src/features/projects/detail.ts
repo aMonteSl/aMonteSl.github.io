@@ -14,6 +14,7 @@ export interface LocalizedProjectReleaseFeature {
   description: string
   bullets: string[]
   videoUrl?: string
+  docsUrl?: string
 }
 
 export interface LocalizedProjectRelease {
@@ -23,6 +24,7 @@ export interface LocalizedProjectRelease {
   codename?: string
   intro: string
   tutorialUrl?: string
+  writtenTutorialUrl?: string
   features: LocalizedProjectReleaseFeature[]
 }
 
@@ -78,12 +80,14 @@ export function getLocalizedProjectDetail(project: Project, locale: Locale): Loc
       codename: isSpanish ? project.release.codename_es : project.release.codename_en,
       intro: isSpanish ? project.release.intro_es : project.release.intro_en,
       tutorialUrl: project.release.tutorialUrl,
+      writtenTutorialUrl: project.release.writtenTutorialUrl,
       features: project.release.features.map((feature) => ({
         id: feature.id,
         title: isSpanish ? feature.title_es : feature.title_en,
         description: isSpanish ? feature.description_es : feature.description_en,
         bullets: (isSpanish ? feature.bullets_es : feature.bullets_en) ?? [],
         videoUrl: feature.videoUrl,
+        docsUrl: feature.docsUrl,
       })),
     },
   }
