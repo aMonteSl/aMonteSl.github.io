@@ -7,6 +7,7 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/adrianmonteslinares/',
   urjcProfile: 'https://servicios.urjc.es/pdi/ver/adrian.montes',
   orcid: 'https://orcid.org/0009-0003-7538-0490',
+  googleScholar: 'https://scholar.google.com/citations?user=_usWbwIAAAAJ',
   email: 'mailto:adrian.adyra@gmail.com',
   website: 'https://adrianmonteslinares.com',
 

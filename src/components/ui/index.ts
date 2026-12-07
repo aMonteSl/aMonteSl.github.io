@@ -42,6 +42,8 @@ export {
   ExternalLinkIcon,
   GitHubIcon,
   LinkedInIcon,
+  OrcidIcon,
+  GoogleScholarIcon,
   MenuIcon,
   PauseIcon,
   PinIcon,

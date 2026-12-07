@@ -1,7 +1,7 @@
 'use client'
 
 import { localizeHash, localizePath, useTranslations, useLocale } from '@/i18n'
-import { Container, EmailIcon, ExternalLinkIcon, GitHubIcon, LinkedInIcon } from '@/components/ui'
+import { Container, EmailIcon, ExternalLinkIcon, GitHubIcon, GoogleScholarIcon, LinkedInIcon, OrcidIcon } from '@/components/ui'
 import { LINKS, SITE, getCvUrl } from '@/lib/constants'
 import { useEmailCopyFeedback } from '@/lib/hooks/useEmailCopyFeedback'
 import { motion } from 'framer-motion'
@@ -38,6 +38,8 @@ export function Footer({ className }: FooterProps = {}) {
   const socialLinks = [
     { label: 'GitHub', href: LINKS.github, icon: 'github' as const },
     { label: 'LinkedIn', href: LINKS.linkedin, icon: 'linkedin' as const },
+    { label: 'ORCID', href: LINKS.orcid, icon: 'orcid' as const },
+    { label: 'Google Scholar', href: LINKS.googleScholar, icon: 'scholar' as const },
     { label: 'Email', href: LINKS.email, icon: 'email' as const },
   ]
 
@@ -102,7 +104,7 @@ export function Footer({ className }: FooterProps = {}) {
               <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[var(--fg-muted)]/60">
                 {t('sections.connect')}
               </h3>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 {socialLinks.map((link) => (
                   <motion.a
                     key={link.icon}
@@ -117,6 +119,8 @@ export function Footer({ className }: FooterProps = {}) {
                   >
                     {link.icon === 'github' && <GitHubIcon className="h-4 w-4" />}
                     {link.icon === 'linkedin' && <LinkedInIcon className="h-4 w-4" />}
+                    {link.icon === 'orcid' && <OrcidIcon className="h-4 w-4" />}
+                    {link.icon === 'scholar' && <GoogleScholarIcon className="h-4 w-4" />}
                     {link.icon === 'email' && <EmailIcon className="h-4 w-4" />}
                   </motion.a>
                 ))}

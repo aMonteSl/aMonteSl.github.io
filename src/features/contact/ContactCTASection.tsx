@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
-import { ArrowRightIcon, EmailIcon, GitHubIcon, LinkedInIcon, SectionHeader, SectionShell } from '@/components/ui'
+import { ArrowRightIcon, EmailIcon, GitHubIcon, GoogleScholarIcon, LinkedInIcon, OrcidIcon, SectionHeader, SectionShell } from '@/components/ui'
 import { EASING, DURATION, fadeInUp } from '@/lib/motion'
 import { LINKS } from '@/lib/constants'
 import { useEmailCopyFeedback } from '@/lib/hooks/useEmailCopyFeedback'
@@ -67,7 +67,7 @@ export function ContactCTASection() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--fg-muted)]/65">
                 {t('or')}
               </p>
-              <div className="mt-4 grid grid-cols-3 gap-2">
+              <div className="mt-4 grid grid-cols-5 gap-2">
                 <motion.a
                   href={LINKS.github}
                   target="_blank"
@@ -89,6 +89,28 @@ export function ContactCTASection() {
                   aria-label="LinkedIn"
                 >
                   <LinkedInIcon className="h-5 w-5" />
+                </motion.a>
+                <motion.a
+                  href={LINKS.orcid}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center justify-center rounded-xl border border-[var(--border)] bg-black/18 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:text-[var(--fg)]"
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: DURATION.fast, ease: EASING }}
+                  aria-label="ORCID"
+                >
+                  <OrcidIcon className="h-5 w-5" />
+                </motion.a>
+                <motion.a
+                  href={LINKS.googleScholar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center justify-center rounded-xl border border-[var(--border)] bg-black/18 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:text-[var(--fg)]"
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: DURATION.fast, ease: EASING }}
+                  aria-label="Google Scholar"
+                >
+                  <GoogleScholarIcon className="h-5 w-5" />
                 </motion.a>
                 <motion.a
                   href={LINKS.email}
