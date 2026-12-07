@@ -6,6 +6,7 @@ export const LINKS = {
   github: 'https://github.com/aMonteSl',
   linkedin: 'https://www.linkedin.com/in/adrianmonteslinares/',
   urjcProfile: 'https://servicios.urjc.es/pdi/ver/adrian.montes',
+  orcid: 'https://orcid.org/0009-0003-7538-0490',
   email: 'mailto:adrian.adyra@gmail.com',
   website: 'https://adrianmonteslinares.com',
 

@@ -198,7 +198,7 @@ export function buildHomeJsonLd(locale: Locale): Record<string, unknown> {
         url: SITE.url,
         email: LINKS.email,
         image: absoluteUrl('/images/profile/hero-320.jpg'),
-        sameAs: [LINKS.github, LINKS.linkedin, LINKS.urjcProfile],
+        sameAs: [LINKS.github, LINKS.linkedin, LINKS.urjcProfile, LINKS.orcid],
         worksFor: {
           '@type': 'CollegeOrUniversity',
           name: 'Universidad Rey Juan Carlos',
