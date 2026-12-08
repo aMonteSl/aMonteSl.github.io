@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Hanken_Grotesk, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Cormorant_Garamond, Instrument_Serif, Jost } from 'next/font/google'
 import './globals.css'
 import { SITE } from '@/lib/constants'
 import { OG_IMAGE } from '@/lib/seo'
@@ -60,26 +60,30 @@ export const metadata: Metadata = {
 }
 
 // Self-hosted at build time so every device renders the same typefaces (no system-font fallback)
-const serif = Instrument_Serif({
+
+/** Classical display face: section titles, quotes and large figures */
+const display = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: '400',
+  weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-serif',
 })
 
-const grotesk = Hanken_Grotesk({
+/** The hero name keeps its own cut */
+const heroSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-hero',
+})
+
+/** Geometric sans for reading text and small capitals */
+const sans = Jost({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-grotesk',
-})
-
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-code',
-  // Only used for small labels: skip the preload so it never competes with the hero
-  preload: false,
 })
 
 export const viewport: Viewport = {
@@ -95,7 +99,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${grotesk.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${heroSerif.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         {/* The hero portrait is the largest image on the first screen */}
         <link

@@ -1,6 +1,6 @@
 'use client'
 
-import { SheetSection } from '@/components/ui/sheet'
+import { SheetSection, toRoman } from '@/components/ui/sheet'
 import { useTranslations } from '@/i18n'
 import { CURRENT_ROLE_ID } from '@/content/journey'
 import { useEntryPhase } from '@/features/journey'
@@ -26,7 +26,7 @@ export function ProfileSection() {
   ]
 
   return (
-    <SheetSection id="profile" index="01" kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+    <SheetSection id="profile" index={1} kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
       <div className="grid grid-cols-12 gap-x-4 gap-y-12 sm:gap-x-6">
         {/* Pull quote */}
         <blockquote data-reveal className="col-span-12 lg:col-span-5">
@@ -44,10 +44,10 @@ export function ProfileSection() {
             <p>{t(isRoleUpcoming ? 'bio2Upcoming' : 'bio2')}</p>
             <p>{t('bio3')}</p>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-3 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-[var(--fg-soft)]">
+          <ul className="mt-8 flex flex-wrap gap-x-3 gap-y-2 caps text-[0.7rem] text-[var(--fg-soft)]">
             {pills.map((pill, index) => (
               <li key={pill} className="flex items-center gap-3">
-                {index > 0 && <span className="text-[var(--copper)]" aria-hidden="true">/</span>}
+                {index > 0 && <span className="text-[var(--copper)]" aria-hidden="true">·</span>}
                 {pill}
               </li>
             ))}
@@ -59,7 +59,7 @@ export function ProfileSection() {
           {stats.map((stat, index) => (
             <div key={stat.label} className="grid grid-cols-12 gap-x-4 border-b border-[var(--rule)] py-4 sm:gap-x-6 sm:py-5">
               <dt className="label col-span-12 mb-1 sm:col-span-4 sm:mb-0 lg:col-span-3">
-                <span className="text-[var(--fg-faint)]">{String(index + 1).padStart(2, '0')} </span>
+                <span className="text-[var(--fg-faint)]">{toRoman(index + 1)} </span>
                 {stat.label}
               </dt>
               <dd className="col-span-12 text-[0.975rem] leading-snug text-[var(--fg)] sm:col-span-8 lg:col-span-9 lg:text-lg">

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
+import { toRoman } from './sheet'
 
 export interface FrameGalleryProps {
   images: string[]
@@ -41,7 +42,7 @@ export function FrameGallery({ images, title, groupLabel, aspect = 'wide', stamp
       </div>
       <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <span className="label">
-          Fig. {String(active + 1).padStart(2, '0')}/{String(total).padStart(2, '0')} — {title}
+          {toRoman(active + 1)} / {toRoman(total)} — {title}
         </span>
         {total > 1 && (
           <span className="flex max-w-full gap-1.5 overflow-x-auto" role="group" aria-label={groupLabel}>

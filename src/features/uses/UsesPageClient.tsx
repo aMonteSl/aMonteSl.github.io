@@ -1,6 +1,6 @@
 'use client'
 
-import { Label } from '@/components/ui/sheet'
+import { Label, toRoman } from '@/components/ui/sheet'
 import { PageBar } from '@/features/navigation'
 import { localizePath, useLocale, useTranslations } from '@/i18n'
 import { USES_CATEGORIES, USES_ITEMS } from '@/content/uses'
@@ -20,8 +20,8 @@ export function UsesPageClient() {
         <header className="grid grid-cols-12 gap-x-4 gap-y-6 sm:gap-x-6">
           <div className="rise col-span-12 lg:col-span-8">
             <Label as="p">
-              <span className="text-[var(--accent)]">§ Uses</span>
-              <span className="mx-2 text-[var(--fg-faint)]">/</span>
+              <span className="text-[var(--accent)]">Uses</span>
+              <span className="mx-2 text-[var(--fg-faint)]">·</span>
               {t('count', { count: USES_ITEMS.length })}
             </Label>
             <h1 className="display mt-5 text-[clamp(4rem,12vw,10rem)] text-[var(--fg)]">{t('title')}</h1>
@@ -43,7 +43,7 @@ export function UsesPageClient() {
                 className="grid grid-cols-12 gap-x-4 gap-y-4 border-t border-[var(--rule-strong)] pt-5 sm:gap-x-6"
               >
                 <h2 id={`uses-${category}`} className="col-span-12 flex items-baseline gap-4 lg:col-span-4">
-                  <span className="font-mono text-xs text-[var(--fg-faint)]">{String(categoryIndex + 1).padStart(2, '0')}</span>
+                  <span className="caps text-xs text-[var(--fg-faint)]">{toRoman(categoryIndex + 1)}</span>
                   <span className="display text-[clamp(2rem,3.4vw,3rem)] text-[var(--fg)]">{t(`categories.${category}`)}</span>
                 </h2>
                 <ul className="col-span-12 lg:col-span-8">

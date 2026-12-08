@@ -1,6 +1,6 @@
 'use client'
 
-import { LevelMeter, SheetSection } from '@/components/ui/sheet'
+import { LevelMeter, SheetSection, toRoman } from '@/components/ui/sheet'
 import { useTranslations } from '@/i18n'
 import { SKILLS, SKILL_CATEGORIES } from '@/content/skills'
 import { PROFICIENCY_LEVELS, PROFICIENCY_SCORE, getCategoryProficiency, sortByProficiency } from './proficiency'
@@ -25,7 +25,7 @@ export function SkillsSection() {
   )
 
   return (
-    <SheetSection id="skills" index="03" kicker={t('kicker')} title={t('title')} intro={t('subtitle')} aside={legend}>
+    <SheetSection id="skills" index={3} kicker={t('kicker')} title={t('title')} intro={t('subtitle')} aside={legend}>
       <ol className="border-t border-[var(--rule-strong)]">
         {SKILL_CATEGORIES.map((category, index) => {
           const level = getCategoryProficiency(category.skills)
@@ -36,7 +36,7 @@ export function SkillsSection() {
               <div className="grid grid-cols-12 gap-x-4 gap-y-5 py-7 sm:gap-x-6 sm:py-8">
                 <div className="col-span-12 lg:col-span-4">
                   <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs text-[var(--fg-faint)]">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="caps text-xs text-[var(--fg-faint)]">{toRoman(index + 1)}</span>
                     <h3 className="display text-[clamp(1.9rem,3vw,2.6rem)] text-[var(--fg)]">{t(category.titleKey)}</h3>
                   </div>
                   {category.descriptionKey && (

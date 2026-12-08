@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react'
 import { FrameGallery } from '@/components/ui/FrameGallery'
-import { ActionLink, Label, SheetSection } from '@/components/ui/sheet'
+import { ActionLink, Label, SheetSection, toRoman } from '@/components/ui/sheet'
 import { localizePath, useLocale, useTranslations } from '@/i18n'
 import { LINKS, PLACEHOLDER_IMAGE } from '@/lib/constants'
 import { marketplaceStats } from '@/content/marketplaceStats.generated'
@@ -17,10 +17,10 @@ const CASE_FILE_FRAMES = 4
 
 function SlashList({ items, className }: { items: string[]; className?: string }) {
   return (
-    <ul className={cn('flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.05em] text-[var(--fg-soft)]', className)}>
+    <ul className={cn('flex flex-wrap gap-x-2.5 gap-y-1 caps text-[0.7rem] text-[var(--fg-soft)]', className)}>
       {items.map((item, index) => (
         <li key={item} className="flex items-center gap-2.5">
-          {index > 0 && <span className="text-[var(--copper)]" aria-hidden="true">/</span>}
+          {index > 0 && <span className="text-[var(--copper)]" aria-hidden="true">·</span>}
           {item}
         </li>
       ))}
@@ -58,8 +58,8 @@ function CaseFile({ project }: { project: LocalizedListProject }) {
 
       <div className="col-span-12 flex flex-col lg:col-span-5 lg:pl-6">
         <Label>
-          <span className="text-[var(--accent)]">{t('caseFile')} 01</span>
-          <span className="mx-2 text-[var(--fg-faint)]">/</span>
+          <span className="text-[var(--accent)]">{t('caseFile')} I</span>
+          <span className="mx-2 text-[var(--fg-faint)]">·</span>
           {project.status}
         </Label>
         <h3 id={`project-${project.slug}`} className="display mt-4 text-[clamp(3.5rem,7vw,6rem)] text-[var(--fg)]">
@@ -76,7 +76,7 @@ function CaseFile({ project }: { project: LocalizedListProject }) {
           ))}
           <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-b border-[var(--rule)] py-2.5">
             <dt className="label">DOI</dt>
-            <dd className="font-mono text-xs text-[var(--fg)]">
+            <dd className="caps text-xs text-[var(--fg)]">
               <a href={LINKS.codeXrDoi} target="_blank" rel="noopener noreferrer" className="ink-link break-all">
                 10.1109/VISSOFT67405.2025.00034
               </a>
@@ -112,8 +112,8 @@ function WorkRow({ project, position }: { project: LocalizedListProject; positio
   return (
     <li data-reveal className="group relative border-b border-[var(--rule)]">
       <div className="grid grid-cols-12 items-start gap-x-4 gap-y-3 py-7 sm:gap-x-6 sm:py-9">
-        <span className="col-span-2 pt-2 font-mono text-xs text-[var(--fg-faint)] transition-colors group-hover:text-[var(--accent)] sm:col-span-1">
-          {String(position).padStart(2, '0')}
+        <span className="col-span-2 pt-2 caps text-xs text-[var(--fg-faint)] transition-colors group-hover:text-[var(--accent)] sm:col-span-1">
+          {toRoman(position)}
         </span>
 
         <div className="col-span-10 sm:col-span-7 lg:col-span-6">
@@ -163,14 +163,14 @@ export function FeaturedProjectsSection() {
   const [featured, ...rest] = projects
 
   return (
-    <SheetSection id="projects" index="02" kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+    <SheetSection id="projects" index={2} kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
       {featured && <CaseFile project={featured} />}
 
       {rest.length > 0 && (
         <div className="mt-24 sm:mt-28">
           <div className="flex items-baseline justify-between border-b border-[var(--rule-strong)] pb-3">
             <Label as="h3">{t('moreWork')}</Label>
-            <Label>{String(rest.length).padStart(2, '0')}</Label>
+            <Label>{toRoman(rest.length)}</Label>
           </div>
           <ol>
             {rest.map((project, index) => (

@@ -5,9 +5,8 @@
   --breakpoint-xs: 26.25rem;
 
   /* Type families (loaded with next/font in app/layout.tsx) */
-  --font-display: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: var(--font-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-code), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: var(--font-serif), "Cormorant Garamond", Garamond, "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-grotesk), "Futura", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /*
@@ -36,10 +35,10 @@
 }
 
 /*
- * ─── Signal Sheet design tokens ──────────────────────────────────────────────
- * The palette is the original one (ink black, bone, rose, copper); the system
- * around it is new: hairline rules instead of cards, square corners, a serif
- * display face, mono annotations and a single copper accent for action.
+ * ─── Palacio design tokens ───────────────────────────────────────────────────
+ * The palette is the original one (ink black, bone, rose, copper). The system is
+ * classical: a Garamond display face, spaced small capitals, Roman numerals,
+ * fine double rules and lozenge ornaments, square corners and calm symmetry.
  */
 :root {
   --bg: #040304;
@@ -88,9 +87,21 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.7;
   position: relative;
-  font-feature-settings: "ss01", "cv11";
+  font-weight: 400;
+}
+
+/* Candle-light: a faint warm glow at the top of the page, like light on stone */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(60rem 30rem at 50% -8rem, rgba(220, 162, 147, 0.07), transparent 70%),
+    radial-gradient(40rem 40rem at 100% 100%, rgba(166, 107, 87, 0.05), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* Paper grain: an SVG noise tile, so the black reads as printed ink rather than a flat screen */
@@ -134,22 +145,59 @@ body::before {
 }
 
 @layer components {
-  /* Mono annotation used for labels, indices and metadata */
-  .label {
-    font-family: var(--font-mono);
+  /* Spaced small capitals for labels and metadata */
+  .label,
+  .caps {
+    font-family: var(--font-sans);
     font-size: 0.6875rem;
-    line-height: 1.4;
-    letter-spacing: 0.08em;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
+  }
+
+  .label {
     color: var(--fg-soft);
   }
 
-  /* Serif display heading */
+  /* Classical display heading */
   .display {
     font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.02;
+  }
+
+  /* The hero name keeps its condensed cut */
+  .display-hero {
+    font-family: var(--font-hero);
     font-weight: 400;
     letter-spacing: -0.015em;
-    line-height: 0.92;
+  }
+
+  /* Short rule — lozenge — short rule */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--accent);
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    height: 1px;
+    width: 3.5rem;
+    background: linear-gradient(90deg, transparent, var(--copper));
+  }
+
+  .ornament::after {
+    background: linear-gradient(90deg, var(--copper), transparent);
+  }
+
+  /* Double hairline, like the fillet of a frame */
+  .double-rule {
+    border-top: 3px double var(--rule-strong);
   }
 
   /* Underlined text link with a copper underline that thickens on hover */
@@ -166,31 +214,25 @@ body::before {
     text-decoration-color: var(--accent);
   }
 
-  /* Crop marks on the four corners of a figure */
+  /* Passe-partout: a fine frame set slightly away from a picture */
   .crop-marks {
     position: relative;
   }
 
-  .crop-marks::before,
-  .crop-marks::after {
+  .crop-marks::before {
     content: "";
     position: absolute;
-    inset: -0.625rem;
+    inset: -0.55rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
     pointer-events: none;
-    background:
-      linear-gradient(var(--accent), var(--accent)) top left / 0.875rem 1px no-repeat,
-      linear-gradient(var(--accent), var(--accent)) top left / 1px 0.875rem no-repeat,
-      linear-gradient(var(--accent), var(--accent)) bottom right / 0.875rem 1px no-repeat,
-      linear-gradient(var(--accent), var(--accent)) bottom right / 1px 0.875rem no-repeat;
-    opacity: 0.75;
   }
 
   .crop-marks::after {
-    background:
-      linear-gradient(var(--accent), var(--accent)) top right / 0.875rem 1px no-repeat,
-      linear-gradient(var(--accent), var(--accent)) top right / 1px 0.875rem no-repeat,
-      linear-gradient(var(--accent), var(--accent)) bottom left / 0.875rem 1px no-repeat,
-      linear-gradient(var(--accent), var(--accent)) bottom left / 1px 0.875rem no-repeat;
+    content: "";
+    position: absolute;
+    inset: -0.8rem;
+    border: 1px solid color-mix(in srgb, var(--copper) 25%, transparent);
+    pointer-events: none;
   }
 
   /* Faint 12-column guide behind a block, like the grid on a drawing sheet */
@@ -232,18 +274,6 @@ body::before {
   }
 }
 
-/* The oscilloscope trace in the hero */
-.signal-trace {
-  stroke-dasharray: 6 10;
-  animation: signal-flow 2.4s linear infinite;
-}
-
-@keyframes signal-flow {
-  to {
-    stroke-dashoffset: -64;
-  }
-}
-
 .signal-pulse {
   animation: signal-pulse 2.4s var(--ease-out) infinite;
 }
@@ -267,7 +297,7 @@ body::before {
   background: var(--accent);
   color: var(--bg);
   padding: 8px 16px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   text-decoration: none;
   z-index: 100;
@@ -289,7 +319,6 @@ body::before {
   }
 
   .rise,
-  .signal-trace,
   .signal-pulse {
     animation: none;
   }

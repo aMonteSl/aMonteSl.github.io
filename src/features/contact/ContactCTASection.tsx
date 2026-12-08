@@ -25,8 +25,8 @@ export function ContactCTASection() {
         <div data-reveal className="grid grid-cols-12 gap-x-4 gap-y-6 border-t border-[var(--rule-strong)] pt-5 sm:gap-x-6">
           <div className="col-span-12 lg:col-span-3">
             <Label>
-              <span className="text-[var(--accent)]">§07</span>
-              <span className="mx-2 text-[var(--fg-faint)]">/</span>
+              <span className="display text-base normal-case italic tracking-normal text-[var(--accent)]">VII</span>
+              <span className="mx-2 text-[var(--fg-faint)]">·</span>
               {t('kicker')}
             </Label>
           </div>
@@ -60,7 +60,7 @@ export function ContactCTASection() {
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex min-h-11 items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)]"
+              className="inline-flex min-h-11 items-center gap-2 caps text-[0.75rem] text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)]"
             >
               <span aria-hidden="true">⧉</span>
               {t('copy')}
@@ -87,7 +87,7 @@ export function ContactCTASection() {
                   className="group grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3 sm:grid-cols-[12rem_minmax(0,1fr)_auto]"
                 >
                   <span className="text-lg text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">{link.label}</span>
-                  <span className="hidden truncate font-mono text-xs text-[var(--fg-soft)] sm:block" translate="no">{link.handle}</span>
+                  <span className="hidden truncate caps text-xs text-[var(--fg-soft)] sm:block" translate="no">{link.handle}</span>
                   <span className="text-[var(--fg-faint)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" aria-hidden="true">↗</span>
                 </a>
               </li>

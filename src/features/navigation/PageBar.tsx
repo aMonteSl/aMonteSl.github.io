@@ -25,14 +25,14 @@ export function PageBar({ backHref, backLabel, title, children }: PageBarProps) 
         <a
           href={localizePath('/', locale)}
           aria-label={t('goHome')}
-          className="grid h-8 w-8 shrink-0 place-items-center border border-[var(--accent)] font-mono text-[0.625rem] text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--bg)]"
+          className="grid h-8 w-8 shrink-0 place-items-center border border-[var(--accent)] caps text-[0.625rem] text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--bg)]"
           translate="no"
         >
           AML
         </a>
         <a
           href={backHref}
-          className="group inline-flex min-h-11 items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-[var(--fg-muted)] hover:text-[var(--accent)]"
+          className="group inline-flex min-h-11 items-center gap-2 caps text-[0.75rem] text-[var(--fg-muted)] hover:text-[var(--accent)]"
         >
           <ArrowGlyph direction="left" className="group-hover:-translate-x-0.5" />
           <span className="hidden sm:inline">{backLabel}</span>

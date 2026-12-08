@@ -2,19 +2,45 @@ import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 /*
- * Signal Sheet primitives: the page reads like an engineering datasheet.
- * Sections are numbered, separated by hairline rules and annotated in mono.
+ * Palacio primitives: classical, symmetrical sections with Roman numerals,
+ * spaced small capitals, double rules and a lozenge ornament.
  */
+
+const ROMAN: Array<[number, string]> = [
+  [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I'],
+]
+
+/** 1 → I, 4 → IV, 12 → XII (enough for section numbers) */
+export function toRoman(value: number): string {
+  let rest = value
+  let out = ''
+  for (const [amount, symbol] of ROMAN) {
+    while (rest >= amount) {
+      out += symbol
+      rest -= amount
+    }
+  }
+  return out || '0'
+}
+
+export function Ornament({ className }: { className?: string }) {
+  return (
+    <span className={cn('ornament', className)} aria-hidden="true">
+      <span className="block h-1.5 w-1.5 rotate-45 bg-current" />
+    </span>
+  )
+}
 
 export interface SheetSectionProps {
   id: string
-  index: string
+  /** Section number, rendered as a Roman numeral */
+  index: number
   kicker: string
   title: string
   intro?: string
   children: ReactNode
   className?: string
-  /** Extra content shown on the right of the section header (desktop) */
+  /** Extra content shown under the intro */
   aside?: ReactNode
 }
 
@@ -22,27 +48,19 @@ export function SheetSection({ id, index, kicker, title, intro, children, classN
   const headingId = `${id}-title`
 
   return (
-    <section id={id} aria-labelledby={headingId} className={cn('relative py-16 sm:py-20 lg:py-24', className)}>
-      <div className="mx-auto w-full max-w-[90rem] px-gutter">
-        <header data-reveal className="grid grid-cols-12 gap-x-4 gap-y-6 border-t border-[var(--rule-strong)] pt-5 sm:gap-x-6">
-          <div className="col-span-12 flex items-baseline justify-between gap-4 lg:col-span-3 lg:flex-col lg:justify-start">
-            <span className="label">
-              <span className="text-[var(--accent)]">§{index}</span>
-              <span className="mx-2 text-[var(--fg-faint)]">/</span>
-              {kicker}
-            </span>
-          </div>
-          <div className="col-span-12 lg:col-span-9">
-            <h2 id={headingId} className="display text-[clamp(2.75rem,7.5vw,6.5rem)] text-[var(--fg)]">
-              {title}
-            </h2>
-            <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-              {intro && (
-                <p className="max-w-xl text-pretty text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">{intro}</p>
-              )}
-              {aside}
-            </div>
-          </div>
+    <section id={id} aria-labelledby={headingId} className={cn('relative py-20 sm:py-24 lg:py-32', className)}>
+      <div className="mx-auto w-full max-w-[84rem] px-gutter">
+        <header data-reveal className="flex flex-col items-center text-center">
+          <p className="display text-2xl italic text-[var(--accent)]" aria-hidden="true">{toRoman(index)}</p>
+          <p className="label mt-3">{kicker}</p>
+          <h2 id={headingId} className="display mt-4 text-balance text-[clamp(2.6rem,6vw,5.25rem)] text-[var(--fg)]">
+            {title}
+          </h2>
+          <Ornament className="mt-6" />
+          {intro && (
+            <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">{intro}</p>
+          )}
+          {aside && <div className="mt-8">{aside}</div>}
         </header>
         <div className="mt-14 sm:mt-16 lg:mt-20">{children}</div>
       </div>
@@ -89,7 +107,7 @@ export function ActionLink({ variant = 'line', arrow = 'right', className, child
   return (
     <a
       className={cn(
-        'group inline-flex min-h-11 items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.08em] transition-colors duration-200',
+        'group inline-flex min-h-11 items-center gap-3 caps text-[0.75rem] transition-colors duration-200',
         actionVariants[variant],
         className
       )}
@@ -110,15 +128,17 @@ export function ActionLink({ variant = 'line', arrow = 'right', className, child
   )
 }
 
-/** Three-step level meter (basic / intermediate / advanced) */
+/** Three-step level shown as lozenges (basic / intermediate / advanced) */
 export function LevelMeter({ value, label, className }: { value: 1 | 2 | 3; label: string; className?: string }) {
   return (
-    <span className={cn('inline-flex items-end gap-[2px]', className)} role="img" aria-label={label} title={label}>
+    <span className={cn('inline-flex items-center gap-[3px]', className)} role="img" aria-label={label} title={label}>
       {[1, 2, 3].map((step) => (
         <span
           key={step}
-          className={cn('w-[3px]', step <= value ? 'bg-[var(--accent)]' : 'bg-[var(--rule-strong)]')}
-          style={{ height: `${4 + step * 3}px` }}
+          className={cn(
+            'block h-[5px] w-[5px] rotate-45 border',
+            step <= value ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--fg-faint)] bg-transparent'
+          )}
         />
       ))}
     </span>

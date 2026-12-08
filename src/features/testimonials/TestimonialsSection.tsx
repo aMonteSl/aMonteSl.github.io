@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Label, SheetSection } from '@/components/ui/sheet'
+import { Label, SheetSection, toRoman } from '@/components/ui/sheet'
 import { RECOMMENDATIONS, type Recommendation } from '@/content/testimonials'
 import { cn } from '@/lib/utils'
 
@@ -20,7 +20,7 @@ function Letter({ recommendation, position, featured }: { recommendation: Recomm
       )}
     >
       <div className={cn('col-span-12 flex flex-wrap items-baseline gap-x-4 gap-y-1', featured && 'lg:col-span-3 lg:flex-col')}>
-        <span className="font-mono text-xs text-[var(--accent)]">[{position}]</span>
+        <span className="font-display text-lg italic text-[var(--accent)]">{toRoman(position)}</span>
         <Label>{t(`types.${recommendation.type}`)}</Label>
         <Label className="text-[var(--fg-faint)]">{recommendation.date}</Label>
       </div>
@@ -44,8 +44,8 @@ function Letter({ recommendation, position, featured }: { recommendation: Recomm
             </p>
             <p className="label mt-1">{t(recommendation.relationshipKey)}</p>
           </div>
-          <p className="font-mono text-[0.7rem] uppercase tracking-[0.05em] text-[var(--fg-soft)]">
-            {recommendation.strengthKeys.map((key) => t(key)).join(' / ')}
+          <p className="caps text-[0.7rem] text-[var(--fg-soft)]">
+            {recommendation.strengthKeys.map((key) => t(key)).join(' · ')}
           </p>
         </figcaption>
       </div>
@@ -61,7 +61,7 @@ export function TestimonialsSection() {
   const ordered = [...featured, ...others]
 
   return (
-    <SheetSection id="testimonials" index="05" kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+    <SheetSection id="testimonials" index={5} kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
       <div className="grid grid-cols-12 gap-x-4 sm:gap-x-8">
         {ordered.map((recommendation, index) => (
           <Letter

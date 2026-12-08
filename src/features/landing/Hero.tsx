@@ -1,11 +1,10 @@
 'use client'
 
-import { ActionLink, Label } from '@/components/ui/sheet'
+import { ActionLink, Label, Ornament, toRoman } from '@/components/ui/sheet'
 import { useLocale, useTranslations } from '@/i18n'
 import { LINKS, getCvUrl } from '@/lib/constants'
 import { CURRENT_ROLE_ID } from '@/content/journey'
 import { useEntryPhase } from '@/features/journey'
-import { SignalTrace } from './SignalTrace'
 
 /**
  * First screen: the name set large in serif, a portrait with crop marks and a
@@ -48,7 +47,7 @@ export function Hero() {
         <div className="grid grid-cols-12 gap-x-4 gap-y-10 pt-8 sm:gap-x-6 sm:pt-10 lg:pt-12">
           {/* The name sets the scale: the portrait is sized in em so it sits in the indent of the second line */}
           <div className="rise relative col-span-12 text-[clamp(4rem,20.5vw,12.5rem)] [animation-delay:60ms] lg:col-span-8 lg:text-[clamp(6rem,13.2vw,12.5rem)]">
-            <h1 id="home-title" className="display leading-[0.84] text-[var(--fg)]" translate="no">
+            <h1 id="home-title" className="display-hero leading-[0.84] text-[var(--fg)]" translate="no">
               <span className="block">Adrián</span>
               <span className="block pl-[0.5em] italic text-[var(--accent)] lg:pl-[0.8em]">Montes</span>
               <span className="block">Linares</span>
@@ -114,7 +113,7 @@ export function Hero() {
               className="border-b border-[var(--rule)] py-4 pr-4 odd:border-r sm:py-5 lg:border-b-0 lg:border-r lg:px-5 lg:first:pl-0 lg:last:border-r-0"
             >
               <dt className="label">
-                <span className="text-[var(--fg-faint)]">{String(index + 1).padStart(2, '0')} · </span>
+                <span className="text-[var(--fg-faint)]">{toRoman(index + 1)} · </span>
                 {spec.label}
               </dt>
               <dd className="mt-2 text-[0.95rem] font-medium leading-snug text-[var(--fg)] sm:text-base">{spec.value}</dd>
@@ -124,7 +123,9 @@ export function Hero() {
         </dl>
       </div>
 
-      <SignalTrace label={t('signalLabel')} />
+      <div className="mx-auto flex w-full max-w-[90rem] justify-center px-gutter pb-4 pt-14">
+        <Ornament />
+      </div>
     </section>
   )
 }

@@ -13,7 +13,7 @@ export function LocaleToggle({ className }: { className?: string }) {
   const t = useTranslations('language')
 
   return (
-    <div role="group" aria-label={t('selection')} className={cn('flex items-center font-mono text-[0.75rem] uppercase tracking-[0.08em]', className)}>
+    <div role="group" aria-label={t('selection')} className={cn('flex items-center caps text-[0.75rem]', className)}>
       {locales.map((loc, index) => {
         const isActive = loc === locale
         return (

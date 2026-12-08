@@ -3,6 +3,7 @@
 import { localizeHash, localizePath, useLocale, useTranslations } from '@/i18n'
 import { LINKS, NAV_ITEMS, SITE, getCvUrl } from '@/lib/constants'
 import { cn } from '@/lib/utils'
+import { sectionNumber } from '@/features/navigation'
 
 export interface FooterProps {
   className?: string
@@ -42,8 +43,8 @@ export function Footer({ className }: FooterProps = {}) {
                     href={localizeHash(item.href, locale)}
                     className="group flex min-h-10 items-baseline gap-3 text-sm text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
                   >
-                    <span className="font-mono text-[0.65rem] text-[var(--fg-faint)] group-hover:text-[var(--accent)]">
-                      {String(position).padStart(2, '0')}
+                    <span className="caps text-[0.65rem] text-[var(--fg-faint)] group-hover:text-[var(--accent)]">
+                      {sectionNumber(position)}
                     </span>
                     {tNav(item.key)}
                   </a>

@@ -136,7 +136,7 @@ function LedgerEntry({ entry, today }: { entry: JourneyEntry; today: JourneyDate
           <span className="h-2 w-2" style={{ background: laneColor(entry.lane) }} aria-hidden="true" />
           {t(LANE_CONFIG.find((lane) => lane.lane === entry.lane)?.labelKey ?? '')}
         </span>
-        <span className="font-mono text-xs text-[var(--fg-muted)]">{range}</span>
+        <span className="caps text-xs text-[var(--fg-muted)]">{range}</span>
         {(ongoing || upcoming) && (
           <span className={cn('label', ongoing ? 'text-[var(--success)]' : 'text-[var(--warning)]')}>
             ● {upcoming ? t('journey.upcoming') : t('journey.ongoing')}
@@ -153,7 +153,7 @@ function LedgerEntry({ entry, today }: { entry: JourneyEntry; today: JourneyDate
           <ul className="mt-4 space-y-1.5">
             {entry.highlights.map((highlight) => (
               <li key={highlight.id} className="flex gap-3 text-sm text-[var(--fg)]">
-                <span className="w-20 shrink-0 font-mono text-xs leading-5 text-[var(--fg-soft)]">{formatDate(getHighlightDate(highlight))}</span>
+                <span className="w-20 shrink-0 caps text-xs leading-5 text-[var(--fg-soft)]">{formatDate(getHighlightDate(highlight))}</span>
                 {t(highlight.labelKey)}
               </li>
             ))}
@@ -162,7 +162,7 @@ function LedgerEntry({ entry, today }: { entry: JourneyEntry; today: JourneyDate
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           {entry.tags && (
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.05em] text-[var(--fg-soft)]">{entry.tags.join(' / ')}</p>
+            <p className="caps text-[0.7rem] text-[var(--fg-soft)]">{entry.tags.join(' · ')}</p>
           )}
           {entry.link && (
             <ActionLink variant="text" href={entry.link} target="_blank" rel="noopener noreferrer" arrow="up-right">
@@ -192,7 +192,7 @@ export function JourneySection() {
   }, [])
 
   return (
-    <SheetSection id="journey" index="04" kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+    <SheetSection id="journey" index={4} kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
       <LaneChart today={today} />
 
       <div className="mt-20">

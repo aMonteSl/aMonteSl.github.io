@@ -4,20 +4,21 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { localizeHash, useLocale, useTranslations } from '@/i18n'
 import { NAV_ITEMS, SITE } from '@/lib/constants'
 import { cn } from '@/lib/utils'
+import { toRoman } from '@/components/ui/sheet'
 import { LocaleToggle } from './LocaleToggle'
-import { MadridClock } from './MadridClock'
 import { useActiveSection } from './useActiveSection'
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.href.slice(1))
 const INDEX_DIALOG_ID = 'site-index'
 const FOCUSABLE = 'a[href], button:not([disabled])'
 
+/** The opening page is unnumbered; the sections after it are I, II, III… */
 export function sectionNumber(position: number): string {
-  return String(position).padStart(2, '0')
+  return position === 0 ? '' : toRoman(position)
 }
 
 /**
- * Fixed top bar: monogram, the section being read, Madrid time, language and the index.
+ * Fixed top bar: monogram, the section being read, language and the menu.
  * The index opens as a full-screen sheet listing every section in large type.
  */
 export function SiteHeader() {
@@ -93,7 +94,7 @@ export function SiteHeader() {
             className="group flex min-h-11 items-center gap-3"
             translate="no"
           >
-            <span className="grid h-8 w-8 place-items-center border border-[var(--accent)] font-mono text-[0.625rem] tracking-[0.04em] text-[var(--accent)] transition-colors group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)]">
+            <span className="grid h-8 w-8 place-items-center border border-[var(--accent)] caps text-[0.625rem] text-[var(--accent)] transition-colors group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)]">
               AML
             </span>
             <span className="hidden text-sm font-medium text-[var(--fg)] sm:inline">{SITE.author}</span>
@@ -101,13 +102,16 @@ export function SiteHeader() {
 
           {/* The section being read, as a running head */}
           <p className="label ml-auto hidden md:block lg:ml-12" aria-live="off">
-            <span className="text-[var(--accent)]">§{sectionNumber(activePosition)}</span>
-            <span className="mx-2 text-[var(--fg-faint)]">—</span>
+            {activePosition > 0 && (
+              <>
+                <span className="font-display text-[0.95rem] normal-case italic tracking-normal text-[var(--accent)]">{sectionNumber(activePosition)}</span>
+                <span className="mx-2 text-[var(--fg-faint)]">—</span>
+              </>
+            )}
             {t(activeItem.key)}
           </p>
 
           <div className="ml-auto flex items-center gap-5">
-            <MadridClock label={t('localTime')} className="label hidden lg:inline" />
             <LocaleToggle />
             <button
               ref={triggerRef}
@@ -116,9 +120,9 @@ export function SiteHeader() {
               aria-expanded={isOpen}
               aria-controls={INDEX_DIALOG_ID}
               aria-haspopup="dialog"
-              className="group inline-flex min-h-11 items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-[var(--fg)]"
+              className="group inline-flex min-h-11 items-center gap-3 caps text-[0.75rem] text-[var(--fg)]"
             >
-              <span>{t('index')}</span>
+              <span>{t('menu')}</span>
               <span className="flex w-5 flex-col gap-[5px]" aria-hidden="true">
                 <span className="h-px w-full bg-current transition-transform group-hover:-translate-x-0.5" />
                 <span className="h-px w-3/5 self-end bg-[var(--accent)] transition-all group-hover:w-full" />
@@ -143,11 +147,11 @@ export function SiteHeader() {
       >
         <div className="mx-auto flex min-h-full w-full max-w-[90rem] flex-col px-gutter pb-10 pt-[env(safe-area-inset-top)]">
           <div className="flex h-14 items-center justify-between border-b border-[var(--rule)] sm:h-16">
-            <span className="label">{t('index')}</span>
+            <span className="label">{t('menu')}</span>
             <button
               type="button"
               onClick={close}
-              className="inline-flex min-h-11 items-center gap-3 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-[var(--fg)] hover:text-[var(--accent)]"
+              className="inline-flex min-h-11 items-center gap-3 caps text-[0.75rem] text-[var(--fg)] hover:text-[var(--accent)]"
             >
               {t('closeMenu')}
               <span aria-hidden="true" className="relative h-4 w-4">
@@ -169,8 +173,8 @@ export function SiteHeader() {
                       aria-current={isActive ? 'location' : undefined}
                       className="group grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-baseline gap-4 py-3 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:py-4"
                     >
-                      <span className={cn('font-mono text-xs', isActive ? 'text-[var(--accent)]' : 'text-[var(--fg-faint)]')}>
-                        §{sectionNumber(position)}
+                      <span className={cn('font-display text-lg italic', isActive ? 'text-[var(--accent)]' : 'text-[var(--fg-faint)]')}>
+                        {sectionNumber(position)}
                       </span>
                       <span
                         className={cn(
@@ -180,7 +184,7 @@ export function SiteHeader() {
                       >
                         {t(item.key)}
                       </span>
-                      <span className="font-mono text-xs text-[var(--fg-faint)] opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
+                      <span className="caps text-xs text-[var(--fg-faint)] opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
                         ↘
                       </span>
                     </a>
@@ -191,7 +195,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--rule)] pt-5">
-            <MadridClock label={t('localTime')} className="label" />
+            <span className="font-display text-lg italic text-[var(--fg-muted)]">{SITE.author}</span>
             <LocaleToggle />
           </div>
         </div>

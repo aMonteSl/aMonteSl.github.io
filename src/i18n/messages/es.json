@@ -23,9 +23,7 @@
     "mainNavigation": "Navegación principal",
     "sidebarNavigation": "Navegación lateral",
     "goHome": "Ir al inicio",
-    "menu": "Menú",
-    "index": "Índice",
-    "localTime": "Hora en Madrid"
+    "menu": "Menú"
   },
   "hero": {
     "name": "Adrián Montes Linares",
@@ -98,8 +96,7 @@
       "role": "Disciplina",
       "based": "Con base en"
     },
-    "portraitCaption": "Fig. 01 — Madrid, 2026",
-    "signalLabel": "Señal: en línea"
+    "portraitCaption": "Madrid · MMXXVI"
   },
   "profile": {
     "title": "Sobre mí",
@@ -908,7 +905,7 @@
       "source": "Código fuente"
     },
     "brand": "Ingeniero telemático enfocado en producto full-stack, herramientas para desarrolladores y visualización XR de software.",
-    "colophon": "Compuesto en Instrument Serif, Hanken Grotesk y JetBrains Mono. Web estática construida con Next.js y servida desde GitHub Pages.",
+    "colophon": "Compuesto en Cormorant Garamond y Jost, con el nombre en Instrument Serif. Web estática construida con Next.js y servida desde GitHub Pages.",
     "backToTop": "Volver arriba"
   },
   "contact": {

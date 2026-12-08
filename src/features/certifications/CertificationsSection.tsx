@@ -28,7 +28,7 @@ export function CertificationsSection() {
   const rows = [...CERTIFICATIONS].sort((a, b) => b.date.localeCompare(a.date))
 
   return (
-    <SheetSection id="certifications" index="06" kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+    <SheetSection id="certifications" index={6} kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
       <div data-reveal role="table" aria-label={t('title')} className="border-t border-[var(--rule-strong)]">
         <div role="row" className="label hidden grid-cols-12 gap-x-6 border-b border-[var(--rule)] py-3 md:grid">
           <span role="columnheader" className="col-span-2">{t('table.date')}</span>
@@ -43,7 +43,7 @@ export function CertificationsSection() {
 
           return (
             <div key={cert.id} role="row" className="grid grid-cols-12 gap-x-4 gap-y-2 border-b border-[var(--rule)] py-5 sm:gap-x-6">
-              <span role="cell" className="col-span-6 font-mono text-xs text-[var(--fg-soft)] md:col-span-2 md:pt-1.5">
+              <span role="cell" className="col-span-6 caps text-xs text-[var(--fg-soft)] md:col-span-2 md:pt-1.5">
                 {formatCertificationDate(cert.date, locale)}
               </span>
               <span role="cell" className={cn('col-span-6 text-right md:order-last md:col-span-2 md:pt-1')}>
@@ -54,8 +54,8 @@ export function CertificationsSection() {
               <span role="cell" className="col-span-12 md:col-span-5">
                 <span className="block text-lg leading-snug text-[var(--fg)] sm:text-xl">{t(cert.name)}</span>
                 {cert.tags && (
-                  <span className="mt-1.5 block font-mono text-[0.68rem] uppercase tracking-[0.05em] text-[var(--fg-faint)]">
-                    {cert.tags.join(' / ')}
+                  <span className="mt-1.5 block caps text-[0.68rem] text-[var(--fg-faint)]">
+                    {cert.tags.join(' · ')}
                   </span>
                 )}
               </span>
