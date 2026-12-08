@@ -1,14 +1,14 @@
 'use client'
 
-import { ActionLink, Label, Ornament, toRoman } from '@/components/ui/sheet'
+import { ActionLink } from '@/components/ui/sheet'
 import { useLocale, useTranslations } from '@/i18n'
 import { LINKS, getCvUrl } from '@/lib/constants'
 import { CURRENT_ROLE_ID } from '@/content/journey'
 import { useEntryPhase } from '@/features/journey'
 
 /**
- * First screen: the name set large in serif, a portrait with crop marks and a
- * spec strip that reads like the header of a datasheet.
+ * First screen: the name set large in serif, the portrait set into its indent,
+ * a short introduction and four key facts.
  */
 export function Hero() {
   const t = useTranslations('hero')
@@ -33,15 +33,12 @@ export function Hero() {
   return (
     <section id="home" aria-labelledby="home-title" className="relative overflow-hidden pt-20 sm:pt-24">
       <div className="mx-auto w-full max-w-[90rem] px-gutter">
-        {/* Running head */}
-        <div className="rise grid grid-cols-2 gap-4 border-b border-[var(--rule)] pb-3 md:grid-cols-4">
-          <Label>{t('kicker')} — 2026</Label>
-          <Label className="hidden md:block">{t('spec.role')}: {t('headlineSub')}</Label>
-          <Label className="hidden md:block">
-            <span className="signal-pulse mr-2 inline-block h-1.5 w-1.5 bg-[var(--success)] align-middle" aria-hidden="true" />
-            {t(isRoleUpcoming ? 'availabilityLabelUpcoming' : 'availabilityLabel')}
-          </Label>
-          <Label className="text-right">{t('location')}</Label>
+        <div className="rise flex flex-wrap items-center justify-between gap-3">
+          <p className="inline-flex items-center gap-2 rounded-full border border-[var(--rule)] px-3 py-1 text-xs text-[var(--fg-muted)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" aria-hidden="true" />
+            {t(isRoleUpcoming ? 'availabilityTextUpcoming' : 'availabilityText')}
+          </p>
+          <p className="text-xs text-[var(--fg-soft)]">{t('location')}</p>
         </div>
 
         <div className="grid grid-cols-12 gap-x-4 gap-y-10 pt-8 sm:gap-x-6 sm:pt-10 lg:pt-12">
@@ -105,26 +102,16 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Spec strip */}
-        <dl className="rise mt-12 grid grid-cols-2 border-t border-[var(--rule-strong)] [animation-delay:260ms] lg:mt-16 lg:grid-cols-4">
-          {specs.map((spec, index) => (
-            <div
-              key={spec.label}
-              className="border-b border-[var(--rule)] py-4 pr-4 odd:border-r sm:py-5 lg:border-b-0 lg:border-r lg:px-5 lg:first:pl-0 lg:last:border-r-0"
-            >
-              <dt className="label">
-                <span className="text-[var(--fg-faint)]">{toRoman(index + 1)} · </span>
-                {spec.label}
-              </dt>
+        {/* Key facts */}
+        <dl className="rise mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--rule)] [animation-delay:260ms] lg:mt-16 lg:grid-cols-4">
+          {specs.map((spec) => (
+            <div key={spec.label} className="bg-[var(--bg)] p-4 sm:p-5">
+              <dt className="label">{spec.label}</dt>
               <dd className="mt-2 text-[0.95rem] font-medium leading-snug text-[var(--fg)] sm:text-base">{spec.value}</dd>
               <dd className="mt-1 text-xs leading-relaxed text-[var(--fg-soft)] sm:text-[0.8rem]">{spec.detail}</dd>
             </div>
           ))}
         </dl>
-      </div>
-
-      <div className="mx-auto flex w-full max-w-[90rem] justify-center px-gutter pb-4 pt-14">
-        <Ornament />
       </div>
     </section>
   )

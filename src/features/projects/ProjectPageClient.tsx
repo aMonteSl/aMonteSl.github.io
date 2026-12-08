@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ActionLink, Label, toRoman } from '@/components/ui/sheet'
+import { ActionLink, Label } from '@/components/ui/sheet'
 import { FrameGallery } from '@/components/ui/FrameGallery'
 import { localizeHash, localizePath, useLocale, useTranslations } from '@/i18n'
 import { PageBar } from '@/features/navigation'
@@ -25,12 +25,10 @@ function getYoutubeId(url: string): string | null {
   return match?.[1] ?? null
 }
 
-function BlockHeading({ index, children, id }: { index: string; children: React.ReactNode; id: string }) {
+function BlockHeading({ children, id }: { children: React.ReactNode; id: string }) {
   return (
     <div className="col-span-12 lg:col-span-3">
-      <h2 id={id} className="label lg:sticky lg:top-24">
-        <span className="display text-base normal-case italic tracking-normal text-[var(--accent)]">{index}</span>
-        <span className="mx-2 text-[var(--fg-faint)]">·</span>
+      <h2 id={id} className="label text-[var(--accent)] lg:sticky lg:top-24">
         {children}
       </h2>
     </div>
@@ -44,7 +42,7 @@ function ReleaseFeature({ feature, position }: { feature: LocalizedProjectReleas
 
   return (
     <li className="grid grid-cols-12 gap-x-4 gap-y-4 border-b border-[var(--rule)] py-8 sm:gap-x-6">
-      <span className="col-span-2 caps text-xs text-[var(--fg-faint)] sm:col-span-1">{toRoman(position)}</span>
+      <span className="col-span-2 text-sm text-[var(--fg-faint)] sm:col-span-1">{String(position).padStart(2, '0')}</span>
       <div className="col-span-10 sm:col-span-11 lg:col-span-6">
         <h3 className="text-xl font-medium leading-snug text-[var(--fg)] sm:text-2xl">{feature.title}</h3>
         <p className="mt-3 text-pretty text-[0.95rem] leading-relaxed text-[var(--fg-muted)]">{feature.description}</p>
@@ -63,7 +61,7 @@ function ReleaseFeature({ feature, position }: { feature: LocalizedProjectReleas
             <button
               type="button"
               onClick={() => setIsPlaying(true)}
-              className="inline-flex min-h-11 items-center gap-2 caps text-[0.75rem] text-[var(--accent)] hover:text-[var(--fg)]"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--accent)] hover:text-[var(--fg)]"
             >
               <span aria-hidden="true">▶</span> {t('release.watch')}
             </button>
@@ -107,7 +105,7 @@ function ReleaseBlock({ release }: { release: LocalizedProjectRelease }) {
 
   return (
     <section data-reveal aria-labelledby="release-title" className="grid grid-cols-12 gap-x-4 gap-y-6 border-t border-[var(--rule-strong)] pt-5 sm:gap-x-6">
-      <BlockHeading index="II" id="release-title">{release.title}</BlockHeading>
+      <BlockHeading id="release-title">{release.title}</BlockHeading>
       <div className="col-span-12 lg:col-span-9">
         <p className="display text-[clamp(2.25rem,4.5vw,4rem)] text-[var(--fg)]">{release.codename ?? `v${release.version}`}</p>
         <p className="label mt-3">v{release.version} — {release.date}</p>
@@ -156,7 +154,6 @@ export function ProjectPageClient({ project }: { project: Project }) {
     award: t('links.award'),
     certificate: t('links.certificate'),
   })
-  const position = projects.findIndex((item) => item.slug === project.slug) + 1
   const narrative = content.detailSummary.split('\n').filter(Boolean)
 
   const facts = [
@@ -166,8 +163,6 @@ export function ProjectPageClient({ project }: { project: Project }) {
     doi && { label: t('publication'), value: doi.venue },
   ].filter(Boolean) as Array<{ label: string; value: string }>
 
-  const sectionIndex = content.release ? 3 : 2
-
   return (
     <>
       <PageBar
@@ -175,8 +170,6 @@ export function ProjectPageClient({ project }: { project: Project }) {
         backLabel={t('back')}
         title={
           <>
-            <span className="text-[var(--accent)]">{t('caseFile')} {toRoman(position)}</span>
-            <span className="mx-2 text-[var(--fg-faint)]">—</span>
             {title}
           </>
         }
@@ -187,15 +180,14 @@ export function ProjectPageClient({ project }: { project: Project }) {
         <header className="grid grid-cols-12 gap-x-4 gap-y-8 sm:gap-x-6">
           <div className="rise col-span-12 lg:col-span-8">
             <Label as="p">
-              <span className="text-[var(--accent)]">{t('caseFile')} {toRoman(position)}</span>
-              {typeLabel && <><span className="mx-2 text-[var(--fg-faint)]">·</span>{typeLabel}</>}
+              <span className="text-[var(--accent)]">{typeLabel}</span>
             </Label>
             <h1 className="display mt-5 text-balance text-[clamp(3.25rem,9vw,8.5rem)] text-[var(--fg)]">{title}</h1>
           </div>
           <div className="rise col-span-12 flex flex-col justify-end [animation-delay:120ms] lg:col-span-4">
             <p className="text-pretty text-base leading-relaxed text-[var(--fg-muted)]">{content.summary}</p>
             {content.badges && content.badges.length > 0 && (
-              <p className="mt-4 caps text-[0.7rem] text-[var(--accent)]">{content.badges.join(' · ')}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">{content.badges.map((badge) => <li key={badge} className="chip">{badge}</li>)}</ul>
             )}
           </div>
         </header>
@@ -257,7 +249,7 @@ export function ProjectPageClient({ project }: { project: Project }) {
         <div className="mt-20 space-y-20 sm:mt-28 sm:space-y-28">
           {/* Narrative + role */}
           <section data-reveal aria-labelledby="narrative-title" className="grid grid-cols-12 gap-x-4 gap-y-6 border-t border-[var(--rule-strong)] pt-5 sm:gap-x-6">
-            <BlockHeading index="I" id="narrative-title">{t('detail.summaryTitle')}</BlockHeading>
+            <BlockHeading id="narrative-title">{t('detail.summaryTitle')}</BlockHeading>
             <div className="col-span-12 lg:col-span-9">
               <div className="space-y-5 text-pretty text-[1.02rem] leading-relaxed text-[var(--fg-muted)] [&>p:first-child]:text-[var(--fg)] md:columns-2 md:gap-10 md:space-y-0 md:[&>p+p]:mt-5">
                 {narrative.map((paragraph) => (
@@ -280,7 +272,7 @@ export function ProjectPageClient({ project }: { project: Project }) {
 
           {content.milestones.length > 0 && (
             <section data-reveal aria-labelledby="milestones-title" className="grid grid-cols-12 gap-x-4 gap-y-6 border-t border-[var(--rule-strong)] pt-5 sm:gap-x-6">
-              <BlockHeading index={toRoman(sectionIndex)} id="milestones-title">{t('detail.milestones')}</BlockHeading>
+              <BlockHeading id="milestones-title">{t('detail.milestones')}</BlockHeading>
               <ol className="col-span-12 lg:col-span-9">
                 {content.milestones.map((milestone) => (
                   <li key={milestone.version} className="grid grid-cols-12 gap-x-4 gap-y-2 border-b border-[var(--rule)] py-6 sm:gap-x-6">
@@ -299,7 +291,7 @@ export function ProjectPageClient({ project }: { project: Project }) {
           )}
 
           <section data-reveal aria-labelledby="tech-title" className="grid grid-cols-12 gap-x-4 gap-y-6 border-t border-[var(--rule-strong)] pt-5 sm:gap-x-6">
-            <BlockHeading index={toRoman(sectionIndex + (content.milestones.length > 0 ? 1 : 0))} id="tech-title">
+            <BlockHeading id="tech-title">
               {t('tech')}
             </BlockHeading>
             <ul className="col-span-12 flex flex-wrap gap-x-8 gap-y-3 lg:col-span-9">

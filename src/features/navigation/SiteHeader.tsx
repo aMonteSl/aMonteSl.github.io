@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { localizeHash, useLocale, useTranslations } from '@/i18n'
-import { NAV_ITEMS, SITE } from '@/lib/constants'
+import { NAV_ITEMS, SITE, getCvUrl } from '@/lib/constants'
 import { cn } from '@/lib/utils'
-import { toRoman } from '@/components/ui/sheet'
+import { ActionLink } from '@/components/ui/sheet'
 import { LocaleToggle } from './LocaleToggle'
 import { useActiveSection } from './useActiveSection'
 
@@ -12,14 +12,10 @@ const SECTION_IDS = NAV_ITEMS.map((item) => item.href.slice(1))
 const INDEX_DIALOG_ID = 'site-index'
 const FOCUSABLE = 'a[href], button:not([disabled])'
 
-/** The opening page is unnumbered; the sections after it are I, II, III… */
-export function sectionNumber(position: number): string {
-  return position === 0 ? '' : toRoman(position)
-}
-
 /**
- * Fixed top bar: monogram, the section being read, language and the menu.
- * The index opens as a full-screen sheet listing every section in large type.
+ * Fixed top bar: monogram, language, CV and the menu. The menu opens as a
+ * full-screen sheet listing every section; on desktop the index rail beside
+ * the reading column does the same job, so the button only shows below lg.
  */
 export function SiteHeader() {
   const t = useTranslations('nav')
@@ -100,19 +96,11 @@ export function SiteHeader() {
             <span className="hidden text-sm font-medium text-[var(--fg)] sm:inline">{SITE.author}</span>
           </a>
 
-          {/* The section being read, as a running head */}
-          <p className="label ml-auto hidden md:block lg:ml-12" aria-live="off">
-            {activePosition > 0 && (
-              <>
-                <span className="font-display text-[0.95rem] normal-case italic tracking-normal text-[var(--accent)]">{sectionNumber(activePosition)}</span>
-                <span className="mx-2 text-[var(--fg-faint)]">—</span>
-              </>
-            )}
-            {t(activeItem.key)}
-          </p>
-
           <div className="ml-auto flex items-center gap-5">
             <LocaleToggle />
+            <ActionLink variant="line" href={getCvUrl(locale)} download rel="noopener" arrow="down" className="hidden min-h-9 px-4 sm:inline-flex">
+              {t('cv')}
+            </ActionLink>
             <button
               ref={triggerRef}
               type="button"
@@ -120,7 +108,7 @@ export function SiteHeader() {
               aria-expanded={isOpen}
               aria-controls={INDEX_DIALOG_ID}
               aria-haspopup="dialog"
-              className="group inline-flex min-h-11 items-center gap-3 caps text-[0.75rem] text-[var(--fg)]"
+              className="group inline-flex min-h-11 items-center gap-3 text-sm font-medium text-[var(--fg)] lg:hidden"
             >
               <span>{t('menu')}</span>
               <span className="flex w-5 flex-col gap-[5px]" aria-hidden="true">
@@ -151,7 +139,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={close}
-              className="inline-flex min-h-11 items-center gap-3 caps text-[0.75rem] text-[var(--fg)] hover:text-[var(--accent)]"
+              className="inline-flex min-h-11 items-center gap-3 text-sm font-medium text-[var(--fg)] hover:text-[var(--accent)]"
             >
               {t('closeMenu')}
               <span aria-hidden="true" className="relative h-4 w-4">
@@ -163,7 +151,7 @@ export function SiteHeader() {
 
           <nav aria-label={t('mainNavigation')} className="flex-1 py-8 sm:py-12">
             <ol>
-              {NAV_ITEMS.map((item, position) => {
+              {NAV_ITEMS.map((item) => {
                 const isActive = item.key === activeItem.key
                 return (
                   <li key={item.key} className="border-b border-[var(--rule)]">
@@ -171,21 +159,16 @@ export function SiteHeader() {
                       href={localizeHash(item.href, locale)}
                       onClick={() => setIsOpen(false)}
                       aria-current={isActive ? 'location' : undefined}
-                      className="group grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-baseline gap-4 py-3 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:py-4"
+                      className="group grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-4 py-3 sm:py-4"
                     >
-                      <span className={cn('font-display text-lg italic', isActive ? 'text-[var(--accent)]' : 'text-[var(--fg-faint)]')}>
-                        {sectionNumber(position)}
-                      </span>
+                      <span className={cn('h-px w-6 transition-all', isActive ? 'w-10 bg-[var(--accent)]' : 'bg-[var(--fg-faint)]')} aria-hidden="true" />
                       <span
                         className={cn(
-                          'display text-[clamp(2.1rem,6.5vw,4.75rem)] transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:italic',
+                          'display text-[clamp(2rem,6vw,3.5rem)] transition-[color,transform] duration-300 group-hover:translate-x-1',
                           isActive ? 'text-[var(--accent)]' : 'text-[var(--fg)] group-hover:text-[var(--accent)]'
                         )}
                       >
                         {t(item.key)}
-                      </span>
-                      <span className="caps text-xs text-[var(--fg-faint)] opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
-                        ↘
                       </span>
                     </a>
                   </li>
@@ -195,7 +178,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--rule)] pt-5">
-            <span className="font-display text-lg italic text-[var(--fg-muted)]">{SITE.author}</span>
+            <ActionLink variant="solid" href={getCvUrl(locale)} download rel="noopener" arrow="down">{t('cv')}</ActionLink>
             <LocaleToggle />
           </div>
         </div>

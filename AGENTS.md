@@ -22,7 +22,7 @@
 | React | React | 19.x |
 | Styling | Tailwind CSS | 4.x |
 | Animation | CSS only (no animation library) | — |
-| Typography | Cormorant Garamond, Jost, Instrument Serif for the hero name (next/font) | — |
+| Typography | Instrument Serif, Instrument Sans (next/font) | — |
 | i18n | next-intl | latest |
 | Deployment | GitHub Pages (static export) | — |
 
@@ -107,7 +107,7 @@ public/
 - Keep focused on single responsibility
 
 ### Styling
-- Design system "Palacio" (classical, modern restraint): square corners, hairline and double rules (`--rule`, `.double-rule`), Cormorant display (`.display`), spaced small caps (`.label`, `.caps`), Roman numerals for sections (`toRoman`), centred section titles with an `Ornament`; primitives live in `src/components/ui/sheet.tsx`
+- Design system "Atelier": after the hero, a sticky index rail (`IndexRail`) beside one reading column of `Chapter` sections; Instrument Serif titles, Instrument Sans text, small uppercase `.label` eyebrows, rounded cards that light up on hover (`.dim-list` / `.dim-item`), `.chip` tags and rounded calls to action; primitives live in `src/components/ui/sheet.tsx`
 - Reveal on scroll with `data-reveal` + `useScrollReveal()`; content stays visible without JS
 - Tailwind utility classes preferred
 - Use `cn()` helper for conditional classes

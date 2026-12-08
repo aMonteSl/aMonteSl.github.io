@@ -1,13 +1,13 @@
 'use client'
 
-import { LevelMeter, SheetSection, toRoman } from '@/components/ui/sheet'
+import { Chapter, LevelMeter } from '@/components/ui/sheet'
 import { useTranslations } from '@/i18n'
 import { SKILLS, SKILL_CATEGORIES } from '@/content/skills'
 import { PROFICIENCY_LEVELS, PROFICIENCY_SCORE, getCategoryProficiency, sortByProficiency } from './proficiency'
 
 /**
- * Capability matrix: one ruled row per group, technologies set inline with a
- * three-step level meter. Each row expands into the group's notes.
+ * One card per group: title, overall level and the technologies as tags with a
+ * small level meter. Each card expands into the group's notes.
  */
 export function SkillsSection() {
   const t = useTranslations('skills')
@@ -25,59 +25,54 @@ export function SkillsSection() {
   )
 
   return (
-    <SheetSection id="skills" index={3} kicker={t('kicker')} title={t('title')} intro={t('subtitle')} aside={legend}>
-      <ol className="border-t border-[var(--rule-strong)]">
-        {SKILL_CATEGORIES.map((category, index) => {
+    <Chapter id="skills" kicker={t('kicker')} title={t('title')} intro={t('subtitle')} aside={legend}>
+      <ul className="grid gap-4 md:grid-cols-2">
+        {SKILL_CATEGORIES.map((category) => {
           const level = getCategoryProficiency(category.skills)
           const skills = sortByProficiency(category.skills)
 
           return (
-            <li key={category.id} data-reveal className="border-b border-[var(--rule)]">
-              <div className="grid grid-cols-12 gap-x-4 gap-y-5 py-7 sm:gap-x-6 sm:py-8">
-                <div className="col-span-12 lg:col-span-4">
-                  <div className="flex items-baseline gap-4">
-                    <span className="caps text-xs text-[var(--fg-faint)]">{toRoman(index + 1)}</span>
-                    <h3 className="display text-[clamp(1.9rem,3vw,2.6rem)] text-[var(--fg)]">{t(category.titleKey)}</h3>
-                  </div>
-                  {category.descriptionKey && (
-                    <p className="mt-3 max-w-sm pl-8 text-sm leading-relaxed text-[var(--fg-soft)]">{t(category.descriptionKey)}</p>
-                  )}
-                  <p className="label mt-4 flex items-center gap-3 pl-8">
-                    <LevelMeter value={PROFICIENCY_SCORE[level]} label={t(`proficiency.${level}`)} />
-                    {t(`proficiency.${level}`)} · {t('count', { count: category.skills.length })}
-                  </p>
-                </div>
-
-                <div className="col-span-12 lg:col-span-8">
-                  <ul className="flex flex-wrap gap-x-7 gap-y-3 pl-8 lg:pl-0 lg:pt-3">
-                    {skills.map((skillId) => {
-                      const skill = SKILLS[skillId]
-                      return (
-                        <li key={skillId} className="flex items-baseline gap-2" title={t(skill.summaryKey)}>
-                          <LevelMeter value={PROFICIENCY_SCORE[skill.proficiency]} label={t(`proficiency.${skill.proficiency}`)} />
-                          <span className="text-[1.05rem] text-[var(--fg)] sm:text-lg">{t(skill.labelKey)}</span>
-                        </li>
-                      )
-                    })}
-                  </ul>
-
-                  <details className="group mt-6 pl-8 lg:pl-0">
-                    <summary className="label inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[var(--accent)] hover:text-[var(--fg)] [&::-webkit-details-marker]:hidden">
-                      <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-45">+</span>
-                      {t('actions.viewDetails')}
-                    </summary>
-                    <div className="mt-2 grid gap-3 border-l border-[var(--copper)] pl-5 text-sm leading-relaxed text-[var(--fg-muted)] md:grid-cols-3 md:gap-6">
-                      <p>{t(`categoryDetails.${category.id}.summary`)}</p>
-                      <p>{t(`categoryDetails.${category.id}.h1`)}</p>
-                      <p>{t(`categoryDetails.${category.id}.h2`)}</p>
-                    </div>
-                  </details>
-                </div>
+            <li key={category.id} data-reveal className="flex flex-col rounded-2xl border border-[var(--rule)] bg-[var(--card)] p-5 sm:p-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="display text-[1.7rem] text-[var(--fg)]">{t(category.titleKey)}</h3>
+                <span className="shrink-0 text-xs text-[var(--fg-soft)]">{t('count', { count: category.skills.length })}</span>
               </div>
+              {category.descriptionKey && (
+                <p className="mt-2 text-sm leading-relaxed text-[var(--fg-soft)]">{t(category.descriptionKey)}</p>
+              )}
+
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {skills.map((skillId) => {
+                  const skill = SKILLS[skillId]
+                  return (
+                    <li
+                      key={skillId}
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--rule)] px-3 py-1 text-[0.85rem] text-[var(--fg)]"
+                      title={t(skill.summaryKey)}
+                    >
+                      {t(skill.labelKey)}
+                      <LevelMeter value={PROFICIENCY_SCORE[skill.proficiency]} label={t(`proficiency.${skill.proficiency}`)} />
+                    </li>
+                  )
+                })}
+              </ul>
+
+              <details className="group mt-auto pt-5">
+                <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 text-sm font-medium text-[var(--accent)] hover:text-[var(--fg)] [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-45">+</span>
+                  {t('actions.viewDetails')}
+                  <span className="sr-only">: {t(category.titleKey)} ({t(`proficiency.${level}`)})</span>
+                </summary>
+                <div className="mt-2 space-y-3 border-l border-[var(--copper)] pl-4 text-sm leading-relaxed text-[var(--fg-muted)]">
+                  <p>{t(`categoryDetails.${category.id}.summary`)}</p>
+                  <p>{t(`categoryDetails.${category.id}.h1`)}</p>
+                  <p>{t(`categoryDetails.${category.id}.h2`)}</p>
+                </div>
+              </details>
             </li>
           )
         })}
-      </ol>
-    </SheetSection>
+      </ul>
+    </Chapter>
   )
 }

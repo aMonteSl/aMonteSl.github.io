@@ -1,4 +1,5 @@
-export { SiteHeader, sectionNumber } from './SiteHeader'
+export { SiteHeader } from './SiteHeader'
 export { LocaleToggle } from './LocaleToggle'
 export { useActiveSection } from './useActiveSection'
 export { PageBar } from './PageBar'
+export { IndexRail } from './IndexRail'

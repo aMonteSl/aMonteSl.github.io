@@ -23,7 +23,8 @@
     "mainNavigation": "Navegación principal",
     "sidebarNavigation": "Navegación lateral",
     "goHome": "Ir al inicio",
-    "menu": "Menú"
+    "menu": "Menú",
+    "cv": "CV"
   },
   "hero": {
     "name": "Adrián Montes Linares",
@@ -96,7 +97,7 @@
       "role": "Disciplina",
       "based": "Con base en"
     },
-    "portraitCaption": "Madrid · MMXXVI"
+    "portraitCaption": "Madrid, 2026"
   },
   "profile": {
     "title": "Sobre mí",
@@ -905,7 +906,7 @@
       "source": "Código fuente"
     },
     "brand": "Ingeniero telemático enfocado en producto full-stack, herramientas para desarrolladores y visualización XR de software.",
-    "colophon": "Compuesto en Cormorant Garamond y Jost, con el nombre en Instrument Serif. Web estática construida con Next.js y servida desde GitHub Pages.",
+    "colophon": "Compuesto en Instrument Serif e Instrument Sans. Web estática construida con Next.js y servida desde GitHub Pages.",
     "backToTop": "Volver arriba"
   },
   "contact": {

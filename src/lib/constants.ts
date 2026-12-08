@@ -39,9 +39,9 @@ export function getCvUrl(locale: string): string {
 export const NAV_ITEMS = [
   { key: 'home', href: '#home' },
   { key: 'profile', href: '#profile' },
+  { key: 'journey', href: '#journey' },
   { key: 'projects', href: '#projects' },
   { key: 'skills', href: '#skills' },
-  { key: 'journey', href: '#journey' },
   { key: 'testimonials', href: '#testimonials' },
   { key: 'certifications', href: '#certifications' },
   { key: 'contact', href: '#contact' },

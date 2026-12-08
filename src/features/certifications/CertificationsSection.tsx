@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { ActionLink, SheetSection } from '@/components/ui/sheet'
+import { ArrowGlyph, Chapter, ChipList } from '@/components/ui/sheet'
 import { localizePath, useLocale } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { CERTIFICATIONS, type Certification } from '@/content/certifications'
@@ -21,63 +21,54 @@ function formatCertificationDate(date: string, locale: string) {
     .replace('.', '')
 }
 
-/** Credentials as a ledger: newest first, in-progress rows marked in amber */
+/** Credentials newest first; in-progress ones are marked in amber */
 export function CertificationsSection() {
   const t = useTranslations('certificates')
   const { locale } = useLocale()
   const rows = [...CERTIFICATIONS].sort((a, b) => b.date.localeCompare(a.date))
 
   return (
-    <SheetSection id="certifications" index={6} kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
-      <div data-reveal role="table" aria-label={t('title')} className="border-t border-[var(--rule-strong)]">
-        <div role="row" className="label hidden grid-cols-12 gap-x-6 border-b border-[var(--rule)] py-3 md:grid">
-          <span role="columnheader" className="col-span-2">{t('table.date')}</span>
-          <span role="columnheader" className="col-span-5">{t('table.credential')}</span>
-          <span role="columnheader" className="col-span-3">{t('table.issuer')}</span>
-          <span role="columnheader" className="col-span-2 text-right">{t('table.status')}</span>
-        </div>
-
+    <Chapter id="certifications" kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+      <ul className="dim-list">
         {rows.map((cert) => {
           const href = cert.linkType === 'internal' && cert.link ? localizePath(cert.link, locale) : cert.link
           const inProgress = cert.status !== 'completed'
+          const external = cert.linkType !== 'internal'
 
           return (
-            <div key={cert.id} role="row" className="grid grid-cols-12 gap-x-4 gap-y-2 border-b border-[var(--rule)] py-5 sm:gap-x-6">
-              <span role="cell" className="col-span-6 caps text-xs text-[var(--fg-soft)] md:col-span-2 md:pt-1.5">
-                {formatCertificationDate(cert.date, locale)}
-              </span>
-              <span role="cell" className={cn('col-span-6 text-right md:order-last md:col-span-2 md:pt-1')}>
-                <span className={cn('label', inProgress ? 'text-[var(--warning)]' : 'text-[var(--success)]')}>
-                  {inProgress ? '◐' : '●'} {t(STATUS_KEYS[cert.status])}
-                </span>
-              </span>
-              <span role="cell" className="col-span-12 md:col-span-5">
-                <span className="block text-lg leading-snug text-[var(--fg)] sm:text-xl">{t(cert.name)}</span>
-                {cert.tags && (
-                  <span className="mt-1.5 block caps text-[0.68rem] text-[var(--fg-faint)]">
-                    {cert.tags.join(' · ')}
-                  </span>
-                )}
-              </span>
-              <span role="cell" className="col-span-12 flex flex-wrap items-start justify-between gap-x-4 text-sm text-[var(--fg-muted)] md:col-span-3 md:block">
-                <span className="block md:pt-1">{t(cert.issuer)}</span>
-                {href && (
-                  <ActionLink
-                    variant="text"
-                    href={href}
-                    target={cert.linkType === 'internal' ? undefined : '_blank'}
-                    rel={cert.linkType === 'internal' ? undefined : 'noopener noreferrer'}
-                    arrow={cert.linkType === 'internal' ? 'right' : 'up-right'}
-                    className="min-h-9 text-[var(--accent)]"
-                  >
-                    {t('verify')}
-                  </ActionLink>
-                )}
-              </span>
-            </div>
+            <li key={cert.id} data-reveal className="dim-item">
+              <div className="group relative grid gap-2 rounded-2xl py-5 sm:grid-cols-12 sm:gap-6 lg:-mx-6 lg:px-6 lg:hover:bg-[var(--surface)]">
+                <p className="label leading-6 sm:col-span-3">{formatCertificationDate(cert.date, locale)}</p>
+                <div className="sm:col-span-9">
+                  <h3 className="text-[1.05rem] font-medium leading-snug text-[var(--fg)]">
+                    {href ? (
+                      <a
+                        href={href}
+                        target={external ? '_blank' : undefined}
+                        rel={external ? 'noopener noreferrer' : undefined}
+                        className="inline-flex items-baseline gap-1.5 transition-colors after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-[var(--accent)]"
+                      >
+                        {t(cert.name)}
+                        <ArrowGlyph direction={external ? 'up-right' : 'right'} className="text-[0.8em]" />
+                        <span className="sr-only">({t('verify')})</span>
+                      </a>
+                    ) : (
+                      t(cert.name)
+                    )}
+                  </h3>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-[var(--fg-muted)]">
+                    {t(cert.issuer)}
+                    <span className={cn('text-xs font-medium', inProgress ? 'text-[var(--warning)]' : 'text-[var(--success)]')}>
+                      {t(STATUS_KEYS[cert.status])}
+                    </span>
+                  </p>
+                  {cert.tags && <ChipList items={cert.tags} className="mt-3" />}
+                </div>
+              </div>
+            </li>
           )
         })}
-      </div>
-    </SheetSection>
+      </ul>
+    </Chapter>
   )
 }

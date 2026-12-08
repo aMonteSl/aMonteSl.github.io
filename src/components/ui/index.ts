@@ -1,5 +1,5 @@
 // UI primitives barrel export
-export { ActionLink, ArrowGlyph, Label, LevelMeter, Rule, SheetSection } from './sheet'
-export type { ActionLinkProps, SheetSectionProps } from './sheet'
+export { ActionLink, ArrowGlyph, Chapter, ChipList, Label, LevelMeter } from './sheet'
+export type { ActionLinkProps, ChapterProps } from './sheet'
 export { FrameGallery } from './FrameGallery'
 export type { FrameGalleryProps } from './FrameGallery'

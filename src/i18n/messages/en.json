@@ -23,7 +23,8 @@
     "mainNavigation": "Main navigation",
     "sidebarNavigation": "Sidebar navigation",
     "goHome": "Go to home",
-    "menu": "Menu"
+    "menu": "Menu",
+    "cv": "CV"
   },
   "hero": {
     "name": "Adrián Montes Linares",
@@ -96,7 +97,7 @@
       "role": "Discipline",
       "based": "Based in"
     },
-    "portraitCaption": "Madrid · MMXXVI"
+    "portraitCaption": "Madrid, 2026"
   },
   "profile": {
     "title": "About Me",
@@ -905,7 +906,7 @@
       "source": "Source Code"
     },
     "brand": "Telematics Engineer focused on full-stack product work, developer tooling, and XR software visualization.",
-    "colophon": "Set in Cormorant Garamond and Jost, with the name in Instrument Serif. Static site built with Next.js and served from GitHub Pages.",
+    "colophon": "Set in Instrument Serif and Instrument Sans. Static site built with Next.js and served from GitHub Pages.",
     "backToTop": "Back to top"
   },
   "contact": {

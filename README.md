@@ -10,7 +10,7 @@ Live: [adrianmonteslinares.com](https://adrianmonteslinares.com/)
 - **Styling**: Tailwind CSS v4
 - **Animation**: CSS only (scroll reveals via IntersectionObserver)
 - **i18n**: next-intl with static English and Spanish routes
-- **Typography**: Cormorant Garamond (display), Jost (text and small caps) and Instrument Serif (hero name) via next/font
+- **Typography**: Instrument Serif (titles and quotes) and Instrument Sans (text) via next/font
 - **Deployment**: GitHub Pages
 
 ## Quick Start

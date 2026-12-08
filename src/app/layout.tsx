@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Instrument_Serif, Jost } from 'next/font/google'
+import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import { SITE } from '@/lib/constants'
 import { OG_IMAGE } from '@/lib/seo'
@@ -61,27 +61,18 @@ export const metadata: Metadata = {
 
 // Self-hosted at build time so every device renders the same typefaces (no system-font fallback)
 
-/** Classical display face: section titles, quotes and large figures */
-const display = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+/** Display face: the name, section titles and quotes */
+const serif = Instrument_Serif({
+  subsets: ['latin', 'latin-ext'],
+  weight: '400',
   style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-serif',
 })
 
-/** The hero name keeps its own cut */
-const heroSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  display: 'swap',
-  variable: '--font-hero',
-})
-
-/** Geometric sans for reading text and small capitals */
-const sans = Jost({
-  subsets: ['latin'],
+/** Its sans companion for reading text and interface labels */
+const sans = Instrument_Sans({
+  subsets: ['latin', 'latin-ext'],
   display: 'swap',
   variable: '--font-grotesk',
 })
@@ -99,7 +90,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${heroSerif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         {/* The hero portrait is the largest image on the first screen */}
         <link

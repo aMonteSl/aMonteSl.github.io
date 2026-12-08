@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
-import { toRoman } from './sheet'
 
 export interface FrameGalleryProps {
   images: string[]
@@ -17,7 +16,7 @@ export interface FrameGalleryProps {
 }
 
 /**
- * One large frame with crop marks and a strip of thumbnails underneath.
+ * One large rounded frame and a strip of thumbnails underneath.
  * Plain buttons swap the frame; no autoplay, no lightbox.
  */
 export function FrameGallery({ images, title, groupLabel, aspect = 'wide', stamp, priority = false, className }: FrameGalleryProps) {
@@ -26,7 +25,7 @@ export function FrameGallery({ images, title, groupLabel, aspect = 'wide', stamp
 
   return (
     <figure className={className}>
-      <div className={cn('crop-marks relative bg-[var(--surface)]', aspect === 'wide' ? 'aspect-[16/10]' : 'aspect-video')}>
+      <div className={cn('relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--surface)]', aspect === 'wide' ? 'aspect-[16/10]' : 'aspect-video')}>
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, images ship pre-optimised */}
         <img
           src={images[active]}
@@ -38,11 +37,11 @@ export function FrameGallery({ images, title, groupLabel, aspect = 'wide', stamp
           decoding="async"
           className="h-full w-full object-cover"
         />
-        {stamp && <span className="label absolute left-3 top-3 bg-[var(--bg)]/85 px-2 py-1 text-[var(--fg)]">{stamp}</span>}
+        {stamp && <span className="absolute left-3 top-3 rounded-full bg-[var(--bg)]/85 px-3 py-1 text-xs font-medium text-[var(--fg)] backdrop-blur">{stamp}</span>}
       </div>
       <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <span className="label">
-          {toRoman(active + 1)} / {toRoman(total)} — {title}
+        <span className="text-xs text-[var(--fg-soft)]">
+          {active + 1} / {total} · {title}
         </span>
         {total > 1 && (
           <span className="flex max-w-full gap-1.5 overflow-x-auto" role="group" aria-label={groupLabel}>
@@ -54,7 +53,7 @@ export function FrameGallery({ images, title, groupLabel, aspect = 'wide', stamp
                 aria-label={`${groupLabel} ${index + 1}`}
                 aria-pressed={active === index}
                 className={cn(
-                  'h-11 w-14 shrink-0 overflow-hidden border transition-[opacity,border-color] sm:w-16',
+                  'h-11 w-14 shrink-0 overflow-hidden rounded-md border transition-[opacity,border-color] sm:w-16',
                   active === index ? 'border-[var(--accent)]' : 'border-[var(--rule)] opacity-55 hover:opacity-100'
                 )}
               >

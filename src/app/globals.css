@@ -5,8 +5,8 @@
   --breakpoint-xs: 26.25rem;
 
   /* Type families (loaded with next/font in app/layout.tsx) */
-  --font-display: var(--font-serif), "Cormorant Garamond", Garamond, "Palatino Linotype", Georgia, serif;
-  --font-sans: var(--font-grotesk), "Futura", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /*
@@ -35,10 +35,10 @@
 }
 
 /*
- * ─── Palacio design tokens ───────────────────────────────────────────────────
+ * ─── Atelier design tokens ───────────────────────────────────────────────────
  * The palette is the original one (ink black, bone, rose, copper). The system is
- * classical: a Garamond display face, spaced small capitals, Roman numerals,
- * fine double rules and lozenge ornaments, square corners and calm symmetry.
+ * quiet and exact: Instrument Serif for titles, Instrument Sans for text, one
+ * sticky index beside a single reading column, soft cards that light up on hover.
  */
 :root {
   --bg: #040304;
@@ -92,7 +92,7 @@ body {
   font-weight: 400;
 }
 
-/* Candle-light: a faint warm glow at the top of the page, like light on stone */
+/* A faint warm light at the top of the page */
 body::after {
   content: '';
   position: fixed;
@@ -102,17 +102,6 @@ body::after {
     radial-gradient(40rem 40rem at 100% 100%, rgba(166, 107, 87, 0.05), transparent 70%);
   pointer-events: none;
   z-index: -1;
-}
-
-/* Paper grain: an SVG noise tile, so the black reads as printed ink rather than a flat screen */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 60;
-  mix-blend-mode: soft-light;
 }
 
 /*
@@ -145,14 +134,14 @@ body::before {
 }
 
 @layer components {
-  /* Spaced small capitals for labels and metadata */
+  /* Small uppercase labels for metadata (eyebrows, dates) */
   .label,
   .caps {
     font-family: var(--font-sans);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.5;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
@@ -160,44 +149,41 @@ body::before {
     color: var(--fg-soft);
   }
 
-  /* Classical display heading */
-  .display {
+  /* Serif titles */
+  .display,
+  .display-hero {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    line-height: 1.02;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.04;
   }
 
-  /* The hero name keeps its condensed cut */
   .display-hero {
-    font-family: var(--font-hero);
-    font-weight: 400;
     letter-spacing: -0.015em;
   }
 
-  /* Short rule — lozenge — short rule */
-  .ornament {
-    display: flex;
+  /* Technology tag */
+  .chip {
+    display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25rem;
     color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
   }
 
-  .ornament::before,
-  .ornament::after {
-    content: "";
-    height: 1px;
-    width: 3.5rem;
-    background: linear-gradient(90deg, transparent, var(--copper));
+  /* A list whose rows dim while another row is hovered (desktop pointers only) */
+  @media (hover: hover) and (min-width: 64rem) {
+    .dim-list:hover > .dim-item:not(:hover) {
+      opacity: 0.5;
+    }
   }
 
-  .ornament::after {
-    background: linear-gradient(90deg, var(--copper), transparent);
-  }
-
-  /* Double hairline, like the fillet of a frame */
-  .double-rule {
-    border-top: 3px double var(--rule-strong);
+  .dim-item {
+    transition: opacity var(--dur-slow) var(--ease), background-color var(--dur-slow) var(--ease);
   }
 
   /* Underlined text link with a copper underline that thickens on hover */
@@ -214,34 +200,31 @@ body::before {
     text-decoration-color: var(--accent);
   }
 
-  /* Passe-partout: a fine frame set slightly away from a picture */
+  /* Corner marks around the portrait */
   .crop-marks {
     position: relative;
   }
 
-  .crop-marks::before {
-    content: "";
-    position: absolute;
-    inset: -0.55rem;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-    pointer-events: none;
-  }
-
+  .crop-marks::before,
   .crop-marks::after {
     content: "";
     position: absolute;
-    inset: -0.8rem;
-    border: 1px solid color-mix(in srgb, var(--copper) 25%, transparent);
+    inset: -0.625rem;
     pointer-events: none;
+    background:
+      linear-gradient(var(--accent), var(--accent)) top left / 0.875rem 1px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) top left / 1px 0.875rem no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom right / 0.875rem 1px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom right / 1px 0.875rem no-repeat;
+    opacity: 0.75;
   }
 
-  /* Faint 12-column guide behind a block, like the grid on a drawing sheet */
-  .sheet-grid {
-    background-image: repeating-linear-gradient(
-      90deg,
-      var(--grid-line) 0 1px,
-      transparent 1px calc(100% / 12)
-    );
+  .crop-marks::after {
+    background:
+      linear-gradient(var(--accent), var(--accent)) top right / 0.875rem 1px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) top right / 1px 0.875rem no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom left / 0.875rem 1px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom left / 1px 0.875rem no-repeat;
   }
 
   /* First-screen entrance: plain CSS so it runs before hydration */
@@ -274,21 +257,6 @@ body::before {
   }
 }
 
-.signal-pulse {
-  animation: signal-pulse 2.4s var(--ease-out) infinite;
-}
-
-@keyframes signal-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-
-  50% {
-    opacity: 1;
-  }
-}
-
 /* Skip to content link */
 .skip-to-content {
   position: absolute;
@@ -318,8 +286,7 @@ body::before {
     scroll-behavior: auto;
   }
 
-  .rise,
-  .signal-pulse {
+  .rise {
     animation: none;
   }
 

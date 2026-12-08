@@ -1,7 +1,7 @@
 'use client'
 
 import { Hero } from './Hero'
-import { SiteHeader } from '@/features/navigation'
+import { IndexRail, SiteHeader } from '@/features/navigation'
 import { ProfileSection } from '@/features/profile'
 import { FeaturedProjectsSection } from '@/features/projects'
 import { JourneySection } from '@/features/journey'
@@ -18,13 +18,21 @@ export function HomePageClient() {
     <>
       <SiteHeader />
       <Hero />
-      <ProfileSection />
-      <FeaturedProjectsSection />
-      <SkillsSection />
-      <JourneySection />
-      <TestimonialsSection />
-      <CertificationsSection />
-      <ContactCTASection />
+      {/* After the opening screen: a sticky index on the left and one reading column */}
+      <div className="mx-auto w-full max-w-[84rem] px-gutter lg:grid lg:grid-cols-12 lg:gap-x-12">
+        <aside className="hidden lg:col-span-3 lg:block">
+          <IndexRail />
+        </aside>
+        <div className="lg:col-span-9 xl:col-span-8">
+          <ProfileSection />
+          <JourneySection />
+          <FeaturedProjectsSection />
+          <SkillsSection />
+          <TestimonialsSection />
+          <CertificationsSection />
+          <ContactCTASection />
+        </div>
+      </div>
     </>
   )
 }
