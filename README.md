@@ -8,9 +8,9 @@ Live: [adrianmonteslinares.com](https://adrianmonteslinares.com/)
 
 - **Framework**: Next.js 15 (App Router, static export)
 - **Styling**: Tailwind CSS v4
-- **Animation**: Framer Motion
+- **Animation**: CSS only (scroll reveals via IntersectionObserver)
 - **i18n**: next-intl with static English and Spanish routes
-- **3D Background**: Three.js + React Three Fiber
+- **Typography**: Instrument Serif, Hanken Grotesk and JetBrains Mono via next/font
 - **Deployment**: GitHub Pages
 
 ## Quick Start

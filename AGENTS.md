@@ -21,8 +21,8 @@
 | Framework | Next.js (App Router) | 15.x |
 | React | React | 19.x |
 | Styling | Tailwind CSS | 4.x |
-| Animation | Framer Motion | 12.x |
-| 3D Background | Three.js + React Three Fiber | 0.180 / 9.x |
+| Animation | CSS only (no animation library) | — |
+| Typography | Instrument Serif, Hanken Grotesk, JetBrains Mono (next/font) | — |
 | i18n | next-intl | latest |
 | Deployment | GitHub Pages (static export) | — |
 
@@ -107,6 +107,8 @@ public/
 - Keep focused on single responsibility
 
 ### Styling
+- Design system "Signal Sheet": square corners, hairline rules (`--rule`, `--rule-strong`), serif display (`.display`), mono annotations (`.label`); primitives live in `src/components/ui/sheet.tsx`
+- Reveal on scroll with `data-reveal` + `useScrollReveal()`; content stays visible without JS
 - Tailwind utility classes preferred
 - Use `cn()` helper for conditional classes
 - CSS variables for theming in `globals.css`

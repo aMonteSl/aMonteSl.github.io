@@ -1,49 +1,30 @@
 'use client'
 
-import { Hero, AnimatedBackground } from '@/features/landing'
-import { ProfileSection, ScrollCue } from '@/features/profile'
+import { Hero } from './Hero'
+import { SiteHeader } from '@/features/navigation'
+import { ProfileSection } from '@/features/profile'
 import { FeaturedProjectsSection } from '@/features/projects'
-import { ParallelStreamsSection } from '@/features/journey'
+import { JourneySection } from '@/features/journey'
 import { SkillsSection } from '@/features/skills'
 import { TestimonialsSection } from '@/features/testimonials'
 import { CertificationsSection } from '@/features/certifications'
 import { ContactCTASection } from '@/features/contact'
-import {
-  MorphNavProvider,
-  MorphHeader,
-  MorphSidebar,
-  SIDEBAR_CONTENT_OFFSET_CLASS,
-} from '@/features/morphNav'
-import { cn } from '@/lib/utils'
-
-function HomeContent() {
-  return (
-    <>
-      <AnimatedBackground />
-
-      <MorphHeader />
-      <MorphSidebar />
-
-      {/* Makes room for the fixed sidebar from xl; below that the content spans the viewport */}
-      <div className={cn(SIDEBAR_CONTENT_OFFSET_CLASS)}>
-        <Hero />
-        <ScrollCue />
-        <ProfileSection />
-        <FeaturedProjectsSection />
-        <SkillsSection />
-        <ParallelStreamsSection />
-        <TestimonialsSection />
-        <CertificationsSection />
-        <ContactCTASection />
-      </div>
-    </>
-  )
-}
+import { useScrollReveal } from '@/lib/hooks/useScrollReveal'
 
 export function HomePageClient() {
+  useScrollReveal()
+
   return (
-    <MorphNavProvider morphStart={100} morphEnd={450}>
-      <HomeContent />
-    </MorphNavProvider>
+    <>
+      <SiteHeader />
+      <Hero />
+      <ProfileSection />
+      <FeaturedProjectsSection />
+      <SkillsSection />
+      <JourneySection />
+      <TestimonialsSection />
+      <CertificationsSection />
+      <ContactCTASection />
+    </>
   )
 }

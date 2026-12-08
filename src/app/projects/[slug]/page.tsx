@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: PageProps) {
   }
 
   return (
-    <LocalizedShell locale="en" showFooter={false}>
+    <LocalizedShell locale="en">
       <JsonLd data={buildProjectJsonLd(project, 'en', getProjectSeoImage(project))} />
       <ProjectPageClient project={project} />
     </LocalizedShell>

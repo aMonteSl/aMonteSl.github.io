@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Hanken_Grotesk, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { SITE } from '@/lib/constants'
 import { OG_IMAGE } from '@/lib/seo'
@@ -59,11 +59,27 @@ export const metadata: Metadata = {
   },
 }
 
-// Self-hosted at build time so every device renders the same typeface (no system-font fallback)
-const inter = Inter({
+// Self-hosted at build time so every device renders the same typefaces (no system-font fallback)
+const serif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-serif',
+})
+
+const grotesk = Hanken_Grotesk({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-grotesk',
+})
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-code',
+  // Only used for small labels: skip the preload so it never competes with the hero
+  preload: false,
 })
 
 export const viewport: Viewport = {
@@ -79,16 +95,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${serif.variable} ${grotesk.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        {/* The hero portrait (Avatar size="hero") is the largest image on the first screen */}
+        {/* The hero portrait is the largest image on the first screen */}
         <link
           rel="preload"
           as="image"
           type="image/avif"
-          imageSrcSet="/images/profile/hero-320.avif 1x, /images/profile/hero-320@2x.avif 2x"
-          href="/images/profile/hero-320.avif"
+          imageSrcSet="/images/profile/portrait-420.avif 1x, /images/profile/portrait-420@2x.avif 2x"
+          href="/images/profile/portrait-420.avif"
         />
+        {/* Scroll reveals hide content only once this has run, so no-JS visitors and crawlers see everything */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-reveal')" }} />
       </head>
       <body className="antialiased" suppressHydrationWarning>
         {children}

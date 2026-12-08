@@ -1,133 +1,81 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { motion } from 'framer-motion'
-import { CheckIcon, SectionHeader, SectionShell, SparkIcon } from '@/components/ui'
-import { fadeInUp } from '@/lib/motion'
+import { Label, SheetSection } from '@/components/ui/sheet'
 import { RECOMMENDATIONS, type Recommendation } from '@/content/testimonials'
 import { cn } from '@/lib/utils'
 
-/** Letters shown at full size: the academic supervisor and the current internship. */
+/** Letters set as large quotes: the academic supervisor and the latest internship. */
 const FEATURED_IDS: Recommendation['id'][] = ['david-moreno', 'satec-luis']
 
-const typeTone = {
-  professional: 'border-emerald-300/25 bg-emerald-300/8 text-emerald-200',
-  academic: 'border-sky-300/25 bg-sky-300/8 text-sky-200',
-  formal: 'border-[var(--accent)]/25 bg-[var(--accent)]/8 text-[var(--accent)]',
-} as const
-
-function RecommendationCard({
-  recommendation,
-  featured = false,
-  delay = 0,
-}: {
-  recommendation: Recommendation
-  featured?: boolean
-  /** Entrance delay (s), staggers the cards of a row */
-  delay?: number
-}) {
+function Letter({ recommendation, position, featured }: { recommendation: Recommendation; position: number; featured: boolean }) {
   const t = useTranslations('testimonials')
 
   return (
-    <motion.article
+    <figure
+      data-reveal
       className={cn(
-        'relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)]/75 bg-[var(--card)]/58 p-5 shadow-[0_20px_70px_rgba(0,0,0,0.18)]',
-        'transition-[border-color,background-color] duration-200 hover:border-[var(--accent)]/35 hover:bg-[var(--card)]/70',
-        featured && 'md:p-6 lg:min-h-[21rem]'
+        'grid grid-cols-12 gap-x-4 gap-y-5 border-t border-[var(--rule-strong)] pt-6 sm:gap-x-6',
+        featured ? 'col-span-12 pb-14' : 'col-span-12 pb-10 md:col-span-6'
       )}
-      {...fadeInUp(delay)}
     >
-      <div className="mb-5 flex min-h-10 flex-wrap items-start justify-between gap-3">
-        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[var(--accent)]">
-          <SparkIcon className="h-5 w-5" />
-        </span>
-        <span
-          className={cn(
-            'rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]',
-            typeTone[recommendation.type]
-          )}
-        >
-          {t(`types.${recommendation.type}`)}
-        </span>
+      <div className={cn('col-span-12 flex flex-wrap items-baseline gap-x-4 gap-y-1', featured && 'lg:col-span-3 lg:flex-col')}>
+        <span className="font-mono text-xs text-[var(--accent)]">[{position}]</span>
+        <Label>{t(`types.${recommendation.type}`)}</Label>
+        <Label className="text-[var(--fg-faint)]">{recommendation.date}</Label>
       </div>
 
-      <div className={cn('mb-4', !featured && 'lg:min-h-[4.65rem]')}>
-        <h3 className={cn('font-semibold leading-tight text-[var(--fg)]', featured ? 'text-2xl' : 'text-lg')}>
-          {recommendation.name}
-        </h3>
-        <p className="mt-1 text-sm font-medium text-[var(--accent)]/85">
-          {t(recommendation.roleKey)}
-        </p>
-        <p className="mt-1 text-xs text-[var(--fg-muted)]">
-          {recommendation.organization} · {recommendation.date}
-        </p>
-      </div>
-
-      <p className={cn(
-        'mb-5 text-sm leading-relaxed text-[var(--fg)]/78',
-        featured ? 'max-w-4xl md:text-base' : 'lg:min-h-[8.75rem]'
-      )}>
-        {t(recommendation.summaryKey)}
-      </p>
-
-      <div className={cn('mb-5 flex flex-wrap content-start gap-2', !featured && 'lg:min-h-[3.1rem]')}>
-        {recommendation.strengthKeys.map((strengthKey) => (
-          <span
-            key={strengthKey}
-            className="rounded-full border border-[var(--border)]/70 bg-black/18 px-2.5 py-1 text-[11px] font-medium text-[var(--fg-muted)]"
+      <div className={cn('col-span-12', featured && 'lg:col-span-9')}>
+        <blockquote>
+          <p
+            className={cn(
+              'text-pretty text-[var(--fg)]',
+              featured ? 'display text-[clamp(1.6rem,2.9vw,2.6rem)] leading-[1.12]' : 'text-base leading-relaxed text-[var(--fg-muted)]'
+            )}
           >
-            {t(strengthKey)}
-          </span>
-        ))}
+            {t(recommendation.summaryKey)}
+          </p>
+        </blockquote>
+        <figcaption className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div>
+            <p className="text-base font-medium text-[var(--fg)]" translate="no">{recommendation.name}</p>
+            <p className="text-sm text-[var(--accent)]">
+              {t(recommendation.roleKey)} · <span translate="no">{recommendation.organization}</span>
+            </p>
+            <p className="label mt-1">{t(recommendation.relationshipKey)}</p>
+          </div>
+          <p className="font-mono text-[0.7rem] uppercase tracking-[0.05em] text-[var(--fg-soft)]">
+            {recommendation.strengthKeys.map((key) => t(key)).join(' / ')}
+          </p>
+        </figcaption>
       </div>
-
-      <div className="mt-auto border-t border-[var(--border)]/45 pt-4">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]">
-          {t(recommendation.relationshipKey)}
-        </p>
-        <div className="flex items-center gap-2 text-xs text-[var(--fg)]/68">
-          <CheckIcon className="h-4 w-4 shrink-0 text-emerald-300" />
-          <span>{t('availableOnRequest')}</span>
-        </div>
-      </div>
-    </motion.article>
+    </figure>
   )
 }
 
 export function TestimonialsSection() {
   const t = useTranslations('testimonials')
-  const featuredRecommendations = FEATURED_IDS.map((id) =>
-    RECOMMENDATIONS.find((recommendation) => recommendation.id === id),
-  ).filter((recommendation): recommendation is Recommendation => Boolean(recommendation))
-  const secondaryRecommendations = RECOMMENDATIONS.filter(
-    (recommendation) => !FEATURED_IDS.includes(recommendation.id),
-  )
+  const featured = RECOMMENDATIONS.filter((item) => FEATURED_IDS.includes(item.id))
+    .sort((a, b) => FEATURED_IDS.indexOf(a.id) - FEATURED_IDS.indexOf(b.id))
+  const others = RECOMMENDATIONS.filter((item) => !FEATURED_IDS.includes(item.id))
+  const ordered = [...featured, ...others]
 
   return (
-    <SectionShell id="testimonials" tone="default">
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-3xl" />
+    <SheetSection id="testimonials" index="05" kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+      <div className="grid grid-cols-12 gap-x-4 sm:gap-x-8">
+        {ordered.map((recommendation, index) => (
+          <Letter
+            key={recommendation.id}
+            recommendation={recommendation}
+            position={index + 1}
+            featured={FEATURED_IDS.includes(recommendation.id)}
+          />
+        ))}
       </div>
-
-      <motion.div className="mb-10 md:mb-14" {...fadeInUp()}>
-        <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" />
-      </motion.div>
-
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 gap-4">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {featuredRecommendations.map((recommendation, index) => (
-              <RecommendationCard key={recommendation.id} recommendation={recommendation} featured delay={index * 0.08} />
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {secondaryRecommendations.map((recommendation, index) => (
-              <RecommendationCard key={recommendation.id} recommendation={recommendation} delay={index * 0.08} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </SectionShell>
+      <p className="label mt-2 flex items-center gap-2">
+        <span className="text-[var(--success)]" aria-hidden="true">✓</span>
+        {t('availableOnRequest')}
+      </p>
+    </SheetSection>
   )
 }

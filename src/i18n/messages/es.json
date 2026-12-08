@@ -23,7 +23,9 @@
     "mainNavigation": "Navegación principal",
     "sidebarNavigation": "Navegación lateral",
     "goHome": "Ir al inicio",
-    "menu": "Menú"
+    "menu": "Menú",
+    "index": "Índice",
+    "localTime": "Hora en Madrid"
   },
   "hero": {
     "name": "Adrián Montes Linares",
@@ -91,7 +93,13 @@
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "email": "Correo electrónico"
-    }
+    },
+    "spec": {
+      "role": "Disciplina",
+      "based": "Con base en"
+    },
+    "portraitCaption": "Fig. 01 — Madrid, 2026",
+    "signalLabel": "Señal: en línea"
   },
   "profile": {
     "title": "Sobre mí",
@@ -715,7 +723,8 @@
         "h1": "Estas herramientas ayudan a explorar, revisar y avanzar más rápido sin sustituir criterio técnico.",
         "h2": "El foco está en asistencia práctica, validación clara y mantener los resultados anclados al contexto real."
       }
-    }
+    },
+    "count": "{count} tecnologías"
   },
   "projects": {
     "title": "Proyectos destacados",
@@ -756,7 +765,8 @@
       "title": "Datos rápidos",
       "type": "Tipo",
       "period": "Período",
-      "roleLabel": "Rol"
+      "roleLabel": "Rol",
+      "status": "Estado"
     },
     "types": {
       "openSource": "Código abierto",
@@ -766,10 +776,16 @@
     },
     "navigation": {
       "prev": "Proyecto anterior",
-      "next": "Siguiente proyecto"
+      "next": "Siguiente proyecto",
+      "label": "Más proyectos"
     },
     "gallery": "Galería del proyecto",
-    "kicker": "Trabajo seleccionado"
+    "kicker": "Trabajo seleccionado",
+    "downloads": "{count} descargas",
+    "award": "Distinguished Artifact Award",
+    "latestRelease": "Última versión",
+    "moreWork": "Más trabajo",
+    "caseFile": "Expediente"
   },
   "journey": {
     "title": "Trayectoria Profesional",
@@ -891,7 +907,9 @@
       "cv": "Descargar CV",
       "source": "Código fuente"
     },
-    "brand": "Ingeniero telemático enfocado en producto full-stack, herramientas para desarrolladores y visualización XR de software."
+    "brand": "Ingeniero telemático enfocado en producto full-stack, herramientas para desarrolladores y visualización XR de software.",
+    "colophon": "Compuesto en Instrument Serif, Hanken Grotesk y JetBrains Mono. Web estática construida con Next.js y servida desde GitHub Pages.",
+    "backToTop": "Volver arriba"
   },
   "contact": {
     "kicker": "Contacto",
@@ -901,7 +919,10 @@
     "email": "Correo",
     "or": "o contacta conmigo en",
     "available": "Disponible para colaboraciones, trabajos freelance y oportunidades a tiempo completo.",
-    "availabilityLabel": "Disponible para colaboraciones seleccionadas"
+    "availabilityLabel": "Disponible para colaboraciones seleccionadas",
+    "copy": "Copiar dirección",
+    "elsewhere": "En otros sitios",
+    "writeTo": "Escríbeme a"
   },
   "uses": {
     "title": "Herramientas",
@@ -976,7 +997,8 @@
         "name": "React Developer Tools",
         "desc": "Esencial para depurar árboles de componentes React y rendimiento."
       }
-    }
+    },
+    "count": "{count} elementos"
   },
   "testimonials": {
     "kicker": "Recomendaciones",
@@ -1058,7 +1080,13 @@
     "greenhouseHighDistinction": "GreenHouse — Matrícula de Honor en AST",
     "greenhouseHighDistinctionIssuer": "Ampliación de Sistemas Telemáticos (URJC)",
     "stepByStepHighDistinction": "StepByStep — Matrícula de Honor en LSMU",
-    "stepByStepHighDistinctionIssuer": "Laboratorio de Sistemas Móviles y Ubicuos (URJC)"
+    "stepByStepHighDistinctionIssuer": "Laboratorio de Sistemas Móviles y Ubicuos (URJC)",
+    "table": {
+      "date": "Fecha",
+      "credential": "Credencial",
+      "issuer": "Emisor",
+      "status": "Estado"
+    }
   },
   "language": {
     "browserHint": "Este sitio está escrito en inglés y español. Tu navegador puede traducirlo a tu idioma.",

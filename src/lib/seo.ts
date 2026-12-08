@@ -260,6 +260,22 @@ export function buildHomeJsonLd(locale: Locale): Record<string, unknown> {
         ],
       },
       {
+        '@type': 'ScholarlyArticle',
+        '@id': `${SITE.url}/#code-xr-paper`,
+        // Described, not titled: the exact paper title lives behind the DOI
+        name: 'Code-XR — research paper on XR visualization of software metrics (IEEE VISSOFT 2025)',
+        author: { '@id': `${SITE.url}/#person` },
+        isPartOf: {
+          '@type': 'PublicationEvent',
+          name: 'IEEE Working Conference on Software Visualization (VISSOFT 2025), co-located with ICSME 2025',
+        },
+        publisher: { '@type': 'Organization', name: 'IEEE' },
+        sameAs: [LINKS.codeXrDoi, LINKS.codeXrIeee],
+        url: LINKS.codeXrIeee,
+        award: 'Distinguished Artifact Award',
+        about: { '@id': `${getRouteUrl('/projects/code-xr', locale)}#project` },
+      },
+      {
         '@type': 'WebSite',
         '@id': `${SITE.url}/#website`,
         url: SITE.url,
@@ -284,8 +300,7 @@ export function buildProjectJsonLd(
   const title = getLocalizedProjectTitle(project, locale)
   const type = project.slug === 'code-xr' ? 'SoftwareApplication' : 'CreativeWork'
 
-  return {
-    '@context': 'https://schema.org',
+  const entity = {
     '@type': type,
     '@id': `${url}#project`,
     name: title,
@@ -308,5 +323,19 @@ export function buildProjectJsonLd(
           award: 'Distinguished Artifact Award, IEEE VISSOFT 2025',
         }
       : {}),
+  }
+
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.author, item: getRouteUrl('/', locale) },
+      { '@type': 'ListItem', position: 2, name: messages[locale].projects.title, item: `${getRouteUrl('/', locale)}#projects` },
+      { '@type': 'ListItem', position: 3, name: title, item: url },
+    ],
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [breadcrumb, entity],
   }
 }

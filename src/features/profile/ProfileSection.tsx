@@ -1,87 +1,74 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import { SectionHeader, SectionShell } from '@/components/ui'
-import { ProfileBio } from './ProfileBio'
+import { SheetSection } from '@/components/ui/sheet'
 import { useTranslations } from '@/i18n'
-import { SIDEBAR_RECENTER_CLASS, useMorphNav } from '@/features/morphNav'
-import { cn } from '@/lib/utils'
-
-export function ScrollCue() {
-  const t = useTranslations('profile.transition')
-  const { activeSection, prefersReducedMotion } = useMorphNav()
-  const [isProfileVisible, setIsProfileVisible] = useState(false)
-
-  useEffect(() => {
-    const profile = document.getElementById('profile')
-    if (!profile) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsProfileVisible(entry.isIntersecting)
-      },
-      { threshold: 0.02 }
-    )
-
-    observer.observe(profile)
-    return () => observer.disconnect()
-  }, [])
-
-  const shouldShow = activeSection === 'home' && !isProfileVisible
-
-  return (
-    <motion.div
-      className={cn(
-        'pointer-events-none relative z-10 -mt-8 flex justify-center px-4 sm:-mt-10',
-        SIDEBAR_RECENTER_CLASS
-      )}
-      animate={{
-        opacity: shouldShow ? 1 : 0,
-        y: shouldShow ? 0 : -6,
-      }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-      aria-hidden={!shouldShow}
-    >
-      <a
-        href="#profile"
-        aria-label={t('label')}
-        tabIndex={shouldShow ? 0 : -1}
-        className={`scroll-cue group inline-flex h-12 w-12 items-center justify-center text-[var(--accent)]/78 transition-colors hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:h-14 sm:w-14 2xl:h-16 2xl:w-16 ${shouldShow ? 'pointer-events-auto' : 'pointer-events-none'}`}
-      >
-        <svg
-          className="h-8 w-8 transition-transform group-hover:translate-y-0.5 sm:h-9 sm:w-9 2xl:h-10 2xl:w-10"
-          viewBox="0 0 32 32"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M8 12.5 16 20.5 24 12.5" />
-          <path d="M10.5 5.5h11" opacity="0.45" />
-        </svg>
-      </a>
-    </motion.div>
-  )
-}
+import { CURRENT_ROLE_ID } from '@/content/journey'
+import { useEntryPhase } from '@/features/journey'
 
 export function ProfileSection() {
   const t = useTranslations('profile')
+  const isRoleUpcoming = useEntryPhase(CURRENT_ROLE_ID) === 'upcoming'
+
+  const stats = [
+    { label: t('stats.experience'), value: t(isRoleUpcoming ? 'stats.experienceValueUpcoming' : 'stats.experienceValue') },
+    { label: t('stats.education'), value: t('stats.educationValue') },
+    { label: t('stats.focus'), value: t('stats.focusValue') },
+    { label: t('stats.languages'), value: t('stats.languagesValue') },
+    { label: t('stats.mindset'), value: t('stats.mindsetValue') },
+  ]
+
+  const pills = [
+    t(isRoleUpcoming ? 'pills.researchUpcoming' : 'pills.research'),
+    t('pills.satec'),
+    t('pills.vbgroup'),
+    t('pills.upm'),
+    t('pills.english'),
+  ]
 
   return (
-    <SectionShell id="profile" className="pt-14 sm:pt-16 lg:pt-20">
-        <SectionHeader
-          kicker={t('kicker')}
-          title={t('title')}
-          subtitle={t('subtitle')}
-          align="left"
-        />
+    <SheetSection id="profile" index="01" kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+      <div className="grid grid-cols-12 gap-x-4 gap-y-12 sm:gap-x-6">
+        {/* Pull quote */}
+        <blockquote data-reveal className="col-span-12 lg:col-span-5">
+          <span className="display block text-[5rem] leading-[0.6] text-[var(--accent)]" aria-hidden="true">“</span>
+          <p className="display mt-2 text-balance text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.08] text-[var(--fg)]">
+            {t('snapshotBody')}
+          </p>
+          <footer className="label mt-6">— {t('snapshotTitle')}</footer>
+        </blockquote>
 
-        <div className="mx-auto max-w-6xl">
-          <ProfileBio />
+        <div data-reveal className="col-span-12 lg:col-span-6 lg:col-start-7">
+          <h3 className="text-lg font-medium leading-snug text-[var(--accent)] sm:text-xl">{t('role')}</h3>
+          <div className="mt-6 space-y-5 text-pretty text-[0.975rem] leading-relaxed text-[var(--fg-muted)]">
+            <p>{t('bio1')}</p>
+            <p>{t(isRoleUpcoming ? 'bio2Upcoming' : 'bio2')}</p>
+            <p>{t('bio3')}</p>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-x-3 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-[var(--fg-soft)]">
+            {pills.map((pill, index) => (
+              <li key={pill} className="flex items-center gap-3">
+                {index > 0 && <span className="text-[var(--copper)]" aria-hidden="true">/</span>}
+                {pill}
+              </li>
+            ))}
+          </ul>
         </div>
-    </SectionShell>
+
+        {/* Datasheet rows */}
+        <dl data-reveal className="col-span-12 border-t border-[var(--rule-strong)]">
+          {stats.map((stat, index) => (
+            <div key={stat.label} className="grid grid-cols-12 gap-x-4 border-b border-[var(--rule)] py-4 sm:gap-x-6 sm:py-5">
+              <dt className="label col-span-12 mb-1 sm:col-span-4 sm:mb-0 lg:col-span-3">
+                <span className="text-[var(--fg-faint)]">{String(index + 1).padStart(2, '0')} </span>
+                {stat.label}
+              </dt>
+              <dd className="col-span-12 text-[0.975rem] leading-snug text-[var(--fg)] sm:col-span-8 lg:col-span-9 lg:text-lg">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </SheetSection>
   )
 }

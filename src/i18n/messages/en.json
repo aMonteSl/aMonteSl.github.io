@@ -23,7 +23,9 @@
     "mainNavigation": "Main navigation",
     "sidebarNavigation": "Sidebar navigation",
     "goHome": "Go to home",
-    "menu": "Menu"
+    "menu": "Menu",
+    "index": "Index",
+    "localTime": "Madrid time"
   },
   "hero": {
     "name": "Adrián Montes Linares",
@@ -91,7 +93,13 @@
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "email": "Email"
-    }
+    },
+    "spec": {
+      "role": "Discipline",
+      "based": "Based in"
+    },
+    "portraitCaption": "Fig. 01 — Madrid, 2026",
+    "signalLabel": "Signal: online"
   },
   "profile": {
     "title": "About Me",
@@ -715,7 +723,8 @@
         "h1": "These tools help with exploration, review, and speed, without replacing engineering judgment.",
         "h2": "The emphasis is practical assistance, clear validation, and keeping outputs grounded in real project context."
       }
-    }
+    },
+    "count": "{count} technologies"
   },
   "projects": {
     "title": "Featured projects",
@@ -756,7 +765,8 @@
       "title": "Quick facts",
       "type": "Type",
       "period": "Period",
-      "roleLabel": "Role"
+      "roleLabel": "Role",
+      "status": "Status"
     },
     "types": {
       "openSource": "Open Source",
@@ -766,10 +776,16 @@
     },
     "navigation": {
       "prev": "Previous project",
-      "next": "Next project"
+      "next": "Next project",
+      "label": "More projects"
     },
     "gallery": "Project gallery",
-    "kicker": "Selected work"
+    "kicker": "Selected work",
+    "downloads": "{count} downloads",
+    "award": "Distinguished Artifact Award",
+    "latestRelease": "Latest release",
+    "moreWork": "More work",
+    "caseFile": "Case file"
   },
   "journey": {
     "title": "Professional Journey",
@@ -891,7 +907,9 @@
       "cv": "Download CV",
       "source": "Source Code"
     },
-    "brand": "Telematics Engineer focused on full-stack product work, developer tooling, and XR software visualization."
+    "brand": "Telematics Engineer focused on full-stack product work, developer tooling, and XR software visualization.",
+    "colophon": "Set in Instrument Serif, Hanken Grotesk and JetBrains Mono. Static site built with Next.js and served from GitHub Pages.",
+    "backToTop": "Back to top"
   },
   "contact": {
     "kicker": "Contact",
@@ -901,7 +919,10 @@
     "email": "Email",
     "or": "or reach me on",
     "available": "Available for collaborations, freelance work, and full-time opportunities.",
-    "availabilityLabel": "Available for selected collaborations"
+    "availabilityLabel": "Available for selected collaborations",
+    "copy": "Copy address",
+    "elsewhere": "Elsewhere",
+    "writeTo": "Write to"
   },
   "uses": {
     "title": "Uses",
@@ -976,7 +997,8 @@
         "name": "React Developer Tools",
         "desc": "Essential for debugging React component trees and performance."
       }
-    }
+    },
+    "count": "{count} items"
   },
   "testimonials": {
     "kicker": "Recommendations",
@@ -1058,7 +1080,13 @@
     "greenhouseHighDistinction": "GreenHouse — AST High Distinction",
     "greenhouseHighDistinctionIssuer": "Ampliación de Sistemas Telemáticos (URJC)",
     "stepByStepHighDistinction": "StepByStep — LSMU High Distinction",
-    "stepByStepHighDistinctionIssuer": "Laboratorio de Sistemas Móviles y Ubicuos (URJC)"
+    "stepByStepHighDistinctionIssuer": "Laboratorio de Sistemas Móviles y Ubicuos (URJC)",
+    "table": {
+      "date": "Date",
+      "credential": "Credential",
+      "issuer": "Issuer",
+      "status": "Status"
+    }
   },
   "language": {
     "browserHint": "This site is written in English and Spanish. Your browser can translate it into your language.",
