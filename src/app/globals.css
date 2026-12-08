@@ -148,24 +148,24 @@ body::before {
   filter: blur(6px);
 }
 
-/* The beam: a cone that widens and fades towards the bottom of the screen.
-   The blur sits on the wrapper so it softens the cone's clipped edges too. */
+/* The beam: light spreading from the bulb, drawn as an angular gradient with wide
+   soft edges (no hard shape), fading out towards the bottom of the screen */
 .desk-lamp__beam {
   position: absolute;
-  top: 0;
-  left: var(--lamp-x);
-  width: min(130vw, 82rem);
-  height: 100vh;
-  transform: translateX(-50%);
-  filter: blur(16px);
-}
-
-.desk-lamp__beam::before {
-  content: '';
-  position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(var(--lamp-light), 0.2) 0%, rgba(220, 162, 147, 0.085) 45%, rgba(220, 162, 147, 0.025) 80%, transparent 100%);
-  clip-path: polygon(41% 0, 59% 0, 96% 100%, 4% 100%);
+  background: conic-gradient(
+    from 134deg at var(--lamp-x) -6vh,
+    transparent 0deg,
+    rgba(220, 162, 147, 0.04) 14deg,
+    rgba(var(--lamp-light), 0.11) 30deg,
+    rgba(var(--lamp-light), 0.16) 46deg,
+    rgba(var(--lamp-light), 0.11) 62deg,
+    rgba(220, 162, 147, 0.04) 78deg,
+    transparent 92deg
+  );
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.75) 35%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.75) 35%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+  filter: blur(28px);
 }
 
 /* Where the light lands: a warm pool across the middle of the screen */
