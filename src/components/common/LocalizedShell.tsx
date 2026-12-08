@@ -1,7 +1,6 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { CursorGlow } from '@/components/common/CursorGlow'
 import { DeskLamp } from '@/components/common/DeskLamp'
 import { Footer } from '@/components/common/Footer'
 import { I18nProvider, useTranslations, type Locale } from '@/i18n'
@@ -34,7 +33,6 @@ export function LocalizedShell({
   return (
     <I18nProvider locale={locale}>
         <DeskLamp />
-        <CursorGlow />
         <LocalePreferenceGate />
         <SkipToContentLink />
         <main id="main-content">

@@ -101,7 +101,6 @@ body::after {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(52rem 34rem at 0% 0%, rgba(220, 162, 147, 0.07), transparent 65%),
     radial-gradient(50rem 50rem at 100% 55%, rgba(166, 107, 87, 0.12), transparent 65%),
     radial-gradient(56rem 34rem at 25% 110%, rgba(220, 162, 147, 0.09), transparent 66%),
     radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
@@ -121,18 +120,16 @@ body::before {
 }
 
 /*
- * Desk lamp (see DeskLamp.tsx). The light sits over the reading column: centred on
- * phones, shifted right on desktop where the index rail takes the left quarter.
+ * Desk lamp (see DeskLamp.tsx): one lamp centred at the top of the screen. Its beam
+ * turns towards the pointer (--lamp-angle, 180deg is straight down) and the pool of
+ * light follows where it lands (--pool-x / --pool-y).
  */
 .desk-lamp {
   --lamp-x: 50%;
+  --lamp-angle: 180deg;
+  --pool-x: 50%;
+  --pool-y: 69vh;
   --lamp-light: 255, 214, 186;
-}
-
-@media (min-width: 64rem) {
-  .desk-lamp {
-    --lamp-x: 60%;
-  }
 }
 
 /* The bulb: a small hot core with a wide halo, just under the top edge */
@@ -154,7 +151,7 @@ body::before {
   position: absolute;
   inset: 0;
   background: conic-gradient(
-    from 134deg at var(--lamp-x) -6vh,
+    from calc(var(--lamp-angle) - 46deg) at var(--lamp-x) -6vh,
     transparent 0deg,
     rgba(220, 162, 147, 0.04) 14deg,
     rgba(var(--lamp-light), 0.11) 30deg,
@@ -171,11 +168,11 @@ body::before {
 /* Where the light lands: a warm pool across the middle of the screen */
 .desk-lamp__pool {
   position: absolute;
-  top: 46vh;
-  left: var(--lamp-x);
+  top: var(--pool-y);
+  left: var(--pool-x);
   width: min(110vw, 64rem);
   height: 46vh;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(220, 162, 147, 0.11), rgba(166, 107, 87, 0.05) 55%, transparent 100%);
 }

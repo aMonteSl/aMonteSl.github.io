@@ -32,12 +32,8 @@ export function Hero() {
 
   return (
     <section id="home" aria-labelledby="home-title" className="relative isolate overflow-hidden pt-20 sm:pt-24">
-      {/* Backdrop: a faint architectural grid and a warm light behind the name */}
+      {/* Backdrop: a faint architectural grid */}
       <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -left-[10%] top-[8%] -z-10 h-[38rem] w-[60rem] max-w-[120vw] rounded-full bg-[radial-gradient(closest-side,rgba(220,162,147,0.16),transparent)] blur-2xl"
-        aria-hidden="true"
-      />
       <div className="mx-auto w-full max-w-[90rem] px-gutter">
         <div className="rise flex flex-wrap items-center justify-between gap-3">
           <p className="inline-flex items-center gap-2 rounded-full border border-[var(--rule)] px-3 py-1 text-xs text-[var(--fg-muted)]">
