@@ -37,7 +37,7 @@ export function CertificationsSection() {
 
           return (
             <li key={cert.id} data-reveal className="dim-item">
-              <div className="group relative grid gap-2 rounded-2xl py-5 sm:grid-cols-12 sm:gap-6 lg:-mx-6 lg:px-6 lg:hover:bg-[var(--surface)]">
+              <div className="group relative grid gap-2 rounded-2xl py-5 sm:grid-cols-12 sm:gap-6 lg:-mx-6 lg:px-6 lift">
                 <p className="label leading-6 sm:col-span-3">{formatCertificationDate(cert.date, locale)}</p>
                 <div className="sm:col-span-9">
                   <h3 className="text-[1.05rem] font-medium leading-snug text-[var(--fg)]">

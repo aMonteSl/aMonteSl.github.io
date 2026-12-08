@@ -15,8 +15,8 @@ function Letter({ recommendation, featured }: { recommendation: Recommendation; 
     <figure
       data-reveal
       className={cn(
-        'flex flex-col rounded-2xl border border-[var(--rule)] p-6 sm:p-8',
-        featured ? 'bg-[var(--card)] md:col-span-2' : 'bg-transparent'
+        'flex flex-col rounded-2xl p-6 sm:p-8',
+        featured ? 'glass md:col-span-2' : 'border border-[var(--rule)]'
       )}
     >
       <p className="label">

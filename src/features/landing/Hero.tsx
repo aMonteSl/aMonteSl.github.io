@@ -31,7 +31,13 @@ export function Hero() {
   ]
 
   return (
-    <section id="home" aria-labelledby="home-title" className="relative overflow-hidden pt-20 sm:pt-24">
+    <section id="home" aria-labelledby="home-title" className="relative isolate overflow-hidden pt-20 sm:pt-24">
+      {/* Backdrop: a faint architectural grid and a warm light behind the name */}
+      <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute -left-[10%] top-[8%] -z-10 h-[38rem] w-[60rem] max-w-[120vw] rounded-full bg-[radial-gradient(closest-side,rgba(220,162,147,0.16),transparent)] blur-2xl"
+        aria-hidden="true"
+      />
       <div className="mx-auto w-full max-w-[90rem] px-gutter">
         <div className="rise flex flex-wrap items-center justify-between gap-3">
           <p className="inline-flex items-center gap-2 rounded-full border border-[var(--rule)] px-3 py-1 text-xs text-[var(--fg-muted)]">
@@ -46,7 +52,7 @@ export function Hero() {
           <div className="rise relative col-span-12 text-[clamp(4rem,20.5vw,12.5rem)] [animation-delay:60ms] lg:col-span-8 lg:text-[clamp(6rem,13.2vw,12.5rem)]">
             <h1 id="home-title" className="display-hero leading-[0.84] text-[var(--fg)]" translate="no">
               <span className="block">Adrián</span>
-              <span className="block pl-[0.5em] italic text-[var(--accent)] lg:pl-[0.8em]">Montes</span>
+              <span className="block pl-[0.5em] lg:pl-[0.8em]"><span className="ink-gradient inline-block pr-[0.08em] italic">Montes</span></span>
               <span className="block">Linares</span>
             </h1>
 
@@ -105,7 +111,7 @@ export function Hero() {
         {/* Key facts */}
         <dl className="rise mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--rule)] [animation-delay:260ms] lg:mt-16 lg:grid-cols-4">
           {specs.map((spec) => (
-            <div key={spec.label} className="bg-[var(--bg)] p-4 sm:p-5">
+            <div key={spec.label} className="glass-cell p-4 sm:p-5">
               <dt className="label">{spec.label}</dt>
               <dd className="mt-2 text-[0.95rem] font-medium leading-snug text-[var(--fg)] sm:text-base">{spec.value}</dd>
               <dd className="mt-1 text-xs leading-relaxed text-[var(--fg-soft)] sm:text-[0.8rem]">{spec.detail}</dd>

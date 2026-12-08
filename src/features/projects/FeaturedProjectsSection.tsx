@@ -51,7 +51,7 @@ function FeaturedProject({ project }: { project: LocalizedListProject }) {
 
         <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--rule)] md:grid-cols-4">
           {facts.map((fact) => (
-            <div key={fact.label} className="bg-[var(--bg)] p-4">
+            <div key={fact.label} className="glass-cell p-4">
               <dt className="label">{fact.label}</dt>
               <dd className="mt-1.5 text-sm leading-snug text-[var(--fg)]">{fact.value}</dd>
             </div>
@@ -88,7 +88,7 @@ function ProjectCard({ project }: { project: LocalizedListProject }) {
 
   return (
     <li data-reveal className="dim-item">
-      <div className="group relative grid gap-4 rounded-2xl py-6 sm:grid-cols-12 sm:gap-6 lg:-mx-6 lg:px-6 lg:hover:bg-[var(--surface)]">
+      <div className="group relative grid gap-4 rounded-2xl py-6 sm:grid-cols-12 sm:gap-6 lg:-mx-6 lg:px-6 lift">
         <div className="pointer-events-none order-2 sm:order-1 sm:col-span-4">
           <div className="aspect-[16/10] overflow-hidden rounded-xl border border-[var(--rule)] bg-[var(--surface)]">
             {hasImage ? (

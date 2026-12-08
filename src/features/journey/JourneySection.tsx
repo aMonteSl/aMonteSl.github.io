@@ -40,7 +40,7 @@ function ExperienceCard({ entry, today }: { entry: JourneyEntry; today: JourneyD
 
   return (
     <li id={`journey-${entry.id}`} data-reveal className="dim-item scroll-mt-28">
-      <div className="group relative grid gap-3 rounded-2xl py-6 sm:grid-cols-12 sm:gap-6 lg:-mx-6 lg:px-6 lg:hover:bg-[var(--surface)]">
+      <div className="group relative grid gap-3 rounded-2xl py-6 sm:grid-cols-12 sm:gap-6 lg:-mx-6 lg:px-6 lift">
         <div className="sm:col-span-3">
           <p className="label leading-6">{range}</p>
           <p className="mt-1 flex items-center gap-2 text-xs text-[var(--fg-soft)]">

@@ -24,6 +24,7 @@ export function Chapter({ id, kicker, title, intro, children, className, aside }
   return (
     <section id={id} aria-labelledby={headingId} className={cn('scroll-mt-24 py-16 sm:py-20 lg:py-24', className)}>
       <header data-reveal>
+        <div className="mb-8 h-px w-full bg-[linear-gradient(90deg,var(--copper),rgba(166,107,87,0.25)_35%,transparent)]" aria-hidden="true" />
         <p className="label text-[var(--accent)]">{kicker}</p>
         <h2 id={headingId} className="display mt-3 text-balance text-[clamp(2.4rem,4.4vw,3.6rem)] text-[var(--fg)]">
           {title}

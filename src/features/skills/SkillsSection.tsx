@@ -32,7 +32,7 @@ export function SkillsSection() {
           const skills = sortByProficiency(category.skills)
 
           return (
-            <li key={category.id} data-reveal className="flex flex-col rounded-2xl border border-[var(--rule)] bg-[var(--card)] p-5 sm:p-6">
+            <li key={category.id} data-reveal className="flex flex-col glass rounded-2xl p-5 sm:p-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="display text-[1.7rem] text-[var(--fg)]">{t(category.titleKey)}</h3>
                 <span className="shrink-0 text-xs text-[var(--fg-soft)]">{t('count', { count: category.skills.length })}</span>

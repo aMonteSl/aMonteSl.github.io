@@ -21,7 +21,11 @@ export function ContactCTASection() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
-      <div data-reveal className="rounded-3xl border border-[var(--rule)] bg-[var(--card)] p-6 sm:p-10">
+      <div data-reveal className="glass relative isolate overflow-hidden rounded-3xl p-6 sm:p-10">
+        <div
+          className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(220,162,147,0.22),transparent)] blur-2xl"
+          aria-hidden="true"
+        />
         <p className="label text-[var(--accent)]">{t('kicker')}</p>
         <h2 id="contact-title" className="display mt-3 text-[clamp(2.4rem,4.4vw,3.6rem)] text-[var(--fg)]">
           {t('title')}

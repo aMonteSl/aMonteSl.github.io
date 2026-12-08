@@ -43,7 +43,7 @@ export function ProfileSection() {
         {stats.map((stat, index) => (
           <div
             key={stat.label}
-            className={`bg-[var(--bg)] p-5 sm:p-6 ${index === stats.length - 1 && stats.length % 2 === 1 ? 'sm:col-span-2' : ''}`}
+            className={`glass-cell p-5 sm:p-6 ${index === stats.length - 1 && stats.length % 2 === 1 ? 'sm:col-span-2' : ''}`}
           >
             <dt className="label">{stat.label}</dt>
             <dd className="mt-2 text-[0.95rem] leading-relaxed text-[var(--fg)]">{stat.value}</dd>

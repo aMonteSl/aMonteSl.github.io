@@ -84,7 +84,7 @@ html {
 }
 
 body {
-  background: var(--bg);
+  /* No background of its own: html paints the ink, so the fixed light layers behind the content show through */
   color: var(--fg);
   font-family: var(--font-sans);
   line-height: 1.7;
@@ -92,16 +92,32 @@ body {
   font-weight: 400;
 }
 
-/* A faint warm light at the top of the page */
+/*
+ * Atmosphere: warm light falling from the top left, a copper glow on the right
+ * and a darker edge, fixed behind the content so the page reads as one room.
+ */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(60rem 30rem at 50% -8rem, rgba(220, 162, 147, 0.07), transparent 70%),
-    radial-gradient(40rem 40rem at 100% 100%, rgba(166, 107, 87, 0.05), transparent 70%);
+    radial-gradient(62rem 40rem at 0% 0%, rgba(220, 162, 147, 0.14), transparent 65%),
+    radial-gradient(50rem 50rem at 100% 55%, rgba(166, 107, 87, 0.12), transparent 65%),
+    radial-gradient(56rem 34rem at 25% 110%, rgba(220, 162, 147, 0.09), transparent 66%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
   pointer-events: none;
   z-index: -1;
+}
+
+/* Fine film grain over everything, so the black has texture instead of being a flat screen */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 60;
+  mix-blend-mode: soft-light;
 }
 
 /*
@@ -160,6 +176,50 @@ body::after {
 
   .display-hero {
     letter-spacing: -0.015em;
+  }
+
+  /* Raised surface: a lit top edge, a faint warm fill and a soft drop shadow */
+  .glass {
+    background: linear-gradient(180deg, rgba(239, 210, 188, 0.05), rgba(239, 210, 188, 0.012));
+    border: 1px solid var(--rule);
+    box-shadow:
+      inset 0 1px 0 rgba(239, 210, 188, 0.08),
+      0 30px 60px -40px rgba(0, 0, 0, 0.9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Cell inside a ruled grid of facts */
+  .glass-cell {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+  }
+
+  /* Card row that lights up on hover (desktop pointers) */
+  @media (hover: hover) and (min-width: 64rem) {
+    .lift:hover {
+      background: linear-gradient(180deg, rgba(239, 210, 188, 0.055), rgba(239, 210, 188, 0.02));
+      box-shadow:
+        inset 0 1px 0 rgba(239, 210, 188, 0.09),
+        0 24px 50px -34px rgba(0, 0, 0, 0.9);
+    }
+  }
+
+  /* Architectural grid behind the opening screen, fading out from the centre */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(239, 210, 188, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(239, 210, 188, 0.05) 1px, transparent 1px);
+    background-size: 4.5rem 4.5rem;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 20%, transparent 75%);
+  }
+
+  /* The middle name in a rose-to-copper fill */
+  .ink-gradient {
+    background: linear-gradient(100deg, #F0C3B4 0%, var(--accent) 45%, var(--copper) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   /* Technology tag */
