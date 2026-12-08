@@ -102,8 +102,20 @@ export default function RootLayout({
         />
         {/* Scroll reveals hide content only once this has run, so no-JS visitors and crawlers see everything */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-reveal')" }} />
+        {/* Opening curtain: once per visit, never with reduced motion (CSS hides it unless this class is set) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!sessionStorage.getItem('curtain-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('curtain-open');sessionStorage.setItem('curtain-seen','1')}}catch(e){}",
+          }}
+        />
       </head>
       <body className="antialiased" suppressHydrationWarning>
+        <div className="curtain" aria-hidden="true">
+          <div className="curtain__panel curtain__panel--left" />
+          <div className="curtain__panel curtain__panel--right" />
+          <div className="curtain__valance" />
+        </div>
         {children}
       </body>
     </html>

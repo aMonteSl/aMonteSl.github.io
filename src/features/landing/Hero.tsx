@@ -31,7 +31,7 @@ export function Hero() {
   ]
 
   return (
-    <section id="home" aria-labelledby="home-title" className="relative isolate overflow-hidden pt-20 sm:pt-24">
+    <section id="home" aria-labelledby="home-title" className="relative isolate overflow-hidden pt-28 sm:pt-32">
       {/* Backdrop: a faint architectural grid */}
       <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
       <div className="mx-auto w-full max-w-[90rem] px-gutter">
