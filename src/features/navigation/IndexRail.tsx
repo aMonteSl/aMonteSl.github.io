@@ -55,7 +55,7 @@ export function IndexRail() {
                   />
                   <span
                     className={cn(
-                      'label transition-colors',
+                      'label whitespace-nowrap transition-colors',
                       isActive ? 'text-[var(--fg)]' : 'text-[var(--fg-faint)] group-hover:text-[var(--fg)]'
                     )}
                   >

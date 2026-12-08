@@ -107,7 +107,7 @@ public/
 - Keep focused on single responsibility
 
 ### Styling
-- Design system "Atelier": after the hero, a sticky index rail (`IndexRail`) beside one reading column of `Chapter` sections; Instrument Serif titles, Instrument Sans text, small uppercase `.label` eyebrows, raised `.glass` surfaces and rows that light up on hover (`.lift`, `.dim-list` / `.dim-item`), a fixed warm-light backdrop with film grain and a pointer spotlight (`CursorGlow`), `.chip` tags and rounded calls to action; primitives live in `src/components/ui/sheet.tsx`
+- Design system "Atelier": after the hero, a sticky index rail (`IndexRail`) beside one reading column of `Chapter` sections; Instrument Serif titles, Instrument Sans text, small uppercase `.label` eyebrows, raised `.glass` surfaces and rows that light up on hover (`.lift`, `.dim-list` / `.dim-item`), a fixed warm-light backdrop with film grain, a desk lamp over the reading column (`DeskLamp`) and a pointer spotlight (`CursorGlow`), `.chip` tags and rounded calls to action; primitives live in `src/components/ui/sheet.tsx`
 - Reveal on scroll with `data-reveal` + `useScrollReveal()`; content stays visible without JS
 - Tailwind utility classes preferred
 - Use `cn()` helper for conditional classes

@@ -101,7 +101,7 @@ body::after {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(62rem 40rem at 0% 0%, rgba(220, 162, 147, 0.14), transparent 65%),
+    radial-gradient(52rem 34rem at 0% 0%, rgba(220, 162, 147, 0.07), transparent 65%),
     radial-gradient(50rem 50rem at 100% 55%, rgba(166, 107, 87, 0.12), transparent 65%),
     radial-gradient(56rem 34rem at 25% 110%, rgba(220, 162, 147, 0.09), transparent 66%),
     radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
@@ -118,6 +118,66 @@ body::before {
   pointer-events: none;
   z-index: 60;
   mix-blend-mode: soft-light;
+}
+
+/*
+ * Desk lamp (see DeskLamp.tsx). The light sits over the reading column: centred on
+ * phones, shifted right on desktop where the index rail takes the left quarter.
+ */
+.desk-lamp {
+  --lamp-x: 50%;
+  --lamp-light: 255, 214, 186;
+}
+
+@media (min-width: 64rem) {
+  .desk-lamp {
+    --lamp-x: 60%;
+  }
+}
+
+/* The bulb: a small hot core with a wide halo, just under the top edge */
+.desk-lamp__source {
+  position: absolute;
+  top: -3.5rem;
+  left: var(--lamp-x);
+  width: 34rem;
+  height: 9rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--lamp-light), 0.42), rgba(220, 162, 147, 0.16) 45%, transparent 100%);
+  filter: blur(6px);
+}
+
+/* The beam: a cone that widens and fades towards the bottom of the screen.
+   The blur sits on the wrapper so it softens the cone's clipped edges too. */
+.desk-lamp__beam {
+  position: absolute;
+  top: 0;
+  left: var(--lamp-x);
+  width: min(130vw, 82rem);
+  height: 100vh;
+  transform: translateX(-50%);
+  filter: blur(16px);
+}
+
+.desk-lamp__beam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(var(--lamp-light), 0.2) 0%, rgba(220, 162, 147, 0.085) 45%, rgba(220, 162, 147, 0.025) 80%, transparent 100%);
+  clip-path: polygon(41% 0, 59% 0, 96% 100%, 4% 100%);
+}
+
+/* Where the light lands: a warm pool across the middle of the screen */
+.desk-lamp__pool {
+  position: absolute;
+  top: 46vh;
+  left: var(--lamp-x);
+  width: min(110vw, 64rem);
+  height: 46vh;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(220, 162, 147, 0.11), rgba(166, 107, 87, 0.05) 55%, transparent 100%);
 }
 
 /*

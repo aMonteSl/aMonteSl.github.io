@@ -80,7 +80,7 @@ export function SiteHeader() {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)] transition-colors duration-300',
-          isScrolled ? 'bg-[var(--bg)]/88 backdrop-blur-md' : 'bg-transparent'
+          isScrolled ? 'bg-[var(--bg)]/70 backdrop-blur-md' : 'bg-transparent'
         )}
       >
         <div className="mx-auto flex h-14 w-full max-w-[90rem] items-center gap-4 px-gutter sm:h-16">
