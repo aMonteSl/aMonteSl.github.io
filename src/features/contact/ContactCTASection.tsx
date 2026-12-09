@@ -1,12 +1,26 @@
 'use client'
 
+import type { ComponentType } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
 import { ArrowRightIcon, EmailIcon, GitHubIcon, GoogleScholarIcon, LinkedInIcon, OrcidIcon, SectionHeader, SectionShell } from '@/components/ui'
-import { EASING, DURATION, fadeInUp } from '@/lib/motion'
+import { fadeInUp } from '@/lib/motion'
 import { LINKS } from '@/lib/constants'
 import { useEmailCopyFeedback } from '@/lib/hooks/useEmailCopyFeedback'
 
+const EMAIL_ADDRESS = LINKS.email.replace('mailto:', '')
+
+const PROFILES: Array<{ name: string; handle: string; href: string; Icon: ComponentType<{ className?: string }> }> = [
+  { name: 'GitHub', handle: 'aMonteSl', href: LINKS.github, Icon: GitHubIcon },
+  { name: 'LinkedIn', handle: 'adrianmonteslinares', href: LINKS.linkedin, Icon: LinkedInIcon },
+  { name: 'ORCID', handle: '0009-0003-7538-0490', href: LINKS.orcid, Icon: OrcidIcon },
+  { name: 'Google Scholar', handle: 'Adrián Montes Linares', href: LINKS.googleScholar, Icon: GoogleScholarIcon },
+]
+
+/**
+ * Contact as a colophon: the address itself is the call to action, and every
+ * profile is a named row (no icon grids), so recruiters see where each link goes.
+ */
 export function ContactCTASection() {
   const t = useTranslations('contact')
   const tNav = useTranslations('nav')
@@ -14,118 +28,75 @@ export function ContactCTASection() {
 
   return (
     <SectionShell id="contact">
-      <SectionHeader
-        kicker={t('kicker')}
-        title={t('title')}
-        subtitle={t('subtitle')}
-        align="left"
-      />
+      <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" />
 
-      <div className="mx-auto max-w-6xl">
-        <div className="absolute inset-0 -z-10 pointer-events-none">
-          <div className="absolute left-1/2 top-1/2 h-[22rem] w-[min(42rem,90vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent)]/5 blur-[110px]" />
-        </div>
+      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+        <motion.div {...fadeInUp()} className="min-w-0">
+          <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-muted)]">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--success)] shadow-[0_0_10px_rgba(111,198,160,0.7)]" />
+            {t('availabilityLabel')}
+          </p>
 
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)]/80 bg-[var(--card)]/50 shadow-[0_26px_90px_rgba(0,0,0,0.22)]">
-          <motion.div
-            className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:p-10"
-            {...fadeInUp()}
+          <p className="mt-5 max-w-[46ch] text-[0.9375rem] leading-relaxed text-[var(--fg-muted)] sm:text-base">
+            {t('available')}
+          </p>
+
+          {/* The address is the call to action; clicking also copies it */}
+          <a
+            href={`${LINKS.email}?subject=Contact%20-%20Adrian%20Montes%20Linares`}
+            onClick={copyEmail}
+            aria-label={t('cta')}
+            className="group mt-8 inline-flex max-w-full flex-col gap-2"
           >
-            <div className="min-w-0">
-              {/* The label wraps to two balanced lines on 320-360px phones instead of overflowing the card. */}
-              <div className="inline-flex max-w-full items-start gap-2 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[11px] font-medium leading-snug text-emerald-200 xs:text-xs">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,0.8)]" aria-hidden="true" />
-                <span className="min-w-0 text-balance">{t('availabilityLabel')}</span>
-              </div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">{t('cta')}</span>
+            <span className="relative break-all text-[1.375rem] font-semibold tracking-[-0.02em] text-[var(--fg)] transition-colors duration-300 group-hover:text-[var(--accent)] xs:break-normal sm:text-[1.75rem] lg:text-[2rem]">
+              {EMAIL_ADDRESS}
+              <span aria-hidden="true" className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-[0.18] bg-[var(--accent)] transition-transform duration-500 ease-[var(--ease)] group-hover:scale-x-100" />
+            </span>
+          </a>
+          <p aria-live="polite" className={`mt-4 min-h-4 text-xs font-medium text-[var(--accent)] transition-opacity ${copiedEmail ? 'opacity-100' : 'opacity-0'}`}>
+            {tNav('emailCopied')}
+          </p>
+        </motion.div>
 
-              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
-                {t('available')}
-              </p>
-
-              <div className="mt-7">
-                <motion.a
-                  href={LINKS.email}
-                  onClick={copyEmail}
-                  className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#120d0b] shadow-[0_16px_42px_rgba(220,162,147,0.16)] transition-colors hover:bg-[var(--fg)] sm:w-auto"
-                  whileHover={{ y: -2, scale: 1.01 }}
-                  transition={{ duration: DURATION.fast, ease: EASING }}
-                >
-                  <EmailIcon className="h-4 w-4" />
-                  <span>{t('cta')}</span>
-                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </motion.a>
-                <p
-                  aria-live="polite"
-                  className={`mt-3 min-h-4 text-xs font-medium text-[var(--accent)] transition-opacity ${copiedEmail ? 'opacity-100' : 'opacity-0'}`}
-                >
-                  {tNav('emailCopied')}
-                </p>
-              </div>
-            </div>
-
-            <div className="min-w-0 rounded-xl border border-[var(--border)]/70 bg-black/14 p-4 sm:p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--fg-muted)]/65">
-                {t('or')}
-              </p>
-              <div className="mt-4 grid grid-cols-5 gap-2">
-                <motion.a
-                  href={LINKS.github}
+        <motion.div {...fadeInUp(0.08)} className="min-w-0">
+          <p className="border-b border-[var(--accent)]/40 pb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--fg-muted)]/75">
+            {t('or')}
+          </p>
+          <ul>
+            {PROFILES.map(({ name, handle, href, Icon }) => (
+              <li key={name}>
+                <a
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-[var(--border)] bg-black/18 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:text-[var(--fg)]"
-                  whileHover={{ y: -2 }}
-                  transition={{ duration: DURATION.fast, ease: EASING }}
-                  aria-label="GitHub"
+                  className="group flex min-h-14 items-center gap-4 border-b border-[var(--border)]/60 py-3 transition-colors duration-300 hover:border-[var(--accent)]/40"
                 >
-                  <GitHubIcon className="h-5 w-5" />
-                </motion.a>
-                <motion.a
-                  href={LINKS.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-[var(--border)] bg-black/18 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:text-[var(--fg)]"
-                  whileHover={{ y: -2 }}
-                  transition={{ duration: DURATION.fast, ease: EASING }}
-                  aria-label="LinkedIn"
-                >
-                  <LinkedInIcon className="h-5 w-5" />
-                </motion.a>
-                <motion.a
-                  href={LINKS.orcid}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-[var(--border)] bg-black/18 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:text-[var(--fg)]"
-                  whileHover={{ y: -2 }}
-                  transition={{ duration: DURATION.fast, ease: EASING }}
-                  aria-label="ORCID"
-                >
-                  <OrcidIcon className="h-5 w-5" />
-                </motion.a>
-                <motion.a
-                  href={LINKS.googleScholar}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-[var(--border)] bg-black/18 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:text-[var(--fg)]"
-                  whileHover={{ y: -2 }}
-                  transition={{ duration: DURATION.fast, ease: EASING }}
-                  aria-label="Google Scholar"
-                >
-                  <GoogleScholarIcon className="h-5 w-5" />
-                </motion.a>
-                <motion.a
-                  href={LINKS.email}
-                  onClick={copyEmail}
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-[var(--border)] bg-black/18 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:text-[var(--fg)]"
-                  whileHover={{ y: -2 }}
-                  transition={{ duration: DURATION.fast, ease: EASING }}
-                  aria-label={t('email')}
-                >
-                  <EmailIcon className="h-5 w-5" />
-                </motion.a>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+                  <Icon className="h-[1.125rem] w-[1.125rem] shrink-0 text-[var(--fg-muted)] transition-colors duration-300 group-hover:text-[var(--accent)]" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-[var(--fg)]">{name}</span>
+                    <span className="block truncate text-xs text-[var(--fg-muted)]/70" translate="no">{handle}</span>
+                  </span>
+                  <ArrowRightIcon className="h-4 w-4 shrink-0 -rotate-45 text-[var(--fg-muted)]/50 transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]" />
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={LINKS.email}
+                onClick={copyEmail}
+                className="group flex min-h-14 items-center gap-4 border-b border-[var(--border)]/60 py-3 transition-colors duration-300 hover:border-[var(--accent)]/40"
+              >
+                <EmailIcon className="h-[1.125rem] w-[1.125rem] shrink-0 text-[var(--fg-muted)] transition-colors duration-300 group-hover:text-[var(--accent)]" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-[var(--fg)]">{t('email')}</span>
+                  <span className="block truncate text-xs text-[var(--fg-muted)]/70">{EMAIL_ADDRESS}</span>
+                </span>
+                <ArrowRightIcon className="h-4 w-4 shrink-0 text-[var(--fg-muted)]/50 transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+              </a>
+            </li>
+          </ul>
+        </motion.div>
       </div>
     </SectionShell>
   )

@@ -29,13 +29,11 @@ export function SkillLevelLegend({ className }: SkillLevelLegendProps) {
           <span
             key={level}
             className={cn(
-              'inline-flex items-center gap-2 rounded-full border px-3 py-1.5',
-              'bg-black/15 backdrop-blur-sm',
-              tone.border,
+              'inline-flex items-center gap-2 text-[var(--fg-muted)]',
               tone.text
             )}
           >
-            <span className={cn('h-2 w-2 rounded-full', tone.dot)} aria-hidden="true" />
+            <span className={cn('h-px w-4', tone.dot)} aria-hidden="true" />
             {t(`proficiency.${level}`)}
           </span>
         )

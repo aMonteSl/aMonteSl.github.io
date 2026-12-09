@@ -71,9 +71,9 @@ function ReleaseFeatureCard({
         <article
           onClick={videoId ? handleCardClick : undefined}
           className={cn(
-            'flex h-full min-w-0 flex-col rounded-xl border border-[var(--border)]/55 bg-black/14 p-4 [backface-visibility:hidden]',
+            'flex h-full min-w-0 flex-col rounded-xl border border-[var(--border)]/50 bg-[var(--surface)]/25 p-5 [backface-visibility:hidden]',
             videoId &&
-              'group cursor-pointer transition-colors duration-200 hover:border-[var(--accent)]/45 hover:bg-black/24'
+              'group cursor-pointer transition-[border-color,background-color] duration-300 hover:border-[var(--accent)]/40 hover:bg-[var(--surface)]/45'
           )}
           inert={isFlipped}
         >
@@ -86,7 +86,7 @@ function ReleaseFeatureCard({
               {feature.bullets.map((bullet) => (
                 <li key={bullet} className="relative pl-4 text-xs leading-relaxed text-[var(--fg-muted)]">
                   <span
-                    className="absolute left-0 top-[0.5em] h-1.5 w-1.5 rounded-full bg-[var(--accent)]/70"
+                    className="absolute left-0.5 top-[0.55em] h-1.5 w-1.5 rotate-45 bg-[var(--accent)]/70"
                     aria-hidden
                   />
                   {bullet}
@@ -216,17 +216,17 @@ export function ProjectReleaseHighlights({
   }
 
   return (
-    <section className="rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 p-5 backdrop-blur-sm sm:p-6 lg:p-5">
+    <section className="border-t border-[var(--border)]/60 pt-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{release.title}</p>
-        <span className="rounded-full border border-[var(--accent)]/24 bg-black/16 px-2.5 py-1 font-mono text-[11px] text-[var(--fg)]">
+        <span className="font-mono text-[11px] font-semibold text-[var(--fg)]">
           v{release.version}
         </span>
         <span className="text-xs font-medium text-[var(--fg-muted)]">{release.date}</span>
       </div>
 
       {release.codename && (
-        <p className="mt-3 text-lg font-semibold text-[var(--fg)] sm:text-xl">{release.codename}</p>
+        <p className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-[var(--fg)] sm:text-[1.75rem]">{release.codename}</p>
       )}
 
       <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[var(--fg-muted)] lg:text-[13px] lg:leading-[1.62]">
@@ -234,13 +234,13 @@ export function ProjectReleaseHighlights({
       </p>
 
       {(release.tutorialUrl || release.writtenTutorialUrl) && (
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
           {release.tutorialUrl && (
             <a
               href={release.tutorialUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-[var(--fg-muted)] underline decoration-[var(--accent)]/35 underline-offset-4 transition-colors hover:text-[var(--fg)] hover:decoration-[var(--accent)]"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               {tutorialLabel}
@@ -251,7 +251,7 @@ export function ProjectReleaseHighlights({
               href={release.writtenTutorialUrl}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-[var(--fg-muted)] underline decoration-[var(--accent)]/35 underline-offset-4 transition-colors hover:text-[var(--fg)] hover:decoration-[var(--accent)]"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               {writtenTutorialLabel}

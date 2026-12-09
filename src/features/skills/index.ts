@@ -1,10 +1,8 @@
 // Main section
 export { SkillsSection } from './SkillsSection'
 
-// Bento Grid Components
-export { BentoSkillsGrid } from './components/BentoSkillsGrid'
-export { BentoCategoryCard } from './components/BentoCategoryCard'
-export { SkillChip } from './components/SkillChip'
+// Components
+export { SkillsIndex } from './components/SkillsIndex'
 export { SkillDetailModal } from './components/SkillDetailModal'
 
 // Icons

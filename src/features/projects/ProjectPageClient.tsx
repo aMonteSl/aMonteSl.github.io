@@ -72,16 +72,16 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
         <Link
           href={localizeHash('#projects', locale)}
           aria-label={t('back')}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-transparent px-2.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--border)]/70 hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] sm:min-w-0 sm:justify-start"
+          className="group inline-flex min-h-11 min-w-11 items-center justify-center gap-2 px-2.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)] sm:min-w-0 sm:justify-start"
         >
-          <ArrowLeftIcon className="h-5 w-5 sm:h-4 sm:w-4" />
+          <ArrowLeftIcon className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-0.5 sm:h-4 sm:w-4" />
           <span className="hidden sm:inline">{t('back')}</span>
         </Link>
 
         {prev && (
           <Link
             href={localizePath(`/projects/${prev.slug}`, locale)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] md:min-w-0 md:max-w-44 md:justify-start md:px-2.5"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)] md:min-w-0 md:max-w-44 md:justify-start md:px-2.5"
             aria-label={t('navigation.prev')}
             title={prevTitle}
           >
@@ -107,7 +107,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
         {next && (
           <Link
             href={localizePath(`/projects/${next.slug}`, locale)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] md:min-w-0 md:max-w-44 md:justify-start md:px-2.5"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)] md:min-w-0 md:max-w-44 md:justify-start md:px-2.5"
             aria-label={t('navigation.next')}
             title={nextTitle}
           >

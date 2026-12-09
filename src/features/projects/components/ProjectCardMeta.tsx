@@ -1,6 +1,6 @@
 'use client'
 
-import { StatusPill } from '@/components/ui'
+import { cn } from '@/lib/utils'
 
 interface ProjectCardMetaProps {
   period?: string
@@ -12,30 +12,26 @@ interface ProjectCardMetaProps {
 }
 
 export function ProjectCardMeta({ period, status, badges = [], typeLabel, index, featured = false }: ProjectCardMetaProps) {
+  const items = [
+    ...(typeLabel ? [{ label: typeLabel, accent: featured }] : []),
+    ...(status ? [{ label: status, live: true }] : []),
+    ...badges.map((label) => ({ label })),
+    ...(period ? [{ label: period }] : []),
+  ] as Array<{ label: string; accent?: boolean; live?: boolean }>
+
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="flex min-w-0 flex-wrap items-center gap-2">
-        {typeLabel && (
-          <StatusPill tone={featured ? 'xr' : 'muted'} className="min-h-6 px-2.5 py-0.5 text-[11px]">
-            {typeLabel}
-          </StatusPill>
-        )}
-        {status && (
-          <StatusPill tone="success" className="min-h-6 px-2.5 py-0.5 text-[11px]">
-            {status}
-          </StatusPill>
-        )}
-        {badges.map((badge) => (
-          <StatusPill key={badge} tone={featured ? 'xr' : 'success'} className="min-h-6 px-2.5 py-0.5 text-[11px]">
-            {badge}
-          </StatusPill>
+      {/* Plain small caps separated by hairlines, no boxed labels */}
+      <ul className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]/80">
+        {items.map((item) => (
+          <li key={item.label} className="flex items-center">
+            <span className={cn(item.accent && 'text-[var(--accent)]', item.live && 'inline-flex items-center gap-1.5')}>
+              {item.live && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--success)] shadow-[0_0_8px_rgba(111,198,160,0.6)]" />}
+              {item.label}
+            </span>
+          </li>
         ))}
-        {period && (
-          <span className="rounded-full border border-[var(--border)]/70 bg-black/14 px-2.5 py-1 text-[11px] font-medium text-[var(--fg-muted)]">
-            {period}
-          </span>
-        )}
-      </div>
+      </ul>
       <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-muted)]/48">
         {String(index + 1).padStart(2, '0')}
       </span>

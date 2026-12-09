@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import { useMorphNav } from '@/features/morphNav/MorphNavProvider'
 import { sidebarItemVariants } from '@/features/morphNav/morphVariants'
 import { LanguageSwitcher } from '@/features/language'
-import { Avatar, Button, EmailIcon, GitHubIcon, LinkedInIcon } from '@/components/ui'
+import { Avatar, Button, EmailIcon, GitHubIcon, GoogleScholarIcon, LinkedInIcon, OrcidIcon } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import { NAV_ITEMS, SOCIAL_LINKS, getCvUrl } from '@/lib/constants'
 import { useEmailCopyFeedback } from '@/lib/hooks/useEmailCopyFeedback'
@@ -14,7 +14,17 @@ import { useTranslations, useLocale } from '@/i18n'
 const iconMap: Record<string, () => ReactElement> = {
   github: () => <GitHubIcon className="w-5 h-5" />,
   linkedin: () => <LinkedInIcon className="w-5 h-5" />,
+  orcid: () => <OrcidIcon className="w-[1.1rem] h-[1.1rem]" />,
+  scholar: () => <GoogleScholarIcon className="w-[1.1rem] h-[1.1rem]" />,
   email: () => <EmailIcon className="w-5 h-5" />,
+}
+
+const SOCIAL_LABELS: Record<string, string> = {
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  orcid: 'ORCID',
+  scholar: 'Google Scholar',
+  email: 'Email',
 }
 
 export interface SidebarPanelProps {
@@ -59,8 +69,9 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
     >
       <div
         className={cn(
-          'rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 text-center shadow-[0_18px_60px_rgba(0,0,0,0.22)]',
-          inDrawer ? 'mb-5 p-4' : 'mb-3 p-3'
+          // No card around the portrait: a centred signature closed by a hairline
+          'border-b border-[var(--border)]/70 text-center',
+          inDrawer ? 'mb-5 px-2 pb-5 pt-2' : 'mb-4 px-1 pb-4 pt-2'
         )}
       >
         <motion.button
@@ -87,7 +98,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
         </p>
       </div>
 
-      <div className={cn('grid grid-cols-3 gap-2', inDrawer ? 'mb-4' : 'mb-3')}>
+      <div className={cn('grid grid-cols-5 gap-1.5 border-y border-[var(--border)]/50 py-1', inDrawer ? 'mb-4' : 'mb-3')}>
         {SOCIAL_LINKS.map(({ key, href, icon }) => {
           const IconComponent = iconMap[icon]
           return (
@@ -98,10 +109,11 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
               rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
               onClick={href.startsWith('mailto:') ? copyEmail : undefined}
               className={cn(
-                'flex items-center justify-center rounded-xl border border-[var(--border)]/70 bg-[var(--surface)]/35 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:bg-[var(--accent)]/8 hover:text-[var(--fg)]',
+                'flex items-center justify-center rounded-full text-[var(--fg-muted)] transition-[color,background-color,transform] duration-300 hover:-translate-y-px hover:bg-[var(--fg)]/[0.05] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 motion-reduce:hover:translate-y-0',
                 inDrawer ? 'h-11' : 'h-9 pointer-coarse:h-11'
               )}
-              aria-label={key}
+              aria-label={SOCIAL_LABELS[key] ?? key}
+              title={SOCIAL_LABELS[key] ?? key}
             >
               {IconComponent && <IconComponent />}
             </a>
@@ -139,7 +151,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
         role="navigation"
         aria-label={t('sidebarNavigation')}
       >
-        <ul className={cn(inDrawer ? 'space-y-1.5' : 'space-y-1')}>
+        <ul className={cn('relative border-l border-[var(--border)]/70', inDrawer ? 'space-y-0.5' : 'space-y-0')}>
           {NAV_ITEMS.map(({ key, href }, index) => {
             const sectionId = href.replace('#', '')
             const isActive = activeSection === sectionId
@@ -156,25 +168,26 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
                   type="button"
                   onClick={() => navigateTo(sectionId)}
                   className={cn(
-                    'group relative flex w-full items-center gap-3 rounded-xl text-left font-medium transition-colors duration-200',
+                    'group relative -ml-px flex w-full items-center gap-3 border-l-2 text-left font-medium transition-colors duration-300',
                     inDrawer
                       ? 'min-h-11 px-3 py-2.5 text-sm'
                       : 'min-h-9 px-3 py-1.5 text-xs pointer-coarse:min-h-11 [@media(max-height:50rem)]:min-h-8 [@media(max-height:50rem)]:py-1',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]',
                     isActive
-                      ? 'border border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[var(--fg)]'
-                      : 'border border-transparent text-[var(--fg-muted)] hover:border-[var(--border)]/70 hover:bg-[var(--surface)]/45 hover:text-[var(--fg)]'
+                      ? 'border-[var(--accent)] text-[var(--fg)]'
+                      : 'border-transparent text-[var(--fg-muted)] hover:border-[var(--fg-muted)]/40 hover:text-[var(--fg)]'
                   )}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   <span
+                    aria-hidden="true"
                     className={cn(
-                      'h-2 w-2 shrink-0 rounded-full transition-colors',
-                      isActive
-                        ? 'bg-[var(--accent)] shadow-[0_0_12px_rgba(220,162,147,0.65)]'
-                        : 'bg-[var(--fg-muted)]/25 group-hover:bg-[var(--accent)]/50'
+                      'w-4 shrink-0 text-[10px] font-semibold tabular-nums transition-colors duration-300',
+                      isActive ? 'text-[var(--accent)]' : 'text-[var(--fg-muted)]/40 group-hover:text-[var(--fg-muted)]/70'
                     )}
-                  />
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   <span className="min-w-0 flex-1 truncate">{t(key)}</span>
                 </button>
               </motion.li>

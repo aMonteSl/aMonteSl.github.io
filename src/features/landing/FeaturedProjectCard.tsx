@@ -137,7 +137,7 @@ function FeaturedProjectPanel({ project, isActive, restingOffset }: FeaturedProj
       inert={!isActive}
       aria-hidden={isActive ? undefined : true}
     >
-      <h4 className="truncate text-lg font-semibold leading-7 text-[var(--fg)]">
+      <h4 className="truncate text-xl font-semibold leading-7 tracking-[-0.015em] text-[var(--fg)]">
         {t(`featuredProject.${project.i18nKey}.title`)}
       </h4>
 
@@ -210,19 +210,8 @@ export function FeaturedProjectCard({
 
   return (
     <div ref={rootRef} className="relative w-full">
-      <div className="absolute -top-3 right-4 z-10">
-        <div className="relative">
-          <div className="rounded-t-md border border-b-0 border-[var(--border)]/80 bg-[var(--surface)]/55 px-3 py-1 ring-1 ring-[var(--border)]/40 backdrop-blur-md">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-              {t('featuredProject.badge')}
-            </span>
-          </div>
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--surface)]/55" />
-        </div>
-      </div>
-
       <div
-        className="relative flex min-h-[15.75rem] w-full flex-col rounded-xl border border-[var(--border)]/80 bg-[var(--surface)]/55 shadow-lg ring-1 ring-[var(--border)]/40"
+        className="relative flex min-h-[15.75rem] w-full flex-col border-y border-[var(--border)]/70"
         // Real hover only: taps synthesize mouseenter without a matching mouseleave, which would leave the card paused.
         onPointerEnter={(event) => {
           if (event.pointerType === 'mouse') onPause()
@@ -236,7 +225,15 @@ export function FeaturedProjectCard({
         onBlur={() => onResume()}
       >
         {/* Stacked grid: every project shares the same cell, so the card is as tall as the tallest one at any width. */}
-        <div className="grid min-h-0 flex-1 grid-cols-1 p-4 pt-5 sm:p-5 sm:pt-6">
+        <div className="flex items-center justify-between pt-4 text-[10.5px] font-semibold uppercase tracking-[0.18em]">
+          <span className="text-[var(--accent)]">{t('featuredProject.badge')}</span>
+          {total > 1 && (
+            <span className="tabular-nums tracking-[0.1em] text-[var(--fg-muted)]/50">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </span>
+          )}
+        </div>
+        <div className="grid min-h-0 flex-1 grid-cols-1 pb-5 pt-3">
           {projects.map((project, index) => (
             <FeaturedProjectPanel
               key={project.id}
@@ -248,8 +245,8 @@ export function FeaturedProjectCard({
         </div>
 
         {total > 1 && (
-          <div className="relative flex h-11 shrink-0 items-center justify-center border-t border-[var(--border)]/80">
-            <div className="absolute left-0 right-0 top-0 h-0.5 overflow-hidden bg-black/20" aria-hidden>
+          <div className="relative flex h-11 shrink-0 items-center justify-start border-t border-[var(--border)]/50">
+            <div className="absolute left-0 right-0 top-0 h-px overflow-hidden" aria-hidden>
               <motion.div
                 className={cn(
                   'h-full origin-left transition-colors duration-200',
@@ -267,15 +264,15 @@ export function FeaturedProjectCard({
                     key={project.id}
                     type="button"
                     onClick={() => onDotClick(index)}
-                    className="group flex h-11 w-7 items-center justify-center"
+                    className="group flex h-11 w-7 items-center justify-center first:-ml-2.5"
                     aria-label={t('featuredProject.goTo', { index: index + 1 })}
                     aria-current={isActive || undefined}
                   >
                     <span
                       aria-hidden
                       className={cn(
-                        'h-2 w-2 rounded-full transition-all duration-200',
-                        isActive ? 'scale-110 bg-[var(--accent)]' : 'bg-[var(--fg-muted)]/25 group-hover:bg-[var(--fg-muted)]/45'
+                        'h-px rounded-full transition-all duration-300',
+                        isActive ? 'w-5 bg-[var(--accent)]' : 'w-2.5 bg-[var(--fg-muted)]/35 group-hover:w-4 group-hover:bg-[var(--fg-muted)]/70'
                       )}
                     />
                   </button>
@@ -291,7 +288,7 @@ export function FeaturedProjectCard({
               aria-pressed={isUserPaused}
               aria-label={pauseLabel}
               title={pauseLabel}
-              className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+              className="absolute -right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-[var(--fg-muted)]/70 transition-colors hover:text-[var(--accent)]"
             >
               {isUserPaused ? <PlayIcon className="h-4 w-4" /> : <PauseIcon className="h-4 w-4" />}
             </button>

@@ -16,14 +16,12 @@ export function SkillLevelBadge({ level, label, className }: SkillLevelBadgeProp
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border px-2.5 py-1',
-        'bg-black/20 text-[11px] font-semibold',
-        tone.border,
+        'inline-flex items-center gap-2 text-[11px] font-semibold',
         tone.text,
         className
       )}
     >
-      <span className={cn('h-1.5 w-1.5 rounded-full', tone.dot)} aria-hidden="true" />
+      <span className={cn('h-px w-3', tone.dot)} aria-hidden="true" />
       {label}
     </span>
   )

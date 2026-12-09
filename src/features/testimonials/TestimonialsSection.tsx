@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
-import { CheckIcon, SectionHeader, SectionShell, SparkIcon } from '@/components/ui'
+import { CheckIcon, SectionHeader, SectionShell } from '@/components/ui'
 import { fadeInUp } from '@/lib/motion'
 import { RECOMMENDATIONS, type Recommendation } from '@/content/testimonials'
 import { cn } from '@/lib/utils'
@@ -10,10 +10,11 @@ import { cn } from '@/lib/utils'
 /** Letters shown at full size: the academic supervisor and the current internship. */
 const FEATURED_IDS: Recommendation['id'][] = ['david-moreno', 'satec-luis']
 
+// The letter type is a quiet caption; all three share the palette
 const typeTone = {
-  professional: 'border-emerald-300/25 bg-emerald-300/8 text-emerald-200',
-  academic: 'border-sky-300/25 bg-sky-300/8 text-sky-200',
-  formal: 'border-[var(--accent)]/25 bg-[var(--accent)]/8 text-[var(--accent)]',
+  professional: 'text-[var(--accent)]',
+  academic: 'text-[var(--accent)]',
+  formal: 'text-[var(--accent)]',
 } as const
 
 function RecommendationCard({
@@ -28,69 +29,70 @@ function RecommendationCard({
 }) {
   const t = useTranslations('testimonials')
 
+  // A letter, not a widget: quote first, then the signature, then the facts
   return (
-    <motion.article
+    <motion.figure
       className={cn(
-        'relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)]/75 bg-[var(--card)]/58 p-5 shadow-[0_20px_70px_rgba(0,0,0,0.18)]',
-        'transition-[border-color,background-color] duration-200 hover:border-[var(--accent)]/35 hover:bg-[var(--card)]/70',
-        featured && 'md:p-6 lg:min-h-[21rem]'
+        'group relative flex h-full flex-col border-t pt-7 transition-colors duration-500',
+        featured ? 'border-[var(--accent)]/50' : 'border-[var(--border)]'
       )}
       {...fadeInUp(delay)}
     >
-      <div className="mb-5 flex min-h-10 flex-wrap items-start justify-between gap-3">
-        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[var(--accent)]">
-          <SparkIcon className="h-5 w-5" />
-        </span>
-        <span
-          className={cn(
-            'rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]',
-            typeTone[recommendation.type]
-          )}
-        >
-          {t(`types.${recommendation.type}`)}
-        </span>
-      </div>
-
-      <div className={cn('mb-4', !featured && 'lg:min-h-[4.65rem]')}>
-        <h3 className={cn('font-semibold leading-tight text-[var(--fg)]', featured ? 'text-2xl' : 'text-lg')}>
-          {recommendation.name}
-        </h3>
-        <p className="mt-1 text-sm font-medium text-[var(--accent)]/85">
-          {t(recommendation.roleKey)}
-        </p>
-        <p className="mt-1 text-xs text-[var(--fg-muted)]">
-          {recommendation.organization} · {recommendation.date}
-        </p>
-      </div>
-
-      <p className={cn(
-        'mb-5 text-sm leading-relaxed text-[var(--fg)]/78',
-        featured ? 'max-w-4xl md:text-base' : 'lg:min-h-[8.75rem]'
-      )}>
-        {t(recommendation.summaryKey)}
+      <span
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute -top-px left-0 h-px w-0 bg-[var(--accent)] transition-[width] duration-700 ease-[var(--ease)] group-hover:w-full'
+        )}
+      />
+      <p className={cn('text-[10.5px] font-semibold uppercase tracking-[0.2em]', typeTone[recommendation.type])}>
+        {t(`types.${recommendation.type}`)}
       </p>
 
-      <div className={cn('mb-5 flex flex-wrap content-start gap-2', !featured && 'lg:min-h-[3.1rem]')}>
-        {recommendation.strengthKeys.map((strengthKey) => (
-          <span
-            key={strengthKey}
-            className="rounded-full border border-[var(--border)]/70 bg-black/18 px-2.5 py-1 text-[11px] font-medium text-[var(--fg-muted)]"
-          >
-            {t(strengthKey)}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-auto border-t border-[var(--border)]/45 pt-4">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]">
-          {t(recommendation.relationshipKey)}
+      <blockquote className="relative mt-5">
+        <svg aria-hidden="true" viewBox="0 0 32 24" className="mb-4 h-5 w-auto text-[var(--accent)]/45" fill="currentColor">
+          <path d="M0 24V14.4C0 6.6 4.2 1.8 12.6 0l1.4 3.2C9.4 4.6 7.2 7.4 7 11.6h6.2V24H0Zm18 0V14.4C18 6.6 22.2 1.8 30.6 0L32 3.2c-4.6 1.4-6.8 4.2-7 8.4h6.2V24H18Z" />
+        </svg>
+        <p className={cn(
+          'relative leading-relaxed text-[var(--fg)]/88',
+          featured ? 'text-base lg:text-[1.0625rem] lg:leading-[1.7]' : 'text-[0.9375rem]'
+        )}>
+          {t(recommendation.summaryKey)}
         </p>
-        <div className="flex items-center gap-2 text-xs text-[var(--fg)]/68">
-          <CheckIcon className="h-4 w-4 shrink-0 text-emerald-300" />
-          <span>{t('availableOnRequest')}</span>
+      </blockquote>
+
+      <figcaption className="mt-7 flex items-center gap-4">
+        <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-[13px] font-semibold tracking-[0.04em] text-[var(--accent)]">
+          {recommendation.name.split(' ').filter((part) => /^\p{Lu}/u.test(part)).slice(0, 2).map((part) => part[0]).join('')}
+        </span>
+        <span className="min-w-0">
+          <span className={cn('block font-semibold leading-tight tracking-[-0.01em] text-[var(--fg)]', featured ? 'text-lg' : 'text-base')}>
+            {recommendation.name}
+          </span>
+          <span className="mt-1 block text-[13px] text-[var(--fg-muted)]">
+            {t(recommendation.roleKey)} · {recommendation.organization} · <time>{recommendation.date}</time>
+          </span>
+        </span>
+      </figcaption>
+
+      <div className="mt-auto pt-7">
+        {/* Strengths read as one line of text, separated by thin diamonds */}
+        <ul className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[var(--fg-muted)]/85">
+          {recommendation.strengthKeys.map((strengthKey, i) => (
+            <li key={strengthKey} className="flex items-center gap-2.5">
+              {i > 0 && <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-[var(--accent)]/50" />}
+              {t(strengthKey)}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 space-y-1 border-t border-[var(--border)]/50 pt-4 text-xs text-[var(--fg-muted)]/70">
+          <p>{t(recommendation.relationshipKey)}</p>
+          <p className="flex items-center gap-2">
+            <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[var(--success)]" />
+            {t('availableOnRequest')}
+          </p>
         </div>
       </div>
-    </motion.article>
+    </motion.figure>
   )
 }
 
@@ -105,23 +107,19 @@ export function TestimonialsSection() {
 
   return (
     <SectionShell id="testimonials" tone="default">
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-3xl" />
-      </div>
-
       <motion.div className="mb-10 md:mb-14" {...fadeInUp()}>
         <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" />
       </motion.div>
 
       <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 gap-4">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-16">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-10 lg:gap-14">
             {featuredRecommendations.map((recommendation, index) => (
               <RecommendationCard key={recommendation.id} recommendation={recommendation} featured delay={index * 0.08} />
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-10 lg:gap-14">
             {secondaryRecommendations.map((recommendation, index) => (
               <RecommendationCard key={recommendation.id} recommendation={recommendation} delay={index * 0.08} />
             ))}

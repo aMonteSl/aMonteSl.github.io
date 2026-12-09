@@ -3,7 +3,7 @@
 import { Hero, AnimatedBackground } from '@/features/landing'
 import { ProfileSection, ScrollCue } from '@/features/profile'
 import { FeaturedProjectsSection } from '@/features/projects'
-import { ParallelStreamsSection } from '@/features/journey'
+import { JourneySection } from '@/features/journey'
 import { SkillsSection } from '@/features/skills'
 import { TestimonialsSection } from '@/features/testimonials'
 import { CertificationsSection } from '@/features/certifications'
@@ -31,7 +31,7 @@ function HomeContent() {
         <ProfileSection />
         <FeaturedProjectsSection />
         <SkillsSection />
-        <ParallelStreamsSection />
+        <JourneySection />
         <TestimonialsSection />
         <CertificationsSection />
         <ContactCTASection />
