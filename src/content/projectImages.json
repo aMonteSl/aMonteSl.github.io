@@ -18,6 +18,15 @@
     ],
     "heroImage": "xr-room-v1-2-0.webp"
   },
+  "dependentium": {
+    "images": [
+      "01-nix-file-size-density.webp",
+      "02-nix-census-overview.webp",
+      "03-growth-between-sweeps.webp",
+      "04-github-vs-gitlab-method.webp"
+    ],
+    "heroImage": "01-nix-file-size-density.webp"
+  },
   "honor-course-1": {
     "images": [
       "01-umlet-architecture.webp",

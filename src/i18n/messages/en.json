@@ -768,7 +768,8 @@
       "openSource": "Open Source",
       "academic": "Academic",
       "personal": "Personal",
-      "internal": "Work"
+      "internal": "Work",
+      "research": "Research"
     },
     "navigation": {
       "prev": "Previous project",

@@ -247,6 +247,60 @@
     ]
   },
   {
+    "slug": "dependentium",
+    "title": "Dependentium",
+    "period": "Oct 2026 - Present",
+    "featured": true,
+    "type": "research",
+    "status_en": "Ongoing research",
+    "status_es": "Investigación en curso",
+    "summary_en": "Research project at URJC on Nix packages, their dependencies and their known vulnerabilities over time. Its first public result is the Nix Census: every public repository with .nix files that could be found on GitHub and gitlab.com, close to 200,000 on GitHub and 19,000 on GitLab, refreshed with a new sweep every month.",
+    "summary_es": "Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
+    "detailSummary_en": "Dependentium studies the Nix ecosystem: which packages public projects depend on, how those dependencies change, and which known vulnerabilities they carry over time. It is part of the URJC research project \"Dependencies in complex collections of software modules\" (PID2022-139551NB-I00).\nThe first step is a census of Nix code in public repositories. GitHub has code search, so .nix files are found size range by size range and each repository's git tree is then listed from its last commit. gitlab.com has no global code search, so every public project is listed by id and the ones whose languages include Nix become candidates. Both sweeps end in the same shape: one JSONL record per repository with the .nix paths of its tree, and the blob SHAs in a separate file.\nThe census is published at dependentium.github.io with its method, its limits and interactive charts, and it is repeated every month to measure how the use of Nix grows. It is the input for the later analysis of dependencies and vulnerabilities.",
+    "detailSummary_es": "Dependentium estudia el ecosistema Nix: de qué paquetes dependen los proyectos públicos, cómo cambian esas dependencias y qué vulnerabilidades conocidas arrastran a lo largo del tiempo. Forma parte del proyecto de investigación de la URJC «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00).\nEl primer paso es un censo del código Nix en repositorios públicos. GitHub tiene búsqueda de código, así que los ficheros .nix se encuentran rango de tamaño a rango de tamaño y después se lista el árbol git del último commit de cada repositorio. gitlab.com no tiene búsqueda global, así que se listan todos los proyectos públicos por id y pasan a ser candidatos los que tienen Nix entre sus lenguajes. Los dos barridos acaban con la misma forma: un registro JSONL por repositorio con las rutas .nix de su árbol, y los SHA de los blobs en un fichero aparte.\nEl censo se publica en dependentium.github.io con su método, sus límites y gráficas interactivas, y se repite cada mes para medir cómo crece el uso de Nix. Es la entrada del análisis posterior de dependencias y vulnerabilidades.",
+    "tags": [
+      "Python",
+      "Nix",
+      "GitHub API",
+      "GitLab API",
+      "Software Heritage",
+      "Docker"
+    ],
+    "repoUrl": "",
+    "demoUrl": "https://dependentium.github.io/",
+    "imageDir": "/projects/dependentium",
+    "images": [
+      "01-nix-file-size-density.webp",
+      "02-nix-census-overview.webp",
+      "03-growth-between-sweeps.webp",
+      "04-github-vs-gitlab-method.webp"
+    ],
+    "heroImage": "01-nix-file-size-density.webp",
+    "highlights_en": [
+      "GitHub census: 196,811 repositories and 3,489,824 .nix files, found with code search split into size windows to get past its 1,000-results-per-query limit.",
+      "GitLab census: 7.1 million public projects listed by id to find 19,182 repositories and 2,180,525 .nix files, with no global code search available.",
+      "Monthly sweeps compared with each other, published with their method, limits and interactive charts at dependentium.github.io."
+    ],
+    "highlights_es": [
+      "Censo de GitHub: 196.811 repositorios y 3.489.824 ficheros .nix, encontrados con la búsqueda de código partida en ventanas de tamaño para superar su límite de 1.000 resultados por consulta.",
+      "Censo de GitLab: 7,1 millones de proyectos públicos listados por id para encontrar 19.182 repositorios y 2.180.525 ficheros .nix, sin búsqueda de código global.",
+      "Barridos mensuales comparados entre sí y publicados con su método, sus límites y gráficas interactivas en dependentium.github.io."
+    ],
+    "role_en": "Specialist Technician on the project since October 2026. I work on the data collection pipeline in Python: sweeping GitHub and GitLab through their REST and GraphQL APIs, listing git trees without downloading blobs, retrieving archived sources from Software Heritage, storing the datasets as JSONL, and running the long sweeps in Docker. I also work with Nix and NixOS to read the packages and their dependencies.",
+    "role_es": "Técnico Especialista en el proyecto desde octubre de 2026. Trabajo en el pipeline de recogida de datos en Python: barridos de GitHub y GitLab a través de sus APIs REST y GraphQL, listado de árboles git sin descargar blobs, recuperación de fuentes archivadas en Software Heritage, almacenamiento de los datasets en JSONL y ejecución de los barridos largos en Docker. También trabajo con Nix y NixOS para leer los paquetes y sus dependencias.",
+    "tech": [
+      "Python",
+      "Nix",
+      "NixOS",
+      "GitHub REST & GraphQL API",
+      "GitLab REST & GraphQL API",
+      "Software Heritage",
+      "Git",
+      "JSONL",
+      "Docker"
+    ]
+  },
+  {
     "slug": "obt",
     "title": "OBT — Online Booking Tool",
     "period": "Nov 2025–Jan 2026",

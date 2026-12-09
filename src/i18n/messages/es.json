@@ -768,7 +768,8 @@
       "openSource": "Código abierto",
       "academic": "Académico",
       "personal": "Personal",
-      "internal": "Trabajo"
+      "internal": "Trabajo",
+      "research": "Investigación"
     },
     "navigation": {
       "prev": "Proyecto anterior",
