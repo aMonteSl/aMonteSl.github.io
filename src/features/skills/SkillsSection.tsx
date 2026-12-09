@@ -2,7 +2,7 @@
 
 import { SectionHeader, SectionShell } from '@/components/ui'
 import { useTranslations } from '@/i18n'
-import { BentoSkillsGrid } from './components/BentoSkillsGrid'
+import { SkillsIndex } from './components/SkillsIndex'
 import { SkillLevelLegend } from './components/SkillLevelLegend'
 
 export function SkillsSection() {
@@ -21,8 +21,8 @@ export function SkillsSection() {
         <div className="mx-auto max-w-6xl">
           <SkillLevelLegend className="mb-10 sm:mb-12 lg:mb-14" />
 
-          {/* Bento Grid */}
-          <BentoSkillsGrid />
+
+          <SkillsIndex />
         </div>
     </SectionShell>
   )

@@ -51,6 +51,8 @@ export const NAV_ITEMS = [
 export const SOCIAL_LINKS = [
   { key: 'github', href: LINKS.github, icon: 'github' },
   { key: 'linkedin', href: LINKS.linkedin, icon: 'linkedin' },
+  { key: 'orcid', href: LINKS.orcid, icon: 'orcid' },
+  { key: 'scholar', href: LINKS.googleScholar, icon: 'scholar' },
   { key: 'email', href: LINKS.email, icon: 'email' },
 ] as const
 

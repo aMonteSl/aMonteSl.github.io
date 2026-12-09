@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
 import type { IconType } from 'react-icons'
 import { FaAward, FaCode, FaLanguage, FaUniversity } from 'react-icons/fa'
-import { CheckIcon, ClockIcon, ExternalLinkIcon, PinIcon, SectionHeader, SectionShell } from '@/components/ui'
+import { ExternalLinkIcon, SectionHeader, SectionShell } from '@/components/ui'
 import { localizePath, useLocale } from '@/i18n'
 import { fadeInUp } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -14,24 +14,9 @@ import { getTechIcon } from '@/features/projects/components/TechTag'
 const statusOrder = ['completed', 'in-progress', 'planned'] as const
 
 const statusConfig = {
-  completed: {
-    colors: 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300',
-    dot: 'bg-emerald-400',
-    Icon: CheckIcon,
-    labelKey: 'completed',
-  },
-  'in-progress': {
-    colors: 'border-amber-300/25 bg-amber-300/10 text-amber-200',
-    dot: 'bg-amber-300',
-    Icon: ClockIcon,
-    labelKey: 'inProgress',
-  },
-  planned: {
-    colors: 'border-sky-300/25 bg-sky-300/10 text-sky-200',
-    dot: 'bg-sky-300',
-    Icon: PinIcon,
-    labelKey: 'planned',
-  },
+  completed: { dot: 'bg-[var(--success)]', labelKey: 'completed' },
+  'in-progress': { dot: 'bg-[var(--warning)]', labelKey: 'inProgress' },
+  planned: { dot: 'bg-[var(--xr)]', labelKey: 'planned' },
 } as const
 
 function getTagIcon(tag: string): IconType {
@@ -77,100 +62,44 @@ function formatCertificationDate(date: string, locale: string) {
 export function CertificationsSection() {
   const t = useTranslations('certificates')
 
-  const groupedByStatus = {
-    completed: CERTIFICATIONS.filter((cert) => cert.status === 'completed'),
-    'in-progress': CERTIFICATIONS.filter((cert) => cert.status === 'in-progress'),
-    planned: CERTIFICATIONS.filter((cert) => cert.status === 'planned'),
-  }
+  const groups = statusOrder
+    .map((status) => ({ status, items: CERTIFICATIONS.filter((cert) => cert.status === status) }))
+    .filter((group) => group.items.length > 0)
 
   return (
     <SectionShell id="certifications">
-        <div className="absolute inset-0 -z-10 pointer-events-none">
-          <div className="absolute left-0 top-1/3 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-3xl" />
-        </div>
+      <motion.div className="mb-10 md:mb-14" {...fadeInUp()}>
+        <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" />
+      </motion.div>
 
-        <motion.div className="mb-10 md:mb-14" {...fadeInUp()}>
-          <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" />
-        </motion.div>
+      {/* A register, not a grid of cards: one hairline row per credential, grouped by status */}
+      <div className="mx-auto max-w-6xl space-y-14">
+        {groups.map(({ status, items }) => (
+          <motion.section key={status} {...fadeInUp()} aria-labelledby={`cert-${status}`}>
+            <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-[var(--accent)]/40 pb-3">
+              <h3 id={`cert-${status}`} className="flex items-baseline gap-3 text-base font-semibold tracking-[-0.01em] text-[var(--fg)]">
+                <span aria-hidden="true" className={cn('relative -top-px h-1.5 w-1.5 rounded-full', statusConfig[status].dot)} />
+                {t(statusConfig[status].labelKey)}
+                <span className="text-xs font-medium tabular-nums text-[var(--fg-muted)]/60">{String(items.length).padStart(2, '0')}</span>
+              </h3>
+              <p className="text-xs text-[var(--fg-muted)]/75">{t(`statusDescriptions.${status}`)}</p>
+            </header>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.75fr)]">
-          <CertificationStatusPanel status="completed" items={groupedByStatus.completed} />
-
-          <div className="grid min-w-0 gap-5">
-            {statusOrder
-              .filter((status) => status !== 'completed' && groupedByStatus[status].length > 0)
-              .map((status) => (
-                <CertificationStatusPanel key={status} status={status} items={groupedByStatus[status]} compact />
+            <ol>
+              {items.map((cert) => (
+                <CertificationRow key={cert.id} cert={cert} />
               ))}
-          </div>
-        </div>
+            </ol>
+          </motion.section>
+        ))}
+      </div>
     </SectionShell>
   )
 }
 
-function CertificationStatusPanel({
-  status,
-  items,
-  compact = false,
-}: {
-  status: (typeof statusOrder)[number]
-  items: typeof CERTIFICATIONS
-  compact?: boolean
-}) {
-  const t = useTranslations('certificates')
-  const config = statusConfig[status]
-  const Icon = config.Icon
-
-  return (
-    <motion.section
-      className={cn(
-        // `@container` lets the card grid below follow the panel width instead of the viewport.
-        '@container min-w-0 overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/40 shadow-[inset_0_1px_0_rgba(239,210,188,0.05),0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-sm',
-        compact ? 'p-4 sm:p-5' : 'p-4 sm:p-5 lg:p-6'
-      )}
-      {...fadeInUp()}
-    >
-      <div className="mb-5 flex min-w-0 items-center gap-3 border-b border-[var(--border)]/45 pb-4">
-        <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border', config.colors)}>
-          <Icon className="h-4 w-4" />
-        </span>
-        <div className="min-w-0 flex-1">
-          {/* The count sits on the title row so the description keeps the full text width on narrow panels. */}
-          <div className="flex min-w-0 items-center justify-between gap-3">
-            <h3 className="min-w-0 text-base font-semibold text-[var(--fg)]">
-              {t(config.labelKey)}
-            </h3>
-            <span className="shrink-0 text-xs font-medium tabular-nums text-[var(--fg-muted)]/70">
-              {items.length}
-            </span>
-          </div>
-          <p className="mt-0.5 text-xs text-[var(--fg-muted)]">
-            {t(`statusDescriptions.${status}`)}
-          </p>
-        </div>
-      </div>
-
-      {/* 30rem, not `@lg` (32rem): at 1280px with the xl sidebar the completed panel is ~512px of content, so
-          the 32rem step sat on the edge and a wider scrollbar or a zoom step would collapse it to one column. */}
-      <div className={cn('grid gap-3', !compact && '@[30rem]:grid-cols-2')}>
-        {items.map((cert) => (
-          <CertificationCard key={cert.id} cert={cert} compact={compact} />
-        ))}
-      </div>
-    </motion.section>
-  )
-}
-
-function CertificationCard({
-  cert,
-  compact = false,
-}: {
-  cert: (typeof CERTIFICATIONS)[0]
-  compact?: boolean
-}) {
+function CertificationRow({ cert }: { cert: (typeof CERTIFICATIONS)[0] }) {
   const t = useTranslations('certificates')
   const { locale } = useLocale()
-  const config = statusConfig[cert.status]
 
   const translatableCertKeys = [
     'oxfordC1',
@@ -191,63 +120,50 @@ function CertificationCard({
   const href = cert.linkType === 'internal' && cert.link ? localizePath(cert.link, locale) : cert.link
 
   return (
-    <article
-      className={cn(
-        'group flex min-h-full flex-col rounded-xl border border-[var(--border)]/75 bg-black/16 p-4 transition-[border-color,background-color,box-shadow] duration-200',
-        'hover:border-[var(--accent)]/32 hover:bg-[var(--card)]/68 hover:shadow-[0_18px_55px_rgba(0,0,0,0.22)]',
-        // Fixed heights only align cards once they sit side by side; on phones they would leave empty bands.
-        compact ? 'md:min-h-[11rem]' : 'md:min-h-[13rem]'
-      )}
-    >
-      <div className="mb-3 flex min-w-0 items-start justify-between gap-3 md:min-h-[4.25rem]">
-        <div className="min-w-0">
-          <h4 className="text-sm font-semibold leading-snug text-[var(--fg)]">
-            {name}
-          </h4>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">
-            {issuer}
-          </p>
-        </div>
-        <span className={cn('mt-1 h-2.5 w-2.5 shrink-0 rounded-full shadow-[0_0_16px_currentColor]', config.dot)} />
+    <li className="group grid grid-cols-1 gap-x-8 gap-y-2 border-b border-[var(--border)]/55 py-5 transition-colors duration-300 hover:bg-[var(--fg)]/[0.015] md:grid-cols-[7.5rem_minmax(0,1fr)_minmax(0,15rem)_6.5rem] md:items-baseline">
+      <time className="text-xs tabular-nums text-[var(--fg-muted)]/70 first-letter:uppercase">
+        {formatCertificationDate(cert.date, locale)}
+      </time>
+
+      <div className="min-w-0">
+        <h4 className="text-[0.9375rem] font-semibold leading-snug tracking-[-0.01em] text-[var(--fg)] transition-colors duration-300 group-hover:text-[var(--accent)]">
+          {name}
+        </h4>
+        <p className="mt-1 text-[13px] leading-relaxed text-[var(--fg-muted)]">{issuer}</p>
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-[var(--fg)]/55 md:min-h-5">
-        <span>{formatCertificationDate(cert.date, locale)}</span>
-      </div>
-
-      {cert.tags && cert.tags.length > 0 && (
-        <div className="flex flex-wrap content-start gap-x-4 gap-y-1 md:min-h-[4.25rem]">
-          {cert.tags.map((tag) => {
+      {cert.tags && cert.tags.length > 0 ? (
+        <ul className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--fg-muted)]/70" translate="no">
+          {cert.tags.map((tag, i) => {
             const TagIcon = getTagIcon(tag)
-
             return (
-              <span
-                key={tag}
-                className="inline-flex min-h-6 max-w-full items-center gap-1.5 text-[11px] font-medium text-[var(--accent)]/85"
-              >
-                <TagIcon className="h-3 w-3 shrink-0 opacity-85" aria-hidden />
-                <span className="min-w-0 break-words">{tag}</span>
-              </span>
+              <li key={tag} className="flex items-center gap-2.5">
+                {i > 0 && <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-[var(--accent)]/45" />}
+                <span className="inline-flex items-center gap-1.5">
+                  <TagIcon className="h-3 w-3 shrink-0 text-[var(--accent)]/70" aria-hidden />
+                  {tag}
+                </span>
+              </li>
             )
           })}
-        </div>
+        </ul>
+      ) : (
+        <span className="hidden md:block" />
       )}
 
-      {href && (
-        <div className="mt-auto flex items-end pt-4 md:min-h-9">
-          {/* 40px hit area; the negative block margins keep the row at its previous visual height. */}
-          <motion.a
+      <div className="md:text-right">
+        {href && (
+          <a
             href={href}
             target={cert.linkType === 'internal' ? undefined : '_blank'}
             rel={cert.linkType === 'internal' ? undefined : 'noopener noreferrer'}
-            className="-my-2.5 inline-flex min-h-10 w-fit items-center gap-1.5 py-2.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--fg)]"
-            whileHover={{ x: 2 }}
+            className="-my-2 inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/35 underline-offset-4 transition-colors hover:text-[var(--fg)] hover:decoration-[var(--accent)]"
           >
             {t('verify')}
             <ExternalLinkIcon className="h-3.5 w-3.5" />
-          </motion.a>
-        </div>
-      )}
-    </article>
+          </a>
+        )}
+      </div>
+    </li>
   )
 }

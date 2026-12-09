@@ -7,6 +7,8 @@ import {
   DividerLine,
   EmailIcon,
   GitHubIcon,
+  GoogleScholarIcon,
+  OrcidIcon,
   Kicker,
   LinkButton,
   LinkedInIcon,
@@ -43,6 +45,8 @@ function BriefcaseIcon({ className }: { className?: string }) {
 const iconMap: Record<string, React.FC<{ className?: string }>> = {
   github: GitHubIcon,
   linkedin: LinkedInIcon,
+  orcid: OrcidIcon,
+  scholar: GoogleScholarIcon,
   email: EmailIcon,
 }
 
@@ -73,6 +77,8 @@ export function Hero() {
   const socialLabels: Record<SocialKey, string> = {
     github: t('social.github'),
     linkedin: t('social.linkedin'),
+    orcid: 'ORCID',
+    scholar: 'Google Scholar',
     email: t('social.email'),
   }
 
