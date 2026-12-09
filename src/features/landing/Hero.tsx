@@ -144,7 +144,7 @@ export function Hero() {
             {t('headline')}
           </h2>
 
-          <div className="hero-enter mt-6 flex [animation-delay:120ms] lg:short:mt-4 flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <div className="hero-enter mt-6 flex [animation-delay:120ms] lg:short:mt-4 flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
             <StatusPill tone="success">
               <BriefcaseIcon className="h-3.5 w-3.5" />
               {t(isRoleUpcoming ? 'availabilityLabelUpcoming' : 'availabilityLabel')}

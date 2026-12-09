@@ -94,7 +94,7 @@ export function BentoCategoryCard({
           )}
           </div>
           <div className="flex shrink-0 items-center gap-2 @sm:flex-col @sm:items-end">
-            <span className="rounded-full border border-[var(--border)]/80 bg-black/18 px-2 py-1 text-[10px] font-semibold text-[var(--fg-muted)]/65">
+            <span className="text-[11px] font-medium tabular-nums text-[var(--fg-muted)]/55">
               {skills.length}
             </span>
             <SkillLevelBadge level={categoryLevel} label={t(`proficiency.${categoryLevel}`)} />

@@ -16,9 +16,7 @@ export function SkillLevelBadge({ level, label, className }: SkillLevelBadgeProp
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border px-2.5 py-1',
-        'bg-black/20 text-[11px] font-semibold',
-        tone.border,
+        'inline-flex items-center gap-2 text-[11px] font-semibold',
         tone.text,
         className
       )}

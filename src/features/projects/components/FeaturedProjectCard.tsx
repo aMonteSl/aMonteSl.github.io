@@ -90,7 +90,7 @@ export function FeaturedProjectCard({
           href={LINKS.codeXrDoi}
           target="_blank"
           rel="noreferrer noopener"
-          className="mt-3 inline-flex min-h-9 w-fit pointer-coarse:min-h-11 max-w-full items-center break-all rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1 text-[11px] font-mono text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+          className="mt-3 inline-flex min-h-9 w-fit pointer-coarse:min-h-11 max-w-full items-center break-all font-mono text-[11px] text-[var(--fg-muted)] underline decoration-[var(--accent)]/35 underline-offset-4 transition-colors hover:text-[var(--fg)] hover:decoration-[var(--accent)]"
           onClick={(event) => event.stopPropagation()}
         >
           DOI 10.1109/VISSOFT67405.2025.00034

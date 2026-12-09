@@ -20,7 +20,7 @@ export function ProjectMilestones({ title, milestones }: ProjectMilestonesProps)
           <article key={milestone.version} className="relative border-l border-[var(--border)]/70 pl-4 lg:pl-3">
             <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-[var(--accent)]/24 bg-black/16 px-2.5 py-1 font-mono text-[11px] text-[var(--fg)] lg:px-2 lg:py-0.5 lg:text-[10px]">
+              <span className="font-mono text-[11px] font-semibold text-[var(--accent)] lg:text-[10px]">
                 v{milestone.version}
               </span>
               <span className="text-xs font-medium text-[var(--fg-muted)] lg:text-[11px]">{milestone.date}</span>

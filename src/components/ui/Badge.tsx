@@ -11,15 +11,16 @@ export interface BadgeProps {
 export function Badge({ children, variant = 'default', size = 'sm', className }: BadgeProps) {
   const baseStyles = 'inline-flex items-center font-medium transition-all duration-200'
 
+  // Text labels, not boxes: the variant only sets the colour
   const variants = {
-    default: 'border border-[var(--border)] bg-[var(--card)] text-[var(--fg-muted)]',
-    accent: 'border border-[var(--accent)]/30 bg-[var(--accent)]/20 text-[var(--accent)]',
-    outline: 'border border-[var(--border)] bg-transparent text-[var(--fg-muted)] hover:border-[var(--accent)]/50'
+    default: 'text-[var(--fg-muted)]',
+    accent: 'text-[var(--accent)]',
+    outline: 'text-[var(--fg-muted)]'
   }
 
   const sizes = {
-    sm: 'px-2 py-1 text-xs rounded-lg',
-    md: 'px-3 py-1.5 text-sm rounded-xl'
+    sm: 'text-[11px] uppercase tracking-[0.14em] font-semibold',
+    md: 'text-xs uppercase tracking-[0.14em] font-semibold'
   }
 
   return (

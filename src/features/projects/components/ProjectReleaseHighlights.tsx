@@ -219,7 +219,7 @@ export function ProjectReleaseHighlights({
     <section className="rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 shadow-[inset_0_1px_0_rgba(239,210,188,0.05)] p-5 backdrop-blur-sm sm:p-6 lg:p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{release.title}</p>
-        <span className="rounded-full border border-[var(--accent)]/24 bg-black/16 px-2.5 py-1 font-mono text-[11px] text-[var(--fg)]">
+        <span className="font-mono text-[11px] font-semibold text-[var(--fg)]">
           v{release.version}
         </span>
         <span className="text-xs font-medium text-[var(--fg-muted)]">{release.date}</span>
@@ -234,13 +234,13 @@ export function ProjectReleaseHighlights({
       </p>
 
       {(release.tutorialUrl || release.writtenTutorialUrl) && (
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
           {release.tutorialUrl && (
             <a
               href={release.tutorialUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-[var(--fg-muted)] underline decoration-[var(--accent)]/35 underline-offset-4 transition-colors hover:text-[var(--fg)] hover:decoration-[var(--accent)]"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               {tutorialLabel}
@@ -251,7 +251,7 @@ export function ProjectReleaseHighlights({
               href={release.writtenTutorialUrl}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-[var(--fg-muted)] underline decoration-[var(--accent)]/35 underline-offset-4 transition-colors hover:text-[var(--fg)] hover:decoration-[var(--accent)]"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               {writtenTutorialLabel}

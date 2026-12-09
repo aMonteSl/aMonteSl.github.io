@@ -140,7 +140,7 @@ function CertificationStatusPanel({
             <h3 className="min-w-0 text-base font-semibold text-[var(--fg)]">
               {t(config.labelKey)}
             </h3>
-            <span className="shrink-0 rounded-full border border-[var(--border)]/70 bg-black/22 px-2.5 py-1 text-xs font-medium text-[var(--fg-muted)]">
+            <span className="shrink-0 text-xs font-medium tabular-nums text-[var(--fg-muted)]/70">
               {items.length}
             </span>
           </div>
@@ -216,14 +216,14 @@ function CertificationCard({
       </div>
 
       {cert.tags && cert.tags.length > 0 && (
-        <div className="flex flex-wrap content-start gap-1.5 md:min-h-[4.25rem]">
+        <div className="flex flex-wrap content-start gap-x-4 gap-y-1 md:min-h-[4.25rem]">
           {cert.tags.map((tag) => {
             const TagIcon = getTagIcon(tag)
 
             return (
               <span
                 key={tag}
-                className="inline-flex min-h-6 max-w-full items-center gap-1.5 rounded-full border border-[var(--accent)]/16 bg-[var(--accent)]/8 px-2 py-0.5 text-[11px] font-medium text-[var(--accent)]"
+                className="inline-flex min-h-6 max-w-full items-center gap-1.5 text-[11px] font-medium text-[var(--accent)]/85"
               >
                 <TagIcon className="h-3 w-3 shrink-0 opacity-85" aria-hidden />
                 <span className="min-w-0 break-words">{tag}</span>

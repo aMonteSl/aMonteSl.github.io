@@ -50,7 +50,7 @@ export function ProjectDetailHero({ title, summary, images, typeLabel, status, b
             </StatusPill>
           ))}
           {!status && (
-            <span className="inline-flex min-h-7 items-center rounded-full border border-[var(--border)]/75 bg-black/14 px-3 py-1 text-xs font-medium text-[var(--fg-muted)]">
+            <span className="inline-flex items-center text-xs font-medium text-[var(--fg-muted)]">
               {period}
             </span>
           )}
@@ -69,7 +69,7 @@ export function ProjectDetailHero({ title, summary, images, typeLabel, status, b
             href={doi.url}
             target="_blank"
             rel="noreferrer noopener"
-            className="mt-4 inline-flex min-h-9 w-fit max-w-full items-center break-all rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 font-mono text-[11px] text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+            className="mt-4 inline-flex min-h-9 w-fit max-w-full items-center break-all font-mono text-[11px] text-[var(--fg-muted)] underline decoration-[var(--accent)]/35 underline-offset-4 transition-colors hover:text-[var(--fg)] hover:decoration-[var(--accent)]"
           >
             DOI {doi.code}
           </a>

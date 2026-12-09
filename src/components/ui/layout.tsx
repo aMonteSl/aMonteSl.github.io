@@ -139,12 +139,13 @@ export function MetricTile({ label, value, detail, className, detailClassName }:
   )
 }
 
-const statusTones: Record<StatusTone, string> = {
-  accent: 'border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[var(--fg)]',
-  success: 'border-[var(--success)]/20 bg-[var(--success)]/9 text-[var(--fg)]',
-  muted: 'border-[var(--border)]/80 bg-black/16 text-[var(--fg-muted)]',
-  xr: 'border-[var(--xr)]/25 bg-[var(--xr)]/10 text-[var(--fg)]',
-  warning: 'border-[var(--warning)]/25 bg-[var(--warning)]/10 text-[var(--fg)]',
+// Labels are plain text: the tone only colours the leading dot, never a box around the words
+const statusDots: Record<StatusTone, string> = {
+  accent: 'bg-[var(--accent)]',
+  success: 'bg-[var(--success)] shadow-[0_0_10px_rgba(111,198,160,0.55)]',
+  muted: 'bg-[var(--fg-soft)]',
+  xr: 'bg-[var(--xr)]',
+  warning: 'bg-[var(--warning)]',
 }
 
 export function StatusPill({
@@ -157,8 +158,8 @@ export function StatusPill({
   className?: string
 }) {
   return (
-    <span className={cn('inline-flex min-h-7 items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium', statusTones[tone], className)}>
-      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-75" />
+    <span className={cn('inline-flex items-center gap-2 text-xs font-medium text-[var(--fg-muted)] [&_svg]:hidden', className)}>
+      <span aria-hidden="true" className={cn('h-1.5 w-1.5 shrink-0 rounded-full', statusDots[tone])} />
       {children}
     </span>
   )

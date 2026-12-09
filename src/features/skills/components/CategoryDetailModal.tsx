@@ -68,7 +68,7 @@ export function CategoryDetailModal({ categoryId, onClose }: CategoryDetailModal
         <h3 className="mb-3 text-sm font-medium text-[var(--fg)]">
           {t('categoryModal.skills')}
         </h3>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-x-4 gap-y-1">
           {category.skills.map((skillId) => {
             const skill = SKILLS[skillId]
             const Icon = getSkillIcon(skill.iconKey)
@@ -78,9 +78,8 @@ export function CategoryDetailModal({ categoryId, onClose }: CategoryDetailModal
               <span
                 key={skillId}
                 className={cn(
-                  'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs',
-                  'bg-black/20 text-[var(--fg-muted)]',
-                  skillTone.border
+                  'inline-flex items-center gap-2 py-1 text-xs',
+                  'text-[var(--fg-muted)]'
                 )}
               >
                 <Icon className={cn('h-3.5 w-3.5', skillTone.text)} aria-hidden="true" />

@@ -10,10 +10,11 @@ import { cn } from '@/lib/utils'
 /** Letters shown at full size: the academic supervisor and the current internship. */
 const FEATURED_IDS: Recommendation['id'][] = ['david-moreno', 'satec-luis']
 
+// The letter type is a quiet caption; all three share the palette
 const typeTone = {
-  professional: 'border-emerald-300/25 bg-emerald-300/8 text-emerald-200',
-  academic: 'border-sky-300/25 bg-sky-300/8 text-sky-200',
-  formal: 'border-[var(--accent)]/25 bg-[var(--accent)]/8 text-[var(--accent)]',
+  professional: 'text-[var(--accent)]',
+  academic: 'text-[var(--accent)]',
+  formal: 'text-[var(--accent)]',
 } as const
 
 function RecommendationCard({
@@ -43,7 +44,7 @@ function RecommendationCard({
         </span>
         <span
           className={cn(
-            'rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]',
+            'pt-1 text-[11px] font-semibold uppercase tracking-[0.16em]',
             typeTone[recommendation.type]
           )}
         >
@@ -70,16 +71,15 @@ function RecommendationCard({
         {t(recommendation.summaryKey)}
       </p>
 
-      <div className={cn('mb-5 flex flex-wrap content-start gap-2', !featured && 'lg:min-h-[3.1rem]')}>
-        {recommendation.strengthKeys.map((strengthKey) => (
-          <span
-            key={strengthKey}
-            className="rounded-full border border-[var(--border)]/70 bg-black/18 px-2.5 py-1 text-[11px] font-medium text-[var(--fg-muted)]"
-          >
+      {/* Strengths read as one line of text, separated by thin dots */}
+      <ul className={cn('mb-5 flex flex-wrap content-start items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[var(--fg-muted)]', !featured && 'lg:min-h-[3.1rem]')}>
+        {recommendation.strengthKeys.map((strengthKey, i) => (
+          <li key={strengthKey} className="flex items-center gap-2.5">
+            {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[var(--accent)]/45" />}
             {t(strengthKey)}
-          </span>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <div className="mt-auto border-t border-[var(--border)]/45 pt-4">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]">

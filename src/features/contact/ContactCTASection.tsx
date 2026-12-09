@@ -33,7 +33,7 @@ export function ContactCTASection() {
           >
             <div className="min-w-0">
               {/* The label wraps to two balanced lines on 320-360px phones instead of overflowing the card. */}
-              <div className="inline-flex max-w-full items-start gap-2 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[11px] font-medium leading-snug text-emerald-200 xs:text-xs">
+              <div className="inline-flex max-w-full items-start gap-2.5 text-[11px] font-semibold uppercase leading-snug tracking-[0.14em] text-[var(--fg-muted)] xs:text-xs">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,0.8)]" aria-hidden="true" />
                 <span className="min-w-0 text-balance">{t('availabilityLabel')}</span>
               </div>

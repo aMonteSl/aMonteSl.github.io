@@ -29,9 +29,7 @@ export function SkillLevelLegend({ className }: SkillLevelLegendProps) {
           <span
             key={level}
             className={cn(
-              'inline-flex items-center gap-2 rounded-full border px-3 py-1.5',
-              'bg-black/15 backdrop-blur-sm',
-              tone.border,
+              'inline-flex items-center gap-2 text-[var(--fg-muted)]',
               tone.text
             )}
           >
