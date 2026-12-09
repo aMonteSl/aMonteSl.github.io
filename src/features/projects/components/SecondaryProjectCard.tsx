@@ -25,6 +25,9 @@ interface SecondaryProjectCardProps {
   index: number
 }
 
+// Two cards per row leave room for more tags than the former three-column grid.
+const MAX_TAGS = 5
+
 function hasRealProjectImage(images: string[]) {
   return images.some((image) => !image.includes('/projects/placeholder.svg'))
 }
@@ -73,7 +76,7 @@ export function SecondaryProjectCard({
             images={images}
             alt={title}
             interval={10500}
-            aspectRatio="aspect-[16/8]"
+            aspectRatio="aspect-[16/9]"
             showProgress={images.length > 1}
             showCounter={false}
             showDots={images.length > 1}
@@ -84,7 +87,7 @@ export function SecondaryProjectCard({
             enableLightbox
           />
         ) : (
-          <div className="relative flex aspect-[16/8] items-center justify-center overflow-hidden bg-black/18">
+          <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-black/18">
             <div className="absolute inset-x-6 top-1/2 h-px bg-[linear-gradient(90deg,transparent,var(--accent),transparent)] opacity-30" />
             <div className="text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]/72">
@@ -96,29 +99,29 @@ export function SecondaryProjectCard({
         )}
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col p-5">
+      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6 xl:p-7">
         <ProjectCardMeta period={period} status={status} badges={badges} typeLabel={typeLabel} index={index} />
 
-        <h3 className="mt-4 text-lg font-semibold tracking-normal text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+        <h3 className="mt-4 text-lg font-semibold tracking-normal sm:text-xl xl:text-2xl text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
           {title}
         </h3>
 
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[var(--fg-muted)]">
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[var(--fg-muted)] xl:line-clamp-4 xl:text-base">
           {summary}
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-1.5">
-          {tags.slice(0, 4).map((tag) => (
+          {tags.slice(0, MAX_TAGS).map((tag) => (
             <TechTag key={tag} tech={tag} />
           ))}
-          {tags.length > 4 && (
+          {tags.length > MAX_TAGS && (
             <span className="rounded-lg bg-[var(--border)]/20 px-2 py-1 text-xs font-medium text-[var(--accent)]/70">
-              +{tags.length - 4}
+              +{tags.length - MAX_TAGS}
             </span>
           )}
         </div>
 
-        <div className="mt-auto border-t border-[var(--border)]/55 pt-4">
+        <div className="mt-auto border-t border-[var(--border)]/55 pt-4 xl:pt-5">
           <ProjectCardLinks links={links} />
         </div>
       </div>

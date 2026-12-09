@@ -42,7 +42,7 @@ export function FeaturedProjectsSection() {
           />
         )}
 
-        <SecondaryProjectsGrid className="mt-5 sm:mt-6">
+        <SecondaryProjectsGrid className="mt-5 sm:mt-6 xl:mt-8">
           {secondaryProjects.map((project, index) => (
             <div key={project.slug} className="h-full">
               <SecondaryProjectCard

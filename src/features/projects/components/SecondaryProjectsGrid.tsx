@@ -10,7 +10,7 @@ interface SecondaryProjectsGridProps {
 
 export function SecondaryProjectsGrid({ children, className }: SecondaryProjectsGridProps) {
   return (
-    <div className={cn('grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 xl:gap-6', className)}>
+    <div className={cn('grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:gap-8', className)}>
       {children}
     </div>
   )
