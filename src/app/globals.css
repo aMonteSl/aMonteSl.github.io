@@ -261,8 +261,23 @@ body::before {
   }
 }
 
+/* Hero portrait: a short copper arc that travels slowly round its hairline orbit */
+.hero-orbit {
+  animation: hero-orbit 18s linear infinite;
+}
+
+@keyframes hero-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Reduce animations for accessibility */
 @media (prefers-reduced-motion: reduce) {
+  .hero-orbit {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

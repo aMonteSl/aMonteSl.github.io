@@ -98,7 +98,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
         </p>
       </div>
 
-      <div className={cn('grid grid-cols-5 gap-1.5', inDrawer ? 'mb-4' : 'mb-3')}>
+      <div className={cn('grid grid-cols-5 gap-1.5 border-y border-[var(--border)]/50 py-1', inDrawer ? 'mb-4' : 'mb-3')}>
         {SOCIAL_LINKS.map(({ key, href, icon }) => {
           const IconComponent = iconMap[icon]
           return (
@@ -109,10 +109,11 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
               rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
               onClick={href.startsWith('mailto:') ? copyEmail : undefined}
               className={cn(
-                'flex items-center justify-center rounded-xl border border-[var(--border)]/70 bg-[var(--surface)]/35 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:bg-[var(--accent)]/8 hover:text-[var(--fg)]',
+                'flex items-center justify-center rounded-full text-[var(--fg-muted)] transition-[color,background-color,transform] duration-300 hover:-translate-y-px hover:bg-[var(--fg)]/[0.05] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 motion-reduce:hover:translate-y-0',
                 inDrawer ? 'h-11' : 'h-9 pointer-coarse:h-11'
               )}
               aria-label={SOCIAL_LABELS[key] ?? key}
+              title={SOCIAL_LABELS[key] ?? key}
             >
               {IconComponent && <IconComponent />}
             </a>

@@ -72,11 +72,12 @@ export function SkillsIndex() {
                         type="button"
                         onClick={() => setSelectedSkill(skillId)}
                         aria-label={`${label}: ${t('actions.viewDetails')}`}
-                        className="group/skill inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-sm text-[var(--fg)]/85 transition-colors duration-200 hover:bg-[var(--fg)]/[0.04] hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 pointer-coarse:min-h-11"
+                        className="group/skill relative inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-sm text-[var(--fg)]/85 transition-colors duration-200 hover:bg-[var(--fg)]/[0.04] hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 pointer-coarse:min-h-11"
                       >
                         <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--fg-muted)]/70 transition-colors duration-200 group-hover/skill:text-[var(--accent)]" />
                         <span translate="no">{label}</span>
-                        <span aria-hidden="true" className={cn('h-1 w-1 rounded-full opacity-80', tone.dot)} />
+                        {/* Level as a short underline in its colour (legend above); it runs the full width on hover */}
+                        <span aria-hidden="true" className={cn('absolute bottom-1.5 left-[2.125rem] h-px w-3 opacity-80 transition-[width] duration-300 ease-[var(--ease)] group-hover/skill:w-[calc(100%-2.75rem)]', tone.dot)} />
                       </button>
                     </li>
                   )

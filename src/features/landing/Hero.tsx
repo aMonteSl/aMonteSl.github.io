@@ -4,7 +4,6 @@ import { useId, useState } from 'react'
 import {
   ArrowRightIcon,
   Avatar,
-  DividerLine,
   EmailIcon,
   GitHubIcon,
   GoogleScholarIcon,
@@ -12,10 +11,8 @@ import {
   Kicker,
   LinkButton,
   LinkedInIcon,
-  MetricTile,
   SectionShell,
   StatusPill,
-  Surface,
 } from '@/components/ui'
 import { useTranslations, useLocale } from '@/i18n'
 import { cn } from '@/lib/utils'
@@ -30,7 +27,6 @@ import { FeaturedProjectCard } from './FeaturedProjectCard'
 
 type SocialKey = (typeof SOCIAL_LINKS)[number]['key']
 
-const METRIC_TILE_CLASS = 'lg:short:p-3'
 const METRIC_DETAIL_CLASS = 'lg:short:max-xl:hidden'
 
 function BriefcaseIcon({ className }: { className?: string }) {
@@ -93,19 +89,16 @@ export function Hero() {
       <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10 xl:gap-14">
         {/* CSS entrance (.hero-enter): the first screen is visible before hydration */}
         <div className="hero-enter order-2 flex flex-col items-center [animation-delay:160ms] lg:order-1">
-          <Surface variant="xr" className="technical-frame w-full max-w-md p-5 sm:p-6 lg:short:p-5">
-            <div className="mb-5 flex items-center justify-between gap-4 text-[10px] lg:short:mb-3 font-semibold uppercase tracking-[0.18em] text-[var(--fg-muted)]/55">
-              <span>XR FIELD</span>
-              <span>MD-ES / 2026</span>
-            </div>
-
+          <div className="w-full max-w-md">
             <div
-              className="relative mx-auto w-fit transition-transform duration-300 ease-[var(--ease)] hover:-translate-y-0.5 motion-reduce:transition-none"
+              className="relative mx-auto w-fit transition-transform duration-500 ease-[var(--ease)] hover:-translate-y-0.5 motion-reduce:transition-none"
               role="img"
               aria-label={tProfile('imageAlt')}
             >
-              <div className="absolute -inset-6 rounded-full border border-[var(--accent)]/20" />
-              <div className="relative overflow-hidden rounded-full border border-[var(--accent)]/28 bg-black/30 p-2 shadow-2xl shadow-black/35">
+              {/* One hairline orbit and a short copper arc: a quiet frame instead of a boxed card */}
+              <div aria-hidden="true" className="absolute -inset-5 rounded-full border border-[var(--fg)]/[0.07]" />
+              <div aria-hidden="true" className="hero-orbit absolute -inset-5 rounded-full border border-transparent border-t-[var(--accent)]/55" />
+              <div className="relative overflow-hidden rounded-full p-1.5 shadow-2xl shadow-black/40 ring-1 ring-[var(--accent)]/25">
                 {/* From lg the portrait scales with the viewport height (138px at 657px tall, capped at 224px) */}
                 <Avatar
                   size="hero"
@@ -116,20 +109,20 @@ export function Hero() {
               </div>
             </div>
 
-            <DividerLine className="my-6 lg:short:my-4" />
-
-            <FeaturedProjectCard
-              projects={FEATURED_PROJECTS}
-              activeIndex={activeIndex}
-              progress={progress}
-              isPaused={isPaused}
-              isUserPaused={isUserPaused}
-              onDotClick={goToIndex}
-              onTogglePause={togglePause}
-              onPause={pause}
-              onResume={resume}
-            />
-          </Surface>
+            <div className="mt-10 lg:short:mt-7">
+              <FeaturedProjectCard
+                projects={FEATURED_PROJECTS}
+                activeIndex={activeIndex}
+                progress={progress}
+                isPaused={isPaused}
+                isUserPaused={isUserPaused}
+                onDotClick={goToIndex}
+                onTogglePause={togglePause}
+                onPause={pause}
+                onResume={resume}
+              />
+            </div>
+          </div>
         </div>
 
         <div className="order-1 flex flex-col items-center text-center lg:order-2 lg:items-start lg:text-left">
@@ -168,7 +161,7 @@ export function Hero() {
               {t('ctaProjects')}
             </LinkButton>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-0.5 sm:ml-1 sm:border-l sm:border-[var(--border)]/70 sm:pl-3">
               {SOCIAL_LINKS.map((link) => {
                 const Icon = iconMap[link.icon]
                 return (
@@ -179,7 +172,8 @@ export function Hero() {
                     rel={link.key === 'email' ? undefined : 'noopener noreferrer'}
                     onClick={link.key === 'email' ? copyEmail : undefined}
                     aria-label={socialLabels[link.key]}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)]/75 bg-[var(--surface)]/55 text-[var(--fg-muted)] transition-[color,border-color,background-color,transform] duration-300 ease-[var(--ease)] hover:-translate-y-px hover:border-[var(--accent)]/40 hover:bg-[var(--surface-strong)]/70 hover:text-[var(--fg)] motion-reduce:transform-none"
+                    title={socialLabels[link.key]}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--fg-muted)] transition-[color,background-color,transform] duration-300 ease-[var(--ease)] hover:-translate-y-px hover:bg-[var(--fg)]/[0.05] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 motion-reduce:transform-none"
                   >
                     {Icon && <Icon className="h-5 w-5" />}
                   </a>
@@ -218,12 +212,29 @@ export function Hero() {
             </button>
           </div>
 
-          <div className="hero-enter mt-8 grid [animation-delay:240ms] w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3 lg:short:mt-5">
-            {/* Short lg/laptop screens: tighter tiles; below xl the narrow columns would wrap the detail onto two lines */}
-            <MetricTile label={t(`${roleMetric}.label`)} value={t(`${roleMetric}.value`)} detail={t(`${roleMetric}.detail`)} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
-            <MetricTile label={t('metrics.research.label')} value={t('metrics.research.value')} detail={t('metrics.research.detail')} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
-            <MetricTile label={t('metrics.next.label')} value={t('metrics.next.value')} detail={t('metrics.next.detail')} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
-          </div>
+          <dl className="hero-enter mt-9 grid w-full max-w-2xl grid-cols-1 border-t border-[var(--border)]/70 text-left [animation-delay:240ms] sm:grid-cols-3 lg:short:mt-5">
+            {[
+              { key: roleMetric },
+              { key: 'metrics.research' },
+              { key: 'metrics.next' },
+            ].map(({ key }, index) => (
+              <div
+                key={key}
+                className={cn(
+                  'group py-4 sm:py-5 lg:short:py-3',
+                  index > 0 && 'border-t border-[var(--border)]/50 sm:border-l sm:border-t-0 sm:pl-5',
+                  index < 2 && 'sm:pr-5'
+                )}
+              >
+                <dt className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-muted)]/60">
+                  <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-[var(--accent)]/70 transition-transform duration-300 group-hover:scale-150" />
+                  {t(`${key}.label`)}
+                </dt>
+                <dd className="mt-1.5 text-base font-semibold tracking-[-0.01em] text-[var(--fg)]">{t(`${key}.value`)}</dd>
+                <dd className={cn('mt-1 text-[13px] leading-snug text-[var(--fg-muted)]/75', METRIC_DETAIL_CLASS)}>{t(`${key}.detail`)}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </SectionShell>

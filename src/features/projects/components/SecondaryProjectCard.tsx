@@ -68,7 +68,7 @@ export function SecondaryProjectCard({
       onClick={() => router.push(detailHref)}
       onPointerEnter={() => router.prefetch(detailHref)}
       onFocus={() => router.prefetch(detailHref)}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/48 shadow-[inset_0_1px_0_rgba(239,210,188,0.05)] backdrop-blur-sm transition-colors duration-300 ease-[var(--ease)] hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/60"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/30 shadow-[inset_0_1px_0_rgba(239,210,188,0.05)] backdrop-blur-sm transition-[border-color,background-color,box-shadow,transform] duration-500 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-[var(--accent)]/30 hover:bg-[var(--surface)]/50 hover:shadow-[inset_0_1px_0_rgba(239,210,188,0.08),0_30px_60px_-40px_rgba(220,162,147,0.35)] motion-reduce:hover:translate-y-0"
     >
       <div className="border-b border-[var(--border)]/55">
         {hasImage ? (
@@ -110,12 +110,12 @@ export function SecondaryProjectCard({
           {summary}
         </p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-1.5">
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5">
           {tags.slice(0, MAX_TAGS).map((tag) => (
             <TechTag key={tag} tech={tag} />
           ))}
           {tags.length > MAX_TAGS && (
-            <span className="rounded-lg bg-[var(--border)]/20 px-2 py-1 text-xs font-medium text-[var(--accent)]/70">
+            <span className="text-xs font-medium tabular-nums text-[var(--accent)]/70">
               +{tags.length - MAX_TAGS}
             </span>
           )}

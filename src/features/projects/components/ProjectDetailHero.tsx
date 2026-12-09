@@ -1,6 +1,6 @@
 'use client'
 
-import { ImageCarousel, StatusPill } from '@/components/ui'
+import { ImageCarousel } from '@/components/ui'
 import type { ProjectDetailLink } from '../detail'
 import { ProjectDetailLinks } from './ProjectDetailLinks'
 
@@ -22,8 +22,8 @@ interface ProjectDetailHeroProps {
 
 export function ProjectDetailHero({ title, summary, images, typeLabel, status, badges = [], period, links, doi }: ProjectDetailHeroProps) {
   return (
-    <section className="grid overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/50 shadow-[inset_0_1px_0_rgba(239,210,188,0.05)] backdrop-blur-sm lg:grid-cols-[minmax(0,1.06fr)_minmax(22rem,0.78fr)]">
-      <div className="min-w-0 border-b border-[var(--border)]/55 p-3 sm:p-4 lg:border-b-0 lg:border-r">
+    <section className="grid gap-7 lg:grid-cols-[minmax(0,1.06fr)_minmax(22rem,0.78fr)] lg:gap-12">
+      <div className="min-w-0">
         <ImageCarousel
           images={images}
           alt={title}
@@ -36,31 +36,32 @@ export function ProjectDetailHero({ title, summary, images, typeLabel, status, b
           showArrows={images.length > 1}
           rounded
           enableLightbox
-          className="border border-[var(--border)]/45 bg-black/42"
+          className="border border-[var(--border)]/50 bg-black/42 shadow-[0_40px_80px_-50px_rgba(0,0,0,0.9)]"
         />
       </div>
 
-      <div className="flex min-w-0 flex-col p-5 sm:p-6 lg:p-7">
-        <div className="flex flex-wrap gap-2">
-          {typeLabel && <StatusPill tone="xr">{typeLabel}</StatusPill>}
-          {status && <StatusPill tone="success">{status}</StatusPill>}
-          {badges.map((badge) => (
-            <StatusPill key={badge} tone="xr">
-              {badge}
-            </StatusPill>
+      <div className="flex min-w-0 flex-col lg:py-2">
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]/80">
+          {[
+            ...(typeLabel ? [{ label: typeLabel, accent: true }] : []),
+            ...(status ? [{ label: status, live: true }] : []),
+            ...badges.map((label) => ({ label })),
+            ...(!status ? [{ label: period }] : []),
+          ].map((item: { label: string; accent?: boolean; live?: boolean }) => (
+            <li key={item.label} className="flex items-center">
+              <span className={item.accent ? 'text-[var(--accent)]' : item.live ? 'inline-flex items-center gap-1.5' : undefined}>
+                {item.live && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--success)] shadow-[0_0_8px_rgba(111,198,160,0.6)]" />}
+                {item.label}
+              </span>
+            </li>
           ))}
-          {!status && (
-            <span className="inline-flex items-center text-xs font-medium text-[var(--fg-muted)]">
-              {period}
-            </span>
-          )}
-        </div>
+        </ul>
 
-        <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-[var(--fg)] sm:text-3xl">
+        <h1 className="mt-5 text-3xl font-semibold tracking-[-0.03em] text-[var(--fg)] sm:text-4xl">
           {title}
         </h1>
 
-        <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base lg:text-sm">
+        <p className="mt-4 text-[15px] leading-relaxed text-[var(--fg-muted)]">
           {summary}
         </p>
 
@@ -75,7 +76,7 @@ export function ProjectDetailHero({ title, summary, images, typeLabel, status, b
           </a>
         )}
 
-        <ProjectDetailLinks links={links} className="mt-4" />
+        <ProjectDetailLinks links={links} className="mt-6 lg:mt-auto lg:pt-6" />
       </div>
     </section>
   )

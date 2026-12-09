@@ -21,7 +21,7 @@ export function SkillLevelBadge({ level, label, className }: SkillLevelBadgeProp
         className
       )}
     >
-      <span className={cn('h-1.5 w-1.5 rounded-full', tone.dot)} aria-hidden="true" />
+      <span className={cn('h-px w-3', tone.dot)} aria-hidden="true" />
       {label}
     </span>
   )

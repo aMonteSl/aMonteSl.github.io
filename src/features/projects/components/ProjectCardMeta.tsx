@@ -22,10 +22,9 @@ export function ProjectCardMeta({ period, status, badges = [], typeLabel, index,
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       {/* Plain small caps separated by hairlines, no boxed labels */}
-      <ul className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]/80">
-        {items.map((item, i) => (
-          <li key={item.label} className="flex items-center gap-3">
-            {i > 0 && <span aria-hidden="true" className="h-3 w-px bg-[var(--border)]" />}
+      <ul className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]/80">
+        {items.map((item) => (
+          <li key={item.label} className="flex items-center">
             <span className={cn(item.accent && 'text-[var(--accent)]', item.live && 'inline-flex items-center gap-1.5')}>
               {item.live && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--success)] shadow-[0_0_8px_rgba(111,198,160,0.6)]" />}
               {item.label}

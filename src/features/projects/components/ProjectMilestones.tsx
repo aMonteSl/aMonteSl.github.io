@@ -13,23 +13,24 @@ export function ProjectMilestones({ title, milestones }: ProjectMilestonesProps)
   }
 
   return (
-    <section className="min-h-0 rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 shadow-[inset_0_1px_0_rgba(239,210,188,0.05)] p-5 backdrop-blur-sm lg:p-4">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{title}</p>
-      <div className="mt-4 space-y-3 lg:mt-3 lg:space-y-2">
+    <section className="min-h-0 border-t border-[var(--border)]/60 pt-5">
+      <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{title}</p>
+      <ol className="relative mt-5 space-y-5 before:absolute before:bottom-1 before:left-[3.5px] before:top-1.5 before:w-px before:bg-[var(--border)] before:content-['']">
         {milestones.map((milestone) => (
-          <article key={milestone.version} className="relative border-l border-[var(--border)]/70 pl-4 lg:pl-3">
-            <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[11px] font-semibold text-[var(--accent)] lg:text-[10px]">
-                v{milestone.version}
-              </span>
-              <span className="text-xs font-medium text-[var(--fg-muted)] lg:text-[11px]">{milestone.date}</span>
-            </div>
-            <h3 className="mt-1.5 text-sm font-semibold text-[var(--fg)] lg:text-[12px] lg:leading-snug">{milestone.title}</h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-[var(--fg-muted)] lg:text-[10px] lg:leading-[1.35]">{milestone.description}</p>
-          </article>
+          <li key={milestone.version} className="group relative pl-6">
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-[5px] h-2 w-2 rotate-45 border border-[var(--accent)]/80 bg-[var(--bg)] transition-colors duration-300 group-hover:bg-[var(--accent)]"
+            />
+            <p className="flex flex-wrap items-baseline gap-x-2.5 text-xs">
+              <span className="font-semibold tabular-nums text-[var(--accent)]">v{milestone.version}</span>
+              <span className="text-[var(--fg-muted)]/70">{milestone.date}</span>
+            </p>
+            <h3 className="mt-1 text-sm font-semibold leading-snug text-[var(--fg)]">{milestone.title}</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">{milestone.description}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   )
 }

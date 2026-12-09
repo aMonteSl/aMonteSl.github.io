@@ -33,7 +33,7 @@ export function SkillLevelLegend({ className }: SkillLevelLegendProps) {
               tone.text
             )}
           >
-            <span className={cn('h-2 w-2 rounded-full', tone.dot)} aria-hidden="true" />
+            <span className={cn('h-px w-4', tone.dot)} aria-hidden="true" />
             {t(`proficiency.${level}`)}
           </span>
         )

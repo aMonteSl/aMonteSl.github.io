@@ -24,7 +24,7 @@ export function ProjectDetailFooter() {
   const { copiedEmail, copyEmail } = useEmailCopyFeedback()
 
   return (
-    <footer className="rounded-2xl border border-[var(--border)]/60 bg-[var(--surface)]/30 px-4 py-4 backdrop-blur-sm sm:px-5">
+    <footer className="border-t border-[var(--border)]/60 pt-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-[var(--fg)]">{SITE.author}</p>
@@ -38,9 +38,9 @@ export function ProjectDetailFooter() {
           <div className="flex flex-wrap items-center gap-2">
             <a
               href={localizeHash('#projects', locale)}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--border)]/65 bg-black/12 px-3.5 text-xs font-semibold text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)] pointer-coarse:min-h-11"
+              className="group mr-2 inline-flex min-h-10 items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)] pointer-coarse:min-h-11"
             >
-              <ArrowLeftIcon className="h-3.5 w-3.5" />
+              <ArrowLeftIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" />
               <span>{t('links.projects')}</span>
             </a>
 
@@ -52,7 +52,7 @@ export function ProjectDetailFooter() {
                 rel={external ? 'noreferrer noopener' : undefined}
                 onClick={!external ? copyEmail : undefined}
                 aria-label={label}
-                className="inline-flex size-10 items-center justify-center rounded-xl border border-[var(--border)]/65 bg-black/12 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)] pointer-coarse:size-11"
+                className="inline-flex size-10 items-center justify-center rounded-full text-[var(--fg-muted)] transition-colors hover:bg-[var(--fg)]/[0.05] hover:text-[var(--accent)] pointer-coarse:size-11"
               >
                 <Icon className="h-4 w-4" />
               </a>
