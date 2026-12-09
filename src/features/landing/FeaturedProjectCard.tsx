@@ -121,6 +121,11 @@ function FeaturedProjectPanel({ project, isActive, restingOffset }: FeaturedProj
       label: t('featuredProject.docs'),
       icon: 'external' as const,
     },
+    project.links?.website && {
+      href: project.links.website,
+      label: t('featuredProject.website'),
+      icon: 'external' as const,
+    },
   ].filter(Boolean) as FeaturedLinkProps[]
 
   return (

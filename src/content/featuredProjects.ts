@@ -11,6 +11,7 @@ export interface FeaturedProject {
     marketplace?: string
     docs?: string
     doi?: string
+    website?: string
   }
 }
 
@@ -23,6 +24,13 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       marketplace: LINKS.codeXrMarketplace,
       docs: LINKS.codeXrDocs,
       doi: LINKS.codeXrDoi,
+    },
+  },
+  {
+    id: 'dependentium',
+    i18nKey: 'dependentium',
+    links: {
+      website: LINKS.dependentium,
     },
   },
   {

@@ -47,6 +47,11 @@
         "subtitle": "VS Code extension: your codebase as a 3D city you walk through as you edit",
         "vissoft": "Linked to VISSOFT @ ICSME 2025"
       },
+      "dependentium": {
+        "title": "Dependentium",
+        "subtitle": "Research on Nix packages, their dependencies and their known vulnerabilities over time, across public GitHub and GitLab repositories.",
+        "metric": "Specialist Technician"
+      },
       "obt": {
         "title": "OBT",
         "subtitle": "Internal VBGroup tool built end-to-end: Express/TypeScript backend with cloud integrations and a React + Tailwind frontend.",
@@ -54,6 +59,7 @@
       },
       "github": "GitHub",
       "docs": "Docs",
+      "website": "Website",
       "internal": "Internal",
       "marketplace": "Marketplace",
       "goTo": "Go to project {index}",
