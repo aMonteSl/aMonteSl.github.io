@@ -15,7 +15,7 @@ const imageManifest = projectImagesManifest as ProjectImagesManifest
 const PLACEHOLDER_IMAGE = '/projects/placeholder.svg'
 
 // Project type definition
-export type ProjectType = 'openSource' | 'academic' | 'personal' | 'internal'
+export type ProjectType = 'openSource' | 'academic' | 'personal' | 'internal' | 'research'
 
 export interface Project {
   slug: string
