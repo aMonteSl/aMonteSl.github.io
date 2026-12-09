@@ -49,13 +49,12 @@ export function BentoCategoryCard({
       className={cn(
         'group @container relative flex cursor-pointer flex-col rounded-2xl p-5',
         'bg-[var(--surface)]/50 backdrop-blur-md',
-        'border',
+        // Neutral frame like every other card; the level lives in the badge and the chip dots
+        'border border-[var(--border)]/80 hover:border-[var(--accent)]/30',
         'hover:bg-[var(--surface-strong)]/55',
-        'transition-[background-color,border-color] duration-300',
-        'shadow-lg shadow-black/10',
+        'transition-[background-color,border-color] duration-300 ease-[var(--ease)]',
+        'shadow-[inset_0_1px_0_rgba(239,210,188,0.05)]',
         'focus-visible:outline-none focus-visible:ring-2',
-        categoryTone.border,
-        categoryTone.borderHover,
         categoryTone.ring,
         sizeClasses[size]
       )}
@@ -71,7 +70,7 @@ export function BentoCategoryCard({
       }}
     >
       <div 
-        className="absolute inset-0 rounded-2xl opacity-30 pointer-events-none"
+        className="absolute inset-0 rounded-2xl opacity-20 pointer-events-none"
         style={{
           backgroundImage: `
             linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),

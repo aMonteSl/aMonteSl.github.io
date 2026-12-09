@@ -14,6 +14,18 @@ export interface SectionShellProps {
   innerClassName?: string
   size?: 'lg' | 'xl' | 'full'
   tone?: SectionTone
+  /** Hairline with a small copper mark at the top edge, separating the section from the previous one */
+  divider?: boolean
+}
+
+function SectionDivider() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 mx-auto flex max-w-6xl items-center px-gutter">
+      <span className="h-px flex-1 bg-[linear-gradient(90deg,transparent,rgba(220,162,147,0.16))]" />
+      <span className="mx-3 h-1.5 w-1.5 rotate-45 border border-[var(--accent)]/45" />
+      <span className="h-px flex-1 bg-[linear-gradient(90deg,rgba(220,162,147,0.16),transparent)]" />
+    </div>
+  )
 }
 
 const sectionSizes = {
@@ -29,6 +41,7 @@ export function SectionShell({
   innerClassName,
   size = 'xl',
   tone = 'default',
+  divider = true,
 }: SectionShellProps) {
   return (
     <section
@@ -40,6 +53,7 @@ export function SectionShell({
         className
       )}
     >
+      {divider && <SectionDivider />}
       <div className={cn('mx-auto w-full px-gutter', sectionSizes[size], innerClassName)}>
         {children}
       </div>
@@ -60,11 +74,11 @@ export function SectionHeader({ kicker, title, subtitle, align = 'center', class
     // Left-aligned headers share the sections' max-w-6xl content column so they line up with the cards below
     <div className={cn('mb-10 sm:mb-12', align === 'center' ? 'mx-auto max-w-3xl text-center' : 'mx-auto w-full max-w-6xl', className)}>
       {kicker && <Kicker className={align === 'center' ? 'justify-center' : undefined}>{kicker}</Kicker>}
-      <h2 className="mt-3 text-2xl font-semibold tracking-normal text-[var(--fg)] sm:text-3xl lg:text-4xl">
+      <h2 className="mt-4 text-[1.75rem] font-semibold leading-[1.12] tracking-[-0.022em] text-[var(--fg)] sm:text-[2.125rem] lg:text-[2.625rem]">
         {title}
       </h2>
       {subtitle && (
-        <p className={cn('mt-4 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base', align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-3xl')}>
+        <p className={cn('mt-4 text-[0.9375rem] leading-relaxed text-[var(--fg-muted)]/90 sm:text-base', align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-[62ch]')}>
           {subtitle}
         </p>
       )}
@@ -78,12 +92,15 @@ export interface SurfaceProps {
   className?: string
 }
 
+// Every surface carries the same 1px warm top highlight, so cards read as one family of objects lit from above
+const SURFACE_SHEEN = 'shadow-[inset_0_1px_0_rgba(239,210,188,0.05)]'
+
 const surfaceVariants: Record<SurfaceVariant, string> = {
-  flat: 'border-[var(--border)]/70 bg-[var(--surface)]/48',
-  raised: 'border-[var(--border)]/75 bg-[var(--surface-strong)]/62 shadow-[0_24px_70px_rgba(0,0,0,0.24)]',
-  interactive: 'border-[var(--border)]/75 bg-[var(--surface)]/55 transition-colors duration-200 hover:border-[var(--accent)]/32 hover:bg-[var(--surface-strong)]/72',
+  flat: cn('border-[var(--border)]/70 bg-[var(--surface)]/48', SURFACE_SHEEN),
+  raised: 'border-[var(--border)]/75 bg-[var(--surface-strong)]/62 shadow-[inset_0_1px_0_rgba(239,210,188,0.05),0_24px_70px_rgba(0,0,0,0.24)]',
+  interactive: cn('border-[var(--border)]/75 bg-[var(--surface)]/55 transition-colors duration-300 ease-[var(--ease)] hover:border-[var(--accent)]/32 hover:bg-[var(--surface-strong)]/72', SURFACE_SHEEN),
   terminal: 'border-[var(--border)]/80 bg-[#070605]/82 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]',
-  xr: 'border-[var(--xr)]/18 bg-[linear-gradient(135deg,rgba(220,162,147,0.08),rgba(95,123,156,0.08))]',
+  xr: 'border-[var(--xr)]/18 bg-[linear-gradient(135deg,rgba(220,162,147,0.08),rgba(95,123,156,0.08))] shadow-[inset_0_1px_0_rgba(239,210,188,0.06),0_30px_80px_rgba(0,0,0,0.3)]',
 }
 
 export function Surface({ children, variant = 'flat', className }: SurfaceProps) {
@@ -96,8 +113,8 @@ export function Surface({ children, variant = 'flat', className }: SurfaceProps)
 
 export function Kicker({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cn('inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]', className)}>
-      <span className="h-px w-6 bg-[var(--accent)]/55" />
+    <p className={cn('inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)] sm:text-xs', className)}>
+      <span aria-hidden="true" className="h-px w-8 bg-[linear-gradient(90deg,transparent,rgba(220,162,147,0.7))]" />
       {children}
     </p>
   )
@@ -115,8 +132,8 @@ export interface MetricTileProps {
 export function MetricTile({ label, value, detail, className, detailClassName }: MetricTileProps) {
   return (
     <Surface variant="flat" className={cn('p-4', className)}>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]/58">{label}</p>
-      <p className="mt-2 text-sm font-semibold leading-snug text-[var(--fg)]">{value}</p>
+      <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]/70">{label}</p>
+      <p className="mt-2 text-[0.9375rem] font-semibold leading-snug tracking-[-0.01em] text-[var(--fg)]">{value}</p>
       {detail && <p className={cn('mt-2 text-xs leading-relaxed text-[var(--fg-muted)]/78', detailClassName)}>{detail}</p>}
     </Surface>
   )
@@ -155,7 +172,7 @@ export function LinkButton({
   return (
     <a
       className={cn(
-        'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--accent)]/30 bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[#120d0b] transition-colors hover:bg-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
+        'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--accent)]/30 bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-[#120d0b] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-[background-color,border-color,color,transform,box-shadow] duration-300 ease-[var(--ease)] hover:-translate-y-px hover:bg-[var(--fg)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_30px_-12px_rgba(220,162,147,0.5)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] motion-reduce:transform-none [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-0.5',
         className
       )}
       {...props}
@@ -173,7 +190,7 @@ export function IconButton({
   return (
     <button
       className={cn(
-        'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)]/75 bg-[var(--surface)]/50 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:text-[var(--fg)]',
+        'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)]/75 bg-[var(--surface)]/50 text-[var(--fg-muted)] transition-colors duration-300 ease-[var(--ease)] hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/70 hover:text-[var(--fg)]',
         className
       )}
       {...props}

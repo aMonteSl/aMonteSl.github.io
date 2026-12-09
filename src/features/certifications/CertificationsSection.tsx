@@ -125,7 +125,7 @@ function CertificationStatusPanel({
     <motion.section
       className={cn(
         // `@container` lets the card grid below follow the panel width instead of the viewport.
-        '@container min-w-0 overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/40 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-sm',
+        '@container min-w-0 overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/40 shadow-[inset_0_1px_0_rgba(239,210,188,0.05),0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-sm',
         compact ? 'p-4 sm:p-5' : 'p-4 sm:p-5 lg:p-6'
       )}
       {...fadeInUp()}

@@ -59,7 +59,7 @@ export function FeaturedProjectCard({
       onClick={() => router.push(detailHref)}
       onPointerEnter={() => router.prefetch(detailHref)}
       onFocus={() => router.prefetch(detailHref)}
-      className="group isolate grid cursor-pointer overflow-hidden rounded-2xl border border-[var(--border)]/75 bg-[var(--surface)]/55 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/64 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.82fr)]"
+      className="group isolate grid cursor-pointer overflow-hidden rounded-2xl border border-[var(--border)]/75 bg-[var(--surface)]/55 shadow-[inset_0_1px_0_rgba(239,210,188,0.05)] backdrop-blur-sm transition-colors duration-300 ease-[var(--ease)] hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/64 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.82fr)]"
     >
       <div className="min-w-0 border-b border-[var(--border)]/55 p-3 sm:p-4 lg:border-b-0 lg:border-r lg:p-5">
         <ImageCarousel
@@ -82,7 +82,7 @@ export function FeaturedProjectCard({
       <div className="flex min-w-0 flex-col p-5 sm:p-6 lg:p-7">
         <ProjectCardMeta period={status ? undefined : period} status={status} badges={badges} typeLabel={typeLabel} index={0} featured />
 
-        <h3 className="mt-5 text-2xl font-semibold tracking-normal text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+        <h3 className="mt-5 text-2xl font-semibold tracking-[-0.02em] text-[var(--fg)] transition-colors duration-300 group-hover:text-[var(--accent)]">
           {title}
         </h3>
 

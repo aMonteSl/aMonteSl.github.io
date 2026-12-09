@@ -68,7 +68,7 @@ export function SecondaryProjectCard({
       onClick={() => router.push(detailHref)}
       onPointerEnter={() => router.prefetch(detailHref)}
       onFocus={() => router.prefetch(detailHref)}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/48 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/60"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/48 shadow-[inset_0_1px_0_rgba(239,210,188,0.05)] backdrop-blur-sm transition-colors duration-300 ease-[var(--ease)] hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/60"
     >
       <div className="border-b border-[var(--border)]/55">
         {hasImage ? (
@@ -102,7 +102,7 @@ export function SecondaryProjectCard({
       <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6 xl:p-7">
         <ProjectCardMeta period={period} status={status} badges={badges} typeLabel={typeLabel} index={index} />
 
-        <h3 className="mt-4 text-lg font-semibold tracking-normal sm:text-xl xl:text-2xl text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+        <h3 className="mt-4 text-lg font-semibold tracking-[-0.015em] sm:text-xl xl:text-2xl text-[var(--fg)] transition-colors duration-300 group-hover:text-[var(--accent)]">
           {title}
         </h3>
 

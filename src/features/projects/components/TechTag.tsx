@@ -138,8 +138,8 @@ export function TechTag({ tech, className = '' }: TechTagProps) {
       className={`
         flex flex-col items-center gap-1 px-2 py-1.5
         rounded-lg bg-[var(--card)]/60 
-        border border-[var(--border)]/40
-        transition-all duration-200
+        border border-[var(--border)]/60
+        transition-[background-color,border-color] duration-300 ease-[var(--ease)]
         hover:border-[var(--accent)]/40 hover:bg-[var(--card)]/80
         group
         ${className}

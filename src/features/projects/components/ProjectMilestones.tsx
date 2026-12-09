@@ -13,7 +13,7 @@ export function ProjectMilestones({ title, milestones }: ProjectMilestonesProps)
   }
 
   return (
-    <section className="min-h-0 rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 p-5 backdrop-blur-sm lg:p-4">
+    <section className="min-h-0 rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 shadow-[inset_0_1px_0_rgba(239,210,188,0.05)] p-5 backdrop-blur-sm lg:p-4">
       <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{title}</p>
       <div className="mt-4 space-y-3 lg:mt-3 lg:space-y-2">
         {milestones.map((milestone) => (

@@ -87,10 +87,10 @@ export function MorphHeader() {
                   className={cn(
                     // Touch screens at xl (iPad Pro landscape) get a 44px-tall target
                     'relative whitespace-nowrap px-1.5 py-2 text-xs font-medium rounded-lg transition-colors duration-200 pointer-coarse:min-h-11',
-                    'after:absolute after:bottom-0.5 after:left-1/2 after:-translate-x-1/2 after:h-0.5 after:rounded-full after:bg-[var(--accent)] after:transition-all after:duration-200',
+                    'after:absolute after:bottom-0.5 after:left-1/2 after:-translate-x-1/2 after:h-0.5 after:rounded-full after:bg-[var(--accent)] after:transition-all after:duration-300 after:ease-[var(--ease)]',
                     isActive
                       ? 'text-[var(--fg)] after:w-4 after:opacity-100'
-                      : 'text-[var(--fg-muted)] after:w-0 after:opacity-0 hover:text-[var(--fg)] hover:bg-[var(--card)]/30'
+                      : 'text-[var(--fg-muted)] after:w-0 after:opacity-0 hover:text-[var(--fg)] hover:after:w-2.5 hover:after:opacity-60'
                   )}
                   aria-current={isActive ? 'page' : undefined}
                 >

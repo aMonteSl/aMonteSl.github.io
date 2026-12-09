@@ -216,7 +216,7 @@ export function ProjectReleaseHighlights({
   }
 
   return (
-    <section className="rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 p-5 backdrop-blur-sm sm:p-6 lg:p-5">
+    <section className="rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 shadow-[inset_0_1px_0_rgba(239,210,188,0.05)] p-5 backdrop-blur-sm sm:p-6 lg:p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{release.title}</p>
         <span className="rounded-full border border-[var(--accent)]/24 bg-black/16 px-2.5 py-1 font-mono text-[11px] text-[var(--fg)]">

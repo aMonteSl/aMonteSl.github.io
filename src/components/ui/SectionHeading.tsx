@@ -27,7 +27,7 @@ export function SectionHeading({
       <motion.h2
         {...fadeInUp(0)}
         className={cn(
-          'mt-3 text-2xl sm:text-3xl md:text-4xl font-semibold tracking-normal text-[var(--fg)] mb-3 sm:mb-4',
+          'mt-3 text-2xl sm:text-3xl md:text-4xl font-semibold leading-[1.12] tracking-[-0.022em] text-[var(--fg)] mb-3 sm:mb-4',
           titleClassName
         )}
       >

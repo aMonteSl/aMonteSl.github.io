@@ -37,13 +37,10 @@ export function SkillChip({
       className={cn(
         'group relative flex min-w-0 flex-col items-center gap-1.5 px-3 py-2',
         'rounded-xl bg-[var(--card)]/50',
-        'border',
-        'transition-all duration-200',
-        'hover:bg-[var(--card)]/75',
-        'hover:scale-105 hover:shadow-lg hover:shadow-black/20',
+        'border border-[var(--border)]/90',
+        'transition-[background-color,border-color,transform] duration-200 ease-[var(--ease)]',
+        'hover:-translate-y-px hover:border-[var(--accent)]/40 hover:bg-[var(--surface-strong)]/80',
         'focus-visible:outline-none focus-visible:ring-2',
-        tone.border,
-        tone.borderHover,
         tone.ring,
         className
       )}
@@ -57,9 +54,8 @@ export function SkillChip({
       />
       <Icon
         className={cn(
-          'w-5 h-5 transition-all duration-200',
-          'group-hover:scale-110',
-          tone.text
+          'w-5 h-5 text-[var(--fg-muted)] transition-colors duration-200',
+          'group-hover:text-[var(--accent)]'
         )}
         aria-hidden="true"
       />

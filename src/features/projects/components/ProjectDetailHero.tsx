@@ -22,7 +22,7 @@ interface ProjectDetailHeroProps {
 
 export function ProjectDetailHero({ title, summary, images, typeLabel, status, badges = [], period, links, doi }: ProjectDetailHeroProps) {
   return (
-    <section className="grid overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/50 backdrop-blur-sm lg:grid-cols-[minmax(0,1.06fr)_minmax(22rem,0.78fr)]">
+    <section className="grid overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/50 shadow-[inset_0_1px_0_rgba(239,210,188,0.05)] backdrop-blur-sm lg:grid-cols-[minmax(0,1.06fr)_minmax(22rem,0.78fr)]">
       <div className="min-w-0 border-b border-[var(--border)]/55 p-3 sm:p-4 lg:border-b-0 lg:border-r">
         <ImageCarousel
           images={images}
@@ -56,7 +56,7 @@ export function ProjectDetailHero({ title, summary, images, typeLabel, status, b
           )}
         </div>
 
-        <h1 className="mt-4 text-2xl font-semibold tracking-normal text-[var(--fg)] sm:text-3xl">
+        <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-[var(--fg)] sm:text-3xl">
           {title}
         </h1>
 

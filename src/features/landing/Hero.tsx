@@ -82,6 +82,7 @@ export function Hero() {
       // From lg the hero owns the first screen: content is centred between the 64px header and the fold
       className={`flex min-h-[calc(100svh-4rem)] items-center pt-24 lg:min-h-svh lg:pt-28 lg:pb-16 lg:short:pt-20 lg:short:pb-8 ${SIDEBAR_BLEED_CLASS}`}
       tone="xr"
+      divider={false}
     >
       <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10 xl:gap-14">
         {/* CSS entrance (.hero-enter): the first screen is visible before hydration */}
@@ -131,7 +132,7 @@ export function Hero() {
           </div>
 
           <h1
-            className="hero-enter mt-4 [animation-delay:40ms] max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-normal text-[var(--fg)] sm:text-5xl md:text-6xl lg:mt-3 lg:text-[clamp(2.75rem,7svh,4.5rem)]"
+            className="hero-enter mt-4 [animation-delay:40ms] max-w-4xl text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-[var(--fg)] sm:text-5xl md:text-6xl lg:mt-3 lg:text-[clamp(2.75rem,7svh,4.5rem)]"
             translate="no"
           >
             {t('name')}
@@ -172,7 +173,7 @@ export function Hero() {
                     rel={link.key === 'email' ? undefined : 'noopener noreferrer'}
                     onClick={link.key === 'email' ? copyEmail : undefined}
                     aria-label={socialLabels[link.key]}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)]/75 bg-[var(--surface)]/55 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:text-[var(--fg)]"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)]/75 bg-[var(--surface)]/55 text-[var(--fg-muted)] transition-[color,border-color,background-color,transform] duration-300 ease-[var(--ease)] hover:-translate-y-px hover:border-[var(--accent)]/40 hover:bg-[var(--surface-strong)]/70 hover:text-[var(--fg)] motion-reduce:transform-none"
                   >
                     {Icon && <Icon className="h-5 w-5" />}
                   </a>

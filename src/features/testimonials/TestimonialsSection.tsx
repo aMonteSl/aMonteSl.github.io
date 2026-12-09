@@ -31,8 +31,8 @@ function RecommendationCard({
   return (
     <motion.article
       className={cn(
-        'relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)]/75 bg-[var(--card)]/58 p-5 shadow-[0_20px_70px_rgba(0,0,0,0.18)]',
-        'transition-[border-color,background-color] duration-200 hover:border-[var(--accent)]/35 hover:bg-[var(--card)]/70',
+        'relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)]/75 bg-[var(--card)]/58 p-5 shadow-[inset_0_1px_0_rgba(239,210,188,0.05),0_20px_70px_rgba(0,0,0,0.18)]',
+        'transition-[border-color,background-color] duration-300 ease-[var(--ease)] hover:border-[var(--accent)]/35 hover:bg-[var(--card)]/70',
         featured && 'md:p-6 lg:min-h-[21rem]'
       )}
       {...fadeInUp(delay)}
@@ -52,7 +52,7 @@ function RecommendationCard({
       </div>
 
       <div className={cn('mb-4', !featured && 'lg:min-h-[4.65rem]')}>
-        <h3 className={cn('font-semibold leading-tight text-[var(--fg)]', featured ? 'text-2xl' : 'text-lg')}>
+        <h3 className={cn('font-semibold leading-tight tracking-[-0.015em] text-[var(--fg)]', featured ? 'text-2xl' : 'text-lg')}>
           {recommendation.name}
         </h3>
         <p className="mt-1 text-sm font-medium text-[var(--accent)]/85">
@@ -64,7 +64,7 @@ function RecommendationCard({
       </div>
 
       <p className={cn(
-        'mb-5 text-sm leading-relaxed text-[var(--fg)]/78',
+        'mb-5 border-l border-[var(--accent)]/30 pl-4 text-sm leading-relaxed text-[var(--fg)]/80',
         featured ? 'max-w-4xl md:text-base' : 'lg:min-h-[8.75rem]'
       )}>
         {t(recommendation.summaryKey)}

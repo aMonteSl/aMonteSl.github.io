@@ -59,7 +59,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
     >
       <div
         className={cn(
-          'rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 text-center shadow-[0_18px_60px_rgba(0,0,0,0.22)]',
+          'rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 text-center shadow-[inset_0_1px_0_rgba(239,210,188,0.05),0_18px_60px_rgba(0,0,0,0.22)]',
           inDrawer ? 'mb-5 p-4' : 'mb-3 p-3'
         )}
       >
