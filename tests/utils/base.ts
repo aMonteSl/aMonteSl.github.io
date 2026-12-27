@@ -46,8 +46,14 @@ export async function abrir(page: Page, ruta: string) {
 
 export async function recorrer(page: Page) {
   await page.evaluate(async () => {
-    const pausa = () => new Promise((listo) => setTimeout(listo, 60))
-    const salto = window.innerHeight * 0.6
+    // Dos fotogramas dibujados garantizan que la página se entera de cada parada, aunque el equipo vaya cargado
+    const fotograma = () => new Promise((listo) => requestAnimationFrame(listo))
+    const pausa = async () => {
+      await fotograma()
+      await fotograma()
+      await new Promise((listo) => setTimeout(listo, 80))
+    }
+    const salto = window.innerHeight * 0.5
     for (let y = 0; y < document.documentElement.scrollHeight; y += salto) {
       window.scrollTo({ top: y, behavior: 'instant' })
       await pausa()
@@ -55,6 +61,16 @@ export async function recorrer(page: Page) {
     window.scrollTo({ top: 0, behavior: 'instant' })
     await document.fonts.ready
   })
-  // Lo que tarda en terminar la última entrada (0,55 s más retrasos)
+  await asentar(page)
+}
+
+/** Espera a que terminen las animaciones en curso; las que se repiten sin fin no cuentan. */
+export async function asentar(page: Page) {
+  // Margen para las que empiezan con retraso
   await page.waitForTimeout(900)
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((animacion) => animacion.playState !== 'running' || animacion.effect?.getTiming().iterations === Infinity),
+  )
 }

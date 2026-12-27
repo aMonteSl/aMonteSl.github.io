@@ -19,7 +19,7 @@ npm test                  # todo, compilando antes la web
 npm run test:contenido    # todo menos las capturas
 npm run test:aspecto      # solo las capturas
 npm run test:informe      # informe con las capturas de antes y ahora
-npx playwright test trayectoria            # solo los tests con esa palabra en el nombre
+npx playwright test -g trayectoria         # solo los tests con esa palabra en el nombre
 npx playwright test --project=movil        # solo un tamaño: movil, tableta, escritorio o sitio
 ```
 

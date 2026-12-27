@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import type { Locator, Page } from '@playwright/test'
-import { abrir, expect, test } from '../utils/base'
+import { abrir, asentar, expect, test } from '../utils/base'
 import { extraer } from '../utils/extraer'
 import { ACTUALIZAR, frasesPerdidas, referencia } from '../utils/referencia'
 import { ETIQUETAS, IDIOMAS, PROYECTOS, conIdioma, type Idioma } from '../utils/rutas'
@@ -137,7 +137,7 @@ for (const idioma of IDIOMAS) {
     const ahora: Record<string, string[]> = {}
     for (const punto of await page.getByRole('button', { name: etiquetas.irAlProyecto }).all()) {
       await punto.click()
-      await page.waitForTimeout(600)
+      await asentar(page)
       ahora[(await punto.getAttribute('aria-label')) ?? ''] = await frasesDe(page, '#home')
     }
     comprobarFichas(referencia(`fichas/${project.name}/${idioma}-destacados`, ahora), ahora)

@@ -46,10 +46,10 @@ async function zonasDistintas(antes: string, ahora: Buffer): Promise<string[]> {
   return zonas
 }
 
-export async function comprobarAspecto(objetivo: Page | Locator, nombre: string, testInfo: TestInfo) {
+export async function comprobarAspecto(objetivo: Page | Locator, nombre: string, testInfo: TestInfo, { fullPage = true } = {}) {
   const opciones = { animations: 'disabled', caret: 'hide', scale: 'css' } as const
   const captura = 'goto' in objetivo
-    ? await objetivo.screenshot({ ...opciones, fullPage: true })
+    ? await objetivo.screenshot({ ...opciones, fullPage })
     : await objetivo.screenshot(opciones)
 
   const { width = 0 } = await sharp(captura).metadata()
