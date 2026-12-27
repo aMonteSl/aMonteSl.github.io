@@ -3,11 +3,17 @@
 import { SKILLS, type CategoryId, type SkillId } from '@/content/skills'
 import { useTranslations } from '@/i18n'
 import { getSkillIcon } from '../skillIconMap'
+import { CardGlow } from './CardGlow'
 import { SkillChip } from './SkillChip'
 import { cn } from '@/lib/utils'
 import { revealOnScroll } from '@/lib/motion'
 import { getCategoryProficiency, getProficiencyTone } from '../proficiency'
 import { SkillLevelBadge } from './SkillLevelBadge'
+
+/** Seconds between a card and its first chip, between chips, and the longest a chip can wait */
+const CHIPS_AFTER_CARD = 0.12
+const CHIP_STEP = 0.035
+const CHIP_MAX_DELAY = 0.5
 
 interface BentoCategoryCardProps {
   categoryId: CategoryId
@@ -18,7 +24,8 @@ interface BentoCategoryCardProps {
   size?: 'large' | 'wide' | 'medium' | 'small'
   onSkillClick?: (skillId: SkillId) => void
   onCategoryClick?: (categoryId: CategoryId) => void
-  index?: number
+  /** Seconds this card waits before entering */
+  revealDelay?: number
 }
 
 export function BentoCategoryCard({
@@ -29,7 +36,7 @@ export function BentoCategoryCard({
   size = 'small',
   onSkillClick,
   onCategoryClick,
-  index = 0,
+  revealDelay = 0,
 }: BentoCategoryCardProps) {
   const t = useTranslations('skills')
   const categoryLevel = getCategoryProficiency(skills)
@@ -44,7 +51,7 @@ export function BentoCategoryCard({
 
   return (
     <div
-      {...revealOnScroll(index * 0.05)}
+      {...revealOnScroll(revealDelay)}
       className={cn(
         'group @container relative flex cursor-pointer flex-col rounded-2xl p-5',
         'bg-[var(--surface)]/50 backdrop-blur-md',
@@ -80,6 +87,8 @@ export function BentoCategoryCard({
         }}
       />
 
+      <CardGlow />
+
       <div className="relative z-10 flex flex-1 flex-col">
         {/* Narrow cards drop the badge stack under the title as a row; wide cards keep it on the right. */}
         <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -102,7 +111,7 @@ export function BentoCategoryCard({
         </div>
 
         <div className="mb-4 flex flex-wrap gap-2">
-          {skills.map((skillId) => {
+          {skills.map((skillId, chipIndex) => {
             const skill = SKILLS[skillId]
             const Icon = getSkillIcon(skill.iconKey)
             return (
@@ -111,6 +120,7 @@ export function BentoCategoryCard({
                 label={t(skill.labelKey)}
                 icon={Icon}
                 proficiency={skill.proficiency}
+                revealDelay={Math.min(revealDelay + CHIPS_AFTER_CARD + chipIndex * CHIP_STEP, CHIP_MAX_DELAY)}
                 onClick={(event) => {
                   event.stopPropagation()
                   onSkillClick?.(skillId)
