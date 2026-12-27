@@ -3,8 +3,8 @@ import { toLocalDate, type JourneyDate } from './timelineMath'
 import type { JourneyEntry } from './types'
 
 export interface JourneyFormat {
-  /** "Sep" */
-  month: (month: number) => string
+  /** "Sep 2026" */
+  monthAndYear: (date: JourneyDate) => string
   /** "Sep 7, 2026" */
   date: (date: JourneyDate) => string
   /** "Sep 2020 - Jan 2026"; only the years when the entry has no months */
@@ -24,7 +24,7 @@ export function createJourneyFormat(locale: Locale): JourneyFormat {
   const monthAndYear = (year: number, value?: number) => (value ? `${month(value)} ${year}` : `${year}`)
 
   return {
-    month,
+    monthAndYear: (date) => monthAndYear(date.year, date.month),
     date: (date) => dateFormat.format(toLocalDate(date)),
     period: ({ startYear, startMonth, endYear, endMonth }, presentLabel) => {
       const start = monthAndYear(startYear, startMonth)

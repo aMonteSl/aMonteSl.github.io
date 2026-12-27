@@ -8,9 +8,6 @@ import { ETIQUETAS, IDIOMAS, PROYECTOS, conIdioma, type Idioma } from '../utils/
 /** Se comprueba a menudo: hay muchas fichas y cada una tarda poco en aparecer */
 const SONDEO = { intervals: [50, 100], timeout: 5_000 }
 
-/** Ejes y botones de la trayectoria: pueden cambiar con el diseño, así que no se registran como contenido */
-const EJES = /^(←|→|Volver|Back|Inicio|Start|20\d\d|Ene|Jan|Feb|Mar|Abr|Apr|May|Jun|Jul|Ago|Aug|Sept?|Oct|Nov|Dic|Dec)$/
-
 /** Compara lo que aparece al pulsar cada control con lo registrado */
 function comprobarFichas(antes: Record<string, string[]>, ahora: Record<string, string[]>) {
   for (const [nombre, frases] of Object.entries(antes)) {
@@ -48,43 +45,15 @@ async function leerVentana(page: Page) {
   return frases
 }
 
-/** Un hito puede ser una barra, un punto o un botón: solo importa que se encuentre por su nombre */
+/** Botón de un hito, buscado por su nombre */
 function hito(page: Page, nombre: string) {
-  const trayectoria = page.locator('#journey')
-  return trayectoria
-    .locator(`[aria-label=${JSON.stringify(nombre)}], [title^=${JSON.stringify(nombre)}]`)
-    .or(trayectoria.getByRole('button', { name: nombre }))
-    .filter({ visible: true })
-    .first()
+  return page.locator('#journey').getByRole('button', { name: nombre }).first()
 }
 
-/** Abre un hito, buscándolo año por año si la vista general no lo nombra. No hace nada si ya no hay que pulsar. */
+/** Abre un hito; si ya estaba abierto, lo deja como está */
 async function abrirHito(page: Page, nombre: string) {
-  const trayectoria = page.locator('#journey')
   const control = hito(page, nombre)
-  const volver = trayectoria.getByRole('button', { name: /(Volver|Back)$/ })
-  const anios = trayectoria.getByRole('button', { name: /^20\d\d$/, disabled: false })
-
-  if (await volver.isVisible()) {
-    await volver.click()
-    await anios.first().waitFor()
-  }
-  const aparece = (espera: number) => control.waitFor({ timeout: espera }).then(() => true, () => false)
-  if (!(await aparece(100))) {
-    let encontrado = false
-    // Del más reciente al más antiguo: casi todas las etapas llegan a los últimos años
-    for (let i = (await anios.count()) - 1; !encontrado && i >= 0; i--) {
-      await anios.nth(i).click()
-      await volver.waitFor()
-      encontrado = await aparece(300)
-      if (!encontrado) {
-        await volver.click()
-        await anios.first().waitFor()
-      }
-    }
-    if (!encontrado) return
-  }
-  await control.dispatchEvent('click')
+  if ((await control.getAttribute('aria-expanded')) !== 'true') await control.press('Enter')
 }
 
 for (const idioma of IDIOMAS) {
@@ -127,9 +96,29 @@ for (const idioma of IDIOMAS) {
           expect(frasesPerdidas(minimo, abierto), `Al abrir «${nombre}» debe leerse`).toEqual([])
         })
         .toPass(SONDEO)
-      ahora[nombre] = ACTUALIZAR ? frasesPerdidas(abierto, sinAbrir).filter((frase) => !EJES.test(frase)) : abierto
+      ahora[nombre] = ACTUALIZAR ? frasesPerdidas(abierto, sinAbrir) : abierto
     }
     comprobarFichas(referencia(`fichas/${project.name}/${idioma}-trayectoria`, ahora), ahora)
+  })
+
+  test(`la trayectoria enseña todas sus etapas sin abrirlas (${idioma})`, async ({ page }) => {
+    await abrir(page, inicio)
+    const cerrada = await frasesDe(page, '#journey')
+    for (const [nombre, textos] of Object.entries(hitosDe(idioma))) {
+      expect.soft(frasesPerdidas(textos.slice(0, 2), cerrada), `«${nombre}» debe verse`).toEqual([])
+    }
+  })
+
+  test(`los filtros de la trayectoria quitan y devuelven su rama (${idioma})`, async ({ page }) => {
+    await abrir(page, inicio)
+    const { journey } = JSON.parse(readFileSync(`src/i18n/messages/${idioma}.json`, 'utf8'))
+    const filtro = page.locator('#journey').getByRole('button', { name: journey.legend.project, exact: true })
+    const etapa = hito(page, journey.entries.codexr.role)
+    await filtro.click()
+    await expect(etapa).toHaveCount(0)
+    await expect(hito(page, journey.entries.urjc.role)).toBeVisible()
+    await filtro.click()
+    await expect(etapa).toBeVisible()
   })
 
   test(`proyectos destacados de la portada (${idioma})`, async ({ page }, { project }) => {
