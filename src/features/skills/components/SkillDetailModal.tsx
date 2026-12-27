@@ -6,20 +6,17 @@ import { getSkillIcon } from '../skillIconMap'
 import { SkillInfoModalShell } from './SkillInfoModalShell'
 
 interface SkillDetailModalProps {
-  skillId: SkillId | null
+  skillId: SkillId
   onClose: () => void
 }
 
 export function SkillDetailModal({ skillId, onClose }: SkillDetailModalProps) {
   const t = useTranslations('skills')
-  const skill = skillId ? SKILLS[skillId] : null
-  const Icon = skill ? getSkillIcon(skill.iconKey) : null
-
-  if (!skill || !Icon) return null
+  const skill = SKILLS[skillId]
+  const Icon = getSkillIcon(skill.iconKey)
 
   return (
     <SkillInfoModalShell
-      open={Boolean(skill)}
       title={t(skill.labelKey)}
       subtitle={t(skill.purposeKey)}
       icon={Icon}

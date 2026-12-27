@@ -10,6 +10,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from '@/components/ui'
+import { liftImage, liftImageOnBack } from '@/lib/motion'
 import { localizeHash, localizePath, useLocale, useTranslations } from '@/i18n'
 import { getProjects } from './data'
 import {
@@ -63,6 +64,9 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
     })
   }, [locale, project.slug, projects, router])
 
+  // Back button: the image returns to its card
+  useEffect(() => liftImageOnBack(project.slug, localizePath('/', locale)), [locale, project.slug])
+
   const prevTitle = prev ? getLocalizedProjectTitle(prev, locale) : undefined
   const nextTitle = next ? getLocalizedProjectTitle(next, locale) : undefined
 
@@ -71,6 +75,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
       <div className="mx-auto flex w-full max-w-7xl items-center gap-1.5 px-2 py-2 sm:gap-2 sm:px-5 sm:py-2.5 lg:px-8">
         <Link
           href={localizeHash('#projects', locale)}
+          onNavigate={() => liftImage(project.slug)}
           aria-label={t('back')}
           className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-transparent px-2.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--border)]/70 hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] sm:min-w-0 sm:justify-start"
         >
@@ -127,6 +132,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
           nav={nav}
           hero={
             <ProjectDetailHero
+              slug={project.slug}
               title={title}
               summary={content.summary}
               images={galleryImages}
