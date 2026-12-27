@@ -54,9 +54,10 @@ export function useDrawOnScroll(listRef: RefObject<HTMLElement | null>) {
       }
 
       if (pending.length === 0) return stop()
-      const drawn = tip - list.getBoundingClientRect().top
+      // A row that opened after being drawn can reach below the line: the spark waits at its end
+      const drawn = Math.max(tip, pending[0].getBoundingClientRect().top) - list.getBoundingClientRect().top
       list.style.setProperty('--tip', `${drawn}px`)
-      list.dataset.drawing = String(drawn > 0)
+      list.dataset.drawing = String(tip > list.getBoundingClientRect().top)
     }
     const schedule = () => {
       frame ||= requestAnimationFrame(draw)
@@ -69,8 +70,12 @@ export function useDrawOnScroll(listRef: RefObject<HTMLElement | null>) {
       if (index >= 0) pending.splice(0, index + 1).forEach(finish)
     }
 
+    // Rows also move when one of them opens or the filter takes some away
+    const resize = new ResizeObserver(schedule)
+
     const stop = () => {
       cancelAnimationFrame(frame)
+      resize.disconnect()
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       list.removeEventListener('focusin', revealFocused)
@@ -82,6 +87,7 @@ export function useDrawOnScroll(listRef: RefObject<HTMLElement | null>) {
     })
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
+    resize.observe(list)
     list.addEventListener('focusin', revealFocused)
     draw()
 
