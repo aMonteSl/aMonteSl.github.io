@@ -244,7 +244,7 @@ body::before {
 
   /* `--word-em` and `--line-em` are the widths of its longest word and of the whole title (SectionHeader) */
   .display-title {
-    font-size: min(calc(102cqw / var(--word-em)), 23cqw);
+    font-size: min(calc(97cqw / var(--word-em)), 23cqw);
     line-height: 0.98;
     letter-spacing: -0.045em;
 

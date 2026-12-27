@@ -108,7 +108,12 @@
 /* Read from bottom to top, and sized so the title takes the height of the screen */
 @media (width >= 64rem) {
   .journey-spine {
-    --height: calc(100svh - 4rem);
+    /* Below xl it ends above the floating menu button */
+    --height: calc(100svh - 9rem);
+
+    @media (width >= 80rem) {
+      --height: calc(100svh - 4rem);
+    }
 
     position: sticky;
     top: 2rem;

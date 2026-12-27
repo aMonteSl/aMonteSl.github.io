@@ -36,7 +36,7 @@ cada día. Antes de publicar `out/` a mano, compila con `npm run build`.
 - **Lo que lee un buscador** sin JavaScript: títulos, descripciones, datos estructurados y contenido.
 - **Archivos**: imágenes con sus medidas, CV y documentos. También los textos de `es.json`, `en.json` y `projects.json`, se usen o no.
 - **Tarjetas de proyectos**: llegan giradas y acaban en la cuadrícula; con movimiento reducido no se mueven.
-- **Pantalla completa**: el nombre y el título de proyectos llenan el ancho sin salirse, y Code-XR tapa el título al subir.
+- **Pantalla completa**: los títulos llenan el ancho sin salirse, Code-XR tapa el suyo al subir, la frase de «Sobre mí» se ilumina y las referencias caben enteras.
 - **Funcionamiento**: sin errores en consola, sin imágenes ni enlaces internos rotos, sin desbordamiento horizontal, cambio de idioma.
 - **Aspecto**: capturas en los tres tamaños, con el movimiento reducido. Solo se comparan en Linux.
 - **Apertura de proyectos**: la imagen viaja de la tarjeta a la cabecera y vuelve, sin dejar restos ni perder la posición; no lo hace con movimiento reducido ni sin soporte del navegador.
