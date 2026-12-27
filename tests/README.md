@@ -1,0 +1,56 @@
+# Tests de la web
+
+Comprueban que la web sigue teniendo todo su contenido y que nada se ha roto. Comparan lo que se ve
+con una referencia registrada desde `main` (`ecbd75a`, 27 de diciembre de 2026) y se ejecutan en local.
+
+## Cómo se ejecutan
+
+La primera vez:
+
+```bash
+npm install
+npx playwright install chromium
+```
+
+Después:
+
+```bash
+npm test                  # todo, compilando antes la web
+npm run test:contenido    # todo menos las capturas
+npm run test:aspecto      # solo las capturas
+npm run test:informe      # informe con las capturas de antes y ahora
+npx playwright test trayectoria            # solo los tests con esa palabra en el nombre
+npx playwright test --project=movil        # solo un tamaño: movil, tableta, escritorio o sitio
+```
+
+Con `SIN_BUILD=1` delante se usa la carpeta `out/` que ya exista. Solo sirve si no ha cambiado
+el código desde la última compilación.
+
+La compilación de los tests finge que es 27 de diciembre de 2026, para que la trayectoria no cambie
+cada día. Antes de publicar `out/` a mano, compila con `npm run build`.
+
+## Qué comprueban
+
+- **Textos, enlaces e imágenes** de las 14 páginas, en español e inglés, en móvil (390 px), tableta (820 px) y escritorio (1440 px).
+- **Lo que solo se ve al pulsar**: fichas de competencias, etapas y logros de la trayectoria, proyectos destacados, galerías, vídeos y menú.
+- **Lo que lee un buscador** sin JavaScript: títulos, descripciones, datos estructurados y contenido.
+- **Archivos**: imágenes con sus medidas, CV y documentos. También los textos de `es.json`, `en.json` y `projects.json`, se usen o no.
+- **Funcionamiento**: sin errores en consola, sin imágenes ni enlaces internos rotos, sin desbordamiento horizontal, cambio de idioma.
+- **Aspecto**: capturas en los tres tamaños, con el movimiento reducido. Solo se comparan en Linux.
+- **Con animaciones activas**: tras recorrer la página, ningún texto se queda oculto.
+
+No comprueban si las animaciones son fluidas ni si los enlaces externos responden.
+
+Añadir contenido nunca hace fallar los tests de contenido. Buscan los textos en su sección y los controles
+por su nombre accesible, no por componentes ni clases, así que se puede reorganizar el código por dentro.
+
+## Cuando un cambio es intencionado
+
+Si se cambia un texto o el diseño a propósito, se vuelve a registrar solo lo afectado:
+
+```bash
+ACTUALIZAR_REFERENCIA=1 npx playwright test aspecto
+```
+
+Después hay que revisar con `git diff tests/referencia` que solo ha cambiado lo que se quería. Las líneas
+borradas son contenido que la web ha perdido.

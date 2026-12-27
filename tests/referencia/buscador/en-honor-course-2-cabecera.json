@@ -1,0 +1,61 @@
+{
+  "idioma": "en",
+  "titulo": "StepByStep — LSMU High Distinction | Adrián Montes Linares",
+  "metas": [
+    "author: Adrián Montes Linares",
+    "creator: Adrián Montes Linares",
+    "description: Android/Kotlin walking-route app developed as the final project for LSMU. StepByStep records routes in real time, imports GPX files, persists route data, calculates distance, time, elevation and gain metrics, and presents profile statistics with light and dark themes.",
+    "googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+    "keywords: Adrián Montes Linares,Adrián Montes,Telematics Engineer,Software Engineer,React,TypeScript,Node.js,XR,WebXR,Code-XR,VISSOFT,ICSME 2025,Universidad Politécnica de Madrid,UPM,Machine Learning,Big Data,Cloud,Systems N2,Model Context Protocol,MCP,Oxford Test of English C1,Portfolio",
+    "og:description: Android/Kotlin walking-route app developed as the final project for LSMU. StepByStep records routes in real time, imports GPX files, persists route data, calculates distance, time, elevation and gain metrics, and presents profile statistics with light and dark themes.",
+    "og:image: https://adrianmonteslinares.com/projects/honor-course-2/02-new-route-map.webp",
+    "og:image:alt: StepByStep — LSMU High Distinction | Adrián Montes Linares",
+    "og:image:height: 630",
+    "og:image:width: 1200",
+    "og:locale: en_US",
+    "og:locale:alternate: es_ES",
+    "og:site_name: Adrián Montes Portfolio",
+    "og:title: StepByStep — LSMU High Distinction | Adrián Montes Linares",
+    "og:type: article",
+    "og:url: https://adrianmonteslinares.com/projects/honor-course-2/",
+    "robots: index, follow",
+    "theme-color: #040304",
+    "twitter:card: summary_large_image",
+    "twitter:description: Android/Kotlin walking-route app developed as the final project for LSMU. StepByStep records routes in real time, imports GPX files, persists route data, calculates distance, time, elevation and gain metrics, and presents profile statistics with light and dark themes.",
+    "twitter:image: https://adrianmonteslinares.com/projects/honor-course-2/02-new-route-map.webp",
+    "twitter:title: StepByStep — LSMU High Distinction | Adrián Montes Linares",
+    "viewport: width=device-width, initial-scale=1, viewport-fit=cover"
+  ],
+  "enlaces": [
+    "alternate en https://adrianmonteslinares.com/projects/honor-course-2/",
+    "alternate es https://adrianmonteslinares.com/es/projects/honor-course-2/",
+    "alternate x-default https://adrianmonteslinares.com/projects/honor-course-2/",
+    "canonical  https://adrianmonteslinares.com/projects/honor-course-2/",
+    "icon  /favicons/favicon-32x32.png",
+    "icon  /favicons/favicon.ico",
+    "manifest  /favicons/site.webmanifest"
+  ],
+  "datosEstructurados": [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "@id": "https://adrianmonteslinares.com/projects/honor-course-2/#project",
+      "name": "StepByStep — LSMU High Distinction",
+      "description": "Android/Kotlin walking-route app developed as the final project for LSMU. StepByStep records routes in real time, imports GPX files, persists route data, calculates distance, time, elevation and gain metrics, and presents profile statistics with light and dark themes.",
+      "url": "https://adrianmonteslinares.com/projects/honor-course-2/",
+      "image": "https://adrianmonteslinares.com/projects/honor-course-2/02-new-route-map.webp",
+      "author": {
+        "@id": "https://adrianmonteslinares.com/#person",
+        "@type": "Person",
+        "name": "Adrián Montes Linares"
+      },
+      "inLanguage": "en",
+      "sameAs": [
+        "https://github.com/aMonteSl/StepByStep"
+      ]
+    }
+  ],
+  "titulares": [
+    "StepByStep — LSMU High Distinction"
+  ]
+}

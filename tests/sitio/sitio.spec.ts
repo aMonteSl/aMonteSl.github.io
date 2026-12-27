@@ -1,0 +1,168 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import sharp from 'sharp'
+import { expect, test } from '../utils/base'
+import { extraer } from '../utils/extraer'
+import { comprobarContenido, referencia } from '../utils/referencia'
+import { ETIQUETAS, IDIOMAS, RUTAS } from '../utils/rutas'
+
+// Iconos de la plantilla de Next.js y notas internas: no son contenido de la web
+const AJENOS = ['file.svg', 'globe.svg', 'next.svg', 'vercel.svg', 'window.svg', 'cv/README.md', 'images/README.md']
+
+test('siguen todos los archivos: imágenes, CV y documentos', async () => {
+  const actuales: Record<string, string> = {}
+  for (const entrada of readdirSync('public', { recursive: true, withFileTypes: true })) {
+    if (!entrada.isFile()) continue
+    const ruta = join(entrada.parentPath, entrada.name).replaceAll('\\', '/').replace(/^public\//, '')
+    if (AJENOS.includes(ruta)) continue
+    actuales[ruta] = 'archivo'
+    if (/\.(avif|jpe?g|png|webp)$/.test(ruta)) {
+      const { width, height } = await sharp(`public/${ruta}`).metadata()
+      actuales[ruta] = `${width}×${height}`
+    }
+  }
+
+  const esperados = referencia('sitio/archivos', actuales)
+  for (const [ruta, medidas] of Object.entries(esperados)) {
+    expect.soft(actuales[ruta], `public/${ruta}`).toBe(medidas)
+    expect.soft(existsSync(`out/${ruta}`), `${ruta} debe publicarse`).toBe(true)
+  }
+})
+
+/** Todos los textos de un JSON, estén en la clave que estén */
+const textosDe = (valor: unknown): string[] =>
+  typeof valor === 'string' ? [valor] : valor && typeof valor === 'object' ? Object.values(valor).flatMap(textosDe) : []
+
+for (const archivo of ['i18n/messages/es.json', 'i18n/messages/en.json', 'content/projects.json']) {
+  test(`no se borra ningún texto de ${archivo}`, () => {
+    const actuales = textosDe(JSON.parse(readFileSync(`src/${archivo}`, 'utf8'))).sort()
+    const nombre = archivo.split('/').at(-1)?.replace('.json', '')
+    const esperados = referencia(`textos/${nombre}`, actuales)
+    const contar = (lista: string[], texto: string) => lista.filter((otro) => otro === texto).length
+    expect([...new Set(esperados)].filter((t) => contar(actuales, t) < contar(esperados, t))).toEqual([])
+  })
+}
+
+test('sitemap y robots', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url).sort()
+  const robots = await (await request.get('/robots.txt')).text()
+  const esperado = referencia('sitio/rastreo', { urls, robots })
+  expect(urls).toEqual(esperado.urls)
+  expect(robots).toBe(esperado.robots)
+})
+
+test.describe('sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  for (const { id, ruta, idioma } of RUTAS) {
+    test(`lo que lee un buscador en ${ruta}`, async ({ request, browser, baseURL }) => {
+      const respuesta = await request.get(ruta)
+      expect(respuesta.status()).toBe(200)
+      const html = await respuesta.text()
+
+      // El HTML se analiza sin ejecutar sus scripts
+      const contexto = await browser.newContext({ javaScriptEnabled: false, baseURL })
+      const page = await contexto.newPage()
+      await page.setContent(html.replace(/<link[^>]+rel="(?:preload|stylesheet)"[^>]*>/g, ''))
+      const contenido = await extraer(page, { soloVisible: false })
+      const cabecera = await page.evaluate(() => ({
+        idioma: document.documentElement.lang,
+        titulo: document.title,
+        metas: [...document.querySelectorAll('meta[name], meta[property]')]
+          .filter((meta) => meta.getAttribute('name') !== 'next-size-adjust')
+          .map((meta) => `${meta.getAttribute('name') ?? meta.getAttribute('property')}: ${meta.getAttribute('content')}`)
+          .sort(),
+        enlaces: [...document.querySelectorAll('link[rel=canonical], link[rel=alternate], link[rel=icon], link[rel=manifest]')]
+          .map((link) => `${link.getAttribute('rel')} ${link.getAttribute('hreflang') ?? ''} ${link.getAttribute('href')}`)
+          .sort(),
+        datosEstructurados: [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) =>
+          JSON.parse(script.textContent ?? ''),
+        ),
+        titulares: [...document.querySelectorAll('h1')].map((h1) => h1.textContent),
+      }))
+      await contexto.close()
+
+      expect(cabecera.idioma).toBe(idioma)
+      expect.soft(cabecera).toEqual(referencia(`buscador/${id}-cabecera`, cabecera))
+      comprobarContenido(referencia(`buscador/${id}-contenido`, contenido), contenido)
+    })
+  }
+})
+
+test('ningún enlace interno está roto', async ({ page, request, baseURL }) => {
+  const rotos: string[] = []
+  const anclas = new Map<string, Set<string>>()
+  const internos = new Map<string, string>()
+
+  for (const { ruta } of RUTAS) {
+    await page.goto(ruta)
+    const { ids, enlaces } = await page.evaluate(() => ({
+      ids: [...document.querySelectorAll('[id]')].map((el) => el.id),
+      enlaces: [...document.querySelectorAll<HTMLAnchorElement>('a[href]')].map((a) => a.href),
+    }))
+    anclas.set(ruta, new Set(ids))
+    for (const enlace of enlaces) if (enlace.startsWith(`${baseURL}/`)) internos.set(enlace, ruta)
+  }
+
+  for (const [enlace, origen] of internos) {
+    const { pathname, hash } = new URL(enlace)
+    if (!(await request.get(pathname)).ok()) rotos.push(`${pathname} (en ${origen})`)
+    if (hash && anclas.has(pathname) && !anclas.get(pathname)?.has(decodeURIComponent(hash.slice(1)))) {
+      rotos.push(`${pathname}${hash} (en ${origen})`)
+    }
+  }
+  expect(rotos).toEqual([])
+})
+
+test('el dominio propio sigue configurado', () => {
+  expect(readFileSync('out/CNAME', 'utf8').trim()).toBe('adrianmonteslinares.com')
+})
+
+test.describe('idioma', () => {
+  for (const { ruta, idioma } of RUTAS) {
+    test(`cambiar de idioma en ${ruta} lleva a la misma página`, async ({ page }) => {
+      const otro = idioma === 'es' ? 'en' : 'es'
+      const destino = otro === 'es' ? `/es${ruta}` : ruta.replace(/^\/es/, '')
+      await page.goto(ruta)
+      const alternativa = await page.locator(`link[rel=alternate][hreflang=${otro}]`).getAttribute('href')
+      expect(new URL(alternativa ?? '').pathname).toBe(destino)
+
+      const boton = page.getByLabel(ETIQUETAS[idioma].cambiarA[otro]).first()
+      if ((await boton.count()) > 0) {
+        await boton.click()
+        await expect.poll(() => new URL(page.url()).pathname.replace(/\/?$/, '/')).toBe(destino)
+        expect(await page.evaluate(() => localStorage.getItem('preferred-locale'))).toBe(otro)
+      }
+    })
+  }
+
+  test.describe('primera visita', () => {
+    test.use({ preferencia: null })
+
+    test('un navegador en español va a la versión en español', async ({ page }) => {
+      await page.goto('/')
+      await expect(page).toHaveURL('/es/')
+    })
+
+    for (const idioma of IDIOMAS) {
+      test(`en otro idioma se avisa de que la web está en inglés y español (${idioma})`, async ({ page }) => {
+        const ruta = RUTAS.find((r) => r.idioma === idioma && r.nombre === 'uses')?.ruta
+        await page.goto(`${ruta}?browserLanguages=fr-FR`)
+        await expect(page.getByRole('note')).toContainText(ETIQUETAS[idioma].aviso)
+      })
+    }
+  })
+})
+
+test('copiar el correo avisa de que se ha copiado', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/es/', { waitUntil: 'networkidle' })
+  const correo = page.locator('#contact').getByRole('link', { name: ETIQUETAS.es.correoCopiado }).or(
+    page.locator('#contact a[href^="mailto:"]'),
+  )
+  const direccion = ((await correo.first().getAttribute('href')) ?? '').replace('mailto:', '')
+  await correo.first().dispatchEvent('click')
+  await expect(page.locator('#contact')).toContainText(ETIQUETAS.es.correoCopiado)
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(direccion)
+})

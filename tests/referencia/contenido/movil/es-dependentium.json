@@ -1,0 +1,49 @@
+{
+  "textos": {
+    "general": [
+      "Saltar al contenido",
+      "Dependentium",
+      "1 / 4",
+      "Investigación",
+      "Investigación en curso",
+      "Dependentium",
+      "Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
+      "Web",
+      "Narrativa del proyecto",
+      "Dependentium estudia el ecosistema Nix: de qué paquetes dependen los proyectos públicos, cómo cambian esas dependencias y qué vulnerabilidades conocidas arrastran a lo largo del tiempo. Forma parte del proyecto de investigación de la URJC «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00).",
+      "El primer paso es un censo del código Nix en repositorios públicos. GitHub tiene búsqueda de código, así que los ficheros .nix se encuentran rango de tamaño a rango de tamaño y después se lista el árbol git del último commit de cada repositorio. gitlab.com no tiene búsqueda global, así que se listan todos los proyectos públicos por id y pasan a ser candidatos los que tienen Nix entre sus lenguajes. Los dos barridos acaban con la misma forma: un registro JSONL por repositorio con las rutas .nix de su árbol, y los SHA de los blobs en un fichero aparte.",
+      "El censo se publica en dependentium.github.io con su método, sus límites y gráficas interactivas, y se repite cada mes para medir cómo crece el uso de Nix. Es la entrada del análisis posterior de dependencias y vulnerabilidades.",
+      "Rol y contribuciones",
+      "Técnico Especialista en el proyecto desde octubre de 2026. Trabajo en el pipeline de recogida de datos en Python: barridos de GitHub y GitLab a través de sus APIs REST y GraphQL, listado de árboles git sin descargar blobs, recuperación de fuentes archivadas en Software Heritage, almacenamiento de los datasets en JSONL y ejecución de los barridos largos en Docker. También trabajo con Nix y NixOS para leer los paquetes y sus dependencias.",
+      "Tecnologías",
+      "Python",
+      "Nix",
+      "NixOS",
+      "GitHub REST & GraphQL API",
+      "GitLab REST & GraphQL API",
+      "Software Heritage",
+      "Git",
+      "JSONL",
+      "Docker"
+    ],
+    "pie": [
+      "Adrián Montes Linares",
+      "Ingeniero telemático enfocado en producto full-stack, herramientas para desarrolladores y visualización XR de software.",
+      "© 2026Adrián Montes Linares. Todos los derechos reservados. · Hecho con Next.js, Tailwind CSS y Framer Motion",
+      "Proyectos destacados"
+    ]
+  },
+  "enlaces": [
+    "#main-content",
+    "/es/#projects",
+    "/es/projects/code-xr/",
+    "/es/projects/obt/",
+    "https://dependentium.github.io/",
+    "https://github.com/aMonteSl",
+    "https://www.linkedin.com/in/adrianmonteslinares/",
+    "mailto:adrian.adyra@gmail.com"
+  ],
+  "imagenes": [
+    "http://localhost:4183/projects/dependentium/01-nix-file-size-density.webp | Dependentium — imagen 1 de 4"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "textos": {
+    "general": [
+      "Skip to main content",
+      "Dependentium",
+      "1 / 4",
+      "Research",
+      "Ongoing research",
+      "Dependentium",
+      "Research project at URJC on Nix packages, their dependencies and their known vulnerabilities over time. Its first public result is the Nix Census: every public repository with .nix files that could be found on GitHub and gitlab.com, close to 200,000 on GitHub and 19,000 on GitLab, refreshed with a new sweep every month.",
+      "Website",
+      "Project narrative",
+      "Dependentium studies the Nix ecosystem: which packages public projects depend on, how those dependencies change, and which known vulnerabilities they carry over time. It is part of the URJC research project \"Dependencies in complex collections of software modules\" (PID2022-139551NB-I00).",
+      "The first step is a census of Nix code in public repositories. GitHub has code search, so .nix files are found size range by size range and each repository's git tree is then listed from its last commit. gitlab.com has no global code search, so every public project is listed by id and the ones whose languages include Nix become candidates. Both sweeps end in the same shape: one JSONL record per repository with the .nix paths of its tree, and the blob SHAs in a separate file.",
+      "The census is published at dependentium.github.io with its method, its limits and interactive charts, and it is repeated every month to measure how the use of Nix grows. It is the input for the later analysis of dependencies and vulnerabilities.",
+      "Role & contributions",
+      "Specialist Technician on the project since October 2026. I work on the data collection pipeline in Python: sweeping GitHub and GitLab through their REST and GraphQL APIs, listing git trees without downloading blobs, retrieving archived sources from Software Heritage, storing the datasets as JSONL, and running the long sweeps in Docker. I also work with Nix and NixOS to read the packages and their dependencies.",
+      "Tech stack",
+      "Python",
+      "Nix",
+      "NixOS",
+      "GitHub REST & GraphQL API",
+      "GitLab REST & GraphQL API",
+      "Software Heritage",
+      "Git",
+      "JSONL",
+      "Docker"
+    ],
+    "pie": [
+      "Adrián Montes Linares",
+      "Telematics Engineer focused on full-stack product work, developer tooling, and XR software visualization.",
+      "© 2026Adrián Montes Linares. All rights reserved. · Built with Next.js, Tailwind CSS & Framer Motion",
+      "Featured Projects"
+    ]
+  },
+  "enlaces": [
+    "#main-content",
+    "/#projects",
+    "/projects/code-xr/",
+    "/projects/obt/",
+    "https://dependentium.github.io/",
+    "https://github.com/aMonteSl",
+    "https://www.linkedin.com/in/adrianmonteslinares/",
+    "mailto:adrian.adyra@gmail.com"
+  ],
+  "imagenes": [
+    "http://localhost:4183/projects/dependentium/01-nix-file-size-density.webp | Dependentium — image 1 of 4"
+  ]
+}

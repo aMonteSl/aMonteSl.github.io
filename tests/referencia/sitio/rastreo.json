@@ -1,0 +1,19 @@
+{
+  "urls": [
+    "https://adrianmonteslinares.com/",
+    "https://adrianmonteslinares.com/es/",
+    "https://adrianmonteslinares.com/es/projects/code-xr/",
+    "https://adrianmonteslinares.com/es/projects/dependentium/",
+    "https://adrianmonteslinares.com/es/projects/honor-course-1/",
+    "https://adrianmonteslinares.com/es/projects/honor-course-2/",
+    "https://adrianmonteslinares.com/es/projects/obt/",
+    "https://adrianmonteslinares.com/es/uses/",
+    "https://adrianmonteslinares.com/projects/code-xr/",
+    "https://adrianmonteslinares.com/projects/dependentium/",
+    "https://adrianmonteslinares.com/projects/honor-course-1/",
+    "https://adrianmonteslinares.com/projects/honor-course-2/",
+    "https://adrianmonteslinares.com/projects/obt/",
+    "https://adrianmonteslinares.com/uses/"
+  ],
+  "robots": "User-Agent: *\nAllow: /\n\nSitemap: https://adrianmonteslinares.com/sitemap.xml\n"
+}

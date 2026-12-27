@@ -1,0 +1,73 @@
+{
+  "Telematics Engineering Degree": [
+    "Telematics Engineering Degree",
+    "Universidad Rey Juan Carlos (URJC)",
+    "Comprehensive training in software engineering, networks, and systems. Progressive specialization in full-stack development and XR technologies. Final thesis linked to VISSOFT 2025."
+  ],
+  "Honors — AST (C++)": [
+    "Honors — AST (C++)"
+  ],
+  "Honors — LSMU (Kotlin)": [
+    "Honors — LSMU (Kotlin)"
+  ],
+  "Technology Collaborator": [
+    "Technology Collaborator",
+    "Adyra Ingeniería (family business)",
+    "Automation of internal processes through scripts and digital tools. Optimization of time and reduction of manual errors in day-to-day operations."
+  ],
+  "Full Stack Developer Junior": [
+    "Full Stack Developer Junior",
+    "VBGroup (Curricular Internship)",
+    "End-to-end development of internal tool for management/operations. Backend with Express.js and TypeScript, integrating Azure Cosmos DB and Blob Storage. Frontend with React + Tailwind. Teamwork under Agile/Scrum."
+  ],
+  "Promoted to Full Stack": [
+    "Promoted to Full Stack"
+  ],
+  "Author & Lead Developer": [
+    "Author & Lead Developer",
+    "Code-XR (Open Source)",
+    "Active VS Code extension for XR/3D visualization of software metrics. Started as a final degree project, accepted at VISSOFT @ ICSME 2025, released as version 1.1.0 outside the thesis context, and evolved into version 1.2.0 in July 2026, which added the dependency graph, the two Git analyses and cross-network sessions. Still under active development."
+  ],
+  "v0.0.8 - VISSOFT poster track": [
+    "v0.0.8 - VISSOFT poster track"
+  ],
+  "v1.0.0 - university defense": [
+    "v1.0.0 - university defense"
+  ],
+  "v1.1.0 - public release": [
+    "v1.1.0 - public release"
+  ],
+  "v1.2.0 - public release": [
+    "v1.2.0 - public release"
+  ],
+  "Distinguished Artifact Award — VISSOFT 2025": [
+    "Distinguished Artifact Award — VISSOFT 2025",
+    "IEEE VISSOFT @ ICSME 2025",
+    "Research paper on XR visualization of software metrics, published at IEEE VISSOFT 2025 (co-located with ICSME 2025) and recognized with the Distinguished Artifact Award."
+  ],
+  "Hackathon URJC 2024 — circular-economy challenge": [
+    "Hackathon URJC 2024 — circular-economy challenge",
+    "Universidad Rey Juan Carlos (URJC)",
+    "First Hackathon URJC (March 1–2, 2024, Móstoles campus). I worked on the ideation, prototyping, and final pitch of a university token model for the circular-economy challenge: students earn tokens by contributing (tutoring, notes, activities) and spend them on campus services."
+  ],
+  "Oxford Test of English Advanced — C1 certified": [
+    "Oxford Test of English Advanced — C1 certified",
+    "Oxford University Press · certified by the University of Oxford",
+    "Exam taken on September 4, 2026: overall CEFR C1 (146/170). Verifiable by third parties through the official Oxford University Press service."
+  ],
+  "Systems N2 / Cloud Engineer": [
+    "Systems N2 / Cloud Engineer",
+    "SATEC (Extracurricular Internship)",
+    "Extracurricular internship focused on systems, N2 support, cloud environments, infrastructure operation, and professional documentation. From March 14 to September 28, 2026."
+  ],
+  "Master's Degree in Telecommunications Engineering": [
+    "Master's Degree in Telecommunications Engineering",
+    "Universidad Politécnica de Madrid (UPM)",
+    "Official master's degree at UPM, started in September 2026, following the Machine Learning and Big Data specialization within Telecommunications Engineering. Combined with a Specialist Technician position in a URJC research project from October 2026."
+  ],
+  "Specialist Technician (Research)": [
+    "Specialist Technician (Research)",
+    "Universidad Rey Juan Carlos (URJC)",
+    "Specialist Technician in the research project “Dependencies in complex collections of software modules” (PID2022-139551NB-I00), funded by the Spanish State Research Agency (AEI) and led by Jesús M. González Barahona and Francisco Gortázar. From October 8, 2026, combined with the master's degree at UPM."
+  ]
+}
