@@ -315,6 +315,46 @@ body::before {
   }
 }
 
+/*
+ * Journey glow: an entry lights up while `data-lit` is true (see useGlowCycle). `--glow` goes from
+ * 0 to 1 and drives the shadow and the brightness, so the crossfade never touches React.
+ */
+@property --glow {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer components {
+  .journey-glow {
+    box-shadow:
+      var(--glow-halo, 0 0 transparent),
+      0 0 calc(var(--glow) * var(--glow-size)) var(--glow-color);
+    filter: brightness(calc(1 + var(--glow) * var(--glow-boost)));
+    transition:
+      --glow 1.5s cubic-bezier(0.65, 0, 0.35, 1),
+      height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      scale 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .journey-glow[data-lit="true"] {
+    --glow: 1;
+  }
+}
+
+/* Loops of the journey; use them with `motion-safe:` */
+@keyframes journey-breathe {
+  50% {
+    scale: 1.2;
+  }
+}
+
+@keyframes journey-blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+
 /* Reduce animations for accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -1,9 +1,9 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useReducedMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { Badge, CloseIcon } from '@/components/ui'
+import { LANE_STYLES } from './timelineConfig'
 import type { JourneyLane } from './types'
 
 interface StreamCardProps {
@@ -18,9 +18,9 @@ interface StreamCardProps {
   /** Description text */
   description: string
   /** Nested highlights */
-  highlights?: Array<{ id: string; label: string; year: number; date?: string }>
+  highlights?: Array<{ id: string; label: string; date: string }>
   /** Highlight currently selected from the timeline */
-  activeHighlight?: { id: string; label: string; date: string; lane: JourneyLane } | null
+  activeHighlightId?: string
   /** Label for the selected highlight block */
   activeHighlightLabel?: string
   /** Tech/skill tags */
@@ -50,38 +50,6 @@ interface StreamCardProps {
   closeLabel?: string
 }
 
-const accentMap: Record<JourneyLane, string> = {
-  education: 'from-blue-500/20 via-blue-500/5',
-  work: 'from-emerald-500/20 via-emerald-500/5',
-  project: 'from-violet-500/20 via-violet-500/5',
-  achievement: 'from-amber-500/20 via-amber-500/5',
-  learning: 'from-pink-500/20 via-pink-500/5',
-}
-
-const dotMap: Record<JourneyLane, string> = {
-  education: 'bg-blue-500',
-  work: 'bg-emerald-500',
-  project: 'bg-violet-500',
-  achievement: 'bg-amber-500',
-  learning: 'bg-pink-500',
-}
-
-const glowMap: Record<JourneyLane, string> = {
-  education: 'hover:shadow-blue-500/20',
-  work: 'hover:shadow-emerald-500/20',
-  project: 'hover:shadow-violet-500/20',
-  achievement: 'hover:shadow-amber-500/20',
-  learning: 'hover:shadow-pink-500/20',
-}
-
-const selectedHighlightMap: Record<JourneyLane, string> = {
-  education: 'border-blue-300/45 bg-blue-500/10 text-blue-100',
-  work: 'border-emerald-300/45 bg-emerald-500/10 text-emerald-100',
-  project: 'border-violet-300/50 bg-violet-500/12 text-violet-100',
-  achievement: 'border-amber-300/55 bg-amber-500/12 text-amber-100',
-  learning: 'border-pink-300/50 bg-pink-500/12 text-pink-100',
-}
-
 /**
  * StreamCard - Fixed height detail card for journey entries
  * Clean design with accent border and subtle gradients
@@ -93,7 +61,7 @@ export function StreamCard({
   period,
   description,
   highlights = [],
-  activeHighlight = null,
+  activeHighlightId,
   activeHighlightLabel = 'Selected milestone',
   tags = [],
   link,
@@ -107,7 +75,8 @@ export function StreamCard({
   onClose,
   closeLabel,
 }: StreamCardProps) {
-  const reduceMotion = useReducedMotion()
+  const styles = LANE_STYLES[lane]
+  const activeHighlight = highlights.find((highlight) => highlight.id === activeHighlightId)
   const Wrapper = link ? 'a' : 'div'
   const wrapperProps = link
     ? { href: link, target: '_blank', rel: 'noopener noreferrer' }
@@ -118,16 +87,16 @@ export function StreamCard({
       className={cn(
         'relative h-full overflow-hidden rounded-xl',
         'bg-gradient-to-r to-transparent',
-        accentMap[lane],
+        styles.cardTint,
         'ring-1 ring-[var(--border)]/30',
         'backdrop-blur-sm',
         'transition-shadow duration-300',
-        link && ['cursor-pointer hover:ring-[var(--border)]/50 hover:shadow-xl', glowMap[lane]],
+        link && ['cursor-pointer hover:ring-[var(--border)]/50 hover:shadow-xl', styles.cardShadow],
         className
       )}
     >
       {/* Left accent border */}
-      <div className={cn('absolute left-0 top-0 bottom-0 w-1 rounded-l-xl', dotMap[lane])} />
+      <div className={cn('absolute left-0 top-0 bottom-0 w-1 rounded-l-xl', styles.bg)} />
 
       <div className="flex h-full flex-col p-4 pl-5 lg:p-5 lg:pl-6">
         {/* Header row (leaves room for the close button on touch layouts) */}
@@ -156,12 +125,7 @@ export function StreamCard({
             </span>
             {isOngoing && (
               <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-medium">
-                {/* Opacity loops are not covered by MotionConfig, so reduced motion keeps the dot still */}
-                <motion.span
-                  className="w-1.5 h-1.5 rounded-full bg-emerald-400"
-                  animate={reduceMotion ? undefined : { opacity: [1, 0.4, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 motion-safe:animate-[journey-blink_1.5s_ease-in-out_infinite]" />
                 {ongoingLabel}
               </span>
             )}
@@ -183,7 +147,7 @@ export function StreamCard({
           <div
             className={cn(
               'mb-3 rounded-lg border px-3 py-2',
-              selectedHighlightMap[activeHighlight.lane]
+              styles.selectedMilestone
             )}
           >
             <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] opacity-70">
@@ -215,10 +179,10 @@ export function StreamCard({
                         ? 'bg-amber-500/18 text-amber-100 ring-amber-200/55 shadow-[0_0_14px_rgba(251,191,36,0.18)]'
                         : 'bg-amber-500/10 text-amber-300 ring-amber-300/20'
                     )}
-                    title={h.date ? `${h.label} - ${h.date}` : h.label}
+                    title={`${h.label} - ${h.date}`}
                   >
                     <span className="min-w-0 truncate">{h.label}</span>
-                    {h.date && activeHighlight?.id === h.id && (
+                    {activeHighlight?.id === h.id && (
                       <span className="shrink-0 text-[0.62rem] opacity-75">{h.date}</span>
                     )}
                   </span>
