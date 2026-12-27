@@ -218,6 +218,90 @@ body::before {
 }
 
 /*
+ * Hero name (HeroName.tsx). Each letter rises from behind its own baseline: the clip opens at the
+ * pace of the climb. `--lift` (0-1) is set around the pointer; it uses `translate` so it never
+ * fights the entrance. Without motion the letters stay inline, exactly like plain text.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .hero-letter {
+    display: inline-block;
+    color: color-mix(in srgb, var(--accent) calc(var(--lift, 0) * 100%), var(--fg));
+    translate: 0 calc(var(--lift, 0) * -0.16em);
+    transition:
+      translate var(--dur-slow) var(--ease),
+      color var(--dur-slow) var(--ease);
+    animation: hero-letter 0.75s var(--ease-out) calc(40ms + var(--i) * 28ms) backwards;
+  }
+
+  /*
+   * Hero portrait: the photo opens from its centre while the ring is drawn around it. On phones it
+   * sits below the fold, so revealOnScroll holds it back and it plays when it is reached.
+   */
+  .hero-portrait-photo {
+    animation: hero-portrait-open 1.1s var(--ease-out) 250ms backwards;
+  }
+
+  .hero-portrait-photo img {
+    animation: hero-portrait-settle 1.4s var(--ease-out) 250ms backwards;
+  }
+
+  .hero-portrait-ring {
+    mask-image: conic-gradient(#000 var(--ring-sweep), transparent 0);
+    animation: hero-portrait-ring 1.3s var(--ease) 250ms backwards;
+  }
+
+  .hero-portrait[data-reveal="hidden"] :is(.hero-portrait-photo, .hero-portrait-photo img, .hero-portrait-ring) {
+    animation: none;
+  }
+}
+
+@property --ring-sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+@keyframes hero-letter {
+  from {
+    clip-path: inset(-20% -20% 100%);
+    transform: translateY(100%);
+    color: var(--accent);
+  }
+
+  to {
+    clip-path: inset(-20% -20% 0);
+    transform: none;
+  }
+}
+
+@keyframes hero-portrait-open {
+  from {
+    clip-path: circle(0%);
+  }
+
+  to {
+    clip-path: circle(100%);
+  }
+}
+
+@keyframes hero-portrait-settle {
+  from {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes hero-portrait-ring {
+  from {
+    --ring-sweep: 0deg;
+  }
+}
+
+/*
  * Scroll-in entrance (see src/lib/motion/reveal.ts). It moves with `translate`, not `transform`,
  * so it never fights a hover transform, and drops the element's own transitions meanwhile.
  */
