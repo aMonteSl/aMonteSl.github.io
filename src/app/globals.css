@@ -249,6 +249,17 @@ body::before {
   }
 }
 
+/* Countdown to the next image of a carousel */
+@keyframes carousel-progress {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
 /*
  * Journey glow: an entry lights up while `data-lit` is true (see useGlowCycle). `--glow` goes from
  * 0 to 1 and drives the shadow and the brightness, so the crossfade never touches React.
