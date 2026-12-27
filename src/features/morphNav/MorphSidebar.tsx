@@ -12,19 +12,13 @@ import { cn } from '@/lib/utils'
  * Below `xl` the same content lives in the drawer rendered by `MorphDrawer`.
  */
 export function MorphSidebar() {
-  const { isMorphed, prefersReducedMotion, morphRange } = useMorphNav()
+  const { progress, isMorphed, prefersReducedMotion } = useMorphNav()
 
-  // Use Framer Motion's useScroll for smooth scroll-based animations
-  const { scrollY, scrollYProgress } = useScroll()
-
-  // The sidebar fades in over the same range the header fades out (see MorphNavProvider).
-  // Reduced motion is resolved inside the transforms: framer ignores a style that changes from a motion
-  // value to a plain number, which is what happens when the preference arrives after hydration.
-  const sidebarProgress = useTransform(scrollY, [morphRange.start, morphRange.end], [0, 1])
-  const sidebarOpacity = useTransform(sidebarProgress, (value) => (
-    prefersReducedMotion ? (value >= 0.5 ? 1 : 0) : value
-  ))
-  const sidebarX = useTransform(sidebarProgress, (value) => (prefersReducedMotion ? 0 : -24 * (1 - value)))
+  // The sidebar slides in as the header hands over (see MorphNavProvider)
+  const x = useTransform(progress, [0, 1], [-24, 0])
+  const { scrollYProgress } = useScroll()
+  // Reduced motion is resolved inside the transform: framer ignores a style that turns from a
+  // motion value into a plain number
   const pageProgressScale = useTransform(scrollYProgress, (value) => (
     prefersReducedMotion ? 1 : 0.02 + 0.98 * value
   ))
@@ -34,8 +28,8 @@ export function MorphSidebar() {
       {/* Desktop sidebar - uses scroll-based transforms for smooth reveal */}
       <motion.aside
         style={{
-          opacity: sidebarOpacity,
-          x: sidebarX,
+          opacity: progress,
+          x,
           pointerEvents: isMorphed ? 'auto' : 'none',
         }}
         className={cn(

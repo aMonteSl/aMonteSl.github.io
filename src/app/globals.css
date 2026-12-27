@@ -249,6 +249,17 @@ body::before {
   }
 }
 
+/* Countdown to the next image of a carousel */
+@keyframes carousel-progress {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
 /* Reduce animations for accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
