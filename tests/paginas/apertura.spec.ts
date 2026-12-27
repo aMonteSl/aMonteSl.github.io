@@ -53,6 +53,13 @@ test.describe('con animaciones', () => {
     await sinRestos(page)
     expect(await altura(page)).toBe(0)
 
+    // «Saltar al contenido» no aparece solo, pero sigue siendo lo primero al usar el teclado
+    const saltar = page.getByRole('link', { name: 'Saltar al contenido' })
+    await expect(saltar).not.toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(saltar).toBeFocused()
+    await expect(saltar).toBeInViewport({ ratio: 0.9 })
+
     await page.goBack()
     await expect(page).toHaveURL(INICIO)
     await expect.poll(() => vuelos(page)).toBe(2)

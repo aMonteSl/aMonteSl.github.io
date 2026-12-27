@@ -35,7 +35,10 @@ export function LocalizedShell({
       {/* Visitors who ask for reduced motion get every framer transform/layout animation disabled at once */}
       <MotionConfig reducedMotion="user">
         <LocalePreferenceGate />
-        <SkipToContentLink />
+        {/* The router focuses the first element of each new page: with the div it is not the link, which would pop up */}
+        <div>
+          <SkipToContentLink />
+        </div>
         <main id="main-content">
           {children}
         </main>
