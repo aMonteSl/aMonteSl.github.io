@@ -64,7 +64,7 @@ test.describe('con animaciones', () => {
   test('el enlace de la tarjeta y el de volver también llevan la imagen', async ({ page }) => {
     await llegarATarjeta(page)
 
-    await tarjeta(page).getByRole('link', { name: 'Ver detalles' }).press('Enter')
+    await tarjeta(page).getByRole('link', { name: 'Ver detalles' }).click()
     await expect(page).toHaveURL(DETALLE)
     await sinRestos(page)
     expect(await vuelos(page)).toBe(1)
