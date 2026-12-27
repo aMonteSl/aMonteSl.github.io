@@ -10,7 +10,7 @@ Live: [adrianmonteslinares.com](https://adrianmonteslinares.com/)
 - **Styling**: Tailwind CSS v4
 - **Animation**: Framer Motion
 - **i18n**: next-intl with static English and Spanish routes
-- **3D Background**: Three.js + React Three Fiber
+- **Animated background**: a WebGL shader, with no 3D library
 - **Deployment**: GitHub Pages
 
 ## Quick Start
