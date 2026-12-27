@@ -35,6 +35,7 @@ cada día. Antes de publicar `out/` a mano, compila con `npm run build`.
 - **Lo que solo se ve al pulsar**: fichas de competencias, etapas y logros de la trayectoria, proyectos destacados, galerías, vídeos y menú.
 - **Lo que lee un buscador** sin JavaScript: títulos, descripciones, datos estructurados y contenido.
 - **Archivos**: imágenes con sus medidas, CV y documentos. También los textos de `es.json`, `en.json` y `projects.json`, se usen o no.
+- **Tarjetas de proyectos**: llegan giradas y acaban en la cuadrícula; con movimiento reducido no se mueven.
 - **Funcionamiento**: sin errores en consola, sin imágenes ni enlaces internos rotos, sin desbordamiento horizontal, cambio de idioma.
 - **Aspecto**: capturas en los tres tamaños, con el movimiento reducido. Solo se comparan en Linux.
 - **Apertura de proyectos**: la imagen viaja de la tarjeta a la cabecera y vuelve, sin dejar restos ni perder la posición; no lo hace con movimiento reducido ni sin soporte del navegador.

@@ -8,13 +8,13 @@ import { getCategoryLevelDistribution, getCategoryProficiency, getProficiencyTon
 import { SkillInfoModalShell } from './SkillInfoModalShell'
 
 interface CategoryDetailModalProps {
-  categoryId: CategoryId | null
+  categoryId: CategoryId
   onClose: () => void
 }
 
 export function CategoryDetailModal({ categoryId, onClose }: CategoryDetailModalProps) {
   const t = useTranslations('skills')
-  const category = categoryId ? SKILL_CATEGORIES.find((item) => item.id === categoryId) : null
+  const category = SKILL_CATEGORIES.find((item) => item.id === categoryId)
 
   if (!category) return null
 
@@ -24,7 +24,6 @@ export function CategoryDetailModal({ categoryId, onClose }: CategoryDetailModal
 
   return (
     <SkillInfoModalShell
-      open={Boolean(category)}
       title={t(category.titleKey)}
       subtitle={category.descriptionKey ? t(category.descriptionKey) : undefined}
       level={level}
