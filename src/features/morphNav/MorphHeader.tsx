@@ -48,9 +48,8 @@ export function MorphHeader() {
           : 'bg-transparent border-transparent'
       )}
     >
-      {/* Same container as the sections (max-w-7xl) so the header lines up with the content;
-          the old 1200px `.container` left the desktop nav wrapping onto two lines at every width. */}
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-gutter">
+      {/* Edge to edge, like the hero below it */}
+      <div className="flex h-16 w-full items-center justify-between gap-3 px-gutter">
         {/* Brand: Avatar + Name */}
         <Link
           href={localizePath('/', locale)}

@@ -4,7 +4,6 @@ import { useId, useState } from 'react'
 import {
   ArrowRightIcon,
   Avatar,
-  DividerLine,
   EmailIcon,
   GitHubIcon,
   Kicker,
@@ -81,39 +80,49 @@ export function Hero() {
   return (
     <SectionShell
       id="home"
-      // From lg the hero owns the first screen: content is centred between the 64px header and the fold
-      className={`flex min-h-[calc(100svh-4rem)] items-center pt-24 lg:min-h-svh lg:pt-28 lg:pb-16 lg:short:pt-20 lg:short:pb-8 ${SIDEBAR_BLEED_CLASS}`}
+      size="full"
+      // The hero owns the first screen on every device: the name spans it from edge to edge and the rest fills what is left
+      className={`flex min-h-svh flex-col pt-20 pb-14 sm:pt-24 md:pt-24 md:pb-14 lg:pt-20 lg:pb-14 lg:short:pb-11 ${SIDEBAR_BLEED_CLASS}`}
+      innerClassName="flex flex-1 flex-col"
       tone="xr"
     >
-      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10 xl:gap-14">
-        {/* CSS entrance (.hero-enter): the first screen is visible before hydration */}
-        <div className="hero-enter order-2 flex flex-col items-center [animation-delay:160ms] lg:order-1">
-          <Surface variant="xr" className="technical-frame w-full max-w-md p-5 sm:p-6 lg:short:p-5">
-            <div className="mb-5 flex items-center justify-between gap-4 text-[10px] lg:short:mb-3 font-semibold uppercase tracking-[0.18em] text-[var(--fg-muted)]/55">
+      {/* CSS entrance (.hero-enter): the first screen is visible before hydration */}
+      <div className="hero-enter">
+        <Kicker>{t('kicker')}</Kicker>
+      </div>
+
+      <div className="@container mt-3 lg:mt-1">
+        <HeroName name={t('name')} className="hero-name font-semibold text-[var(--fg)]" />
+      </div>
+
+      <div className="mt-7 grid flex-1 grid-cols-1 gap-8 sm:mt-9 lg:mt-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10 lg:short:mt-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] xl:gap-10 2xl:gap-14">
+        {/* From xl the portrait and the featured project are two columns, one at each side of the text */}
+        <div className="grid grid-cols-1 gap-8 sm:max-lg:grid-cols-2 max-lg:order-2 lg:content-between lg:gap-6 xl:contents">
+          <Surface
+            variant="xr"
+            className="hero-enter technical-frame flex flex-col p-5 [animation-delay:160ms] sm:p-6 lg:short:p-5 xl:order-1"
+          >
+            <div className="flex items-center justify-between gap-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-muted)]/55">
               <span>XR FIELD</span>
               <span>MD-ES / 2026</span>
             </div>
 
-            <div
-              {...revealOnScroll()}
-              className="hero-portrait relative mx-auto w-fit transition-transform duration-300 ease-[var(--ease)] hover:-translate-y-0.5 motion-reduce:transition-none"
-              role="img"
-              aria-label={tProfile('imageAlt')}
-            >
-              <div className="hero-portrait-ring absolute -inset-6 rounded-full border border-[var(--accent)]/20" />
-              <div className="hero-portrait-photo relative overflow-hidden rounded-full border border-[var(--accent)]/28 bg-black/30 p-2 shadow-2xl shadow-black/35">
-                {/* From lg the portrait scales with the viewport height (138px at 657px tall, capped at 224px) */}
-                <Avatar
-                  size="hero"
-                  loading="eager"
-                  fetchPriority="high"
-                  className="lg:!h-[clamp(8rem,21svh,14rem)] lg:!w-[clamp(8rem,21svh,14rem)]"
-                />
+            <div className="flex flex-1 items-center justify-center py-10 lg:max-xl:py-8 xl:py-6">
+              <div
+                {...revealOnScroll()}
+                className="hero-portrait relative w-[min(78%,20rem)] transition-transform duration-300 ease-[var(--ease)] hover:-translate-y-0.5 motion-reduce:transition-none lg:w-[min(78%,18svh)] xl:w-[min(80%,36svh,24rem)]"
+                role="img"
+                aria-label={tProfile('imageAlt')}
+              >
+                <div className="hero-portrait-ring absolute -inset-6 rounded-full border border-[var(--accent)]/20" />
+                <div className="hero-portrait-photo relative overflow-hidden rounded-full border border-[var(--accent)]/28 bg-black/30 p-2 shadow-2xl shadow-black/35">
+                  <Avatar size="hero" loading="eager" fetchPriority="high" className="aspect-square !h-auto !w-full" />
+                </div>
               </div>
             </div>
+          </Surface>
 
-            <DividerLine className="my-6 lg:short:my-4" />
-
+          <div className="hero-enter flex flex-col [animation-delay:240ms] xl:order-3">
             <FeaturedProjectCard
               projects={FEATURED_PROJECTS}
               activeIndex={activeIndex}
@@ -124,27 +133,17 @@ export function Hero() {
               onTogglePause={togglePause}
               onPause={pause}
               onResume={resume}
+              className="flex-1"
             />
-          </Surface>
+          </div>
         </div>
 
-        <div className="order-1 flex flex-col items-center text-center lg:order-2 lg:items-start lg:text-left">
-          <div className="hero-enter">
-            <Kicker className="justify-center lg:justify-start">{t('kicker')}</Kicker>
-          </div>
-
-          <HeroName
-            name={t('name')}
-            className="mt-4 max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-normal text-[var(--fg)] sm:text-5xl md:text-6xl lg:mt-3 lg:text-[clamp(2.75rem,7svh,4.5rem)]"
-          />
-
-          <h2
-            className="hero-enter mt-4 [animation-delay:80ms] lg:short:mt-3 max-w-2xl text-balance text-base font-medium leading-relaxed text-[var(--fg-muted)] sm:text-lg"
-          >
+        <div className="flex flex-col items-start max-lg:order-1 lg:justify-center xl:order-2">
+          <h2 className="hero-enter max-w-3xl text-balance text-xl font-medium leading-snug text-[var(--fg)] [animation-delay:80ms] sm:text-3xl sm:leading-snug lg:text-[clamp(1.5rem,2.3vw,2.75rem)] lg:leading-tight lg:low:text-2xl">
             {t('headline')}
           </h2>
 
-          <div className="hero-enter mt-6 flex [animation-delay:120ms] lg:short:mt-4 flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <div className="hero-enter mt-6 flex flex-wrap items-center gap-3 [animation-delay:120ms] lg:short:mt-4">
             <StatusPill tone="success">
               <BriefcaseIcon className="h-3.5 w-3.5" />
               {t(isRoleUpcoming ? 'availabilityLabelUpcoming' : 'availabilityLabel')}
@@ -153,7 +152,7 @@ export function Hero() {
             <StatusPill tone="xr">{t('location')}</StatusPill>
           </div>
 
-          <div className="hero-enter relative mt-7 flex [animation-delay:160ms] lg:short:mt-5 flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <div className="hero-enter relative mt-7 flex flex-wrap items-center gap-3 [animation-delay:160ms] lg:short:mt-5">
             <LinkButton href={cvUrl} download rel="noopener">
               {t('ctaResume')}
               <ArrowRightIcon className="h-4 w-4" />
@@ -183,18 +182,18 @@ export function Hero() {
             {/* Out of flow so the CTA row keeps its height; the text mounts only while copied so aria-live announces it. */}
             <span
               aria-live="polite"
-              className="pointer-events-none absolute inset-x-0 -bottom-5 min-h-4 text-center text-xs font-medium text-[var(--accent)] lg:text-left"
+              className="pointer-events-none absolute inset-x-0 -bottom-5 min-h-4 text-xs font-medium text-[var(--accent)]"
             >
               {copiedEmail ? tNav('emailCopied') : null}
             </span>
           </div>
 
-          <div className="hero-enter mt-8 w-full max-w-2xl text-left [animation-delay:200ms] lg:short:mt-5">
+          <div className="hero-enter mt-8 w-full max-w-3xl 2xl:max-w-4xl [animation-delay:200ms] lg:short:mt-6">
             <p
               id={bioId}
               className={cn(
                 'text-pretty text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base',
-                !isBioExpanded && 'short:line-clamp-4 lg:short:line-clamp-3'
+                !isBioExpanded && 'short:line-clamp-4 lg:short:line-clamp-3 lg:low:line-clamp-2'
               )}
             >
               {t(isRoleUpcoming ? 'aboutMeUpcoming' : 'aboutMe')}
@@ -211,14 +210,13 @@ export function Hero() {
               <ArrowRightIcon className={cn('h-3.5 w-3.5 transition-transform duration-200', isBioExpanded ? '-rotate-90' : 'rotate-90')} />
             </button>
           </div>
-
-          <div className="hero-enter mt-8 grid [animation-delay:240ms] w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3 lg:short:mt-5">
-            {/* Short lg/laptop screens: tighter tiles; below xl the narrow columns would wrap the detail onto two lines */}
-            <MetricTile label={t(`${roleMetric}.label`)} value={t(`${roleMetric}.value`)} detail={t(`${roleMetric}.detail`)} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
-            <MetricTile label={t('metrics.research.label')} value={t('metrics.research.value')} detail={t('metrics.research.detail')} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
-            <MetricTile label={t('metrics.next.label')} value={t('metrics.next.value')} detail={t('metrics.next.detail')} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
-          </div>
         </div>
+      </div>
+
+      <div className="hero-enter mt-8 grid w-full grid-cols-1 gap-3 [animation-delay:280ms] sm:grid-cols-3 lg:mt-7 lg:gap-6 lg:short:mt-5">
+        <MetricTile label={t(`${roleMetric}.label`)} value={t(`${roleMetric}.value`)} detail={t(`${roleMetric}.detail`)} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
+        <MetricTile label={t('metrics.research.label')} value={t('metrics.research.value')} detail={t('metrics.research.detail')} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
+        <MetricTile label={t('metrics.next.label')} value={t('metrics.next.value')} detail={t('metrics.next.detail')} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
       </div>
     </SectionShell>
   )

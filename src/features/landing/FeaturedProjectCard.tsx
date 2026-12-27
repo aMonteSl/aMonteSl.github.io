@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 import { motion, type MotionValue } from 'framer-motion'
 import { ExternalLinkIcon, GitHubIcon, PauseIcon, PlayIcon } from '@/components/ui'
 import { useLocale, useTranslations } from '@/i18n'
@@ -36,6 +37,7 @@ interface FeaturedProjectCardProps {
    */
   onPause: (source?: RotationPauseSource) => void
   onResume: (source?: RotationPauseSource) => void
+  className?: string
 }
 
 /**
@@ -137,7 +139,14 @@ function FeaturedProjectPanel({ project, isActive, restingOffset }: FeaturedProj
       inert={!isActive}
       aria-hidden={isActive ? undefined : true}
     >
-      <h4 className="truncate text-lg font-semibold leading-7 text-[var(--fg)]">
+      {/* Takes only the height the text leaves over, so where there is none it does not show */}
+      <div className="relative hidden min-h-0 flex-1 sm:block" aria-hidden>
+        <div className="absolute inset-x-0 top-0 bottom-5 overflow-hidden rounded-lg">
+          <Image src={project.image} alt="" fill sizes="(min-width: 80rem) 25vw, 50vw" unoptimized className="object-cover" />
+        </div>
+      </div>
+
+      <h4 className="truncate text-lg font-semibold leading-7 text-[var(--fg)] xl:text-2xl xl:leading-9">
         {t(`featuredProject.${project.i18nKey}.title`)}
       </h4>
 
@@ -186,6 +195,7 @@ export function FeaturedProjectCard({
   onTogglePause,
   onPause,
   onResume,
+  className,
 }: FeaturedProjectCardProps) {
   const t = useTranslations('hero')
   const total = projects.length
@@ -209,7 +219,7 @@ export function FeaturedProjectCard({
   }, [onPause, onResume])
 
   return (
-    <div ref={rootRef} className="relative w-full">
+    <div ref={rootRef} className={cn('relative flex w-full flex-col', className)}>
       <div className="absolute -top-3 right-4 z-10">
         <div className="relative">
           <div className="rounded-t-md border border-b-0 border-[var(--border)]/80 bg-[var(--surface)]/55 px-3 py-1 ring-1 ring-[var(--border)]/40 backdrop-blur-md">
@@ -222,7 +232,7 @@ export function FeaturedProjectCard({
       </div>
 
       <div
-        className="relative flex min-h-[15.75rem] w-full flex-col rounded-xl border border-[var(--border)]/80 bg-[var(--surface)]/55 shadow-lg ring-1 ring-[var(--border)]/40"
+        className="relative flex min-h-[15.75rem] w-full flex-1 flex-col rounded-xl border border-[var(--border)]/80 bg-[var(--surface)]/55 shadow-lg ring-1 ring-[var(--border)]/40"
         // Real hover only: taps synthesize mouseenter without a matching mouseleave, which would leave the card paused.
         onPointerEnter={(event) => {
           if (event.pointerType === 'mouse') onPause()

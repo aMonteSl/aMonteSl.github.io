@@ -55,21 +55,34 @@ export interface SectionHeaderProps {
   title: string
   subtitle?: string
   align?: 'left' | 'center'
+  /** `display` spans the column from edge to edge */
+  size?: 'default' | 'display'
   className?: string
 }
 
 /** Title of a section. It is uncovered word by word as it scrolls into view. */
-export function SectionHeader({ kicker, title, subtitle, align = 'center', className }: SectionHeaderProps) {
+export function SectionHeader({ kicker, title, subtitle, align = 'center', size = 'default', className }: SectionHeaderProps) {
+  const isDisplay = size === 'display'
   const words = title.split(' ')
 
   return (
     // Left-aligned headers share the sections' max-w-6xl content column so they line up with the cards below
     <div
       {...revealByParts()}
-      className={cn('mb-10 sm:mb-12', align === 'center' ? 'mx-auto max-w-3xl text-center' : 'mx-auto w-full max-w-6xl', className)}
+      className={cn(
+        'mb-10 sm:mb-12',
+        align === 'center' ? 'mx-auto max-w-3xl text-center' : 'mx-auto w-full max-w-6xl',
+        isDisplay && '@container max-w-none',
+        className
+      )}
     >
       {kicker && <Kicker className={align === 'center' ? 'justify-center' : undefined}>{kicker}</Kicker>}
-      <h2 className="mt-3 text-2xl font-semibold tracking-normal text-[var(--fg)] sm:text-3xl lg:text-4xl">
+      <h2
+        className={cn(
+          'mt-3 font-semibold text-[var(--fg)]',
+          isDisplay ? 'display-title' : 'text-2xl tracking-normal sm:text-3xl lg:text-4xl'
+        )}
+      >
         {words.map((word, index) => (
           <Fragment key={index}>
             {index > 0 && ' '}
@@ -80,7 +93,7 @@ export function SectionHeader({ kicker, title, subtitle, align = 'center', class
         ))}
       </h2>
       {subtitle && (
-        <p {...revealPart('fade', words.length + 2)} className={cn('mt-4 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base', align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-3xl')}>
+        <p {...revealPart('fade', words.length + 2)} className={cn('mt-4 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base', isDisplay && 'mt-6 text-base sm:text-xl', align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-3xl')}>
           {subtitle}
         </p>
       )}
