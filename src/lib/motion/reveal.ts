@@ -71,10 +71,21 @@ function showEntering(entries: IntersectionObserverEntry[]) {
     if (!isIntersecting || !(target instanceof HTMLElement)) continue
 
     observer?.unobserve(target)
+    if (target.dataset.reveal !== 'hidden') continue
     target.style.setProperty('--reveal-delay', `${target.dataset.revealDelay ?? 0}s`)
     target.dataset.reveal = 'entering'
     void finishReveal(target)
   }
+}
+
+/** For content another animation is already bringing in: shows the block around `element` at once */
+export function showWithoutEntrance(element: HTMLElement) {
+  const block = element.closest<HTMLElement>('[data-reveal]')
+  if (!block) return
+
+  observer?.unobserve(block)
+  block.style.removeProperty('--reveal-delay')
+  delete block.dataset.reveal
 }
 
 /** Leaves the element exactly as it was served, so its own hover transitions work again */

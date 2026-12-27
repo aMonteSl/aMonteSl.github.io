@@ -39,6 +39,7 @@ cada día. Antes de publicar `out/` a mano, compila con `npm run build`.
 - **Pantalla completa**: el nombre y el título de proyectos llenan el ancho sin salirse, y Code-XR tapa el título al subir.
 - **Funcionamiento**: sin errores en consola, sin imágenes ni enlaces internos rotos, sin desbordamiento horizontal, cambio de idioma.
 - **Aspecto**: capturas en los tres tamaños, con el movimiento reducido. Solo se comparan en Linux.
+- **Apertura de proyectos**: la imagen viaja de la tarjeta a la cabecera y vuelve, sin dejar restos ni perder la posición; no lo hace con movimiento reducido ni sin soporte del navegador.
 - **Con animaciones activas**: tras recorrer la página, ningún texto se queda oculto.
 
 No comprueban si las animaciones son fluidas ni si los enlaces externos responden.

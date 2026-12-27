@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { ImageCarousel } from '@/components/ui'
 import { LINKS } from '@/lib/constants'
-import { revealOnScroll } from '@/lib/motion'
+import { imageFrame, liftImage, revealOnScroll } from '@/lib/motion'
 import { localizePath, useLocale, useTranslations } from '@/i18n'
 import { TechTag } from './TechTag'
 import { ProjectCardLinks, type ProjectCardLink } from './ProjectCardLinks'
@@ -43,7 +43,7 @@ export function FeaturedProjectCard({
   }, [detailHref, router])
 
   const links: ProjectCardLink[] = [
-    { href: detailHref, label: t('ctaAll'), primary: true },
+    { href: detailHref, label: t('ctaAll'), primary: true, onNavigate: () => liftImage(slug) },
     { href: LINKS.codeXrRepo, label: t('links.repo'), external: true },
     { href: LINKS.codeXrMarketplace, label: t('links.marketplace'), external: true },
     { href: LINKS.codeXrDoi, label: t('links.doi'), external: true },
@@ -55,12 +55,15 @@ export function FeaturedProjectCard({
   return (
     <article
       {...revealOnScroll(0.1)}
-      onClick={() => router.push(detailHref)}
+      onClick={() => {
+        liftImage(slug)
+        router.push(detailHref)
+      }}
       onPointerEnter={() => router.prefetch(detailHref)}
       onFocus={() => router.prefetch(detailHref)}
       className="group isolate flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border)]/75 bg-[color-mix(in_srgb,var(--surface)_55%,var(--bg))] transition-colors duration-300 hover:border-[var(--accent)]/35 hover:bg-[color-mix(in_srgb,var(--surface-strong)_64%,var(--bg))] max-sm:rounded-none max-sm:border-x-0 lg:min-h-[calc(100svh-3rem)]"
     >
-      <div className="min-w-0 border-b border-[var(--border)]/55 sm:p-4 lg:flex lg:flex-1">
+      <div {...imageFrame(slug)} className="min-w-0 border-b border-[var(--border)]/55 sm:p-4 lg:flex lg:flex-1">
         <ImageCarousel
           images={images}
           alt={title}

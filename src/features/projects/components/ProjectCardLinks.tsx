@@ -9,6 +9,8 @@ export interface ProjectCardLink {
   label: string
   external?: boolean
   primary?: boolean
+  /** Internal links only: runs right before the page changes */
+  onNavigate?: () => void
 }
 
 interface ProjectCardLinksProps {
@@ -57,6 +59,7 @@ export function ProjectCardLinks({ links, className }: ProjectCardLinksProps) {
             key={`${link.label}-${link.href}`}
             href={link.href}
             className={classes}
+            onNavigate={link.onNavigate}
             onClick={(event) => event.stopPropagation()}
           >
             <span>{link.label}</span>

@@ -1,10 +1,12 @@
 'use client'
 
 import { ImageCarousel, StatusPill } from '@/components/ui'
+import { imageFrame } from '@/lib/motion'
 import type { ProjectDetailLink } from '../detail'
 import { ProjectDetailLinks } from './ProjectDetailLinks'
 
 interface ProjectDetailHeroProps {
+  slug: string
   title: string
   summary: string
   images: string[]
@@ -20,10 +22,10 @@ interface ProjectDetailHeroProps {
   } | null
 }
 
-export function ProjectDetailHero({ title, summary, images, typeLabel, status, badges = [], period, links, doi }: ProjectDetailHeroProps) {
+export function ProjectDetailHero({ slug, title, summary, images, typeLabel, status, badges = [], period, links, doi }: ProjectDetailHeroProps) {
   return (
     <section className="grid overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/50 backdrop-blur-sm lg:grid-cols-[minmax(0,1.06fr)_minmax(22rem,0.78fr)]">
-      <div className="min-w-0 border-b border-[var(--border)]/55 p-3 sm:p-4 lg:border-b-0 lg:border-r">
+      <div {...imageFrame(slug)} className="min-w-0 border-b border-[var(--border)]/55 p-3 sm:p-4 lg:border-b-0 lg:border-r">
         <ImageCarousel
           images={images}
           alt={title}

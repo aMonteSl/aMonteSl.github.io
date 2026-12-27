@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { ImageCarousel } from '@/components/ui'
-import { revealOnScroll } from '@/lib/motion'
+import { imageFrame, liftImage, revealOnScroll } from '@/lib/motion'
 import { localizePath, useLocale, useTranslations } from '@/i18n'
 import { TechTag } from './TechTag'
 import { ProjectCardLinks, type ProjectCardLink } from './ProjectCardLinks'
@@ -56,7 +56,7 @@ export function SecondaryProjectCard({
   }, [detailHref, router])
 
   const links: ProjectCardLink[] = [
-    { href: detailHref, label: t('ctaAll'), primary: true },
+    { href: detailHref, label: t('ctaAll'), primary: true, onNavigate: () => liftImage(slug) },
     ...(repoUrl ? [{ href: repoUrl, label: t('links.repo'), external: true }] : []),
     ...(demoUrl ? [{ href: demoUrl, label: t('links.web'), external: true }] : []),
   ]
@@ -64,12 +64,15 @@ export function SecondaryProjectCard({
   return (
     <article
       {...revealOnScroll(0.12 + index * 0.05)}
-      onClick={() => router.push(detailHref)}
+      onClick={() => {
+        liftImage(slug)
+        router.push(detailHref)
+      }}
       onPointerEnter={() => router.prefetch(detailHref)}
       onFocus={() => router.prefetch(detailHref)}
       className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl max-sm:rounded-none max-sm:border-x-0 lg:min-h-[min(calc(100svh-4rem),46rem)] border border-[var(--border)]/70 bg-[var(--surface)]/48 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/60"
     >
-      <div className="border-b border-[var(--border)]/55 lg:flex lg:flex-1">
+      <div {...imageFrame(slug)} className="border-b border-[var(--border)]/55 lg:flex lg:flex-1">
         {hasImage ? (
           <ImageCarousel
             images={images}
