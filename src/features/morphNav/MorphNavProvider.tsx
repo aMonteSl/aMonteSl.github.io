@@ -4,30 +4,22 @@ import {
   createContext,
   useCallback,
   useContext,
-  useState,
   useEffect,
+  useMemo,
+  useState,
   type ReactNode,
 } from 'react'
-import { LayoutGroup } from 'framer-motion'
-import { useScrollProgress } from '@/features/morphNav/useScrollProgress'
+import type { MotionValue } from 'framer-motion'
+import { useActiveSection } from '@/features/morphNav/useActiveSection'
+import { useMorphProgress, type MorphRange } from '@/features/morphNav/useMorphProgress'
 import { SIDEBAR_MEDIA_QUERY } from '@/features/morphNav/layout'
-import { NAV_ITEMS } from '@/lib/constants'
-
-/** Scroll positions (px) where the header starts handing over to the sidebar and where it is done */
-export interface MorphRange {
-  start: number
-  end: number
-}
+import { useReducedMotion } from '@/lib/motion'
 
 interface MorphNavContextValue {
-  /** Scroll progress from 0 (header) to 1 (sidebar) */
-  progress: number
-  /** Scroll range of the morph; the desktop sidebar fades in over the same range */
-  morphRange: MorphRange
+  /** Scroll progress from 0 (header) to 1 (sidebar); a motion value, so it never renders the consumers */
+  progress: MotionValue<number>
   /** Whether sidebar is fully visible */
   isMorphed: boolean
-  /** Whether currently transitioning */
-  isMorphing: boolean
   /** Active section ID based on scroll position */
   activeSection: string
   /** User prefers reduced motion */
@@ -99,9 +91,9 @@ export function MorphNavProvider({
   }, [morphStart, morphEnd])
 
   const morphRange: MorphRange = desktopRange ?? { start: morphStart, end: morphEnd }
-  const { progress, isMorphed, isMorphing, prefersReducedMotion } = useScrollProgress(morphRange)
-
-  const [activeSection, setActiveSection] = useState('home')
+  const prefersReducedMotion = useReducedMotion()
+  const { progress, isMorphed } = useMorphProgress(morphRange, prefersReducedMotion)
+  const activeSection = useActiveSection()
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 
   const openDrawer = useCallback(() => setIsDrawerOpen(true), [])
@@ -121,63 +113,7 @@ export function MorphNavProvider({
     return () => mediaQuery.removeEventListener('change', handleChange)
   }, [])
 
-  useEffect(() => {
-    const sectionIds = NAV_ITEMS.map(item => item.href.replace('#', ''))
-    let frameId = 0
-
-    const getSectionElements = () =>
-      sectionIds
-        .map((id) => document.getElementById(id))
-        .filter((element): element is HTMLElement => Boolean(element))
-
-    const updateActiveSection = () => {
-      frameId = 0
-
-      const sections = getSectionElements()
-      if (sections.length === 0) return
-
-      const scrollPosition = window.scrollY
-      const viewportHeight = window.innerHeight
-      const activationLine = scrollPosition + Math.min(viewportHeight * 0.38, 360)
-      const documentBottom = scrollPosition + viewportHeight >= document.documentElement.scrollHeight - 2
-
-      if (documentBottom) {
-        setActiveSection(sections[sections.length - 1].id)
-        return
-      }
-
-      let nextActive = sections[0].id
-
-      for (const section of sections) {
-        const sectionTop = section.offsetTop
-
-        if (sectionTop <= activationLine) {
-          nextActive = section.id
-        } else {
-          break
-        }
-      }
-
-      setActiveSection((current) => (current === nextActive ? current : nextActive))
-    }
-
-    const requestUpdate = () => {
-      if (frameId) return
-      frameId = window.requestAnimationFrame(updateActiveSection)
-    }
-
-    updateActiveSection()
-    window.addEventListener('scroll', requestUpdate, { passive: true })
-    window.addEventListener('resize', requestUpdate)
-
-    return () => {
-      if (frameId) window.cancelAnimationFrame(frameId)
-      window.removeEventListener('scroll', requestUpdate)
-      window.removeEventListener('resize', requestUpdate)
-    }
-  }, [])
-
-  const scrollToSection = (sectionId: string) => {
+  const scrollToSection = useCallback((sectionId: string) => {
     const element = document.getElementById(sectionId)
     if (element) {
       // Matches `scroll-padding-top: 5rem` in globals.css so anchor and button navigation land alike.
@@ -189,13 +125,11 @@ export function MorphNavProvider({
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
       })
     }
-  }
+  }, [prefersReducedMotion])
 
-  const contextValue: MorphNavContextValue = {
+  const contextValue = useMemo<MorphNavContextValue>(() => ({
     progress,
-    morphRange,
     isMorphed,
-    isMorphing,
     activeSection,
     prefersReducedMotion,
     scrollToSection,
@@ -203,13 +137,21 @@ export function MorphNavProvider({
     openDrawer,
     closeDrawer,
     toggleDrawer,
-  }
+  }), [
+    progress,
+    isMorphed,
+    activeSection,
+    prefersReducedMotion,
+    scrollToSection,
+    isDrawerOpen,
+    openDrawer,
+    closeDrawer,
+    toggleDrawer,
+  ])
 
   return (
     <MorphNavContext.Provider value={contextValue}>
-      <LayoutGroup>
-        {children}
-      </LayoutGroup>
+      {children}
     </MorphNavContext.Provider>
   )
 }

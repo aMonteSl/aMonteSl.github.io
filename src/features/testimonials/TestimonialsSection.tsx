@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { CheckIcon, SectionHeader, SectionShell, SparkIcon } from '@/components/ui'
-import { revealOnScroll } from '@/lib/motion'
+import { revealOnScroll, revealPart } from '@/lib/motion'
 import { RECOMMENDATIONS, type Recommendation } from '@/content/testimonials'
 import { cn } from '@/lib/utils'
 
@@ -35,12 +35,14 @@ function RecommendationCard({
         featured && 'md:p-6 lg:min-h-[21rem]'
       )}
       {...revealOnScroll(delay)}
+      data-reveal-sheen
     >
       <div className="mb-5 flex min-h-10 flex-wrap items-start justify-between gap-3">
-        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[var(--accent)]">
+        <span {...revealPart('fade', 1)} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[var(--accent)]">
           <SparkIcon className="h-5 w-5" />
         </span>
         <span
+          {...revealPart('fade', 2)}
           className={cn(
             'rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]',
             typeTone[recommendation.type]
@@ -50,7 +52,7 @@ function RecommendationCard({
         </span>
       </div>
 
-      <div className={cn('mb-4', !featured && 'lg:min-h-[4.65rem]')}>
+      <div {...revealPart('fade', 2)} className={cn('mb-4', !featured && 'lg:min-h-[4.65rem]')}>
         <h3 className={cn('font-semibold leading-tight text-[var(--fg)]', featured ? 'text-2xl' : 'text-lg')}>
           {recommendation.name}
         </h3>
@@ -62,14 +64,14 @@ function RecommendationCard({
         </p>
       </div>
 
-      <p className={cn(
+      <p {...revealPart('fade', 3)} className={cn(
         'mb-5 text-sm leading-relaxed text-[var(--fg)]/78',
         featured ? 'max-w-4xl md:text-base' : 'lg:min-h-[8.75rem]'
       )}>
         {t(recommendation.summaryKey)}
       </p>
 
-      <div className={cn('mb-5 flex flex-wrap content-start gap-2', !featured && 'lg:min-h-[3.1rem]')}>
+      <div {...revealPart('fade', 4)} className={cn('mb-5 flex flex-wrap content-start gap-2', !featured && 'lg:min-h-[3.1rem]')}>
         {recommendation.strengthKeys.map((strengthKey) => (
           <span
             key={strengthKey}
@@ -80,7 +82,7 @@ function RecommendationCard({
         ))}
       </div>
 
-      <div className="mt-auto border-t border-[var(--border)]/45 pt-4">
+      <div {...revealPart('fade', 5)} className="mt-auto border-t border-[var(--border)]/45 pt-4">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]">
           {t(recommendation.relationshipKey)}
         </p>
@@ -108,7 +110,7 @@ export function TestimonialsSection() {
         <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-3xl" />
       </div>
 
-      <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" reveal className="md:mb-14" />
+      <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" className="md:mb-14" />
 
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 gap-4">
