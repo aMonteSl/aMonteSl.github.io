@@ -6,7 +6,7 @@ import type { IconType } from 'react-icons'
 import { FaAward, FaCode, FaLanguage, FaUniversity } from 'react-icons/fa'
 import { CheckIcon, ClockIcon, ExternalLinkIcon, PinIcon, SectionHeader, SectionShell } from '@/components/ui'
 import { localizePath, useLocale } from '@/i18n'
-import { fadeInUp } from '@/lib/motion'
+import { revealOnScroll } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { CERTIFICATIONS } from '@/content/certifications'
 import { getTechIcon } from '@/features/projects/components/TechTag'
@@ -89,9 +89,7 @@ export function CertificationsSection() {
           <div className="absolute left-0 top-1/3 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-3xl" />
         </div>
 
-        <motion.div className="mb-10 md:mb-14" {...fadeInUp()}>
-          <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" />
-        </motion.div>
+        <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" reveal className="md:mb-14" />
 
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.75fr)]">
           <CertificationStatusPanel status="completed" items={groupedByStatus.completed} />
@@ -122,13 +120,13 @@ function CertificationStatusPanel({
   const Icon = config.Icon
 
   return (
-    <motion.section
+    <section
       className={cn(
         // `@container` lets the card grid below follow the panel width instead of the viewport.
         '@container min-w-0 overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/40 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-sm',
         compact ? 'p-4 sm:p-5' : 'p-4 sm:p-5 lg:p-6'
       )}
-      {...fadeInUp()}
+      {...revealOnScroll()}
     >
       <div className="mb-5 flex min-w-0 items-center gap-3 border-b border-[var(--border)]/45 pb-4">
         <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border', config.colors)}>
@@ -157,7 +155,7 @@ function CertificationStatusPanel({
           <CertificationCard key={cert.id} cert={cert} compact={compact} />
         ))}
       </div>
-    </motion.section>
+    </section>
   )
 }
 

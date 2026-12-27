@@ -2,9 +2,8 @@
 
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
 import { ImageCarousel } from '@/components/ui'
-import { fadeInUp } from '@/lib/motion'
+import { revealOnScroll } from '@/lib/motion'
 import { localizePath, useLocale, useTranslations } from '@/i18n'
 import { TechTag } from './TechTag'
 import { ProjectCardLinks, type ProjectCardLink } from './ProjectCardLinks'
@@ -63,8 +62,8 @@ export function SecondaryProjectCard({
   ]
 
   return (
-    <motion.article
-      {...fadeInUp(0.12 + index * 0.05)}
+    <article
+      {...revealOnScroll(0.12 + index * 0.05)}
       onClick={() => router.push(detailHref)}
       onPointerEnter={() => router.prefetch(detailHref)}
       onFocus={() => router.prefetch(detailHref)}
@@ -125,6 +124,6 @@ export function SecondaryProjectCard({
           <ProjectCardLinks links={links} />
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }

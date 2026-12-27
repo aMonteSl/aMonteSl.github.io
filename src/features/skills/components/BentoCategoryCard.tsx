@@ -1,12 +1,11 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { SKILLS, type CategoryId, type SkillId } from '@/content/skills'
 import { useTranslations } from '@/i18n'
 import { getSkillIcon } from '../skillIconMap'
 import { SkillChip } from './SkillChip'
 import { cn } from '@/lib/utils'
-import { fadeInUp } from '@/lib/motion'
+import { revealOnScroll } from '@/lib/motion'
 import { getCategoryProficiency, getProficiencyTone } from '../proficiency'
 import { SkillLevelBadge } from './SkillLevelBadge'
 
@@ -44,8 +43,8 @@ export function BentoCategoryCard({
   }
 
   return (
-    <motion.div
-      {...fadeInUp(index * 0.05)}
+    <div
+      {...revealOnScroll(index * 0.05)}
       className={cn(
         'group @container relative flex cursor-pointer flex-col rounded-2xl p-5',
         'bg-[var(--surface)]/50 backdrop-blur-md',
@@ -125,6 +124,6 @@ export function BentoCategoryCard({
           {t('actions.viewCategory')}
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }

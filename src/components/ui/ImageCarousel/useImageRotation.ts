@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { PLACEHOLDER_IMAGE } from '@/lib/constants'
+import { useReducedMotion } from '@/lib/motion'
 import { CAROUSEL_ROTATION_INTERVAL_MS } from '@/lib/timing'
 
 interface UseImageRotationOptions {
@@ -53,25 +54,13 @@ export function useImageRotation({
 }: UseImageRotationOptions): UseImageRotationReturn {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [progress, setProgress] = useState(0)
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const prefersReducedMotion = useReducedMotion() && respectReducedMotion
   const startTimeRef = useRef<number>(0)
   const rafIdRef = useRef<number>(0)
   const accumulatedRef = useRef<number>(0)
   
   // Ensure we have at least one image (placeholder fallback)
   const safeImages = images.length > 0 ? images : [PLACEHOLDER_IMAGE]
-  
-  // Check for reduced motion preference
-  useEffect(() => {
-    if (typeof window === 'undefined' || !respectReducedMotion) return
-    
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setPrefersReducedMotion(mediaQuery.matches)
-    
-    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches)
-    mediaQuery.addEventListener('change', handler)
-    return () => mediaQuery.removeEventListener('change', handler)
-  }, [respectReducedMotion])
   
   const resetProgress = useCallback(() => {
     setProgress(0)

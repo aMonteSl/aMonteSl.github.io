@@ -2,7 +2,7 @@
 
 import { useEffect, useState, ComponentType } from 'react'
 import dynamic from 'next/dynamic'
-import { useMediaQuery } from '@/lib/hooks/useMediaQuery'
+import { useReducedMotion } from '@/lib/motion'
 
 interface SilkProps {
   speed?: number
@@ -64,7 +64,7 @@ const StaticBackground = () => (
  */
 export function AnimatedBackground() {
   // Starts as `true` so the server and first client render agree on the static fallback; follows OS changes live.
-  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)', true)
+  const prefersReducedMotion = useReducedMotion(true)
   const [webglSupported, setWebglSupported] = useState<boolean | null>(null)
 
   // Probe WebGL only once animation is actually wanted, and only once.

@@ -1,11 +1,12 @@
 'use client'
 
 import { useState, useMemo, useCallback, useRef } from 'react'
-import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion'
+import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { SectionHeader, SectionShell } from '@/components/ui'
 import { useLocale, useTranslations } from '@/i18n'
 import { useElementWidth } from '@/lib/hooks/useElementWidth'
 import { useMediaQuery } from '@/lib/hooks/useMediaQuery'
+import { EASING_SOFT, EASING_SPRING, useReducedMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 import { StreamCard } from './StreamCard'
@@ -584,7 +585,7 @@ export function ParallelStreamsSection() {
         }}
         initial={isDrillDown ? { scale: 0, opacity: 0 } : { scale: 0 }}
         animate={isDrillDown ? { scale: 1, opacity: 1 } : hasEntered ? { scale: 1 } : undefined}
-        transition={isDrillDown ? { duration: 0.7, ease: [0.34, 1.56, 0.64, 1], delay: 0.4 } : { delay: 0.6 }}
+        transition={isDrillDown ? { duration: 0.7, ease: EASING_SPRING, delay: 0.4 } : { delay: 0.6 }}
         onPointerEnter={hoverStart}
         onPointerMove={hoverStart}
         onPointerLeave={hoverEnd}
@@ -666,9 +667,8 @@ export function ParallelStreamsSection() {
     </div>
   )
 
-  // overflow-clip (not hidden) keeps the section from becoming a scroll container, so the mobile detail sheet can stick
   return (
-    <SectionShell id="journey" tone="xr" className="overflow-clip">
+    <SectionShell id="journey" tone="xr">
         <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" />
 
       <div ref={glowRef} className="mx-auto max-w-6xl">
@@ -861,7 +861,7 @@ export function ParallelStreamsSection() {
                                     animate={hasEntered ? { scale: 1, opacity: 1 } : undefined}
                                     transition={{ 
                                       duration: 0.8,
-                                      ease: [0.25, 0.46, 0.45, 0.94],
+                                      ease: EASING_SOFT,
                                       delay: laneIndex * 0.15 + 0.3
                                     }}
                                     onPointerEnter={() => handleEntryHoverStart(entry.id)}
@@ -895,7 +895,7 @@ export function ParallelStreamsSection() {
                                   animate={hasEntered ? { scaleX: 1, opacity: 1 } : undefined}
                                   transition={{
                                     duration: 1,
-                                    ease: [0.25, 0.46, 0.45, 0.94],
+                                    ease: EASING_SOFT,
                                     delay: laneIndex * 0.15 + 0.2,
                                   }}
                                   onPointerEnter={() => handleEntryHoverStart(entry.id)}
@@ -1106,7 +1106,7 @@ export function ParallelStreamsSection() {
                                     }}
                                     initial={{ scale: 0, opacity: 0 }}
                                     animate={{ scale: 1, opacity: 1 }}
-                                    transition={{ duration: 0.7, ease: [0.34, 1.56, 0.64, 1], delay: 0.1 }}
+                                    transition={{ duration: 0.7, ease: EASING_SPRING, delay: 0.1 }}
                                     onPointerEnter={() => handleEntryHoverStart(entry.id)}
                                     onPointerMove={() => handleEntryHoverStart(entry.id)}
                                     onPointerLeave={() => handleEntryHoverEnd(entry.id)}
@@ -1146,7 +1146,7 @@ export function ParallelStreamsSection() {
                                   }}
                                   initial={{ scaleX: 0, opacity: 0, originX: 0 }}
                                   animate={{ scaleX: 1, opacity: 1 }}
-                                  transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.15 }}
+                                  transition={{ duration: 0.9, ease: EASING_SOFT, delay: 0.15 }}
                                   onPointerEnter={() => handleEntryHoverStart(entry.id)}
                                   onPointerMove={() => handleEntryHoverStart(entry.id)}
                                   onPointerLeave={() => handleEntryHoverEnd(entry.id)}

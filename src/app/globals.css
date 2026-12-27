@@ -49,12 +49,13 @@
   --border: #1a1a1a;
   --grid-line: rgba(239, 210, 188, 0.045);
 
-  /* Animation tokens */
+  /* Animation tokens; src/lib/motion/tokens.ts holds the same values for JavaScript */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 180ms;
   --dur-base: 240ms;
   --dur-slow: 320ms;
+  --dur-enter: 550ms;
 }
 
 html {
@@ -216,6 +217,38 @@ body::before {
   }
 }
 
+/*
+ * Scroll-in entrance (see src/lib/motion/reveal.ts). It moves with `translate`, not `transform`,
+ * so it never fights a hover transform, and drops the element's own transitions meanwhile.
+ */
+[data-reveal] {
+  transition: none;
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  translate: 0 1rem;
+}
+
+[data-reveal="entering"] {
+  animation: reveal-enter var(--dur-enter) var(--ease-out) both;
+}
+
+@keyframes reveal-enter {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+    animation: none;
+  }
+}
+
 /* Reduce animations for accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -223,7 +256,13 @@ body::before {
   }
 
   .scroll-cue,
-  .hero-enter {
+  .hero-enter,
+  [data-reveal] {
     animation: none;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
   }
 }

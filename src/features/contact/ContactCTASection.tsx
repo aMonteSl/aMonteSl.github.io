@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
 import { ArrowRightIcon, EmailIcon, GitHubIcon, GoogleScholarIcon, LinkedInIcon, OrcidIcon, SectionHeader, SectionShell } from '@/components/ui'
-import { EASING, DURATION, fadeInUp } from '@/lib/motion'
+import { EASING, DURATION, revealOnScroll } from '@/lib/motion'
 import { LINKS } from '@/lib/constants'
 import { useEmailCopyFeedback } from '@/lib/hooks/useEmailCopyFeedback'
 
@@ -27,9 +27,9 @@ export function ContactCTASection() {
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-[var(--border)]/80 bg-[var(--card)]/50 shadow-[0_26px_90px_rgba(0,0,0,0.22)]">
-          <motion.div
+          <div
             className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:p-10"
-            {...fadeInUp()}
+            {...revealOnScroll()}
           >
             <div className="min-w-0">
               {/* The label wraps to two balanced lines on 320-360px phones instead of overflowing the card. */}
@@ -124,7 +124,7 @@ export function ContactCTASection() {
                 </motion.a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </SectionShell>

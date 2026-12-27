@@ -17,18 +17,25 @@ export function MorphSidebar() {
   // Use Framer Motion's useScroll for smooth scroll-based animations
   const { scrollY, scrollYProgress } = useScroll()
 
-  // The sidebar fades in over the same range the header fades out (see MorphNavProvider)
-  const sidebarOpacity = useTransform(scrollY, [morphRange.start, morphRange.end], [0, 1])
-  const sidebarX = useTransform(scrollY, [morphRange.start, morphRange.end], [-24, 0])
-  const pageProgressScale = useTransform(scrollYProgress, [0, 1], [0.02, 1])
+  // The sidebar fades in over the same range the header fades out (see MorphNavProvider).
+  // Reduced motion is resolved inside the transforms: framer ignores a style that changes from a motion
+  // value to a plain number, which is what happens when the preference arrives after hydration.
+  const sidebarProgress = useTransform(scrollY, [morphRange.start, morphRange.end], [0, 1])
+  const sidebarOpacity = useTransform(sidebarProgress, (value) => (
+    prefersReducedMotion ? (value >= 0.5 ? 1 : 0) : value
+  ))
+  const sidebarX = useTransform(sidebarProgress, (value) => (prefersReducedMotion ? 0 : -24 * (1 - value)))
+  const pageProgressScale = useTransform(scrollYProgress, (value) => (
+    prefersReducedMotion ? 1 : 0.02 + 0.98 * value
+  ))
 
   return (
     <>
       {/* Desktop sidebar - uses scroll-based transforms for smooth reveal */}
       <motion.aside
         style={{
-          opacity: prefersReducedMotion ? (isMorphed ? 1 : 0) : sidebarOpacity,
-          x: prefersReducedMotion ? 0 : sidebarX,
+          opacity: sidebarOpacity,
+          x: sidebarX,
           pointerEvents: isMorphed ? 'auto' : 'none',
         }}
         className={cn(
@@ -45,7 +52,7 @@ export function MorphSidebar() {
         >
           <motion.div
             className="h-full w-px origin-top bg-[var(--accent)] shadow-[0_0_18px_rgba(220,162,147,0.45)]"
-            style={{ scaleY: prefersReducedMotion ? 1 : pageProgressScale }}
+            style={{ scaleY: pageProgressScale }}
           />
         </div>
         <SidebarPanel />

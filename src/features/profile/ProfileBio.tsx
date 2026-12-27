@@ -1,7 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { fadeInUp } from '@/lib/motion'
+import { revealOnScroll } from '@/lib/motion'
 import { useTranslations } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { DividerLine, Kicker, MetricTile, StatusPill, Surface } from '@/components/ui'
@@ -34,7 +33,7 @@ export function ProfileBio({ className }: ProfileBioProps) {
 
   return (
     <div className={cn('grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(17rem,0.75fr)] lg:gap-10 xl:gap-12', className)}>
-      <motion.div {...fadeInUp(0)} className="min-w-0">
+      <div {...revealOnScroll(0)} className="min-w-0">
         <div className="max-w-3xl">
           <Kicker>{t('operatingKicker')}</Kicker>
           <h3 className="mt-4 text-2xl font-semibold leading-tight text-[var(--fg)] sm:text-3xl lg:text-4xl" translate="no">
@@ -75,9 +74,9 @@ export function ProfileBio({ className }: ProfileBioProps) {
             </Surface>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.aside {...fadeInUp(0.1)} className="grid content-start gap-3">
+      <aside {...revealOnScroll(0.1)} className="grid content-start gap-3">
         <Surface variant="terminal" className="p-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">{t('snapshotTitle')}</p>
           <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">{t('snapshotBody')}</p>
@@ -86,7 +85,7 @@ export function ProfileBio({ className }: ProfileBioProps) {
         {stats.map((stat) => (
           <MetricTile key={stat.label} label={stat.label} value={stat.value} />
         ))}
-      </motion.aside>
+      </aside>
     </div>
   )
 }

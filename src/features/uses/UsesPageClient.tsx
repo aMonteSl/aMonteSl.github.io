@@ -7,7 +7,7 @@ import { LanguageSwitcher } from '@/features/language'
 import { localizePath, useLocale, useTranslations } from '@/i18n'
 import { USES_ITEMS, USES_CATEGORIES} from '@/content/uses'
 import type { UsesCategory } from '@/content/uses'
-import { fadeInUp, EASING, DURATION } from '@/lib/motion'
+import { revealOnScroll, EASING, DURATION } from '@/lib/motion'
 
 const CATEGORY_ICONS: Record<UsesCategory, string> = {
   editor: 'ED',
@@ -35,8 +35,8 @@ export function UsesPageClient() {
         <div className="py-12 sm:py-16 md:py-20">
           {/* Back link + language switcher: this page has no header, so the
               switcher here is the only way to change language. */}
-          <motion.div
-            {...fadeInUp(0)}
+          <div
+            {...revealOnScroll(0)}
             className="mb-8 flex items-center justify-between gap-3"
           >
             <a
@@ -49,7 +49,7 @@ export function UsesPageClient() {
               {t('backHome')}
             </a>
             <LanguageSwitcher />
-          </motion.div>
+          </div>
 
           <SectionHeading
             title={t('title')}
@@ -60,9 +60,9 @@ export function UsesPageClient() {
           {/* Categories */}
           <div className="space-y-12 sm:space-y-16">
             {groupedItems.map(({ category, items }, catIndex) => (
-              <motion.div
+              <div
                 key={category}
-                {...fadeInUp(catIndex * 0.05)}
+                {...revealOnScroll(catIndex * 0.05)}
               >
                 {/* Category header */}
                 <h3 className="text-lg sm:text-xl font-semibold text-[var(--fg)] mb-6 flex items-center gap-3">
@@ -123,7 +123,7 @@ export function UsesPageClient() {
                     )
                   })}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

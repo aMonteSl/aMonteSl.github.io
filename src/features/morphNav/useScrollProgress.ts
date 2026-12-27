@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from '@/lib/motion'
 
 interface ScrollProgressOptions {
   /** Scroll position where morph starts (px) */
@@ -39,7 +39,7 @@ interface ScrollProgressResult {
  */
 export function useScrollProgress(options: ScrollProgressOptions = {}): ScrollProgressResult {
   const { start = 100, end = 400 } = options
-  const prefersReducedMotion = useReducedMotion() ?? false
+  const prefersReducedMotion = useReducedMotion()
 
   const [scrollY, setScrollY] = useState(0)
 

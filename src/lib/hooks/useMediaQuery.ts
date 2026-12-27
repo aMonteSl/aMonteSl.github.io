@@ -1,26 +1,26 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
 /**
  * Subscribe to a CSS media query.
  *
- * Returns `fallback` on the server and during the first client render so the
- * markup hydrates identically; the real value arrives in an effect.
+ * Returns `fallback` on the server and while hydrating, so the markup matches; the real
+ * value replaces it right after. Components mounted later get the real value at once.
  */
 export function useMediaQuery(query: string, fallback = false): boolean {
-  const [matches, setMatches] = useState(fallback)
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const mediaQuery = window.matchMedia(query)
+      mediaQuery.addEventListener('change', onChange)
+      return () => mediaQuery.removeEventListener('change', onChange)
+    },
+    [query],
+  )
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
-
-    const mediaQuery = window.matchMedia(query)
-    const update = () => setMatches(mediaQuery.matches)
-
-    update()
-    mediaQuery.addEventListener('change', update)
-    return () => mediaQuery.removeEventListener('change', update)
-  }, [query])
-
-  return matches
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => fallback,
+  )
 }

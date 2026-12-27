@@ -1,11 +1,16 @@
-// Animation utilities for Framer Motion
-// Consistent easing and timing across the app
+// Easing and timing shared by every animation.
+// The CSS side of the same values lives in globals.css (--ease*, --dur-*): change both together.
 
-// Easing curves
+/** `--ease`: hovers and small state changes */
 export const EASING = [0.22, 1, 0.36, 1] as const
+/** `--ease-out`: entrances */
 export const EASING_OUT = [0.16, 1, 0.3, 1] as const
+/** Long, even glides (timeline bars growing) */
+export const EASING_SOFT = [0.25, 0.46, 0.45, 0.94] as const
+/** Overshoots a little before settling (markers popping in) */
+export const EASING_SPRING = [0.34, 1.56, 0.64, 1] as const
 
-// Duration tokens
+/** Durations in seconds */
 export const DURATION = {
   fast: 0.18,
   base: 0.24,
@@ -13,13 +18,3 @@ export const DURATION = {
   /** Scroll-in entrances: long enough to read as a glide, short enough to never block reading */
   enter: 0.55,
 } as const
-
-// Common animation variants
-// Reduced motion is handled globally by <MotionConfig reducedMotion="user"> (LocalizedShell),
-// so these props are always passed and the server and client render the same markup.
-export const fadeInUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { duration: DURATION.enter, ease: EASING_OUT, delay },
-  viewport: { once: true, margin: '0px 0px -8% 0px' }
-})

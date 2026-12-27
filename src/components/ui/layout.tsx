@@ -1,6 +1,7 @@
 'use client'
 
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
+import { revealOnScroll } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 type SectionTone = 'default' | 'band' | 'xr'
@@ -31,10 +32,11 @@ export function SectionShell({
   tone = 'default',
 }: SectionShellProps) {
   return (
+    // overflow-clip, not hidden: the section never becomes a scroll container, so its content can stick
     <section
       id={id}
       className={cn(
-        'relative overflow-hidden py-16 sm:py-20 md:py-24 lg:py-28',
+        'relative overflow-clip py-16 sm:py-20 md:py-24 lg:py-28',
         tone === 'band' && 'border-y border-[var(--border)]/55 bg-[var(--surface)]/18',
         tone === 'xr' && 'xr-grid',
         className
@@ -53,12 +55,17 @@ export interface SectionHeaderProps {
   subtitle?: string
   align?: 'left' | 'center'
   className?: string
+  /** Fades the header up as it scrolls into view */
+  reveal?: boolean
 }
 
-export function SectionHeader({ kicker, title, subtitle, align = 'center', className }: SectionHeaderProps) {
+export function SectionHeader({ kicker, title, subtitle, align = 'center', className, reveal = false }: SectionHeaderProps) {
   return (
     // Left-aligned headers share the sections' max-w-6xl content column so they line up with the cards below
-    <div className={cn('mb-10 sm:mb-12', align === 'center' ? 'mx-auto max-w-3xl text-center' : 'mx-auto w-full max-w-6xl', className)}>
+    <div
+      {...(reveal ? revealOnScroll() : undefined)}
+      className={cn('mb-10 sm:mb-12', align === 'center' ? 'mx-auto max-w-3xl text-center' : 'mx-auto w-full max-w-6xl', className)}
+    >
       {kicker && <Kicker className={align === 'center' ? 'justify-center' : undefined}>{kicker}</Kicker>}
       <h2 className="mt-3 text-2xl font-semibold tracking-normal text-[var(--fg)] sm:text-3xl lg:text-4xl">
         {title}

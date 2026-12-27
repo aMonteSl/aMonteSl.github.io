@@ -1,9 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { motion } from 'framer-motion'
 import { CheckIcon, SectionHeader, SectionShell, SparkIcon } from '@/components/ui'
-import { fadeInUp } from '@/lib/motion'
+import { revealOnScroll } from '@/lib/motion'
 import { RECOMMENDATIONS, type Recommendation } from '@/content/testimonials'
 import { cn } from '@/lib/utils'
 
@@ -29,13 +28,13 @@ function RecommendationCard({
   const t = useTranslations('testimonials')
 
   return (
-    <motion.article
+    <article
       className={cn(
         'relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)]/75 bg-[var(--card)]/58 p-5 shadow-[0_20px_70px_rgba(0,0,0,0.18)]',
         'transition-[border-color,background-color] duration-200 hover:border-[var(--accent)]/35 hover:bg-[var(--card)]/70',
         featured && 'md:p-6 lg:min-h-[21rem]'
       )}
-      {...fadeInUp(delay)}
+      {...revealOnScroll(delay)}
     >
       <div className="mb-5 flex min-h-10 flex-wrap items-start justify-between gap-3">
         <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[var(--accent)]">
@@ -90,7 +89,7 @@ function RecommendationCard({
           <span>{t('availableOnRequest')}</span>
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }
 
@@ -109,9 +108,7 @@ export function TestimonialsSection() {
         <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-3xl" />
       </div>
 
-      <motion.div className="mb-10 md:mb-14" {...fadeInUp()}>
-        <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" />
-      </motion.div>
+      <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" reveal className="md:mb-14" />
 
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 gap-4">

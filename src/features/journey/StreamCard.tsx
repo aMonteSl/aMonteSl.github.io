@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useReducedMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { Badge, CloseIcon } from '@/components/ui'
 import type { JourneyLane } from './types'
