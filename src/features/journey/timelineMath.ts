@@ -21,6 +21,11 @@ export function toLocalDate({ year, month, day }: JourneyDate): Date {
   return new Date(year, month - 1, day)
 }
 
+/** Negative when `a` is earlier, for sorting */
+export function compareDates(a: JourneyDate, b: JourneyDate): number {
+  return a.year - b.year || a.month - b.month || a.day - b.day
+}
+
 export function toJourneyDate(date: Date): JourneyDate {
   return {
     year: date.getFullYear(),

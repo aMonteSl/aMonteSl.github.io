@@ -1,38 +1,6 @@
-import { JourneyEntry, LaneConfig } from '@/features/journey/types'
+import type { JourneyEntry } from '@/features/journey/types'
 import { parseJourneyDate, type JourneyDate } from '@/features/journey/timelineMath'
 import { LINKS } from '@/lib/constants'
-
-/**
- * Lane configuration - defines colors for each track
- * Using CSS variables for theming consistency
- */
-export const LANE_CONFIG: LaneConfig[] = [
-  {
-    lane: 'education',
-    colorVar: '--stream-education',
-    labelKey: 'journey.legend.education',
-  },
-  {
-    lane: 'work',
-    colorVar: '--stream-work',
-    labelKey: 'journey.legend.work',
-  },
-  {
-    lane: 'project',
-    colorVar: '--stream-project',
-    labelKey: 'journey.legend.project',
-  },
-  {
-    lane: 'achievement',
-    colorVar: '--stream-achievement',
-    labelKey: 'journey.legend.achievement',
-  },
-  {
-    lane: 'learning',
-    colorVar: '--stream-learning',
-    labelKey: 'journey.legend.learning',
-  },
-]
 
 /**
  * Journey entries - based on CV

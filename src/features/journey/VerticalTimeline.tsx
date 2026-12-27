@@ -1,21 +1,14 @@
 'use client'
 
-import type { KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import { useTranslations } from '@/i18n'
 import { cn } from '@/lib/utils'
+import { TIMELINE_START } from '@/content/journey'
 
-import { LANE_COLORS, LANE_ORDER } from './timelineConfig'
-import {
-  clampPercent,
-  getEntryEndDate,
-  getEntryStartDate,
-  getHighlightDate,
-  isPointEntry,
-  isUpcomingEntry,
-  type JourneyDate,
-  type TimelineYearState,
-} from './timelineMath'
-import type { ActiveHighlightRef, JourneyEntry, JourneyLane } from './types'
+import { JourneyDetailCard } from './JourneyDetailCard'
+import type { JourneyItem } from './journeyItems'
+import { LANE_ORDER, LANE_STYLES } from './timelineConfig'
+import { clampPercent, dateToTimelinePercent, type JourneyDate } from './timelineMath'
+import type { JourneyState } from './useJourneyState'
 
 /**
  * Tap targets grow through a pseudo-element so the drawing stays small. Lanes are at
@@ -28,42 +21,6 @@ const HIT_AREA_POINT = "before:absolute before:content-[''] before:-inset-[15px]
 /** 12px highlight dot on a bar -> 40px (secondary control, stays inside the bar's target) */
 const HIT_AREA_HIGHLIGHT = "before:absolute before:content-[''] before:-inset-3.5"
 
-type StopPropagation = { stopPropagation: () => void }
-
-export interface VerticalTimelineProps {
-  years: number[]
-  yearStates: Map<number, TimelineYearState>
-  today: JourneyDate
-  todayLabel: string
-  visibleLanes: Set<JourneyLane>
-  entriesByLane: Record<JourneyLane, JourneyEntry[]>
-  hoveredEntry: string | null
-  selectedEntry: string | null
-  selectedHighlight: ActiveHighlightRef | null
-  /** Vertical position (percent from the top) of a date on the map */
-  getVerticalTop: (date: JourneyDate) => number
-  isHighlightActive: (entryId: string, highlightId: string) => boolean
-  onEntryHoverStart: (entryId: string) => void
-  onEntryHoverEnd: (entryId: string) => void
-  onEntryClick: (entryId: string, event?: StopPropagation) => void
-  onHighlightHoverStart: (entryId: string, highlightId: string) => void
-  onHighlightHoverEnd: (entryId: string, highlightId: string) => void
-  onHighlightClick: (entryId: string, highlightId: string, event?: StopPropagation) => void
-  /** Detail card (or its placeholder), rendered by the parent */
-  detailCard: ReactNode
-  /** Pins the detail card to the bottom of the viewport while an entry is active */
-  hasActiveEntry: boolean
-}
-
-/** Hover only follows a real mouse; touch pointers select on tap through onClick */
-function isMousePointer(event: PointerEvent<HTMLElement>): boolean {
-  return event.pointerType === 'mouse'
-}
-
-function isActivationKey(event: KeyboardEvent<HTMLElement>): boolean {
-  return event.key === 'Enter' || event.key === ' '
-}
-
 /** Spread the visible lanes across the map without hugging the edges when few remain */
 function getLaneLeft(index: number, count: number): number {
   if (count === 1) return 50
@@ -73,32 +30,16 @@ function getLaneLeft(index: number, count: number): number {
 
 /**
  * VerticalTimeline
- * Lane map used below the `lg` breakpoint: years run top-to-bottom, lanes
+ * Lane map used below the `lg` breakpoint: years run bottom-to-top, lanes
  * left-to-right, and the detail card follows the map as an in-flow sheet.
  */
-export function VerticalTimeline({
-  years,
-  yearStates,
-  today,
-  todayLabel,
-  visibleLanes,
-  entriesByLane,
-  hoveredEntry,
-  selectedEntry,
-  selectedHighlight,
-  getVerticalTop,
-  isHighlightActive,
-  onEntryHoverStart,
-  onEntryHoverEnd,
-  onEntryClick,
-  onHighlightHoverStart,
-  onHighlightHoverEnd,
-  onHighlightClick,
-  detailCard,
-  hasActiveEntry,
-}: VerticalTimelineProps) {
+export function VerticalTimeline({ journey }: { journey: JourneyState }) {
   const t = useTranslations('journey')
+  const { years, today, todayLabel, visibleLanes, items } = journey
   const lanes = LANE_ORDER.filter((lane) => visibleLanes.has(lane))
+  const lastYear = years[years.length - 1].year
+  /** Percent from the top of the map */
+  const toTop = (date: JourneyDate) => 100 - dateToTimelinePercent(date, TIMELINE_START, lastYear)
   // ~6rem per year plus the rail padding, bounded so the map never outgrows the viewport
   const mapHeight = `clamp(32rem, ${years.length * 6 + 5}rem, 86svh)`
 
@@ -117,26 +58,22 @@ export function VerticalTimeline({
         <div className="relative w-full" style={{ height: mapHeight }}>
           {/* Year rail: labels only, the per-year drill-down lives in the horizontal layout */}
           <div className="absolute inset-y-10 left-0 w-11">
-            {years.map((year) => {
-              const state = yearStates.get(year)
-
-              return (
-                <span
-                  key={year}
-                  className={cn(
-                    'absolute right-1 -translate-y-1/2 rounded-full px-2 py-1 font-mono text-[0.62rem] font-semibold',
-                    state?.isCurrent
-                      ? 'bg-[var(--accent)]/10 text-[var(--accent)]'
-                      : state?.isPreview
-                        ? 'text-[var(--fg-muted)]/35'
-                        : 'text-[var(--fg-muted)]/65'
-                  )}
-                  style={{ top: `${getVerticalTop({ year, month: 1, day: 1 })}%` }}
-                >
-                  {year}
-                </span>
-              )
-            })}
+            {years.map(({ year, isCurrent, isPreview }) => (
+              <span
+                key={year}
+                className={cn(
+                  'absolute right-1 -translate-y-1/2 rounded-full px-2 py-1 font-mono text-[0.62rem] font-semibold',
+                  isCurrent
+                    ? 'bg-[var(--accent)]/10 text-[var(--accent)]'
+                    : isPreview
+                      ? 'text-[var(--fg-muted)]/35'
+                      : 'text-[var(--fg-muted)]/65'
+                )}
+                style={{ top: `${toTop({ year, month: 1, day: 1 })}%` }}
+              >
+                {year}
+              </span>
+            ))}
           </div>
 
           {/* Lanes (12px right gutter keeps the last lane inside the card) */}
@@ -145,169 +82,138 @@ export function VerticalTimeline({
             <div className="absolute inset-x-0 bottom-0 h-px bg-[var(--border)]/12" />
             <div
               className="pointer-events-none absolute inset-x-0 h-px -translate-y-1/2 bg-[var(--accent)]/55"
-              style={{ top: `${getVerticalTop(today)}%` }}
+              style={{ top: `${toTop(today)}%` }}
               aria-hidden="true"
             />
 
-            {lanes.map((lane, laneIndex) => {
-              const colors = LANE_COLORS[lane]
+            {lanes.map((lane, laneIndex) => (
+              <div
+                key={lane}
+                role="group"
+                aria-label={t(`legend.${lane}`)}
+                className="absolute inset-y-0"
+                style={{ left: `${getLaneLeft(laneIndex, lanes.length)}%` }}
+              >
+                <div className="absolute inset-y-0 w-px -translate-x-1/2 bg-[var(--border)]/18" aria-hidden="true" />
+                <span
+                  className={cn(
+                    'absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[var(--bg)]',
+                    LANE_STYLES[lane].bg
+                  )}
+                  aria-hidden="true"
+                />
 
-              return (
-                <div
-                  key={lane}
-                  role="group"
-                  aria-label={t(`legend.${lane}`)}
-                  className="absolute inset-y-0"
-                  style={{ left: `${getLaneLeft(laneIndex, lanes.length)}%` }}
-                >
-                  <div className="absolute inset-y-0 w-px -translate-x-1/2 bg-[var(--border)]/18" aria-hidden="true" />
-                  <span
-                    className={cn(
-                      'absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[var(--bg)]',
-                      colors.bg
-                    )}
-                    aria-hidden="true"
-                  />
-
-                  {entriesByLane[lane].map((entry) => {
-                    const isActive =
-                      hoveredEntry === entry.id ||
-                      selectedEntry === entry.id ||
-                      selectedHighlight?.entryId === entry.id
-                    const isUpcoming = isUpcomingEntry(entry, today)
-                    // Entries that have not started yet collapse to a planned marker on their start date
-                    const isPointEvent = isPointEntry(entry) || isUpcoming
-                    const startTop = getVerticalTop(getEntryStartDate(entry))
-                    const endTop = getVerticalTop(getEntryEndDate(entry, today))
-                    const top = isPointEvent ? startTop : Math.min(startTop, endTop)
-                    const height = Math.max(Math.abs(startTop - endTop), 2)
-                    const label = t(`entries.${entry.id}.role`)
-
-                    if (isPointEvent) {
-                      return (
-                        <button
-                          key={entry.id}
-                          type="button"
-                          className={cn(
-                            'absolute z-20 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[var(--bg)] transition-all duration-200 hover:scale-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
-                            HIT_AREA_POINT,
-                            isUpcoming ? [colors.planned, 'opacity-70'] : colors.bg,
-                            isActive && 'scale-125 shadow-[0_0_18px_rgba(238,174,148,0.45)]'
-                          )}
-                          style={{ top: `${top}%` }}
-                          onPointerEnter={(event) => {
-                            if (isMousePointer(event)) onEntryHoverStart(entry.id)
-                          }}
-                          onPointerMove={(event) => {
-                            if (isMousePointer(event)) onEntryHoverStart(entry.id)
-                          }}
-                          onPointerLeave={() => onEntryHoverEnd(entry.id)}
-                          onClick={(event) => onEntryClick(entry.id, event)}
-                          aria-label={label}
-                          title={label}
-                        />
-                      )
-                    }
-
-                    return (
-                      <div
-                        key={entry.id}
-                        role="button"
-                        tabIndex={0}
-                        className={cn(
-                          'absolute z-10 w-2 -translate-x-1/2 cursor-pointer rounded-full transition-all duration-200 hover:w-3 active:w-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
-                          HIT_AREA,
-                          colors.bg,
-                          isActive && 'w-3 shadow-[0_0_18px_rgba(238,174,148,0.45)]'
-                        )}
-                        style={{ top: `${top}%`, height: `${height}%` }}
-                        onPointerEnter={(event) => {
-                          if (isMousePointer(event)) onEntryHoverStart(entry.id)
-                        }}
-                        onPointerMove={(event) => {
-                          if (isMousePointer(event)) onEntryHoverStart(entry.id)
-                        }}
-                        onPointerLeave={() => onEntryHoverEnd(entry.id)}
-                        onClick={(event) => onEntryClick(entry.id, event)}
-                        onKeyDown={(event) => {
-                          if (isActivationKey(event)) {
-                            event.preventDefault()
-                            onEntryClick(entry.id, event)
-                          }
-                        }}
-                        aria-label={label}
-                        title={label}
-                      >
-                        <span
-                          className={cn(
-                            'absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[var(--bg)]',
-                            colors.bg,
-                            entry.endYear === null && 'ring-white/60'
-                          )}
-                        />
-                        <span
-                          className={cn(
-                            'absolute bottom-0 left-1/2 h-3 w-3 -translate-x-1/2 translate-y-1/2 rounded-full ring-2 ring-[var(--bg)]',
-                            colors.bg
-                          )}
-                        />
-
-                        {entry.highlights?.map((highlight) => {
-                          const highlightTop = getVerticalTop(getHighlightDate(highlight))
-                          const localTop = clampPercent(((highlightTop - top) / height) * 100)
-                          const isSelected = isHighlightActive(entry.id, highlight.id)
-                          const highlightLabel = t(`entries.${entry.id}.highlights.${highlight.id}`)
-
-                          return (
-                            <span
-                              key={highlight.id}
-                              role="button"
-                              tabIndex={0}
-                              className={cn(
-                                'absolute left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-violet-100/70 bg-violet-300 shadow-[0_0_0_2px_rgba(139,92,246,0.2)] transition-all hover:scale-125',
-                                HIT_AREA_HIGHLIGHT,
-                                isSelected && 'scale-125 bg-violet-100 shadow-[0_0_0_5px_rgba(139,92,246,0.32),0_0_18px_rgba(139,92,246,0.55)]'
-                              )}
-                              style={{ top: `${localTop}%` }}
-                              onPointerEnter={(event) => {
-                                event.stopPropagation()
-                                if (isMousePointer(event)) onHighlightHoverStart(entry.id, highlight.id)
-                              }}
-                              onPointerMove={(event) => {
-                                event.stopPropagation()
-                                if (isMousePointer(event)) onHighlightHoverStart(entry.id, highlight.id)
-                              }}
-                              onPointerLeave={(event) => {
-                                event.stopPropagation()
-                                onHighlightHoverEnd(entry.id, highlight.id)
-                              }}
-                              onClick={(event) => onHighlightClick(entry.id, highlight.id, event)}
-                              onKeyDown={(event) => {
-                                if (isActivationKey(event)) {
-                                  event.preventDefault()
-                                  event.stopPropagation()
-                                  onHighlightClick(entry.id, highlight.id, event)
-                                }
-                              }}
-                              aria-label={highlightLabel}
-                              title={highlightLabel}
-                            />
-                          )
-                        })}
-                      </div>
-                    )
-                  })}
-                </div>
-              )
-            })}
+                {items.filter((item) => item.lane === lane).map((item) => {
+                  const Entry = item.isPoint ? VerticalPoint : VerticalBar
+                  return <Entry key={item.id} journey={journey} item={item} toTop={toTop} />
+                })}
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
       {/* Detail sheet: in flow after the map, pinned to the viewport bottom while something is selected */}
-      <div className={cn('mt-4', hasActiveEntry && 'sticky bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[45]')}>
-        {detailCard}
+      <div className={cn('mt-4', journey.activeItem && 'sticky bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[45]')}>
+        <JourneyDetailCard journey={journey} />
       </div>
+    </div>
+  )
+}
+
+interface VerticalEntryProps {
+  journey: JourneyState
+  item: JourneyItem
+  toTop: (date: JourneyDate) => number
+}
+
+/** Unlike the horizontal bars, an entry also lights up while one of its milestones is selected */
+function isEntryActive({ isActive, selected }: JourneyState, item: JourneyItem): boolean {
+  return isActive({ entryId: item.id }) || selected?.entryId === item.id
+}
+
+function VerticalPoint({ journey, item, toTop }: VerticalEntryProps) {
+  const { bg, planned } = LANE_STYLES[item.lane]
+  const label = journey.getTitle(item)
+
+  return (
+    <button
+      type="button"
+      className={cn(
+        'absolute z-20 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full ring-2 ring-[var(--bg)] transition-all duration-200 hover:scale-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
+        HIT_AREA_POINT,
+        item.status === 'upcoming' ? [planned, 'opacity-70'] : bg,
+        isEntryActive(journey, item) && 'scale-125 shadow-[0_0_18px_rgba(238,174,148,0.45)]'
+      )}
+      style={{ top: `${toTop(item.start)}%` }}
+      aria-label={label}
+      title={label}
+      {...journey.getTargetProps({ entryId: item.id })}
+    />
+  )
+}
+
+function VerticalBar({ journey, item, toTop }: VerticalEntryProps) {
+  const { bg } = LANE_STYLES[item.lane]
+  const label = journey.getTitle(item)
+  // Newest on top: the bar hangs from its end date
+  const top = toTop(item.end)
+  const height = Math.max(toTop(item.start) - top, 2)
+
+  return (
+    <div
+      className={cn(
+        'absolute z-10 w-2 -translate-x-1/2 rounded-full transition-all duration-200 hover:w-3 active:w-3',
+        bg,
+        isEntryActive(journey, item) && 'w-3 shadow-[0_0_18px_rgba(238,174,148,0.45)]'
+      )}
+      style={{ top: `${top}%`, height: `${height}%` }}
+    >
+      <button
+        type="button"
+        className={cn(
+          'absolute inset-0 cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
+          HIT_AREA
+        )}
+        aria-label={label}
+        title={label}
+        {...journey.getTargetProps({ entryId: item.id })}
+      >
+        <span
+          className={cn(
+            'absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2',
+            bg,
+            item.status === 'ongoing' ? 'ring-white/60' : 'ring-[var(--bg)]'
+          )}
+        />
+        <span
+          className={cn(
+            'absolute bottom-0 left-1/2 h-3 w-3 -translate-x-1/2 translate-y-1/2 rounded-full ring-2 ring-[var(--bg)]',
+            bg
+          )}
+        />
+      </button>
+
+      {item.milestones.map(({ id, date }) => {
+        const target = { entryId: item.id, milestoneId: id }
+        const milestoneLabel = journey.getMilestoneLabel(item, id)
+
+        return (
+          <button
+            key={id}
+            type="button"
+            className={cn(
+              'absolute left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-violet-100/70 bg-violet-300 shadow-[0_0_0_2px_rgba(139,92,246,0.2)] transition-all hover:scale-125',
+              HIT_AREA_HIGHLIGHT,
+              journey.isActive(target) && 'scale-125 bg-violet-100 shadow-[0_0_0_5px_rgba(139,92,246,0.32),0_0_18px_rgba(139,92,246,0.55)]'
+            )}
+            style={{ top: `${clampPercent(((toTop(date) - top) / height) * 100)}%` }}
+            aria-label={milestoneLabel}
+            title={milestoneLabel}
+            {...journey.getTargetProps(target)}
+          />
+        )
+      })}
     </div>
   )
 }
