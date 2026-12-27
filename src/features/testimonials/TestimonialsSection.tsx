@@ -6,8 +6,7 @@ import { revealOnScroll, revealPart } from '@/lib/motion'
 import { RECOMMENDATIONS, type Recommendation } from '@/content/testimonials'
 import { cn } from '@/lib/utils'
 
-/** Letters shown at full size: the academic supervisor and the current internship. */
-const FEATURED_IDS: Recommendation['id'][] = ['david-moreno', 'satec-luis']
+const FIRST_IDS: Recommendation['id'][] = ['david-moreno', 'satec-luis']
 
 const typeTone = {
   professional: 'border-emerald-300/25 bg-emerald-300/8 text-emerald-200',
@@ -15,29 +14,21 @@ const typeTone = {
   formal: 'border-[var(--accent)]/25 bg-[var(--accent)]/8 text-[var(--accent)]',
 } as const
 
-function RecommendationCard({
-  recommendation,
-  featured = false,
-  delay = 0,
-}: {
-  recommendation: Recommendation
-  featured?: boolean
-  /** Entrance delay (s), staggers the cards of a row */
-  delay?: number
-}) {
+function RecommendationPanel({ recommendation }: { recommendation: Recommendation }) {
   const t = useTranslations('testimonials')
 
   return (
     <article
       className={cn(
-        'relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)]/75 bg-[var(--card)]/58 p-5 shadow-[0_20px_70px_rgba(0,0,0,0.18)]',
-        'transition-[border-color,background-color] duration-200 hover:border-[var(--accent)]/35 hover:bg-[var(--card)]/70',
-        featured && 'md:p-6 lg:min-h-[21rem]'
+        // Opaque: from lg each panel stays in place while the next one slides over it (`.stacked-panel`)
+        'stacked-panel @container relative flex flex-col justify-between gap-8 overflow-hidden rounded-2xl border border-[var(--border)]/75 bg-[color-mix(in_srgb,var(--surface)_70%,var(--bg))] p-5 shadow-[0_-20px_70px_rgba(0,0,0,0.35)]',
+        'transition-[border-color] duration-200 hover:border-[var(--accent)]/35',
+        'max-sm:rounded-none max-sm:border-x-0 max-sm:py-10 sm:min-h-[62svh] sm:p-8 lg:min-h-[calc(100svh-3rem)] lg:p-10'
       )}
-      {...revealOnScroll(delay)}
+      {...revealOnScroll()}
       data-reveal-sheen
     >
-      <div className="mb-5 flex min-h-10 flex-wrap items-start justify-between gap-3">
+      <div className="flex min-h-10 flex-wrap items-start justify-between gap-3">
         <span {...revealPart('fade', 1)} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[var(--accent)]">
           <SparkIcon className="h-5 w-5" />
         </span>
@@ -52,80 +43,71 @@ function RecommendationCard({
         </span>
       </div>
 
-      <div {...revealPart('fade', 2)} className={cn('mb-4', !featured && 'lg:min-h-[4.65rem]')}>
-        <h3 className={cn('font-semibold leading-tight text-[var(--fg)]', featured ? 'text-2xl' : 'text-lg')}>
-          {recommendation.name}
-        </h3>
-        <p className="mt-1 text-sm font-medium text-[var(--accent)]/85">
-          {t(recommendation.roleKey)}
-        </p>
-        <p className="mt-1 text-xs text-[var(--fg-muted)]">
-          {recommendation.organization} · {recommendation.date}
-        </p>
-      </div>
-
-      <p {...revealPart('fade', 3)} className={cn(
-        'mb-5 text-sm leading-relaxed text-[var(--fg)]/78',
-        featured ? 'max-w-4xl md:text-base' : 'lg:min-h-[8.75rem]'
-      )}>
+      <p
+        {...revealPart('fade', 3)}
+        className="text-pretty font-medium leading-[1.35] tracking-[-0.015em] text-[var(--fg)] text-[clamp(1.2rem,min(3.6cqw,4.2svh),3.25rem)]"
+      >
         {t(recommendation.summaryKey)}
       </p>
 
-      <div {...revealPart('fade', 4)} className={cn('mb-5 flex flex-wrap content-start gap-2', !featured && 'lg:min-h-[3.1rem]')}>
-        {recommendation.strengthKeys.map((strengthKey) => (
-          <span
-            key={strengthKey}
-            className="rounded-full border border-[var(--border)]/70 bg-black/18 px-2.5 py-1 text-[11px] font-medium text-[var(--fg-muted)]"
-          >
-            {t(strengthKey)}
-          </span>
-        ))}
-      </div>
+      <div className="grid gap-6 border-t border-[var(--border)]/60 pt-6 lg:grid-cols-2 lg:items-end">
+        <div {...revealPart('fade', 2)}>
+          <h3 className="text-balance text-2xl font-semibold leading-tight tracking-tight text-[var(--fg)] lg:text-3xl">
+            {recommendation.name}
+          </h3>
+          <p className="mt-2 text-sm font-medium text-[var(--accent)]/85 sm:text-base">
+            {t(recommendation.roleKey)}
+          </p>
+          <p className="mt-1 text-xs text-[var(--fg-muted)] sm:text-sm">
+            {recommendation.organization} · {recommendation.date}
+          </p>
+        </div>
 
-      <div {...revealPart('fade', 5)} className="mt-auto border-t border-[var(--border)]/45 pt-4">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]">
-          {t(recommendation.relationshipKey)}
-        </p>
-        <div className="flex items-center gap-2 text-xs text-[var(--fg)]/68">
-          <CheckIcon className="h-4 w-4 shrink-0 text-emerald-300" />
-          <span>{t('availableOnRequest')}</span>
+        <div {...revealPart('fade', 4)}>
+          <div className="mb-4 flex flex-wrap content-start gap-2">
+            {recommendation.strengthKeys.map((strengthKey) => (
+              <span
+                key={strengthKey}
+                className="rounded-full border border-[var(--border)]/70 bg-black/18 px-2.5 py-1 text-[11px] font-medium text-[var(--fg-muted)]"
+              >
+                {t(strengthKey)}
+              </span>
+            ))}
+          </div>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]">
+            {t(recommendation.relationshipKey)}
+          </p>
+          <div className="flex items-center gap-2 text-xs text-[var(--fg)]/68">
+            <CheckIcon className="h-4 w-4 shrink-0 text-emerald-300" />
+            <span>{t('availableOnRequest')}</span>
+          </div>
         </div>
       </div>
     </article>
   )
 }
 
+/** The academic supervisor and the most recent employer go first */
+const ORDERED = [
+  ...FIRST_IDS.flatMap((id) => RECOMMENDATIONS.filter((recommendation) => recommendation.id === id)),
+  ...RECOMMENDATIONS.filter((recommendation) => !FIRST_IDS.includes(recommendation.id)),
+]
+
 export function TestimonialsSection() {
   const t = useTranslations('testimonials')
-  const featuredRecommendations = FEATURED_IDS.map((id) =>
-    RECOMMENDATIONS.find((recommendation) => recommendation.id === id),
-  ).filter((recommendation): recommendation is Recommendation => Boolean(recommendation))
-  const secondaryRecommendations = RECOMMENDATIONS.filter(
-    (recommendation) => !FEATURED_IDS.includes(recommendation.id),
-  )
 
   return (
-    <SectionShell id="testimonials" tone="default">
+    <SectionShell id="testimonials" size="full" innerClassName="max-sm:px-0" tone="default">
       <div className="absolute inset-0 -z-10 pointer-events-none">
         <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-3xl" />
       </div>
 
-      <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" className="md:mb-14" />
+      <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" size="display" className="max-sm:px-gutter md:mb-14" />
 
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 gap-4">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {featuredRecommendations.map((recommendation, index) => (
-              <RecommendationCard key={recommendation.id} recommendation={recommendation} featured delay={index * 0.08} />
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {secondaryRecommendations.map((recommendation, index) => (
-              <RecommendationCard key={recommendation.id} recommendation={recommendation} delay={index * 0.08} />
-            ))}
-          </div>
-        </div>
+      <div className="grid grid-cols-1 gap-4 lg:gap-6">
+        {ORDERED.map((recommendation) => (
+          <RecommendationPanel key={recommendation.id} recommendation={recommendation} />
+        ))}
       </div>
     </SectionShell>
   )

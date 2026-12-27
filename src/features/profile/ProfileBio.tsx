@@ -2,8 +2,7 @@
 
 import { revealOnScroll } from '@/lib/motion'
 import { useTranslations } from '@/i18n'
-import { cn } from '@/lib/utils'
-import { DividerLine, Kicker, MetricTile, StatusPill, Surface } from '@/components/ui'
+import { Kicker, LitStatement, MetricTile, StatusPill, Surface } from '@/components/ui'
 import { CURRENT_ROLE_ID } from '@/content/journey'
 import { useEntryPhase } from '@/features/journey'
 
@@ -31,15 +30,22 @@ export function ProfileBio({ className }: ProfileBioProps) {
     { label: t('stats.languages'), value: t('stats.languagesValue') },
   ]
 
+  const proofs = ['vbgroup', 'codexr', 'english'] as const
+
   return (
-    <div className={cn('grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(17rem,0.75fr)] lg:gap-10 xl:gap-12', className)}>
-      <div {...revealOnScroll(0)} className="min-w-0">
-        <div className="max-w-3xl">
+    <div className={className}>
+      <div className="@container flex min-h-[70svh] flex-col justify-center gap-6 py-10 sm:min-h-[80svh]">
+        <Kicker>{t('snapshotTitle')}</Kicker>
+        <LitStatement className="text-[clamp(1.75rem,4.9cqw,5rem)]">{t('snapshotBody')}</LitStatement>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
+        <div {...revealOnScroll(0)} className="min-w-0">
           <Kicker>{t('operatingKicker')}</Kicker>
-          <h3 className="mt-4 text-2xl font-semibold leading-tight text-[var(--fg)] sm:text-3xl lg:text-4xl" translate="no">
+          <h3 className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-tight text-[var(--fg)] sm:text-4xl lg:text-5xl" translate="no">
             {t('name')}
           </h3>
-          <p className="mt-3 text-sm font-medium leading-relaxed text-[var(--accent)] sm:text-base">
+          <p className="mt-4 text-base font-medium leading-relaxed text-[var(--accent)] sm:text-lg">
             {t('role')}
           </p>
 
@@ -50,42 +56,29 @@ export function ProfileBio({ className }: ProfileBioProps) {
               </StatusPill>
             ))}
           </div>
+        </div>
 
-          <DividerLine className="my-7" />
-
-          <div className="space-y-5 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
-            <p>{t('bio1')}</p>
-            <p>{t(isRoleUpcoming ? 'bio2Upcoming' : 'bio2')}</p>
-            <p>{t('bio3')}</p>
-          </div>
-
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            <Surface variant="flat" className="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]/58">{t('proof.vbgroup.label')}</p>
-              <p className="mt-2 text-sm font-semibold text-[var(--fg)]">{t('proof.vbgroup.value')}</p>
-            </Surface>
-            <Surface variant="flat" className="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]/58">{t('proof.codexr.label')}</p>
-              <p className="mt-2 text-sm font-semibold text-[var(--fg)]">{t('proof.codexr.value')}</p>
-            </Surface>
-            <Surface variant="flat" className="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]/58">{t('proof.english.label')}</p>
-              <p className="mt-2 text-sm font-semibold text-[var(--fg)]">{t('proof.english.value')}</p>
-            </Surface>
-          </div>
+        <div {...revealOnScroll(0.1)} className="min-w-0 space-y-5 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+          <p>{t('bio1')}</p>
+          <p>{t(isRoleUpcoming ? 'bio2Upcoming' : 'bio2')}</p>
+          <p>{t('bio3')}</p>
         </div>
       </div>
 
-      <aside {...revealOnScroll(0.1)} className="grid content-start gap-3">
-        <Surface variant="terminal" className="p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">{t('snapshotTitle')}</p>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">{t('snapshotBody')}</p>
-        </Surface>
-
-        {stats.map((stat) => (
-          <MetricTile key={stat.label} label={stat.label} value={stat.value} />
+      <div {...revealOnScroll(0)} className="mt-12 grid gap-3 sm:grid-cols-3 lg:mt-16">
+        {proofs.map((proof) => (
+          <Surface key={proof} variant="flat" className="p-5 lg:p-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]/58">{t(`proof.${proof}.label`)}</p>
+            <p className="mt-3 text-xl font-semibold leading-tight text-[var(--fg)] lg:text-2xl">{t(`proof.${proof}.value`)}</p>
+          </Surface>
         ))}
-      </aside>
+      </div>
+
+      <div {...revealOnScroll(0.1)} className="mt-3 grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+        {stats.map((stat) => (
+          <MetricTile key={stat.label} label={stat.label} value={stat.value} className="lg:p-6" />
+        ))}
+      </div>
     </div>
   )
 }

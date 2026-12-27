@@ -242,13 +242,14 @@ body::before {
     }
   }
 
+  /* `--word-em` and `--line-em` are the widths of its longest word and of the whole title (SectionHeader) */
   .display-title {
-    font-size: 17cqw;
-    line-height: 0.95;
+    font-size: min(calc(102cqw / var(--word-em)), 23cqw);
+    line-height: 0.98;
     letter-spacing: -0.045em;
 
     @media (width >= 40rem) {
-      font-size: min(10cqw, 30svh);
+      font-size: min(calc(102cqw / var(--line-em)), 18.5cqw, 30svh);
     }
   }
 }
@@ -588,6 +589,26 @@ body::before {
   .pinned-title {
     position: sticky;
     top: 12svh;
+  }
+}
+
+/* Words that light up as a text climbs the screen (see src/lib/motion/litText.ts); `--lit` goes from 0 to 1 */
+[data-lit] .lit-word {
+  color: color-mix(
+    in srgb,
+    var(--fg) calc(clamp(0.22, var(--lit) * (var(--words) + 4) - var(--word), 1) * 100%),
+    var(--bg)
+  );
+}
+
+/*
+ * Screen-high panels that stay while the next one slides over them. Only where every panel fits
+ * the screen: a taller one would be covered before its end could be read.
+ */
+@media screen and (prefers-reduced-motion: no-preference) and (width >= 64rem) and (height >= 40rem) {
+  .stacked-panel {
+    position: sticky;
+    top: 1.5rem;
   }
 }
 

@@ -1,8 +1,9 @@
 'use client'
 
 import { Fragment } from 'react'
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react'
 import { revealByParts, revealPart } from '@/lib/motion'
+import { estimateWidth } from '@/lib/textWidth'
 import { cn } from '@/lib/utils'
 
 type SectionTone = 'default' | 'band' | 'xr'
@@ -60,6 +61,12 @@ export interface SectionHeaderProps {
   className?: string
 }
 
+const displaySize = (title: string) =>
+  ({
+    '--line-em': estimateWidth(title).toFixed(2),
+    '--word-em': Math.max(...title.split(' ').map(estimateWidth)).toFixed(2),
+  }) as CSSProperties
+
 /** Title of a section. It is uncovered word by word as it scrolls into view. */
 export function SectionHeader({ kicker, title, subtitle, align = 'center', size = 'default', className }: SectionHeaderProps) {
   const isDisplay = size === 'display'
@@ -78,6 +85,7 @@ export function SectionHeader({ kicker, title, subtitle, align = 'center', size 
     >
       {kicker && <Kicker className={align === 'center' ? 'justify-center' : undefined}>{kicker}</Kicker>}
       <h2
+        style={isDisplay ? displaySize(title) : undefined}
         className={cn(
           'mt-3 font-semibold text-[var(--fg)]',
           isDisplay ? 'display-title' : 'text-2xl tracking-normal sm:text-3xl lg:text-4xl'

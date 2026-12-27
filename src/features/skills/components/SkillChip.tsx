@@ -40,7 +40,7 @@ export function SkillChip({
       onClick={onClick}
       aria-label={`${label}: ${t('actions.viewDetails')}`}
       className={cn(
-        'skill-chip group relative flex min-w-0 flex-col items-center gap-1.5 px-3 py-2',
+        'skill-chip group relative flex min-w-0 flex-col items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3',
         'rounded-xl bg-[var(--card)]/50',
         'border',
         'transition-all duration-200',
@@ -62,14 +62,14 @@ export function SkillChip({
       />
       <Icon
         className={cn(
-          'w-5 h-5 transition-all duration-200',
+          'h-6 w-6 transition-all sm:h-8 sm:w-8 duration-200',
           'group-hover:scale-110',
           tone.text
         )}
         aria-hidden="true"
       />
       <span
-        className="max-w-28 text-center text-[11px] leading-tight text-[var(--fg-muted)] transition-colors group-hover:text-[var(--fg)]"
+        className="max-w-28 text-center text-[11px] leading-tight sm:text-xs text-[var(--fg-muted)] transition-colors group-hover:text-[var(--fg)]"
         translate="no"
       >
         {label}

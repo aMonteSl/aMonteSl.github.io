@@ -53,7 +53,7 @@ export function BentoCategoryCard({
     <div
       {...revealOnScroll(revealDelay)}
       className={cn(
-        'group @container relative flex cursor-pointer flex-col rounded-2xl p-5',
+        'group @container relative flex cursor-pointer flex-col rounded-2xl p-5 lg:min-h-[min(44svh,26rem)] lg:p-6',
         'bg-[var(--surface)]/50 backdrop-blur-md',
         'border',
         'hover:bg-[var(--surface-strong)]/55',
@@ -93,11 +93,11 @@ export function BentoCategoryCard({
         {/* Narrow cards drop the badge stack under the title as a row; wide cards keep it on the right. */}
         <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div className="min-w-0 grow basis-full @sm:basis-0">
-          <h3 className="mb-1 text-base font-semibold text-[var(--fg)]">
+          <h3 className="mb-2 text-balance text-2xl font-semibold leading-tight tracking-tight text-[var(--fg)] @md:text-3xl">
             {t(titleKey)}
           </h3>
           {descriptionKey && (
-            <p className="text-xs text-[var(--fg-muted)]/70 line-clamp-2">
+            <p className="text-sm text-[var(--fg-muted)]/80 line-clamp-2">
               {t(descriptionKey)}
             </p>
           )}
@@ -110,7 +110,7 @@ export function BentoCategoryCard({
           </div>
         </div>
 
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div className="mb-5 flex flex-wrap gap-2 sm:gap-2.5">
           {skills.map((skillId, chipIndex) => {
             const skill = SKILLS[skillId]
             const Icon = getSkillIcon(skill.iconKey)
