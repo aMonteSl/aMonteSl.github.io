@@ -53,16 +53,3 @@ export function buildJourneyItems(entries: JourneyEntry[], today: JourneyDate): 
     })
     .sort((a, b) => compareDates(a.start, b.start))
 }
-
-/** The part of an item that falls inside a year, or `null` when it does not touch it */
-export function clampItemToYear(
-  { start, end }: Pick<JourneyItem, 'start' | 'end'>,
-  year: number,
-): { start: JourneyDate; end: JourneyDate } | null {
-  if (start.year > year || end.year < year) return null
-
-  return {
-    start: start.year < year ? { year, month: 1, day: 1 } : start,
-    end: end.year > year ? { year, month: 12, day: 31 } : end,
-  }
-}

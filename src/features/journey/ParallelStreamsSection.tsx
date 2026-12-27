@@ -2,12 +2,11 @@
 
 import { SectionHeader, SectionShell } from '@/components/ui'
 import { useTranslations } from '@/i18n'
-import { HorizontalTimeline } from './horizontal/HorizontalTimeline'
+import { JourneyLog } from './JourneyLog'
 import { StreamLegend } from './StreamLegend'
 import { useJourneyState } from './useJourneyState'
-import { VerticalTimeline } from './VerticalTimeline'
 
-/** Professional journey in parallel lanes. Both layouts are in the page and CSS shows one of them. */
+/** Professional journey as a vertical git log, with one branch per lane */
 export function ParallelStreamsSection() {
   const t = useTranslations('journey')
   const journey = useJourneyState()
@@ -21,8 +20,7 @@ export function ParallelStreamsSection() {
           <StreamLegend visibleLanes={journey.visibleLanes} onToggleLane={journey.toggleLane} />
         </div>
 
-        <VerticalTimeline journey={journey} />
-        <HorizontalTimeline journey={journey} />
+        <JourneyLog journey={journey} />
       </div>
     </SectionShell>
   )
