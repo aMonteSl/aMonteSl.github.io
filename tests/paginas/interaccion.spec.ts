@@ -9,7 +9,7 @@ import { ETIQUETAS, IDIOMAS, PROYECTOS, conIdioma, type Idioma } from '../utils/
 const SONDEO = { intervals: [50, 100], timeout: 5_000 }
 
 /** Ejes y botones de la trayectoria: pueden cambiar con el diseño, así que no se registran como contenido */
-const EJES = /^(←|→|Volver|Back|20\d\d|Ene|Jan|Feb|Mar|Abr|Apr|May|Jun|Jul|Ago|Aug|Sept?|Oct|Nov|Dic|Dec)$/
+const EJES = /^(←|→|Volver|Back|Inicio|Start|20\d\d|Ene|Jan|Feb|Mar|Abr|Apr|May|Jun|Jul|Ago|Aug|Sept?|Oct|Nov|Dic|Dec)$/
 
 /** Compara lo que aparece al pulsar cada control con lo registrado */
 function comprobarFichas(antes: Record<string, string[]>, ahora: Record<string, string[]>) {

@@ -126,6 +126,9 @@ npm run dev
 # Production build (static export)
 npm run build
 
+# Tests: content, links and look of every page (see tests/README.md)
+npm test
+
 # Lint
 npm run lint
 
