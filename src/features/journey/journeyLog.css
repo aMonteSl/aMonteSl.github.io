@@ -21,7 +21,8 @@
 
 @media (width >= 64rem) {
   .journey-log {
-    --gap: 2rem;
+    --gap: 2.4rem;
+    --stroke: 3px;
     --graph-width: calc(var(--gap) * var(--columns) + 2.5rem);
   }
 }
@@ -84,6 +85,65 @@
 
   @media (width >= 40rem) {
     padding-inline: 1rem;
+  }
+}
+
+/* Larger type: the commits follow the middle of its first line */
+@media (width >= 64rem) {
+  .journey-row-entry {
+    --node: 33px;
+  }
+
+  .journey-row-milestone {
+    --node: 21px;
+  }
+
+  .journey-row-year {
+    --node: 36px;
+  }
+}
+
+/* --- Title --- */
+
+/* Read from bottom to top, and sized so the title takes the height of the screen */
+@media (width >= 64rem) {
+  .journey-spine {
+    /* Below xl it ends above the floating menu button */
+    --height: calc(100svh - 9rem);
+
+    @media (width >= 80rem) {
+      --height: calc(100svh - 4rem);
+    }
+
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: auto;
+    height: var(--height);
+    margin: 0;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+
+    > * {
+      margin: 0;
+    }
+
+    .display-title {
+      font-size: min(calc(var(--height) * 1.02 / var(--line-em)), 8rem);
+      white-space: nowrap;
+    }
+
+    [data-reveal-part="draw"] {
+      width: 1px;
+      height: 1.5rem;
+    }
+  }
+
+  .journey-spine[data-reveal="entering"] [data-reveal-part="rise"],
+  .journey-spine[data-reveal="entering"] [data-reveal-part="draw"] {
+    animation-name: reveal-fade;
   }
 }
 

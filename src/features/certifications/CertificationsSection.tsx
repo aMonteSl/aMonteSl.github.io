@@ -1,14 +1,15 @@
 'use client'
 
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
 import type { IconType } from 'react-icons'
 import { FaAward, FaCode, FaLanguage, FaUniversity } from 'react-icons/fa'
-import { CheckIcon, ClockIcon, ExternalLinkIcon, PinIcon, SectionHeader, SectionShell } from '@/components/ui'
+import { CheckIcon, ClockIcon, ExternalLinkIcon, LinkButton, PinIcon, SectionHeader, SectionShell } from '@/components/ui'
 import { localizePath, useLocale } from '@/i18n'
 import { revealOnScroll, revealPart } from '@/lib/motion'
 import { cn } from '@/lib/utils'
-import { CERTIFICATIONS } from '@/content/certifications'
+import { CERTIFICATIONS, type Certification } from '@/content/certifications'
 import { getTechIcon } from '@/features/projects/components/TechTag'
 
 const statusOrder = ['completed', 'in-progress', 'planned'] as const
@@ -74,24 +75,62 @@ function formatCertificationDate(date: string, locale: string) {
   return date
 }
 
+const TRANSLATED_NAMES = [
+  'oxfordC1',
+  'oxfordC1Issuer',
+  'masterTelecomUPM',
+  'masterTelecomUPMIssuer',
+  'telematicsDegree',
+  'telematicsDegreeIssuer',
+  'codeXrAward',
+  'codeXrAwardIssuer',
+  'greenhouseHighDistinction',
+  'greenhouseHighDistinctionIssuer',
+  'stepByStepHighDistinction',
+  'stepByStepHighDistinctionIssuer',
+]
+
+/** Name and issuer, translated when the content holds a key instead of the text */
+function useCertificationNames({ name, issuer }: Certification) {
+  const t = useTranslations('certificates')
+  const translate = (text: string) => (TRANSLATED_NAMES.includes(text) ? t(text) : text)
+  return { name: translate(name), issuer: translate(issuer) }
+}
+
+/** The award that gets a screen of its own, and the picture behind it */
+const HEADLINE_ID = 'code-xr-award'
+const HEADLINE_IMAGE = '/projects/code-xr/xr-room-v1-2-0.webp'
+
 export function CertificationsSection() {
   const t = useTranslations('certificates')
 
+  const headline = CERTIFICATIONS.find((cert) => cert.id === HEADLINE_ID)
   const groupedByStatus = {
-    completed: CERTIFICATIONS.filter((cert) => cert.status === 'completed'),
+    completed: CERTIFICATIONS.filter((cert) => cert.status === 'completed' && cert !== headline),
     'in-progress': CERTIFICATIONS.filter((cert) => cert.status === 'in-progress'),
     planned: CERTIFICATIONS.filter((cert) => cert.status === 'planned'),
   }
 
   return (
-    <SectionShell id="certifications">
+    <SectionShell id="certifications" size="full" innerClassName="max-sm:px-0">
         <div className="absolute inset-0 -z-10 pointer-events-none">
           <div className="absolute left-0 top-1/3 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-3xl" />
         </div>
 
-        <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" className="md:mb-14" />
+        {/* The title stays put while the award slides over it (`.pinned-title`) */}
+        <div>
+          <SectionHeader
+            kicker={t('kicker')}
+            title={t('title')}
+            subtitle={t('subtitle')}
+            align="left"
+            size="display"
+            className="pinned-title mb-[14svh] max-sm:px-gutter sm:mb-[18svh]"
+          />
+          {headline && <HeadlineAward cert={headline} />}
+        </div>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.75fr)]">
+        <div className="mt-5 grid grid-cols-1 gap-5 max-sm:px-gutter sm:mt-6 xl:mt-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.75fr)]">
           <CertificationStatusPanel status="completed" items={groupedByStatus.completed} />
 
           <div className="grid min-w-0 gap-5">
@@ -103,6 +142,66 @@ export function CertificationsSection() {
           </div>
         </div>
     </SectionShell>
+  )
+}
+
+/** Opaque on purpose: it covers the title of the section on its way up */
+function HeadlineAward({ cert }: { cert: Certification }) {
+  const t = useTranslations('certificates')
+  const { locale } = useLocale()
+  const { name, issuer } = useCertificationNames(cert)
+
+  return (
+    <article
+      {...revealOnScroll()}
+      className="@container relative isolate flex min-h-[80svh] flex-col justify-between gap-12 overflow-hidden rounded-2xl border border-[var(--accent)]/25 bg-[var(--bg)] p-5 max-sm:rounded-none max-sm:border-x-0 max-sm:py-10 sm:p-8 lg:min-h-[calc(100svh-3rem)] lg:p-10"
+    >
+      <div className="absolute inset-0 -z-10" aria-hidden>
+        <Image src={HEADLINE_IMAGE} alt="" fill sizes="100vw" unoptimized className="object-cover opacity-75" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--bg)_12%,color-mix(in_srgb,var(--bg)_55%,transparent)_60%,color-mix(in_srgb,var(--bg)_20%,transparent))]" />
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className={cn('flex h-12 w-12 items-center justify-center rounded-xl border backdrop-blur-sm', statusConfig[cert.status].colors)}>
+          <FaAward className="h-5 w-5" aria-hidden />
+        </span>
+        <span className="rounded-full border border-[var(--border)] bg-black/50 px-3 py-1.5 text-xs font-medium text-[var(--fg)] backdrop-blur-sm">
+          {formatCertificationDate(cert.date, locale)}
+        </span>
+      </div>
+
+      <div>
+        <h3 className="text-balance font-semibold leading-none tracking-[-0.04em] text-[var(--fg)] text-[clamp(2.4rem,min(8.2cqw,15svh),8rem)]">
+          {name}
+        </h3>
+        <p className="mt-5 text-base text-[var(--fg-muted)] sm:text-xl">{issuer}</p>
+
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+          {cert.link && (
+            <LinkButton href={cert.link} target="_blank" rel="noopener noreferrer">
+              {t('verify')}
+              <ExternalLinkIcon className="h-4 w-4" />
+            </LinkButton>
+          )}
+          <div className="flex flex-wrap gap-1.5">
+            {cert.tags?.map((tag) => (
+              <CertificationTag key={tag} tag={tag} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function CertificationTag({ tag }: { tag: string }) {
+  const TagIcon = getTagIcon(tag)
+
+  return (
+    <span className="inline-flex min-h-6 max-w-full items-center gap-1.5 rounded-full border border-[var(--accent)]/16 bg-[var(--accent)]/8 px-2 py-0.5 text-[11px] font-medium text-[var(--accent)]">
+      <TagIcon className="h-3 w-3 shrink-0 opacity-85" aria-hidden />
+      <span className="min-w-0 break-words">{tag}</span>
+    </span>
   )
 }
 
@@ -174,22 +273,7 @@ function CertificationCard({
   const { locale } = useLocale()
   const config = statusConfig[cert.status]
 
-  const translatableCertKeys = [
-    'oxfordC1',
-    'oxfordC1Issuer',
-    'masterTelecomUPM',
-    'masterTelecomUPMIssuer',
-    'telematicsDegree',
-    'telematicsDegreeIssuer',
-    'codeXrAward',
-    'codeXrAwardIssuer',
-    'greenhouseHighDistinction',
-    'greenhouseHighDistinctionIssuer',
-    'stepByStepHighDistinction',
-    'stepByStepHighDistinctionIssuer',
-  ]
-  const name = translatableCertKeys.includes(cert.name) ? t(cert.name) : cert.name
-  const issuer = translatableCertKeys.includes(cert.issuer) ? t(cert.issuer) : cert.issuer
+  const { name, issuer } = useCertificationNames(cert)
   const href = cert.linkType === 'internal' && cert.link ? localizePath(cert.link, locale) : cert.link
 
   return (
@@ -204,10 +288,10 @@ function CertificationCard({
     >
       <div className="mb-3 flex min-w-0 items-start justify-between gap-3 md:min-h-[4.25rem]">
         <div className="min-w-0">
-          <h4 className="text-sm font-semibold leading-snug text-[var(--fg)]">
+          <h4 className="text-base font-semibold leading-snug lg:text-lg text-[var(--fg)]">
             {name}
           </h4>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">
+          <p className="mt-1 text-xs leading-relaxed text-[var(--fg-muted)] lg:text-sm">
             {issuer}
           </p>
         </div>
@@ -220,19 +304,9 @@ function CertificationCard({
 
       {cert.tags && cert.tags.length > 0 && (
         <div className="flex flex-wrap content-start gap-1.5 md:min-h-[4.25rem]">
-          {cert.tags.map((tag) => {
-            const TagIcon = getTagIcon(tag)
-
-            return (
-              <span
-                key={tag}
-                className="inline-flex min-h-6 max-w-full items-center gap-1.5 rounded-full border border-[var(--accent)]/16 bg-[var(--accent)]/8 px-2 py-0.5 text-[11px] font-medium text-[var(--accent)]"
-              >
-                <TagIcon className="h-3 w-3 shrink-0 opacity-85" aria-hidden />
-                <span className="min-w-0 break-words">{tag}</span>
-              </span>
-            )
-          })}
+          {cert.tags.map((tag) => (
+            <CertificationTag key={tag} tag={tag} />
+          ))}
         </div>
       )}
 

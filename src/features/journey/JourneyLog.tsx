@@ -59,7 +59,7 @@ function RowContent({ row, journey }: { row: LogRow; journey: JourneyState }) {
       )
     case 'year':
       return (
-        <h3 className="flex items-center gap-4 text-sm font-semibold tabular-nums tracking-[0.08em] text-[var(--accent)]">
+        <h3 className="flex items-center gap-4 text-sm font-semibold tabular-nums tracking-[0.08em] lg:text-3xl lg:tracking-tight text-[var(--accent)]">
           {row.year}
           <span className="h-px flex-1 bg-gradient-to-r from-[var(--accent)]/25 to-transparent" aria-hidden="true" />
         </h3>
@@ -79,7 +79,7 @@ function RowContent({ row, journey }: { row: LogRow; journey: JourneyState }) {
     case 'milestone':
       return (
         <Commit row={row} journey={journey} milestoneId={row.milestone.id}>
-          <span className="flex flex-wrap items-baseline gap-x-3 text-sm">
+          <span className="flex flex-wrap items-baseline gap-x-3 text-sm lg:text-base">
             <span className="font-medium text-[var(--fg)]">{journey.getMilestoneLabel(row.item, row.milestone.id)}</span>
             <time className="text-xs text-[var(--fg-muted)]/75">{journey.format.date(row.milestone.date)}</time>
           </span>
@@ -99,7 +99,7 @@ function EntryCommit({ row, journey }: { row: Extract<LogRow, { kind: 'entry' }>
       heading
       summary={
         <>
-          <p className="text-sm text-[var(--fg-muted)]">{journey.getOrganization(item)}</p>
+          <p className="text-sm text-[var(--fg-muted)] lg:text-base">{journey.getOrganization(item)}</p>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
             <span className={cn('font-medium', LANE_STYLES[item.lane].text)}>{t(`legend.${item.lane}`)}</span>
             <span className="text-[var(--fg-muted)]/85">{journey.getPeriod(item)}</span>
@@ -119,7 +119,7 @@ function EntryCommit({ row, journey }: { row: Extract<LogRow, { kind: 'entry' }>
         </>
       }
     >
-      <span className="text-base font-semibold leading-snug text-[var(--fg)] sm:text-lg">{journey.getTitle(item)}</span>
+      <span className="text-base font-semibold leading-snug text-[var(--fg)] sm:text-lg lg:text-2xl lg:tracking-tight">{journey.getTitle(item)}</span>
     </Commit>
   )
 }

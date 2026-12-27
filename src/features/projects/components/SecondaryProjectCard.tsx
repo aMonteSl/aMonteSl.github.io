@@ -70,15 +70,16 @@ export function SecondaryProjectCard({
       }}
       onPointerEnter={() => router.prefetch(detailHref)}
       onFocus={() => router.prefetch(detailHref)}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/48 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/60"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl max-sm:rounded-none max-sm:border-x-0 lg:min-h-[min(calc(100svh-4rem),46rem)] border border-[var(--border)]/70 bg-[var(--surface)]/48 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/60"
     >
-      <div {...imageFrame(slug)} className="border-b border-[var(--border)]/55">
+      <div {...imageFrame(slug)} className="border-b border-[var(--border)]/55 lg:flex lg:flex-1">
         {hasImage ? (
           <ImageCarousel
             images={images}
             alt={title}
             interval={10500}
             aspectRatio="aspect-[16/9]"
+            className="w-full"
             showProgress={images.length > 1}
             showCounter={false}
             showDots={images.length > 1}
@@ -101,10 +102,10 @@ export function SecondaryProjectCard({
         )}
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6 xl:p-7">
+      <div className="flex min-w-0 flex-1 flex-col p-5 lg:flex-none sm:p-6 xl:p-7">
         <ProjectCardMeta period={period} status={status} badges={badges} typeLabel={typeLabel} index={index} />
 
-        <h3 className="mt-4 text-lg font-semibold tracking-normal sm:text-xl xl:text-2xl text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+        <h3 className="mt-4 text-balance text-2xl font-semibold leading-tight tracking-tight lg:text-[clamp(1.75rem,2.3vw,2.75rem)] text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
           {title}
         </h3>
 

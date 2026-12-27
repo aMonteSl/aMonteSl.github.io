@@ -9,21 +9,20 @@ export function SkillsSection() {
   const t = useTranslations('skills')
 
   return (
-    <SectionShell id="skills" tone="default">
+    <SectionShell id="skills" size="full" tone="default">
         <SectionHeader
           kicker={t('kicker')}
           title={t('title')}
           subtitle={t('subtitle')}
           align="left"
+          size="display"
           className="mb-6"
         />
 
-        <div className="mx-auto max-w-6xl">
-          <SkillLevelLegend className="mb-10 sm:mb-12 lg:mb-14" />
+        <SkillLevelLegend className="mb-10 sm:mb-12 lg:mb-14" />
 
-          {/* Bento Grid */}
-          <BentoSkillsGrid />
-        </div>
+        {/* Bento Grid */}
+        <BentoSkillsGrid />
     </SectionShell>
   )
 }

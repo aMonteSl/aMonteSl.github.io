@@ -12,15 +12,20 @@ export function ParallelStreamsSection() {
   const journey = useJourneyState()
 
   return (
-    <SectionShell id="journey" tone="xr">
-      <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" />
-
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-10 sm:mb-14">
-          <StreamLegend visibleLanes={journey.visibleLanes} onToggleLane={journey.toggleLane} />
+    <SectionShell id="journey" size="full" tone="xr">
+      <div className="lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10 xl:gap-8 2xl:gap-16">
+        {/* From lg the title turns into a spine as tall as the screen that stays beside the log */}
+        <div>
+          <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" size="display" className="journey-spine" />
         </div>
 
-        <JourneyLog journey={journey} />
+        <div className="min-w-0">
+          <div className="mb-10 sm:mb-14">
+            <StreamLegend visibleLanes={journey.visibleLanes} onToggleLane={journey.toggleLane} />
+          </div>
+
+          <JourneyLog journey={journey} />
+        </div>
       </div>
     </SectionShell>
   )

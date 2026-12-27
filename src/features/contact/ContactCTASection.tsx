@@ -13,22 +13,28 @@ export function ContactCTASection() {
   const { copiedEmail, copyEmail } = useEmailCopyFeedback()
 
   return (
-    <SectionShell id="contact">
+    <SectionShell
+      id="contact"
+      size="full"
+      className="flex min-h-[calc(100svh-4rem)] flex-col"
+      innerClassName="flex flex-1 flex-col justify-between"
+    >
       <SectionHeader
         kicker={t('kicker')}
         title={t('title')}
         subtitle={t('subtitle')}
         align="left"
+        size="display"
       />
 
-      <div className="mx-auto max-w-6xl">
+      <div>
         <div className="absolute inset-0 -z-10 pointer-events-none">
           <div className="absolute left-1/2 top-1/2 h-[22rem] w-[min(42rem,90vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent)]/5 blur-[110px]" />
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-[var(--border)]/80 bg-[var(--card)]/50 shadow-[0_26px_90px_rgba(0,0,0,0.22)]">
           <div
-            className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:p-10"
+            className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:p-10"
             {...revealOnScroll()}
           >
             <div className="min-w-0">
@@ -38,7 +44,7 @@ export function ContactCTASection() {
                 <span className="min-w-0 text-balance">{t('availabilityLabel')}</span>
               </div>
 
-              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+              <p className="mt-5 max-w-3xl text-balance text-xl font-medium leading-snug tracking-tight text-[var(--fg)] sm:text-2xl lg:text-4xl lg:leading-tight">
                 {t('available')}
               </p>
 

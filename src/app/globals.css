@@ -11,6 +11,8 @@
  * The hero uses it to fit its first screen. Combine with breakpoints: `lg:short:mt-4`.
  */
 @custom-variant short (@media (max-height: 56.25rem));
+/* The lowest laptops (1366x768, 1280x800 with the browser's bars), where even the hero's text needs trimming */
+@custom-variant low (@media (max-height: 46rem));
 
 /*
  * Page gutter (16/24/32px) that also clears landscape notches: the viewport uses
@@ -214,6 +216,41 @@ body::before {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/*
+ * Display type: titles sized by the width of their column (the nearest `@container`), so they
+ * span it from edge to edge. The numbers come from the width of the longest line in Inter.
+ */
+@layer components {
+  .hero-name {
+    font-size: 29.5cqw;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+
+    /* Two lines: "Adrián Montes" sets the width */
+    @media (width >= 40rem) {
+      font-size: min(15.3cqw, 34svh);
+    }
+
+    /* One line */
+    @media (width >= 64rem) {
+      font-size: min(10.05cqw, 26svh);
+      line-height: 1;
+      white-space: nowrap;
+    }
+  }
+
+  /* `--word-em` and `--line-em` are the widths of its longest word and of the whole title (SectionHeader) */
+  .display-title {
+    font-size: min(calc(97cqw / var(--word-em)), 23cqw);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+
+    @media (width >= 40rem) {
+      font-size: min(calc(102cqw / var(--line-em)), 18.5cqw, 30svh);
+    }
   }
 }
 
@@ -454,8 +491,9 @@ body::before {
     translate: 0 100%;
   }
 
+  /* Below the baseline too: display titles are set tight and their descenders overflow the line */
   to {
-    clip-path: inset(-0.2em -0.1em 0);
+    clip-path: inset(-0.2em -0.1em -0.2em);
   }
 }
 
@@ -540,6 +578,37 @@ body::before {
 
   [data-scatter="moving"] {
     will-change: translate, rotate, scale;
+  }
+}
+
+/*
+ * A section title that waits in place while the first card slides over it. It needs an opaque card
+ * at least as wide as the title, in the same parent. Short screens skip it: the title would not fit.
+ */
+@media screen and (prefers-reduced-motion: no-preference) and (height >= 34rem) {
+  .pinned-title {
+    position: sticky;
+    top: 12svh;
+  }
+}
+
+/* Words that light up as a text climbs the screen (see src/lib/motion/litText.ts); `--lit` goes from 0 to 1 */
+[data-lit] .lit-word {
+  color: color-mix(
+    in srgb,
+    var(--fg) calc(clamp(0.22, var(--lit) * (var(--words) + 4) - var(--word), 1) * 100%),
+    var(--bg)
+  );
+}
+
+/*
+ * Screen-high panels that stay while the next one slides over them. Only where every panel fits
+ * the screen: a taller one would be covered before its end could be read.
+ */
+@media screen and (prefers-reduced-motion: no-preference) and (width >= 64rem) and (height >= 40rem) {
+  .stacked-panel {
+    position: sticky;
+    top: 1.5rem;
   }
 }
 

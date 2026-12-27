@@ -49,3 +49,4 @@ export {
 } from './icons'
 export type { ImageCarouselProps, AspectRatioPreset } from './ImageCarousel'
 export type { SectionHeadingProps } from './SectionHeading'
+export { LitStatement } from './LitStatement'

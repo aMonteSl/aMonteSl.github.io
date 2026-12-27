@@ -29,17 +29,21 @@ export function FeaturedProjectsSection() {
   const [featuredProject, ...secondaryProjects] = projects
 
   return (
-    <SectionShell id="projects">
-      <SectionHeader
-        align="left"
-        kicker={t('kicker')}
-        title={t('title')}
-        subtitle={t('subtitle')}
-      />
+    // Cards reach the edges of the screen on phones, and of the reading area from there up
+    <SectionShell id="projects" size="full" innerClassName="max-sm:px-0">
+      {/* The title stays put while the featured project slides over it (`.pinned-title`) */}
+      <div>
+        <SectionHeader
+          align="left"
+          size="display"
+          className="pinned-title mb-[14svh] max-sm:px-gutter sm:mb-[18svh]"
+          kicker={t('kicker')}
+          title={t('title')}
+          subtitle={t('subtitle')}
+        />
 
-      <div className="mx-auto max-w-6xl">
         {featuredProject && (
-          <div {...scatterOnScroll(FEATURED_POSE)}>
+          <div {...scatterOnScroll(FEATURED_POSE)} className="relative">
             <FeaturedProjectCard
               slug={featuredProject.slug}
               title={featuredProject.title}
@@ -53,28 +57,28 @@ export function FeaturedProjectsSection() {
             />
           </div>
         )}
-
-        <SecondaryProjectsGrid className="mt-5 sm:mt-6 xl:mt-8">
-          {secondaryProjects.map((project, index) => (
-            <div key={project.slug} {...scatterOnScroll(SECONDARY_POSES[index % SECONDARY_POSES.length])} className="h-full">
-              <SecondaryProjectCard
-                slug={project.slug}
-                title={project.title}
-                summary={project.summary}
-                tags={project.tags}
-                images={project.imagePaths}
-                period={project.period}
-                status={project.status}
-                badges={project.badges}
-                typeLabel={project.type ? t(`types.${project.type}`) : undefined}
-                repoUrl={project.repoUrl}
-                demoUrl={project.demoUrl}
-                index={index + 1}
-              />
-            </div>
-          ))}
-        </SecondaryProjectsGrid>
       </div>
+
+      <SecondaryProjectsGrid className="mt-5 sm:mt-6 xl:mt-8">
+        {secondaryProjects.map((project, index) => (
+          <div key={project.slug} {...scatterOnScroll(SECONDARY_POSES[index % SECONDARY_POSES.length])} className="h-full">
+            <SecondaryProjectCard
+              slug={project.slug}
+              title={project.title}
+              summary={project.summary}
+              tags={project.tags}
+              images={project.imagePaths}
+              period={project.period}
+              status={project.status}
+              badges={project.badges}
+              typeLabel={project.type ? t(`types.${project.type}`) : undefined}
+              repoUrl={project.repoUrl}
+              demoUrl={project.demoUrl}
+              index={index + 1}
+            />
+          </div>
+        ))}
+      </SecondaryProjectsGrid>
     </SectionShell>
   )
 }
