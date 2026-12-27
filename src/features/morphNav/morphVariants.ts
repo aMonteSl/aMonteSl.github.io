@@ -3,12 +3,11 @@
 import { EASING, EASING_OUT } from '@/lib/motion'
 
 /**
- * Header variants - fades up and out as progress increases
+ * Header variants - fades out once the sidebar has taken over (the scroll moves it up meanwhile)
  */
 export const headerVariants = {
   visible: {
     opacity: 1,
-    y: 0,
     transition: {
       duration: 0.3,
       ease: EASING_OUT,
@@ -16,7 +15,6 @@ export const headerVariants = {
   },
   hidden: {
     opacity: 0,
-    y: -20,
     transition: {
       duration: 0.25,
       ease: EASING,
