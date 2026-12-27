@@ -46,35 +46,3 @@ export const LANE_COLORS: Record<JourneyLane, {
     planned: 'border border-dashed border-pink-200/45 bg-pink-400/25 ring-4 ring-pink-400/10',
   },
 }
-
-export const MONTH_NAMES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
-
-const DISPLAY_MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-
-function formatDate(year: number, month?: number): string {
-  return month ? `${DISPLAY_MONTH_NAMES[month - 1]} ${year}` : `${year}`
-}
-
-export function formatPeriod(
-  startYear: number,
-  startMonth: number | undefined,
-  endYear: number | null,
-  endMonth: number | undefined,
-  presentLabel: string,
-): string {
-  const start = formatDate(startYear, startMonth)
-
-  if (endYear === null) {
-    return `${start} - ${presentLabel}`
-  }
-
-  if (startYear === endYear && startMonth === endMonth) {
-    return start
-  }
-
-  return `${start} - ${formatDate(endYear, endMonth)}`
-}
-
-export function formatStartOnly(startYear: number, startMonth?: number): string {
-  return formatDate(startYear, startMonth)
-}

@@ -231,33 +231,3 @@ export const BUILD_DATE: JourneyDate = parseJourneyDate(process.env.NEXT_PUBLIC_
 
 /** Work entry the hero and profile describe as the current (or upcoming) role */
 export const CURRENT_ROLE_ID = 'urjcResearch'
-
-/** Convert a date to a decimal year (for precise positioning) */
-export function dateToDecimalYear(year: number, month?: number, day?: number): number {
-  const m = month ?? 1
-  const d = day ?? 1
-  // Approximate: each month is ~1/12 of a year, each day ~1/365
-  const monthFraction = (m - 1) / 12
-  const dayFraction = (d - 1) / 365
-  return year + monthFraction + dayFraction
-}
-
-/** Convert a decimal year to percentage position on timeline */
-export function decimalYearToPercent(decimalYear: number): number {
-  const range = TIMELINE_END - TIMELINE_START
-  return ((decimalYear - TIMELINE_START) / range) * 100
-}
-
-/** Get all years for the timeline axis */
-export function getTimelineYears(): number[] {
-  const years: number[] = []
-  for (let y = TIMELINE_START; y <= TIMELINE_END; y++) {
-    years.push(y)
-  }
-  return years
-}
-
-/** Get entries for a specific lane */
-export function getEntriesByLane(lane: JourneyEntry['lane']): JourneyEntry[] {
-  return JOURNEY_ENTRIES.filter((e) => e.lane === lane)
-}

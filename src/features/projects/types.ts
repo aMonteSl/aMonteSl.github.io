@@ -179,9 +179,3 @@ export function getProjectHeroPath(project: Project): string {
   
   return PLACEHOLDER_IMAGE
 }
-
-// Check if project has real images (not just placeholder)
-export function projectHasImages(project: Project): boolean {
-  const manifestEntry = imageManifest[project.slug]
-  return !!manifestEntry && manifestEntry.images.length > 0
-}

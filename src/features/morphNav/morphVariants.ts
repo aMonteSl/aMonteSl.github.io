@@ -25,28 +25,6 @@ export const headerVariants = {
 }
 
 /**
- * Sidebar variants - slides in from left as progress increases
- */
-export const sidebarVariants = {
-  hidden: {
-    opacity: 0,
-    x: -40,
-    transition: {
-      duration: 0.25,
-      ease: EASING,
-    },
-  },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.35,
-      ease: EASING_OUT,
-    },
-  },
-}
-
-/**
  * Sidebar item variants for staggered entrance
  */
 export const sidebarItemVariants = {

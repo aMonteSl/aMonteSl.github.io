@@ -11,9 +11,6 @@ export type { ContainerProps } from './Container'
 export { Badge } from './Badge'
 export type { BadgeProps } from './Badge'
 
-export { Chip } from './Chip'
-export type { ChipProps } from './Chip'
-
 export { SectionHeading } from './SectionHeading'
 export {
   DividerLine,
