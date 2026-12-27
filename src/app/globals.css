@@ -280,7 +280,7 @@ body::before {
     inset: 0;
     pointer-events: none;
     background: linear-gradient(105deg, transparent 35%, rgba(239, 210, 188, 0.09) 50%, transparent 65%);
-    animation: reveal-sheen 1.3s var(--ease-out) calc(var(--reveal-delay, 0s) + 0.15s) both;
+    animation: reveal-sheen 1.3s ease-in-out calc(var(--reveal-delay, 0s) + 0.15s) both;
   }
 
   /* Phones: tighter turns and no light, so the text is readable sooner and there is less to paint */
