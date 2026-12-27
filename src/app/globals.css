@@ -361,6 +361,67 @@ body::before {
   }
 }
 
+/* Skill chips pop in one after another instead of gliding up */
+.skill-chip[data-reveal="hidden"] {
+  translate: none;
+  scale: 0.8;
+}
+
+.skill-chip[data-reveal="entering"] {
+  animation-name: reveal-chip;
+}
+
+@keyframes reveal-chip {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+
+  60% {
+    opacity: 1;
+    scale: 1.04;
+  }
+}
+
+/*
+ * Light that follows the mouse or the finger over a card (see usePointerGlow). The element
+ * fills the card with a faint light and ::before draws the same light, stronger, on the border.
+ */
+.card-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms var(--ease);
+  background: radial-gradient(
+    20rem circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(220, 162, 147, 0.3),
+    rgba(220, 162, 147, 0.1) 45%,
+    transparent 75%
+  );
+}
+
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    22rem circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgb(255, 232, 214) 10%,
+    transparent 75%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.card-glow.is-lit {
+  opacity: 1;
+}
+
 /* The group stays put and its parts do the moving (see `revealByParts`) */
 [data-reveal-group][data-reveal="hidden"] {
   translate: none;
@@ -464,9 +525,14 @@ body::before {
 }
 
 @media print {
+  .card-glow {
+    display: none;
+  }
+
   [data-reveal] {
     opacity: 1;
     translate: none;
+    scale: none;
     animation: none;
   }
 }
@@ -580,5 +646,10 @@ body::before {
   [data-reveal] {
     opacity: 1;
     translate: none;
+    scale: none;
+  }
+
+  .card-glow {
+    display: none;
   }
 }
