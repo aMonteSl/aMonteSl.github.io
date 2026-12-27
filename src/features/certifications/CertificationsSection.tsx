@@ -6,7 +6,7 @@ import type { IconType } from 'react-icons'
 import { FaAward, FaCode, FaLanguage, FaUniversity } from 'react-icons/fa'
 import { CheckIcon, ClockIcon, ExternalLinkIcon, PinIcon, SectionHeader, SectionShell } from '@/components/ui'
 import { localizePath, useLocale } from '@/i18n'
-import { revealOnScroll } from '@/lib/motion'
+import { revealOnScroll, revealPart } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { CERTIFICATIONS } from '@/content/certifications'
 import { getTechIcon } from '@/features/projects/components/TechTag'
@@ -89,7 +89,7 @@ export function CertificationsSection() {
           <div className="absolute left-0 top-1/3 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-3xl" />
         </div>
 
-        <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" reveal className="md:mb-14" />
+        <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" className="md:mb-14" />
 
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.75fr)]">
           <CertificationStatusPanel status="completed" items={groupedByStatus.completed} />
@@ -151,8 +151,9 @@ function CertificationStatusPanel({
       {/* 30rem, not `@lg` (32rem): at 1280px with the xl sidebar the completed panel is ~512px of content, so
           the 32rem step sat on the edge and a wider scrollbar or a zoom step would collapse it to one column. */}
       <div className={cn('grid gap-3', !compact && '@[30rem]:grid-cols-2')}>
-        {items.map((cert) => (
-          <CertificationCard key={cert.id} cert={cert} compact={compact} />
+        {items.map((cert, index) => (
+          // In twos, like the columns of the panel; it waits for the panel to be there first
+          <CertificationCard key={cert.id} cert={cert} compact={compact} delay={0.15 + (index % 2) * 0.1} />
         ))}
       </div>
     </section>
@@ -162,9 +163,12 @@ function CertificationStatusPanel({
 function CertificationCard({
   cert,
   compact = false,
+  delay = 0,
 }: {
   cert: (typeof CERTIFICATIONS)[0]
   compact?: boolean
+  /** Entrance delay (s), staggers the cards of a row */
+  delay?: number
 }) {
   const t = useTranslations('certificates')
   const { locale } = useLocale()
@@ -190,6 +194,7 @@ function CertificationCard({
 
   return (
     <article
+      {...revealOnScroll(delay)}
       className={cn(
         'group flex min-h-full flex-col rounded-xl border border-[var(--border)]/75 bg-black/16 p-4 transition-[border-color,background-color,box-shadow] duration-200',
         'hover:border-[var(--accent)]/32 hover:bg-[var(--card)]/68 hover:shadow-[0_18px_55px_rgba(0,0,0,0.22)]',
@@ -206,7 +211,7 @@ function CertificationCard({
             {issuer}
           </p>
         </div>
-        <span className={cn('mt-1 h-2.5 w-2.5 shrink-0 rounded-full shadow-[0_0_16px_currentColor]', config.dot)} />
+        <span {...revealPart('light', 4)} className={cn('mt-1 h-2.5 w-2.5 shrink-0 rounded-full shadow-[0_0_16px_currentColor]', config.dot)} />
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-[var(--fg)]/55 md:min-h-5">
