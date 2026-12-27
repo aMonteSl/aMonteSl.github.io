@@ -1,7 +1,8 @@
 'use client'
 
+import { Fragment } from 'react'
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
-import { revealOnScroll } from '@/lib/motion'
+import { revealByParts, revealPart } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 type SectionTone = 'default' | 'band' | 'xr'
@@ -55,23 +56,31 @@ export interface SectionHeaderProps {
   subtitle?: string
   align?: 'left' | 'center'
   className?: string
-  /** Fades the header up as it scrolls into view */
-  reveal?: boolean
 }
 
-export function SectionHeader({ kicker, title, subtitle, align = 'center', className, reveal = false }: SectionHeaderProps) {
+/** Title of a section. It is uncovered word by word as it scrolls into view. */
+export function SectionHeader({ kicker, title, subtitle, align = 'center', className }: SectionHeaderProps) {
+  const words = title.split(' ')
+
   return (
     // Left-aligned headers share the sections' max-w-6xl content column so they line up with the cards below
     <div
-      {...(reveal ? revealOnScroll() : undefined)}
+      {...revealByParts()}
       className={cn('mb-10 sm:mb-12', align === 'center' ? 'mx-auto max-w-3xl text-center' : 'mx-auto w-full max-w-6xl', className)}
     >
       {kicker && <Kicker className={align === 'center' ? 'justify-center' : undefined}>{kicker}</Kicker>}
       <h2 className="mt-3 text-2xl font-semibold tracking-normal text-[var(--fg)] sm:text-3xl lg:text-4xl">
-        {title}
+        {words.map((word, index) => (
+          <Fragment key={index}>
+            {index > 0 && ' '}
+            <span {...revealPart('rise', index + 1)} className="inline-block">
+              {word}
+            </span>
+          </Fragment>
+        ))}
       </h2>
       {subtitle && (
-        <p className={cn('mt-4 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base', align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-3xl')}>
+        <p {...revealPart('fade', words.length + 2)} className={cn('mt-4 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base', align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-3xl')}>
           {subtitle}
         </p>
       )}
@@ -104,8 +113,8 @@ export function Surface({ children, variant = 'flat', className }: SurfaceProps)
 export function Kicker({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <p className={cn('inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]', className)}>
-      <span className="h-px w-6 bg-[var(--accent)]/55" />
-      {children}
+      <span {...revealPart('draw')} className="h-px w-6 bg-[var(--accent)]/55" />
+      <span {...revealPart('fade', 1)}>{children}</span>
     </p>
   )
 }

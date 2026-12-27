@@ -1,6 +1,7 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, useMotionValueEvent, useTransform } from 'framer-motion'
 import Link from 'next/link'
 import { useMorphNav } from '@/features/morphNav/MorphNavProvider'
 import { headerVariants } from '@/features/morphNav/morphVariants'
@@ -17,18 +18,19 @@ import { localizePath, useLocale, useTranslations } from '@/i18n'
  * and a hamburger that opens the navigation drawer.
  */
 export function MorphHeader() {
-  const { progress, scrollToSection, activeSection, isDrawerOpen, toggleDrawer } = useMorphNav()
+  const { progress, isMorphed, scrollToSection, activeSection, isDrawerOpen, toggleDrawer } = useMorphNav()
   const t = useTranslations('nav')
   const { locale } = useLocale()
 
   // Hide header when fully morphed. The faded header stays in the DOM, so it is also
   // made inert: otherwise its brand link, nav buttons and hamburger would keep taking
   // focus while invisible (e.g. after the drawer hands focus back to the hamburger).
-  const isVisible = progress < 1
+  const isVisible = !isMorphed
 
-  // Interpolate styles based on progress
-  const opacity = 1 - progress
-  const translateY = -20 * progress
+  // It rises with the scroll and only fades once the sidebar has taken over
+  const y = useTransform(progress, [0, 1], [0, -20])
+  const [isSolid, setIsSolid] = useState(false)
+  useMotionValueEvent(progress, 'change', (value) => setIsSolid(value > 0.1))
 
   return (
     <motion.header
@@ -36,16 +38,12 @@ export function MorphHeader() {
       animate={isVisible ? 'visible' : 'hidden'}
       variants={headerVariants}
       inert={!isVisible}
-      style={{
-        opacity,
-        y: translateY,
-        pointerEvents: isVisible ? 'auto' : 'none',
-      }}
+      style={{ y, pointerEvents: isVisible ? 'auto' : 'none' }}
       className={cn(
         // Top inset keeps the bar clear of the status bar / island when installed as an app
         'fixed top-0 left-0 right-0 z-40 w-full pt-[env(safe-area-inset-top)] transition-colors duration-300',
         'border-b backdrop-blur-md',
-        progress > 0.1
+        isSolid
           ? 'bg-[var(--bg)]/80 border-[var(--border)]/50 shadow-sm'
           : 'bg-transparent border-transparent'
       )}
@@ -53,24 +51,21 @@ export function MorphHeader() {
       {/* Same container as the sections (max-w-7xl) so the header lines up with the content;
           the old 1200px `.container` left the desktop nav wrapping onto two lines at every width. */}
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-gutter">
-        {/* Brand: Avatar + Name with shared layoutId */}
+        {/* Brand: Avatar + Name */}
         <Link
           href={localizePath('/', locale)}
           aria-label={t('goHome')}
           className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] rounded-lg group"
         >
-          <motion.div layoutId="profile-avatar">
-            <Avatar size="sm" />
-          </motion.div>
-          <motion.span
-            layoutId="profile-name"
+          <Avatar size="sm" />
+          <span
             className="font-semibold text-sm sm:text-base text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors duration-200"
           >
             {/* The full name lives in the hero h1; the header keeps the short form so the
                 eight nav items, the divider and the language switcher fit in one 1216px row. */}
             <span className="hidden sm:inline">Adrián Montes</span>
             <span className="sm:hidden">Adrián M.</span>
-          </motion.span>
+          </span>
         </Link>
 
         {/* Desktop navigation */}
