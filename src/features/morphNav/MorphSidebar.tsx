@@ -38,6 +38,8 @@ export function MorphSidebar() {
           'border-r border-[var(--border)]/70 bg-[var(--bg)]/92 backdrop-blur-xl',
           'pt-16'
         )}
+        // Invisible until the header hands over, so the keyboard skips it too
+        inert={!isMorphed}
         aria-hidden={!isMorphed}
       >
         <div

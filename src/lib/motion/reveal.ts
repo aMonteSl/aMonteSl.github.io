@@ -59,7 +59,13 @@ function hideBelowTheFold() {
   const below = pending.filter((element) => element.getBoundingClientRect().top > fold)
   pending = []
 
-  observer ??= new IntersectionObserver(showEntering, { rootMargin: '0px 0px -8% 0px' })
+  if (!observer) {
+    observer = new IntersectionObserver(showEntering, { rootMargin: '0px 0px -8% 0px' })
+    // The keyboard can reach something that is still waiting at the bottom edge: focus must never be invisible
+    document.addEventListener('focusin', ({ target }) => {
+      if (target instanceof HTMLElement) showWithoutEntrance(target)
+    })
+  }
   for (const element of below) {
     element.dataset.reveal = 'hidden'
     observer.observe(element)

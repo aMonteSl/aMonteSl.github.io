@@ -107,6 +107,11 @@
 
 /* Read from bottom to top, and sized so the title takes the height of the screen */
 @media (width >= 64rem) {
+  /* The column is vertical too: Safari gives no width to a vertical text inside a horizontal box */
+  .journey-spine-column {
+    writing-mode: vertical-rl;
+  }
+
   .journey-spine {
     /* Below xl it ends above the floating menu button */
     --height: calc(100svh - 9rem);
@@ -331,6 +336,13 @@
 
 /* --- Motion --- */
 
+/* Changes on every frame of the scroll: not inherited, or each change would restyle the whole log */
+@property --tip {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .journey-toggle {
     transition: rotate 0.45s var(--ease);
@@ -371,7 +383,8 @@
     background: var(--fg);
     box-shadow: 0 0 10px 2px var(--accent), 0 0 28px 8px color-mix(in srgb, var(--accent) 45%, transparent);
     opacity: 0;
-    transform: translateY(var(--tip, 0));
+    --tip: inherit;
+    transform: translateY(var(--tip));
     transition: opacity var(--dur-slow) var(--ease);
     pointer-events: none;
   }

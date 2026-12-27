@@ -15,7 +15,7 @@ export function ParallelStreamsSection() {
     <SectionShell id="journey" size="full" tone="xr">
       <div className="lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10 xl:gap-8 2xl:gap-16">
         {/* From lg the title turns into a spine as tall as the screen that stays beside the log */}
-        <div>
+        <div className="journey-spine-column">
           <SectionHeader kicker={t('kicker')} title={t('title')} subtitle={t('subtitle')} align="left" size="display" className="journey-spine" />
         </div>
 

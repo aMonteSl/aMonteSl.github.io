@@ -1,11 +1,12 @@
 'use client'
 
 import { motion, useIsPresent } from 'framer-motion'
-import { useCallback, useEffect, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, type ReactNode } from 'react'
 import type { IconType } from 'react-icons'
 import { CloseIcon } from '@/components/ui'
 import type { ProficiencyLevel } from '@/content/skills'
 import { useTranslations } from '@/i18n'
+import { trapTabWithin } from '@/lib/focus'
 import { DURATION, EASING, useReducedMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { getProficiencyTone } from '../proficiency'
@@ -47,9 +48,13 @@ export function SkillInfoModalShell({
   const reducedMotion = useReducedMotion()
   const exitTransition = { duration: reducedMotion ? 0 : DURATION.base, ease: EASING }
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
+      else if (event.key === 'Tab' && dialogRef.current) trapTabWithin(dialogRef.current, event)
     },
     [onClose]
   )
@@ -77,6 +82,18 @@ export function SkillInfoModalShell({
     }
   }, [open])
 
+  // The keyboard goes into the dialog, and back to the skill that opened it when it closes
+  useEffect(() => {
+    if (!open) return
+
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    closeRef.current?.focus({ preventScroll: true })
+
+    return () => {
+      if (opener?.isConnected) opener.focus({ preventScroll: true })
+    }
+  }, [open])
+
   return (
     <>
       <motion.div
@@ -96,6 +113,7 @@ export function SkillInfoModalShell({
         className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4"
       >
         <div
+          ref={dialogRef}
           className={cn(
             open && 'pointer-events-auto',
             'relative flex max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden',
@@ -125,6 +143,7 @@ export function SkillInfoModalShell({
               )}
             </div>
             <button
+              ref={closeRef}
               type="button"
               onClick={onClose}
               className="-mr-2 -mt-2 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:bg-[var(--border)]/30 hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
@@ -134,7 +153,8 @@ export function SkillInfoModalShell({
             </button>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+          {/* Focusable, so the arrow keys can scroll it */}
+          <div tabIndex={0} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4 focus-visible:-outline-offset-2 sm:px-6 sm:pb-6">
             <div className="mb-6">
               <div className="mb-2 flex items-center justify-between gap-4">
                 <span className="text-xs text-[var(--fg-muted)]">{t('proficiencyLabel')}</span>
