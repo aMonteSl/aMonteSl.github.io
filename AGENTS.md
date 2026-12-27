@@ -22,7 +22,7 @@
 | React | React | 19.x |
 | Styling | Tailwind CSS | 4.x |
 | Animation | Framer Motion | 12.x |
-| 3D Background | Three.js + React Three Fiber | 0.180 / 9.x |
+| Animated background | Plain WebGL shader (`src/features/landing/Silk.tsx`) | - |
 | i18n | next-intl | latest |
 | Deployment | GitHub Pages (static export) | — |
 

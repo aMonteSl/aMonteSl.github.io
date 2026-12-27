@@ -1,25 +1,8 @@
 'use client'
 
-import { useEffect, useState, ComponentType } from 'react'
-import dynamic from 'next/dynamic'
+import { useEffect, useState } from 'react'
 import { useReducedMotion } from '@/lib/motion'
-
-interface SilkProps {
-  speed?: number
-  scale?: number
-  color?: string
-  noiseIntensity?: number
-  rotation?: number
-}
-
-// Dynamic import of Silk component with SSR disabled
-const Silk = dynamic<SilkProps>(
-  () => import('./Silk').then((mod) => mod.default as ComponentType<SilkProps>),
-  {
-    ssr: false,
-    loading: () => null
-  }
-)
+import { Silk } from './Silk'
 
 /**
  * Detects if WebGL is available in the current browser.
