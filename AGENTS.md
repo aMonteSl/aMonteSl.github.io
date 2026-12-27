@@ -181,7 +181,7 @@ A migration/feature is complete when:
 | Purpose | Path |
 |---------|------|
 | Next.js config | `next.config.ts` |
-| Tailwind config | `tailwind.config.ts` |
+| Tailwind theme | `src/app/globals.css` |
 | TypeScript config | `tsconfig.json` |
 | ESLint config | `eslint.config.mjs` |
 | Deploy workflow | `.github/workflows/deploy.yml` |

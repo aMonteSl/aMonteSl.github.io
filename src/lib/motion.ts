@@ -23,9 +23,3 @@ export const fadeInUp = (delay = 0) => ({
   transition: { duration: DURATION.enter, ease: EASING_OUT, delay },
   viewport: { once: true, margin: '0px 0px -8% 0px' }
 })
-
-// Respect reduced motion preference
-export const shouldAnimate = (): boolean => {
-  if (typeof window === 'undefined') return true
-  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
