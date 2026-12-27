@@ -16,6 +16,7 @@ import {
   Surface,
 } from '@/components/ui'
 import { useTranslations, useLocale } from '@/i18n'
+import { revealOnScroll } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { SOCIAL_LINKS, getCvUrl } from '@/lib/constants'
 import { useEmailCopyFeedback } from '@/lib/hooks/useEmailCopyFeedback'
@@ -25,6 +26,7 @@ import { CURRENT_ROLE_ID } from '@/content/journey'
 import { useEntryPhase } from '@/features/journey'
 import { useFeaturedRotation } from './useFeaturedRotation'
 import { FeaturedProjectCard } from './FeaturedProjectCard'
+import { HeroName } from './HeroName'
 
 type SocialKey = (typeof SOCIAL_LINKS)[number]['key']
 
@@ -93,12 +95,13 @@ export function Hero() {
             </div>
 
             <div
-              className="relative mx-auto w-fit transition-transform duration-300 ease-[var(--ease)] hover:-translate-y-0.5 motion-reduce:transition-none"
+              {...revealOnScroll()}
+              className="hero-portrait relative mx-auto w-fit transition-transform duration-300 ease-[var(--ease)] hover:-translate-y-0.5 motion-reduce:transition-none"
               role="img"
               aria-label={tProfile('imageAlt')}
             >
-              <div className="absolute -inset-6 rounded-full border border-[var(--accent)]/20" />
-              <div className="relative overflow-hidden rounded-full border border-[var(--accent)]/28 bg-black/30 p-2 shadow-2xl shadow-black/35">
+              <div className="hero-portrait-ring absolute -inset-6 rounded-full border border-[var(--accent)]/20" />
+              <div className="hero-portrait-photo relative overflow-hidden rounded-full border border-[var(--accent)]/28 bg-black/30 p-2 shadow-2xl shadow-black/35">
                 {/* From lg the portrait scales with the viewport height (138px at 657px tall, capped at 224px) */}
                 <Avatar
                   size="hero"
@@ -130,12 +133,10 @@ export function Hero() {
             <Kicker className="justify-center lg:justify-start">{t('kicker')}</Kicker>
           </div>
 
-          <h1
-            className="hero-enter mt-4 [animation-delay:40ms] max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-normal text-[var(--fg)] sm:text-5xl md:text-6xl lg:mt-3 lg:text-[clamp(2.75rem,7svh,4.5rem)]"
-            translate="no"
-          >
-            {t('name')}
-          </h1>
+          <HeroName
+            name={t('name')}
+            className="mt-4 max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-normal text-[var(--fg)] sm:text-5xl md:text-6xl lg:mt-3 lg:text-[clamp(2.75rem,7svh,4.5rem)]"
+          />
 
           <h2
             className="hero-enter mt-4 [animation-delay:80ms] lg:short:mt-3 max-w-2xl text-balance text-base font-medium leading-relaxed text-[var(--fg-muted)] sm:text-lg"
