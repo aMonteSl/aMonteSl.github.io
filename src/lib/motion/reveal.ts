@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { REDUCED_MOTION_QUERY } from './useReducedMotion'
 
 /**
@@ -11,6 +12,25 @@ import { REDUCED_MOTION_QUERY } from './useReducedMotion'
  */
 export function revealOnScroll(delay = 0) {
   return { ref: registerReveal, 'data-reveal-delay': delay }
+}
+
+/** Like `revealOnScroll`, but the element itself stays still and only its `revealPart` children move */
+export function revealByParts(delay = 0) {
+  return { ...revealOnScroll(delay), 'data-reveal-group': '' }
+}
+
+/**
+ * How a part comes in:
+ * - `rise`: uncovered from below, as if behind a mask (titles)
+ * - `fade`: fades up a little
+ * - `draw`: a line that grows from the left
+ * - `light`: a small dot or icon that lights up
+ */
+type RevealPart = 'rise' | 'fade' | 'draw' | 'light'
+
+/** A piece of a revealed element that comes in with its own movement; `step` is its turn, from 0 */
+export function revealPart(part: RevealPart, step = 0) {
+  return { 'data-reveal-part': part, style: { '--reveal-step': step } as CSSProperties }
 }
 
 /** Entrances start once the element is 8% of the viewport above the bottom edge */
@@ -51,19 +71,19 @@ function showEntering(entries: IntersectionObserverEntry[]) {
     if (!isIntersecting || !(target instanceof HTMLElement)) continue
 
     observer?.unobserve(target)
-    target.style.animationDelay = `${target.dataset.revealDelay ?? 0}s`
+    target.style.setProperty('--reveal-delay', `${target.dataset.revealDelay ?? 0}s`)
     target.dataset.reveal = 'entering'
-    target.addEventListener('animationend', finishReveal)
+    void finishReveal(target)
   }
 }
 
 /** Leaves the element exactly as it was served, so its own hover transitions work again */
-function finishReveal(event: AnimationEvent) {
-  const element = event.currentTarget
-  // Animations of the children bubble up to here
-  if (event.target !== element || !(element instanceof HTMLElement)) return
+async function finishReveal(element: HTMLElement) {
+  const entrances = element
+    .getAnimations({ subtree: true })
+    .filter((animation) => animation instanceof CSSAnimation && animation.animationName.startsWith('reveal-'))
+  await Promise.allSettled(entrances.map((animation) => animation.finished))
 
-  element.removeEventListener('animationend', finishReveal)
-  element.style.animationDelay = ''
+  element.style.removeProperty('--reveal-delay')
   delete element.dataset.reveal
 }
