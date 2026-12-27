@@ -182,10 +182,6 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
   },
 ]
 
-/** Timeline boundaries */
-export const TIMELINE_START = 2020
-export const TIMELINE_END = 2026
-
 /**
  * "Today" the static HTML is prerendered with: the build date (Madrid time) injected by
  * next.config.ts, identical in the server and client bundles so hydration never mismatches.

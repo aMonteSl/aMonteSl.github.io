@@ -786,6 +786,7 @@
     "selectedMilestone": "Selected milestone",
     "ongoing": "Active",
     "upcoming": "Upcoming",
+    "ended": "End",
     "startsOn": "Starts {date}",
     "viewMore": "View more",
     "clickYearHint": "Select a year to see monthly details",

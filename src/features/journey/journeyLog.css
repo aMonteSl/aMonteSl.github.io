@@ -1,0 +1,349 @@
+/*
+ * Journey as a git log. Every row draws its own slice of the graph with fixed-height curves, so
+ * the graph is right without JavaScript and follows a row that opens without measuring anything.
+ */
+.journey-log {
+  /** Distance between branches */
+  --gap: 0.75rem;
+  --stroke: 2px;
+  --trunk: color-mix(in srgb, var(--accent) 70%, var(--bg));
+  --graph-width: calc(var(--gap) * var(--columns) + 1.25rem);
+
+  position: relative;
+}
+
+@media (width >= 40rem) {
+  .journey-log {
+    --gap: 1.35rem;
+    --graph-width: calc(var(--gap) * var(--columns) + 2rem);
+  }
+}
+
+@media (width >= 64rem) {
+  .journey-log {
+    --gap: 2rem;
+    --graph-width: calc(var(--gap) * var(--columns) + 2.5rem);
+  }
+}
+
+.journey-row {
+  /** Distance from the top of the row to its commit; useDrawOnScroll reads it in px */
+  --node: 26px;
+  /** Height of the curve under the commit */
+  --bend: 46px;
+
+  position: relative;
+  padding-left: var(--graph-width);
+  min-height: calc(var(--node) + var(--bend));
+}
+
+.journey-row-today {
+  --node: 14px;
+  --bend: 34px;
+  padding-top: 2px;
+  padding-bottom: 1rem;
+}
+
+.journey-row-year {
+  --node: 28px;
+  --bend: 24px;
+  padding-top: 17px;
+}
+
+.journey-row-entry {
+  --node: 30px;
+  padding-block: 0.25rem;
+}
+
+.journey-row-milestone {
+  --node: 22px;
+  --bend: 22px;
+
+  @media (pointer: coarse) {
+    --node: 24px;
+  }
+}
+
+.journey-row-end {
+  --node: 14px;
+  --bend: 38px;
+  padding-top: 4px;
+}
+
+.journey-row-root {
+  --node: 20px;
+  --bend: 0px;
+  padding-top: 9px;
+}
+
+.journey-row-today .journey-content,
+.journey-row-year .journey-content,
+.journey-row-end .journey-content,
+.journey-row-root .journey-content {
+  padding-inline: 0.75rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1rem;
+  }
+}
+
+/* --- Graph --- */
+
+.journey-graph {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--graph-width);
+  pointer-events: none;
+}
+
+.journey-line,
+.journey-node,
+.journey-curve {
+  --column: 0;
+  --color: var(--trunk);
+  --x: calc(var(--gap) * var(--column) + 0.625rem);
+
+  position: absolute;
+  transition: opacity var(--dur-base) var(--ease);
+}
+
+.journey-line {
+  left: calc(var(--x) - var(--stroke) / 2);
+  top: 0;
+  /* Overlaps the next row, so no seam shows when heights are fractional */
+  bottom: -1px;
+  width: var(--stroke);
+  background: var(--color);
+}
+
+.journey-line-down {
+  top: var(--node);
+}
+
+.journey-line-up {
+  bottom: auto;
+  height: var(--node);
+}
+
+/* The row can be taller than its curve, when the text wraps */
+.journey-line-after-bend {
+  top: calc(var(--node) + var(--bend));
+}
+
+.journey-line-planned {
+  background: repeating-linear-gradient(var(--color) 0 3px, transparent 3px 8px);
+}
+
+.journey-curve {
+  left: 0.625rem;
+  width: calc(var(--gap) * var(--column));
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--color);
+    stroke-width: var(--stroke);
+  }
+}
+
+.journey-curve-fork,
+.journey-curve-end {
+  top: var(--node);
+  height: var(--bend);
+}
+
+.journey-curve-merge {
+  top: 0;
+  height: var(--node);
+}
+
+.journey-node {
+  --size: 14px;
+
+  left: calc(var(--x) - var(--size) / 2);
+  top: calc(var(--node) - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 16px color-mix(in srgb, var(--color) 55%, transparent);
+}
+
+.journey-node-small {
+  --size: 10px;
+  background: var(--bg);
+  border: 2px solid var(--color);
+}
+
+.journey-node-merge {
+  --size: 9px;
+  background: var(--bg);
+  border: 2px solid var(--color);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.journey-node-planned {
+  background: var(--bg);
+  border: 2px dashed var(--color);
+}
+
+.journey-node-live {
+  --size: 8px;
+
+  @media (width >= 40rem) {
+    --size: 10px;
+  }
+}
+
+.journey-node-head {
+  --color: var(--accent);
+}
+
+/* Pointing at an entry follows its branch through the whole log */
+.journey-graph [data-traced="false"] {
+  opacity: 0.22;
+}
+
+/* --- Commits --- */
+
+.journey-commit {
+  border: 1px solid transparent;
+  border-radius: 0.875rem;
+  transition:
+    background-color var(--dur-base) var(--ease),
+    border-color var(--dur-base) var(--ease);
+}
+
+.journey-commit:hover {
+  background: color-mix(in srgb, var(--surface-strong) 55%, transparent);
+}
+
+.journey-commit[data-open="true"] {
+  border-color: color-mix(in srgb, var(--color) 32%, transparent);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--color) 11%, var(--surface)), var(--surface) 60%);
+}
+
+/* A plus that turns into a cross */
+.journey-toggle {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  translate: 0 -50%;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  color: var(--fg-soft);
+}
+
+.journey-commit[data-open="true"] .journey-toggle {
+  rotate: 135deg;
+}
+
+.journey-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+
+  > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+.journey-commit[data-open="true"] .journey-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+/* Without JavaScript nothing can be opened, so everything is */
+@media (scripting: none) {
+  .journey-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .journey-toggle {
+    display: none;
+  }
+}
+
+/* --- Motion --- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-toggle {
+    transition: rotate 0.45s var(--ease);
+  }
+
+  .journey-panel {
+    transition:
+      grid-template-rows 0.45s var(--ease),
+      visibility 0.45s;
+  }
+
+  .journey-node {
+    transition:
+      opacity var(--dur-base) var(--ease),
+      scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .journey-content {
+    transition:
+      opacity var(--dur-enter) var(--ease-out),
+      translate var(--dur-enter) var(--ease-out);
+  }
+
+  .journey-node-live {
+    animation: journey-live 2.4s ease-in-out infinite;
+  }
+
+  /* Spark at the end of the line while it is being drawn */
+  .journey-log::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: calc(0.625rem - 5px);
+    top: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--fg);
+    box-shadow: 0 0 10px 2px var(--accent), 0 0 28px 8px color-mix(in srgb, var(--accent) 45%, transparent);
+    opacity: 0;
+    transform: translateY(var(--tip, 0));
+    transition: opacity var(--dur-slow) var(--ease);
+    pointer-events: none;
+  }
+
+  .journey-log[data-drawing="true"]::before {
+    opacity: 1;
+  }
+}
+
+/* Set by useDrawOnScroll on the rows the line has not finished */
+@media screen {
+  .journey-row[data-row="pending"],
+  .journey-row[data-row="reached"] {
+    .journey-graph {
+      clip-path: inset(0 -1rem calc(100% - var(--drawn, 0px)) -1rem);
+    }
+  }
+
+  .journey-row[data-row="pending"] {
+    .journey-node {
+      scale: 0;
+    }
+
+    .journey-content {
+      opacity: 0;
+      translate: 1.25rem 0;
+    }
+  }
+}
+
+@keyframes journey-live {
+  50% {
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px color-mix(in srgb, var(--color) 30%, transparent);
+  }
+}

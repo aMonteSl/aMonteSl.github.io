@@ -36,4 +36,12 @@ test.describe('con animaciones', () => {
       comprobarContenido({ ...esperado, enlaces: [], imagenes: [] }, { textos, enlaces: [], imagenes: [] })
     })
   }
+
+  test('el tabulador descubre los hitos a los que la línea no ha llegado', async ({ page }) => {
+    await page.goto('/es/', { waitUntil: 'networkidle' })
+    const ultimo = page.locator('#journey').getByRole('button', { expanded: false }).last()
+    await expect(ultimo).toHaveCSS('visibility', 'visible')
+    await ultimo.focus()
+    await expect.poll(() => ultimo.evaluate((el) => el.checkVisibility({ opacityProperty: true }))).toBe(true)
+  })
 })

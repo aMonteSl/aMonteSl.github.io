@@ -26,75 +26,14 @@ async function loadModules(names) {
   }
 }
 
-const {
-  buildJourneyItems,
-  clampItemToYear,
-  getEntryEndDate,
-  getEntryStartDate,
-  getVisibleTimelineYears,
-  getYearState,
-  hasScheduledContentInYear,
-  isUpcomingEntry,
-} = await loadModules(['timelineMath', 'journeyItems']);
+const { buildJourneyItems, buildJourneyLog, getEntryEndDate, getEntryStartDate, isUpcomingEntry } =
+  await loadModules(['timelineMath', 'journeyItems', 'journeyLog']);
 
 function assert(condition, message) {
   if (!condition) {
     throw new Error(message);
   }
 }
-
-const baseEntries = [
-  {
-    id: 'codexr',
-    startYear: 2025,
-    startMonth: 1,
-    startDay: 14,
-    endYear: null,
-    highlights: [{ id: 'v120Release', year: 2026, month: 7, day: 30 }],
-  },
-  {
-    id: 'masterTelecomUPM',
-    startYear: 2026,
-    startMonth: 9,
-    startDay: 7,
-    endYear: null,
-  },
-  {
-    id: 'oxfordC1',
-    startYear: 2026,
-    startMonth: 3,
-    startDay: 1,
-    endYear: 2026,
-    endMonth: 9,
-    endDay: 4,
-  },
-];
-
-const beforeHalf = { year: 2026, month: 6, day: 23 };
-const afterHalf = { year: 2026, month: 7, day: 3 };
-const nextYear = { year: 2027, month: 1, day: 10 };
-
-assert(!getVisibleTimelineYears(baseEntries, beforeHalf, 2020, 2026).includes(2027), '2027 must not preview before half-year without scheduled content.');
-
-const afterHalfYears = getVisibleTimelineYears(baseEntries, afterHalf, 2020, 2026);
-assert(afterHalfYears.includes(2027), '2027 must preview after half-year.');
-assert(getYearState(2027, baseEntries, afterHalf).isPreview, 'Preview 2027 must be marked as preview.');
-assert(!getYearState(2027, baseEntries, afterHalf).isClickable, 'Preview 2027 must not be clickable without content.');
-
-const planned2027Entries = [
-  ...baseEntries,
-  { id: 'future2027', startYear: 2027, startMonth: 3, startDay: 1, endYear: 2027, endMonth: 3, endDay: 1 },
-];
-assert(getVisibleTimelineYears(planned2027Entries, beforeHalf, 2020, 2026).includes(2027), 'Scheduled 2027 content must create 2027.');
-assert(getYearState(2027, planned2027Entries, beforeHalf).isClickable, 'Scheduled 2027 must be clickable.');
-
-const planned2028Entries = [
-  ...baseEntries,
-  { id: 'future2028', startYear: 2028, startMonth: 5, startDay: 1, endYear: 2028, endMonth: 5, endDay: 1 },
-];
-assert(getVisibleTimelineYears(planned2028Entries, beforeHalf, 2020, 2026).at(-1) === 2028, 'Timeline must grow through 2028 when 2028 is scheduled.');
-
-assert(hasScheduledContentInYear(baseEntries, 2027, nextYear), 'Ongoing entries must occupy the current new year.');
 
 const upcomingRole = { id: 'urjcResearch', startYear: 2026, startMonth: 10, startDay: 8, endYear: null };
 const beforeStart = { year: 2026, month: 10, day: 5 };
@@ -123,8 +62,19 @@ assert(earlier.status === 'completed' && earlier.isPoint, 'A one-day entry must 
 assert(later.status === 'ongoing' && !later.isPoint && sameDate(later.end, beforeStart), 'An open entry must be an ongoing bar until today.');
 assert(upcoming.status === 'upcoming' && upcoming.isPoint, 'An entry that has not started must be an upcoming point.');
 
-const year2025 = clampItemToYear(later, 2025);
-assert(sameDate(year2025.start, later.start) && sameDate(year2025.end, { year: 2025, month: 12, day: 31 }), 'A year must only show its own part of an item.');
-assert(clampItemToYear(later, 2024) === null, 'An item must not show in a year it does not touch.');
+const log = buildJourneyLog(
+  buildJourneyItems([...datedEntries, { id: 'finished', startYear: 2022, startMonth: 9, startDay: 1, endYear: 2025, endMonth: 11, endDay: 2 }], beforeStart),
+  beforeStart,
+);
+const crossing = (id) => log.find((row) => row.id === id).through.map((item) => item.id).join();
+
+assert(
+  log.map(({ id }) => id).join() ===
+    'year-2026,urjcResearch,today,later-second,year-2025,finished-end,later-first,later,year-2024,earlier,year-2023,year-2022,finished,root',
+  'The log must list every start, milestone, end and year once, newest first, keeping years without events.',
+);
+assert(log.filter((row) => row.isPlanned).map(({ id }) => id).join() === 'year-2026,urjcResearch', 'Only what is after today is planned.');
+assert(crossing('later-first') === 'finished' && crossing('year-2025') === 'later', 'A branch must cross the rows between its start and its end.');
+assert(crossing('earlier') === 'finished' && crossing('finished') === '', 'A branch must not go below its start.');
 
 console.log('Journey timeline checks passed.');
