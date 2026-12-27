@@ -1,14 +1,6 @@
 'use client'
 
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import {
-  forwardRef,
-  useEffect,
-  useRef,
-  useMemo,
-  useLayoutEffect,
-} from 'react'
-import { Color, Mesh, PlaneGeometry, ShaderMaterial } from 'three'
+import { useEffect, useRef } from 'react'
 
 /** The silk is a soft, slow, low-frequency pattern: 30fps is indistinguishable from 60 and halves the GPU work. */
 const FRAME_INTERVAL_MS = 1000 / 30
@@ -17,29 +9,24 @@ const FRAME_INTERVAL_SLACK_MS = 2
 /** Longest step the shader clock may take; a longer gap (tab switch, hitch) must not jump the pattern. */
 const MAX_FRAME_DELTA_S = 0.1
 
-const hexToNormalizedRGB = (hex: string): [number, number, number] => {
-  hex = hex.replace('#', '')
-  return [
-    parseInt(hex.slice(0, 2), 16) / 255,
-    parseInt(hex.slice(2, 4), 16) / 255,
-    parseInt(hex.slice(4, 6), 16) / 255
-  ]
-}
-
-const vertexShader = `
+const VERTEX_SHADER = `
+attribute vec2 position;
 varying vec2 vUv;
-varying vec3 vPosition;
 
 void main() {
-  vPosition = position;
-  vUv = uv;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  vUv = position * 0.5 + 0.5;
+  gl_Position = vec4(position, 0.0, 1.0);
 }
 `
 
-const fragmentShader = `
+const FRAGMENT_SHADER = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+
 varying vec2 vUv;
-varying vec3 vPosition;
 
 uniform float uTime;
 uniform vec3 uColor;
@@ -81,126 +68,145 @@ void main() {
 }
 `
 
-interface SilkUniforms {
-  [key: string]: { value: number | Color }
-  uSpeed: { value: number }
-  uScale: { value: number }
-  uNoiseIntensity: { value: number }
-  uColor: { value: Color }
-  uRotation: { value: number }
-  uTime: { value: number }
-}
-
-interface SilkPlaneProps {
-  uniforms: SilkUniforms
-}
-
-type SilkMesh = Mesh<PlaneGeometry, ShaderMaterial>
-
-const SilkPlane = forwardRef<SilkMesh, SilkPlaneProps>(function SilkPlane({ uniforms }, ref) {
-  const { viewport } = useThree()
-
-  useLayoutEffect(() => {
-    if (ref && typeof ref === 'object' && 'current' in ref && ref.current) {
-      ref.current.scale.set(viewport.width, viewport.height, 1)
-    }
-  }, [ref, viewport])
-
-  // Time advances by real elapsed time, so the motion keeps the same speed at any frame rate.
-  useFrame((_, delta) => {
-    if (ref && typeof ref === 'object' && 'current' in ref && ref.current) {
-      ref.current.material.uniforms.uTime.value += 0.1 * Math.min(delta, MAX_FRAME_DELTA_S)
-    }
-  })
-
-  return (
-    <mesh ref={ref}>
-      <planeGeometry args={[1, 1, 1, 1]} />
-      <shaderMaterial
-        uniforms={uniforms}
-        vertexShader={vertexShader}
-        fragmentShader={fragmentShader}
-        transparent
-      />
-    </mesh>
-  )
-})
-
-SilkPlane.displayName = 'SilkPlane'
-
-/**
- * Drives the on-demand frameloop at ~30fps. requestAnimationFrame stops while the tab is hidden,
- * so nothing renders in the background.
- */
-function FrameRateLimiter() {
-  const invalidate = useThree((state) => state.invalidate)
-
-  useEffect(() => {
-    let rafId = 0
-    let lastFrameTime = -Infinity
-
-    const tick = (time: number) => {
-      if (time - lastFrameTime >= FRAME_INTERVAL_MS - FRAME_INTERVAL_SLACK_MS) {
-        lastFrameTime = time
-        invalidate()
-      }
-      rafId = requestAnimationFrame(tick)
-    }
-
-    rafId = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(rafId)
-  }, [invalidate])
-
-  return null
+const hexToNormalizedRGB = (hex: string): [number, number, number] => {
+  const value = parseInt(hex.replace('#', ''), 16)
+  return [((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255]
 }
 
 interface SilkProps {
-  speed?: number
-  scale?: number
-  color?: string
-  noiseIntensity?: number
-  rotation?: number
+  speed: number
+  scale: number
+  color: string
+  noiseIntensity: number
+  rotation: number
 }
 
-const Silk = ({
-  speed = 5,
-  scale = 1,
-  color = '#7B7481',
-  noiseIntensity = 1.5,
-  rotation = 0
-}: SilkProps) => {
-  const meshRef = useRef<SilkMesh>(null)
+type SilkRenderer = (time: number) => void
 
-  const uniforms = useMemo<SilkUniforms>(
-    () => ({
-      uSpeed: { value: speed },
-      uScale: { value: scale },
-      uNoiseIntensity: { value: noiseIntensity },
-      uColor: { value: new Color(...hexToNormalizedRGB(color)) },
-      uRotation: { value: rotation },
-      uTime: { value: 0 }
-    }),
-    [speed, scale, noiseIntensity, color, rotation]
-  )
+/** Compiles the shader and returns a function that paints one frame, or null if the GPU refuses it. */
+function createRenderer(gl: WebGLRenderingContext, props: SilkProps): SilkRenderer | null {
+  const program = gl.createProgram()
+  if (!program) return null
+
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX_SHADER],
+    [gl.FRAGMENT_SHADER, FRAGMENT_SHADER],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return null
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
+  gl.useProgram(program)
+
+  // Two triangles covering the whole canvas.
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
+  const position = gl.getAttribLocation(program, 'position')
+  gl.enableVertexAttribArray(position)
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
+
+  const uniform = (name: string) => gl.getUniformLocation(program, name)
+  gl.uniform1f(uniform('uSpeed'), props.speed)
+  gl.uniform1f(uniform('uScale'), props.scale)
+  gl.uniform1f(uniform('uRotation'), props.rotation)
+  gl.uniform1f(uniform('uNoiseIntensity'), props.noiseIntensity)
+  gl.uniform3f(uniform('uColor'), ...hexToNormalizedRGB(props.color))
+  const uTime = uniform('uTime')
+
+  // The canvas is composited as premultiplied, so the colour is multiplied by its alpha here.
+  gl.enable(gl.BLEND)
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  gl.clearColor(0, 0, 0, 0)
+
+  return (time) => {
+    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.uniform1f(uTime, time)
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+  }
+}
+
+/**
+ * The silk pattern behind the home page: one full-screen shader, in plain WebGL.
+ * It draws at 1 pixel per CSS pixel and ~30fps: a soft, 15%-alpha pattern seen through blurred surfaces gains
+ * nothing from retina resolution. requestAnimationFrame stops while the tab is hidden, so nothing is painted then.
+ */
+export function Silk({ speed, scale, color, noiseIntensity, rotation }: SilkProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    // Created here rather than in the JSX: the context is released on cleanup and a canvas never gets a second one.
+    const canvas = document.createElement('canvas')
+    canvas.className = 'block h-full w-full'
+    const gl = canvas.getContext('webgl', { antialias: false, depth: false, powerPreference: 'low-power' })
+    if (!gl) return
+
+    const props = { speed, scale, color, noiseIntensity, rotation }
+    let render = createRenderer(gl, props)
+    let time = 0
+    let lastFrame: number | null = null
+    let rafId = 0
+
+    // Time advances by real elapsed time, so the motion keeps the same speed at any frame rate.
+    const tick = (now: number) => {
+      rafId = requestAnimationFrame(tick)
+      const elapsed = lastFrame === null ? 0 : now - lastFrame
+      if (lastFrame !== null && elapsed < FRAME_INTERVAL_MS - FRAME_INTERVAL_SLACK_MS) return
+      lastFrame = now
+      time += 0.1 * Math.min(elapsed / 1000, MAX_FRAME_DELTA_S)
+      render?.(time)
+    }
+
+    // Resizing clears the canvas, so it is painted again in the same step.
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      const width = Math.max(1, Math.floor(entry.contentRect.width))
+      const height = Math.max(1, Math.floor(entry.contentRect.height))
+      if (canvas.width === width && canvas.height === height) return
+      canvas.width = width
+      canvas.height = height
+      render?.(time)
+    })
+
+    // The browser may take the context away (GPU reset, too many contexts) and give it back later.
+    const handleContextLost = (event: Event) => {
+      event.preventDefault()
+      render = null
+    }
+    const handleContextRestored = () => {
+      render = createRenderer(gl, props)
+    }
+
+    canvas.addEventListener('webglcontextlost', handleContextLost)
+    canvas.addEventListener('webglcontextrestored', handleContextRestored)
+    container.append(canvas)
+    resizeObserver.observe(container)
+    rafId = requestAnimationFrame(tick)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      resizeObserver.disconnect()
+      canvas.removeEventListener('webglcontextlost', handleContextLost)
+      canvas.removeEventListener('webglcontextrestored', handleContextRestored)
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
+      canvas.remove()
+    }
+  }, [speed, scale, color, noiseIntensity, rotation])
 
   return (
     // inset-x-0 rather than 100vw keeps the canvas off the desktop scrollbar. The height stays 100vh (the large
     // viewport on mobile) because a bottom-anchored fixed box follows the toolbars, and every canvas resize
     // reallocates the drawing buffer.
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[-1] h-screen" aria-hidden="true">
-      <Canvas
-        // A soft, 15%-alpha pattern seen through blurred surfaces gains nothing from retina resolution or MSAA.
-        // R3F merges `gl` over its defaults, so alpha stays true and the body gradient keeps showing through.
-        dpr={1}
-        gl={{ antialias: false, powerPreference: 'low-power' }}
-        frameloop="demand"
-        style={{ width: '100%', height: '100%' }}
-      >
-        <FrameRateLimiter />
-        <SilkPlane ref={meshRef} uniforms={uniforms} />
-      </Canvas>
-    </div>
+    <div
+      ref={containerRef}
+      className="pointer-events-none fixed inset-x-0 top-0 z-[-1] h-screen"
+      aria-hidden="true"
+    />
   )
 }
-
-export default Silk
