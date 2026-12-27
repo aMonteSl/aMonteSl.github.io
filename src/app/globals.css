@@ -255,14 +255,15 @@ body::before {
 }
 
 /*
- * Hero name (HeroName.tsx). Each letter rises from behind its own baseline: the clip opens at the
- * pace of the climb. `--lift` (0-1) is set around the pointer; it uses `translate` so it never
+ * Hero name (HeroName.tsx). Each letter rises from behind the baseline of its word. `--lift` (0-1) is set around the pointer; it uses `translate` so it never
  * fights the entrance. Without motion the letters stay inline, exactly like plain text.
  */
 @media (prefers-reduced-motion: no-preference) {
+  /* The lower edge hides the letters that are still to rise; above there is room for the lift and the tap wave */
   .hero-word {
     display: inline-block;
     white-space: nowrap;
+    clip-path: inset(-100% -20% 0);
   }
 
   .hero-letter {
@@ -272,7 +273,10 @@ body::before {
     transition:
       translate var(--dur-slow) var(--ease),
       color var(--dur-slow) var(--ease);
-    animation: hero-letter 0.75s var(--ease-out) calc(40ms + var(--i) * 28ms) backwards;
+    /* The climb goes apart from the colour: with `transform` alone it keeps moving while the page is busy starting up */
+    animation:
+      hero-letter 0.75s var(--ease-out) calc(40ms + var(--i) * 28ms) backwards,
+      hero-letter-colour 0.75s var(--ease-out) calc(40ms + var(--i) * 28ms) backwards;
   }
 
   /*
@@ -305,14 +309,17 @@ body::before {
 
 @keyframes hero-letter {
   from {
-    clip-path: inset(-20% -20% 100%);
     transform: translateY(100%);
-    color: var(--accent);
   }
 
   to {
-    clip-path: inset(-20% -20% 0);
     transform: none;
+  }
+}
+
+@keyframes hero-letter-colour {
+  from {
+    color: var(--accent);
   }
 }
 

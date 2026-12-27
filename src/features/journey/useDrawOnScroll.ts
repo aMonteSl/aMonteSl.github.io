@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, type RefObject } from 'react'
+import { whenIdle } from '@/lib/idle'
 import { useReducedMotion } from '@/lib/motion'
 
 /** The line is drawn down to this share of the screen; what is below has not been reached yet */
@@ -82,16 +83,23 @@ export function useDrawOnScroll(listRef: RefObject<HTMLElement | null>) {
       delete list.dataset.drawing
     }
 
-    pending.forEach((row) => {
-      row.dataset.row = 'pending'
-    })
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    resize.observe(list)
-    list.addEventListener('focusin', revealFocused)
-    draw()
+    const start = () => {
+      pending.forEach((row) => {
+        row.dataset.row = 'pending'
+      })
+      window.addEventListener('scroll', schedule, { passive: true })
+      window.addEventListener('resize', schedule)
+      resize.observe(list)
+      list.addEventListener('focusin', revealFocused)
+      draw()
+    }
+
+    // Hiding the rows restyles the whole log. Far below the screen it can wait until the page has come in
+    const isFar = list.getBoundingClientRect().top > window.innerHeight * 2
+    const cancelStart = isFar ? whenIdle(start) : start()
 
     return () => {
+      cancelStart?.()
       stop()
       pending.forEach(finish)
     }

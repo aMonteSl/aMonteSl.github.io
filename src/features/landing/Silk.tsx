@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { whenIdle } from '@/lib/idle'
 
 /** The silk is a soft, slow, low-frequency pattern: 30fps is indistinguishable from 60 and halves the GPU work. */
 const FRAME_INTERVAL_MS = 1000 / 30
@@ -8,6 +9,7 @@ const FRAME_INTERVAL_MS = 1000 / 30
 const FRAME_INTERVAL_SLACK_MS = 2
 /** Longest step the shader clock may take; a longer gap (tab switch, hitch) must not jump the pattern. */
 const MAX_FRAME_DELTA_S = 0.1
+const FADE_IN_MS = 900
 
 const VERTEX_SHADER = `
 attribute vec2 position;
@@ -79,12 +81,15 @@ interface SilkProps {
   color: string
   noiseIntensity: number
   rotation: number
+  /** Called when the first frame is painted; never, if the browser cannot run the shader */
+  onReady?: () => void
 }
 
+type SilkSettings = Omit<SilkProps, 'onReady'>
 type SilkRenderer = (time: number) => void
 
-/** Compiles the shader and returns a function that paints one frame, or null if the GPU refuses it. */
-function createRenderer(gl: WebGLRenderingContext, props: SilkProps): SilkRenderer | null {
+/** Sends the shader to the GPU driver, which compiles it on its own. Asking for the result too early waits for it. */
+function compileProgram(gl: WebGLRenderingContext): WebGLProgram | null {
   const program = gl.createProgram()
   if (!program) return null
 
@@ -99,6 +104,20 @@ function createRenderer(gl: WebGLRenderingContext, props: SilkProps): SilkRender
     gl.attachShader(program, shader)
   }
   gl.linkProgram(program)
+  return program
+}
+
+/** Waits for the compilation without blocking the page, where the browser can tell */
+async function compilationEnd(gl: WebGLRenderingContext, program: WebGLProgram) {
+  const parallel = gl.getExtension('KHR_parallel_shader_compile')
+  if (!parallel) return
+  while (!gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+    await new Promise(requestAnimationFrame)
+  }
+}
+
+/** Returns a function that paints one frame, or null if the GPU refused the shader. */
+function createRenderer(gl: WebGLRenderingContext, program: WebGLProgram, props: SilkSettings): SilkRenderer | null {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
   gl.useProgram(program)
 
@@ -130,72 +149,104 @@ function createRenderer(gl: WebGLRenderingContext, props: SilkProps): SilkRender
   }
 }
 
+/** Paints the silk inside `container` until the returned function is called */
+function startSilk(container: HTMLElement, props: SilkSettings, onReady: () => void): (() => void) | undefined {
+  // Created here rather than in the JSX: the context is released on cleanup and a canvas never gets a second one.
+  const canvas = document.createElement('canvas')
+  canvas.className = 'block h-full w-full'
+  const gl = canvas.getContext('webgl', { antialias: false, depth: false, powerPreference: 'low-power' })
+  if (!gl) return
+
+  let render: SilkRenderer | null = null
+  let time = 0
+  let lastFrame: number | null = null
+  let rafId = 0
+  let isStopped = false
+
+  // Time advances by real elapsed time, so the motion keeps the same speed at any frame rate.
+  const tick = (now: number) => {
+    rafId = requestAnimationFrame(tick)
+    const elapsed = lastFrame === null ? 0 : now - lastFrame
+    if (lastFrame !== null && elapsed < FRAME_INTERVAL_MS - FRAME_INTERVAL_SLACK_MS) return
+    lastFrame = now
+    time += 0.1 * Math.min(elapsed / 1000, MAX_FRAME_DELTA_S)
+    render?.(time)
+  }
+
+  // Resizing clears the canvas, so it is painted again in the same step.
+  const resizeObserver = new ResizeObserver(([entry]) => {
+    const width = Math.max(1, Math.floor(entry.contentRect.width))
+    const height = Math.max(1, Math.floor(entry.contentRect.height))
+    if (canvas.width === width && canvas.height === height) return
+    canvas.width = width
+    canvas.height = height
+    render?.(time)
+  })
+
+  const prepare = async () => {
+    const program = compileProgram(gl)
+    if (!program) return
+    await compilationEnd(gl, program)
+    if (!isStopped && !gl.isContextLost()) render = createRenderer(gl, program, props)
+  }
+
+  // The browser may take the context away (GPU reset, too many contexts) and give it back later.
+  const handleContextLost = (event: Event) => {
+    event.preventDefault()
+    render = null
+  }
+  const handleContextRestored = () => void prepare()
+
+  canvas.addEventListener('webglcontextlost', handleContextLost)
+  canvas.addEventListener('webglcontextrestored', handleContextRestored)
+
+  void prepare().then(() => {
+    if (!render) return
+    container.append(canvas)
+    resizeObserver.observe(container)
+    rafId = requestAnimationFrame(tick)
+    // It dawns instead of popping up in the middle of the entrance
+    canvas.animate({ opacity: [0, 1] }, { duration: FADE_IN_MS, easing: 'ease-out' })
+    onReady()
+  })
+
+  return () => {
+    isStopped = true
+    cancelAnimationFrame(rafId)
+    resizeObserver.disconnect()
+    canvas.removeEventListener('webglcontextlost', handleContextLost)
+    canvas.removeEventListener('webglcontextrestored', handleContextRestored)
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    canvas.remove()
+  }
+}
+
 /**
  * The silk pattern behind the home page: one full-screen shader, in plain WebGL.
  * It draws at 1 pixel per CSS pixel and ~30fps: a soft, 15%-alpha pattern seen through blurred surfaces gains
  * nothing from retina resolution. requestAnimationFrame stops while the tab is hidden, so nothing is painted then.
  */
-export function Silk({ speed, scale, color, noiseIntensity, rotation }: SilkProps) {
+export function Silk({ speed, scale, color, noiseIntensity, rotation, onReady }: SilkProps) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const onReadyRef = useRef(onReady)
+
+  useEffect(() => {
+    onReadyRef.current = onReady
+  }, [onReady])
 
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
 
-    // Created here rather than in the JSX: the context is released on cleanup and a canvas never gets a second one.
-    const canvas = document.createElement('canvas')
-    canvas.className = 'block h-full w-full'
-    const gl = canvas.getContext('webgl', { antialias: false, depth: false, powerPreference: 'low-power' })
-    if (!gl) return
-
-    const props = { speed, scale, color, noiseIntensity, rotation }
-    let render = createRenderer(gl, props)
-    let time = 0
-    let lastFrame: number | null = null
-    let rafId = 0
-
-    // Time advances by real elapsed time, so the motion keeps the same speed at any frame rate.
-    const tick = (now: number) => {
-      rafId = requestAnimationFrame(tick)
-      const elapsed = lastFrame === null ? 0 : now - lastFrame
-      if (lastFrame !== null && elapsed < FRAME_INTERVAL_MS - FRAME_INTERVAL_SLACK_MS) return
-      lastFrame = now
-      time += 0.1 * Math.min(elapsed / 1000, MAX_FRAME_DELTA_S)
-      render?.(time)
-    }
-
-    // Resizing clears the canvas, so it is painted again in the same step.
-    const resizeObserver = new ResizeObserver(([entry]) => {
-      const width = Math.max(1, Math.floor(entry.contentRect.width))
-      const height = Math.max(1, Math.floor(entry.contentRect.height))
-      if (canvas.width === width && canvas.height === height) return
-      canvas.width = width
-      canvas.height = height
-      render?.(time)
+    // Starting WebGL takes a moment of the main thread: it waits until the page has come in
+    let stop: (() => void) | undefined
+    const cancelStart = whenIdle(() => {
+      stop = startSilk(container, { speed, scale, color, noiseIntensity, rotation }, () => onReadyRef.current?.())
     })
 
-    // The browser may take the context away (GPU reset, too many contexts) and give it back later.
-    const handleContextLost = (event: Event) => {
-      event.preventDefault()
-      render = null
-    }
-    const handleContextRestored = () => {
-      render = createRenderer(gl, props)
-    }
-
-    canvas.addEventListener('webglcontextlost', handleContextLost)
-    canvas.addEventListener('webglcontextrestored', handleContextRestored)
-    container.append(canvas)
-    resizeObserver.observe(container)
-    rafId = requestAnimationFrame(tick)
-
     return () => {
-      cancelAnimationFrame(rafId)
-      resizeObserver.disconnect()
-      canvas.removeEventListener('webglcontextlost', handleContextLost)
-      canvas.removeEventListener('webglcontextrestored', handleContextRestored)
-      gl.getExtension('WEBGL_lose_context')?.loseContext()
-      canvas.remove()
+      cancelStart()
+      stop?.()
     }
   }, [speed, scale, color, noiseIntensity, rotation])
 

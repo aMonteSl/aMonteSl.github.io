@@ -7,11 +7,6 @@ const cache = new Map<string, Promise<boolean>>()
 
 /** Whether the strip where the controls sit (bottom centre of the image) is light */
 async function measure(src: string): Promise<boolean> {
-  const image = new window.Image()
-  image.crossOrigin = 'anonymous'
-  image.src = src
-  await image.decode()
-
   const width = 48
   const height = 18
   const canvas = document.createElement('canvas')
@@ -20,13 +15,14 @@ async function measure(src: string): Promise<boolean> {
   const context = canvas.getContext('2d', { willReadFrequently: true })
   if (!context) return false
 
-  const { naturalWidth, naturalHeight } = image
-  const sampleWidth = Math.max(1, naturalWidth * 0.28)
-  const sampleHeight = Math.max(1, naturalHeight * 0.12)
+  // A bitmap is decoded off the main thread; drawing the <img> would decode it here, up to 20 ms each
+  const image = await createImageBitmap(await (await fetch(src)).blob())
+  const sampleWidth = Math.max(1, image.width * 0.28)
+  const sampleHeight = Math.max(1, image.height * 0.12)
   context.drawImage(
     image,
-    Math.max(0, (naturalWidth - sampleWidth) / 2),
-    naturalHeight * 0.82,
+    Math.max(0, (image.width - sampleWidth) / 2),
+    image.height * 0.82,
     sampleWidth,
     sampleHeight,
     0,
@@ -34,6 +30,7 @@ async function measure(src: string): Promise<boolean> {
     width,
     height,
   )
+  image.close()
 
   const pixels = context.getImageData(0, 0, width, height).data
   let luminance = 0
@@ -44,11 +41,13 @@ async function measure(src: string): Promise<boolean> {
   return luminance / (pixels.length / 4) > 0.62
 }
 
-/** Keeps the previous answer until the new image has been measured */
-export function useIsLightImage(src: string): boolean {
+/** Keeps the previous answer until the new image has been measured, which only happens while it is `enabled` */
+export function useIsLightImage(src: string, enabled: boolean): boolean {
   const [isLight, setIsLight] = useState(false)
 
   useEffect(() => {
+    if (!enabled) return
+
     let cancelled = false
     const result = cache.get(src) ?? measure(src).catch(() => false)
     cache.set(src, result)
@@ -59,7 +58,7 @@ export function useIsLightImage(src: string): boolean {
     return () => {
       cancelled = true
     }
-  }, [src])
+  }, [src, enabled])
 
   return isLight
 }

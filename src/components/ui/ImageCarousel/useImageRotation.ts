@@ -39,6 +39,10 @@ export function useImageRotation({ total, interval, paused, isVisible }: UseImag
   const goTo = useCallback((nextIndex: number) => {
     setPosition((current) => ({ index: nextIndex, turn: current.turn + 1 }))
   }, [])
+  /** Off screen it goes back to the start; if it never left it, there is nothing to render again */
+  const reset = useCallback(() => {
+    setPosition((current) => (current.index === 0 ? current : { index: 0, turn: current.turn + 1 }))
+  }, [])
   const move = useCallback((step: 1 | -1) => {
     setPosition((current) => ({ index: (current.index + step + total) % total, turn: current.turn + 1 }))
   }, [total])
@@ -51,8 +55,8 @@ export function useImageRotation({ total, interval, paused, isVisible }: UseImag
   )
 
   useEffect(() => {
-    if (!isVisible) goTo(0)
-  }, [isVisible, goTo])
+    if (!isVisible) reset()
+  }, [isVisible, reset])
 
   // Pausing keeps the time already spent, so resuming only waits for what was left
   useEffect(() => {

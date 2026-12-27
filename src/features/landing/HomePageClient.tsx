@@ -1,5 +1,6 @@
 'use client'
 
+import { Suspense } from 'react'
 import { Hero, AnimatedBackground } from '@/features/landing'
 import { ProfileSection, ScrollCue } from '@/features/profile'
 import { FeaturedProjectsSection } from '@/features/projects'
@@ -28,13 +29,13 @@ function HomeContent() {
       <div className={cn(SIDEBAR_CONTENT_OFFSET_CLASS)}>
         <Hero />
         <ScrollCue />
-        <ProfileSection />
-        <FeaturedProjectsSection />
-        <SkillsSection />
-        <ParallelStreamsSection />
-        <TestimonialsSection />
-        <CertificationsSection />
-        <ContactCTASection />
+        <Suspense><ProfileSection /></Suspense>
+        <Suspense><FeaturedProjectsSection /></Suspense>
+        <Suspense><SkillsSection /></Suspense>
+        <Suspense><ParallelStreamsSection /></Suspense>
+        <Suspense><TestimonialsSection /></Suspense>
+        <Suspense><CertificationsSection /></Suspense>
+        <Suspense><ContactCTASection /></Suspense>
       </div>
     </>
   )

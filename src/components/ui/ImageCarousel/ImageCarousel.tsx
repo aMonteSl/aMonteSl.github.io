@@ -170,7 +170,7 @@ export function ImageCarousel({
     isVisible,
   })
   const currentImage = images[currentIndex] ?? PLACEHOLDER_IMAGE
-  const controlsOnLight = useIsLightImage(currentImage)
+  const controlsOnLight = useIsLightImage(currentImage, isVisible)
 
   const hasMultipleImages = totalImages > 1
 

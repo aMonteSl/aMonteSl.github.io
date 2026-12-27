@@ -29,7 +29,8 @@ export function I18nProvider({ children, locale = defaultLocale }: I18nProviderP
   const currentMessages = messages[currentLocale]
 
   useEffect(() => {
-    document.documentElement.lang = currentLocale
+    // Even with the same value, writing it recalculates the style of the whole page
+    if (document.documentElement.lang !== currentLocale) document.documentElement.lang = currentLocale
   }, [currentLocale])
 
   return (

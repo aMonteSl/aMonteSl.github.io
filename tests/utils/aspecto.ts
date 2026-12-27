@@ -47,6 +47,12 @@ async function zonasDistintas(antes: string, ahora: Buffer): Promise<string[]> {
 }
 
 export async function comprobarAspecto(objetivo: Page | Locator, nombre: string, testInfo: TestInfo, { fullPage = true } = {}) {
+  // El navegador descodifica las imágenes aparte: sin esperar, alguna puede salir en negro
+  const pagina = 'goto' in objetivo ? objetivo : objetivo.page()
+  await pagina.evaluate(() =>
+    Promise.all([...document.images].filter((imagen) => imagen.complete).map((imagen) => imagen.decode().catch(() => {}))),
+  )
+
   const opciones = { animations: 'disabled', caret: 'hide', scale: 'css' } as const
   const captura = 'goto' in objetivo
     ? await objetivo.screenshot({ ...opciones, fullPage })
