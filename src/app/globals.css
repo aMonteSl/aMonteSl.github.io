@@ -261,6 +261,38 @@ body::before {
 }
 
 /*
+ * Pieces that fall into place on scroll (see src/lib/motion/scatter.ts). `--scatter` goes from 1
+ * (scattered) to 0 (in place); `--scatter-reach` is how far they wait, less on smaller screens.
+ */
+@property --scatter {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-scatter] {
+    --scatter-reach: 0.5;
+    --scatter-now: calc(var(--scatter) * var(--scatter-reach));
+    translate: calc(var(--scatter-x) * var(--scatter-now)) calc(var(--scatter-y) * var(--scatter-now));
+    rotate: calc(var(--scatter-turn) * var(--scatter-now));
+    scale: calc(1 - 0.12 * var(--scatter-now));
+
+    @media (width >= 40rem) {
+      --scatter-reach: 0.8;
+    }
+
+    @media (width >= 64rem) {
+      --scatter-reach: 1;
+    }
+  }
+
+  [data-scatter="moving"] {
+    will-change: translate, rotate, scale;
+  }
+}
+
+/*
  * Journey glow: an entry lights up while `data-lit` is true (see useGlowCycle). `--glow` goes from
  * 0 to 1 and drives the shadow and the brightness, so the crossfade never touches React.
  */

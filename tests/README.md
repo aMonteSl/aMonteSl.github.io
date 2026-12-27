@@ -37,6 +37,7 @@ cada día. Antes de publicar `out/` a mano, compila con `npm run build`.
 - **Archivos**: imágenes con sus medidas, CV y documentos. También los textos de `es.json`, `en.json` y `projects.json`, se usen o no.
 - **Funcionamiento**: sin errores en consola, sin imágenes ni enlaces internos rotos, sin desbordamiento horizontal, cambio de idioma.
 - **Aspecto**: capturas en los tres tamaños, con el movimiento reducido. Solo se comparan en Linux.
+- **Tarjetas de proyectos**: llegan giradas y acaban en la cuadrícula; con movimiento reducido no se mueven.
 - **Con animaciones activas**: tras recorrer la página, ningún texto se queda oculto.
 
 No comprueban si las animaciones son fluidas ni si los enlaces externos responden.

@@ -65,7 +65,7 @@ src/
 ├── lib/                          # Shared utilities
 │   ├── constants.ts              # Routes, links, socials, CV URL
 │   ├── utils.ts                  # cn() helper, etc.
-│   └── motion/                   # Easing, durations, reduced-motion hook, scroll-in entrance
+│   └── motion/                   # Easing, durations, reduced-motion hook, scroll-in entrance, scattered pieces
 │
 ├── content/                      # Static content data
 │   ├── projects.json
