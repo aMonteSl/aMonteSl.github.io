@@ -171,7 +171,8 @@ body::before {
   transition: top 0.3s;
 }
 
-.skip-to-content:focus {
+/* Not :focus: the router focuses it on every page change, and it would show up after each click */
+.skip-to-content:focus-visible {
   top: 6px;
 }
 

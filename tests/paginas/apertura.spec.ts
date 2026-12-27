@@ -1,0 +1,108 @@
+import type { Page } from '@playwright/test'
+import { expect, test } from '../utils/base'
+
+// La imagen de la tarjeta viaja hasta la cabecera del proyecto y vuelve a su sitio
+
+const INICIO = '/es/'
+const PROYECTO = 'dependentium'
+const DETALLE = `/es/projects/${PROYECTO}/`
+
+/** Cuenta las imágenes que han volado, aunque ya hayan aterrizado */
+async function vigilarVuelos(page: Page) {
+  await page.addInitScript(() => {
+    const ventana = window as Window & { vuelos?: number }
+    ventana.vuelos = 0
+    new MutationObserver((cambios) => {
+      for (const { addedNodes } of cambios) {
+        for (const nodo of addedNodes) if (nodo instanceof HTMLImageElement && nodo.parentElement === document.body) ventana.vuelos!++
+      }
+    }).observe(document, { childList: true, subtree: true })
+  })
+}
+
+const vuelos = (page: Page) => page.evaluate(() => (window as Window & { vuelos?: number }).vuelos)
+const tarjeta = (page: Page) => page.locator(`article:has([data-image-frame="${PROYECTO}"])`)
+const altura = (page: Page) => page.evaluate(() => window.scrollY)
+
+/** Deja la tarjeta arriba en la pantalla y devuelve la posición de la página */
+async function llegarATarjeta(page: Page) {
+  await page.goto(INICIO, { waitUntil: 'networkidle' })
+  await tarjeta(page).evaluate((elemento) =>
+    window.scrollTo({ top: elemento.getBoundingClientRect().top + window.scrollY - 90, behavior: 'instant' }),
+  )
+  await page.waitForTimeout(1000)
+  return altura(page)
+}
+
+/** Ni imágenes sueltas ni imágenes escondidas: la página queda como si no hubiera habido animación */
+async function sinRestos(page: Page) {
+  await expect(page.locator('body > img, body > div[aria-hidden="true"][style*="z-index: 60"]')).toHaveCount(0)
+  await expect(page.locator(`[data-image-frame="${PROYECTO}"] img`).last()).toBeVisible()
+}
+
+test.describe('con animaciones', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } })
+  test.beforeEach(({ page }) => vigilarVuelos(page))
+
+  test('abrir un proyecto lleva la imagen a su cabecera y volver la devuelve a la tarjeta', async ({ page }) => {
+    const inicial = await llegarATarjeta(page)
+
+    await tarjeta(page).getByRole('heading').click()
+    await expect(page).toHaveURL(DETALLE)
+    expect(await vuelos(page)).toBe(1)
+    await sinRestos(page)
+    expect(await altura(page)).toBe(0)
+
+    await page.goBack()
+    await expect(page).toHaveURL(INICIO)
+    await expect.poll(() => vuelos(page)).toBe(2)
+    await sinRestos(page)
+    expect(Math.abs((await altura(page)) - inicial)).toBeLessThan(5)
+    await expect(tarjeta(page)).toBeInViewport()
+  })
+
+  test('el enlace de la tarjeta y el de volver también llevan la imagen', async ({ page }) => {
+    await llegarATarjeta(page)
+
+    await tarjeta(page).getByRole('link', { name: 'Ver detalles' }).press('Enter')
+    await expect(page).toHaveURL(DETALLE)
+    await sinRestos(page)
+    expect(await vuelos(page)).toBe(1)
+
+    await page.locator('nav a[href="/es/#projects"]').click()
+    await expect(page).toHaveURL('/es/#projects')
+    await sinRestos(page)
+    expect(await vuelos(page)).toBe(2)
+  })
+
+  test('volver a mitad de la apertura no deja nada a medias', async ({ page }) => {
+    await llegarATarjeta(page)
+    await tarjeta(page).getByRole('heading').click()
+    await page.waitForURL(DETALLE)
+    await page.goBack()
+    await expect(page).toHaveURL(INICIO)
+    await sinRestos(page)
+  })
+
+  test('sin soporte del navegador, el proyecto se abre igual', async ({ page }) => {
+    await llegarATarjeta(page)
+    await page.evaluate(() => {
+      Reflect.deleteProperty(Element.prototype, 'animate')
+    })
+    await tarjeta(page).getByRole('heading').click()
+    await expect(page).toHaveURL(DETALLE)
+    await sinRestos(page)
+    expect(await vuelos(page)).toBe(0)
+  })
+})
+
+test('con movimiento reducido no vuela ninguna imagen', async ({ page }) => {
+  await vigilarVuelos(page)
+  await llegarATarjeta(page)
+  await tarjeta(page).getByRole('heading').click()
+  await expect(page).toHaveURL(DETALLE)
+  await page.goBack()
+  await expect(page).toHaveURL(INICIO)
+  await expect(tarjeta(page)).toBeInViewport()
+  expect(await vuelos(page)).toBe(0)
+})
