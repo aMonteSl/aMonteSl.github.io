@@ -21,7 +21,7 @@ interface HeroNameProps {
 /**
  * The hero title, one span per letter. Letters rise one by one (`.hero-letter` in globals.css, so it
  * runs before hydration), lift around the pointer or finger, and ripple outwards from a tap.
- * Memoized: the hero re-renders with every step of the featured project's progress bar.
+ * Memoized: the hero re-renders with every slide of the featured projects.
  */
 export const HeroName = memo(function HeroName({ name, className }: HeroNameProps) {
   const headingRef = useRef<HTMLHeadingElement>(null)
