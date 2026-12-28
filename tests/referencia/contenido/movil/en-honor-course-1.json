@@ -2,7 +2,7 @@
   "textos": {
     "general": [
       "Skip to main content",
-      "GreenHouse — AST High Distinction",
+      "GreenHouse",
       "GreenHouse",
       "— AST High Distinction",
       "1 / 5",
@@ -57,6 +57,8 @@
   "enlaces": [
     "#main-content",
     "/#projects",
+    "/es/projects/honor-course-1/",
+    "/projects/honor-course-1/",
     "/projects/honor-course-2/",
     "/projects/obt/",
     "https://github.com/aMonteSl",

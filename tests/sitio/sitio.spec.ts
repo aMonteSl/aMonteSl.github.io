@@ -136,12 +136,9 @@ test.describe('idioma', () => {
       const alternativa = await page.locator(`link[rel=alternate][hreflang=${otro}]`).getAttribute('href')
       expect(new URL(alternativa ?? '').pathname).toBe(destino)
 
-      const boton = page.getByLabel(ETIQUETAS[idioma].cambiarA[otro]).first()
-      if ((await boton.count()) > 0) {
-        await boton.click()
-        await expect.poll(() => new URL(page.url()).pathname.replace(/\/?$/, '/')).toBe(destino)
-        expect(await page.evaluate(() => localStorage.getItem('preferred-locale'))).toBe(otro)
-      }
+      await page.getByLabel(ETIQUETAS[idioma].cambiarA[otro]).first().click()
+      await expect.poll(() => new URL(page.url()).pathname.replace(/\/?$/, '/')).toBe(destino)
+      expect(await page.evaluate(() => localStorage.getItem('preferred-locale'))).toBe(otro)
     })
   }
 
@@ -153,6 +150,12 @@ test.describe('idioma', () => {
       await expect(page).toHaveURL('/es/')
     })
 
+    test('al pasar a español se conserva el resto del enlace', async ({ page }) => {
+      await page.goto('/?utm_source=prueba#projects')
+      await expect(page).toHaveURL('/es/?utm_source=prueba#projects')
+      await expect(page.locator('#projects')).toBeInViewport()
+    })
+
     for (const idioma of IDIOMAS) {
       test(`en otro idioma se avisa de que la web está en inglés y español (${idioma})`, async ({ page }) => {
         const ruta = RUTAS.find((r) => r.idioma === idioma && r.nombre === 'uses')?.ruta
@@ -161,6 +164,53 @@ test.describe('idioma', () => {
       })
     }
   })
+})
+
+test.describe('visitante que ya eligió español', () => {
+  test.use({ preferencia: 'es', locale: 'en-GB' })
+
+  test('vuelve a la versión en español al entrar por la raíz', async ({ page }) => {
+    await page.goto('/')
+    await expect(page).toHaveURL('/es/')
+  })
+})
+
+test.describe('almacenamiento bloqueado', () => {
+  test.use({ preferencia: null })
+
+  test('la web se ve y se puede cambiar de idioma', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new DOMException('Bloqueado', 'SecurityError')
+        },
+      })
+    })
+    for (const { ruta } of RUTAS.filter(({ idioma }) => idioma === 'es')) {
+      await page.goto(ruta)
+      await expect(page.locator('main')).toBeVisible()
+    }
+    await page.goto('/es/')
+    await page.getByLabel(ETIQUETAS.es.cambiarA.en).first().click()
+    await expect(page).toHaveURL('/')
+    await page.waitForTimeout(500)
+    await expect(page).toHaveURL('/')
+  })
+})
+
+test('la página 404 sale en el idioma de la dirección y lleva al inicio', async ({ page }) => {
+  // El servidor de los tests no la sirve en las direcciones que no existen, como sí hace GitHub Pages
+  const html = readFileSync('out/404.html', 'utf8')
+  await page.route('**/no-existe/', (ruta) => ruta.fulfill({ contentType: 'text/html', body: html }))
+  for (const idioma of IDIOMAS) {
+    await page.goto(idioma === 'es' ? '/es/no-existe/' : '/no-existe/')
+    if (idioma === 'en') await page.evaluate(() => localStorage.setItem('preferred-locale', 'en'))
+    if (idioma === 'en') await page.reload()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(ETIQUETAS[idioma].noExiste)
+    await expect(page.locator('html')).toHaveAttribute('lang', idioma)
+  }
+  await page.getByRole('main').getByRole('link', { name: 'Go to home' }).click()
+  await expect(page).toHaveURL('/')
 })
 
 test('copiar el correo avisa de que se ha copiado', async ({ page, context }) => {

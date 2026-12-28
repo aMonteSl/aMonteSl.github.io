@@ -9,6 +9,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from '@/components/ui'
+import { LanguageSwitcher } from '@/features/language'
 import { whenIdle } from '@/lib/idle'
 import { animateOnBack, liftImage, passImage, type Side } from '@/lib/motion'
 import { localizeHash, localizePath, useLocale, useTranslations } from '@/i18n'
@@ -24,12 +25,13 @@ import { ProjectDetailHero } from './components/ProjectDetailHero'
 import { ProjectDetailLayout } from './components/ProjectDetailLayout'
 import { ProjectDetailSummary } from './components/ProjectDetailSummary'
 import { ProjectDetailFooter } from './components/ProjectDetailFooter'
+import { splitProjectTitle } from './components/ProjectName'
 import { ProjectNextPanel } from './components/ProjectNextPanel'
 import { ProjectMilestones } from './components/ProjectMilestones'
 import { ProjectReleaseHighlights } from './components/ProjectReleaseHighlights'
 import { ProjectTechRail } from './components/ProjectTechRail'
 import type { Project } from './types'
-import { getLocalizedProjectTitle, getProjectImagePaths } from './types'
+import { getLocalizedProjectPeriod, getLocalizedProjectTitle, getProjectImagePaths } from './types'
 
 /** Set when a project is opened from the panel at the end of another: going back returns the picture there */
 let openedFromPanel: { from: string; to: string } | null = null
@@ -46,6 +48,8 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
   const { prev, next } = getAdjacentProjects(project.slug, projects)
   const content = getLocalizedProjectDetail(project, locale)
   const title = getLocalizedProjectTitle(project, locale)
+  const [name, rest] = splitProjectTitle(title)
+  const period = getLocalizedProjectPeriod(project, locale)
   const galleryImages = getProjectImagePaths(project)
   const detailLinks = buildProjectDetailLinks(project, {
     repo: t('links.repo'),
@@ -114,7 +118,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
 
   const nav = (
     <nav className="sticky top-0 z-30 border-b border-[var(--border)]/55 bg-[var(--bg)]/82 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-      <div className="mx-auto grid w-full max-w-[110rem] grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] items-center gap-1.5 px-2 py-2 sm:gap-2 sm:px-5 sm:py-2.5 lg:px-9">
+      <div className="mx-auto grid w-full max-w-[110rem] grid-cols-[minmax(max-content,1fr)_minmax(0,auto)_minmax(max-content,1fr)] items-center gap-1.5 px-2 py-2 sm:gap-2 sm:px-5 sm:py-2.5 lg:px-9">
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <Link
             href={localizeHash('#projects', locale)}
@@ -130,18 +134,22 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
             <Link
               href={localizePath(`/projects/${prev.slug}`, locale)}
               onNavigate={() => turnTo(prev, -1)}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] md:min-w-0 md:max-w-44 md:justify-start md:px-2.5"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] lg:min-w-0 lg:max-w-44 lg:justify-start lg:px-2.5"
               aria-label={t('navigation.prev')}
               title={prevTitle}
             >
-              <ChevronLeftIcon className="h-4 w-4 shrink-0 md:h-3.5 md:w-3.5" />
-              <span className="hidden truncate md:inline">{prevTitle}</span>
+              <ChevronLeftIcon className="h-4 w-4 shrink-0 lg:h-3.5 lg:w-3.5" />
+              <span className="hidden truncate lg:inline">{prevTitle}</span>
             </Link>
           )}
         </div>
 
         <div className="hero-enter min-w-0 text-center">
-          <p className="truncate text-sm font-semibold text-[var(--fg)]">{title}</p>
+          <p className="truncate text-sm font-semibold text-[var(--fg)]">
+            {/* Phones only have room for the name; the whole title is right below, in the h1 */}
+            {name}
+            {rest && <span className="max-md:hidden"> — {rest}</span>}
+          </p>
           <div className="mt-1 hidden items-center justify-center gap-2 sm:flex">
             {typeLabel && (
               <Badge variant={getTypeBadgeVariant(project.type)} className="px-2 py-0.5 text-[10px]">
@@ -149,23 +157,26 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
               </Badge>
             )}
             <span className="truncate text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--fg-muted)]/70">
-              {content.status ?? project.period}
+              {content.status ?? period}
             </span>
           </div>
         </div>
 
-        {next && (
-          <Link
-            href={localizePath(`/projects/${next.slug}`, locale)}
-            onNavigate={() => turnTo(next, 1)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] justify-self-end md:min-w-0 md:max-w-44 md:justify-start md:px-2.5"
-            aria-label={t('navigation.next')}
-            title={nextTitle}
-          >
-            <span className="hidden truncate md:inline">{nextTitle}</span>
-            <ChevronRightIcon className="h-4 w-4 shrink-0 md:h-3.5 md:w-3.5" />
-          </Link>
-        )}
+        <div className="flex min-w-0 items-center gap-1 justify-self-end sm:gap-2">
+          {next && (
+            <Link
+              href={localizePath(`/projects/${next.slug}`, locale)}
+              onNavigate={() => turnTo(next, 1)}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] lg:min-w-0 lg:max-w-44 lg:justify-start lg:px-2.5"
+              aria-label={t('navigation.next')}
+              title={nextTitle}
+            >
+              <span className="hidden truncate lg:inline">{nextTitle}</span>
+              <ChevronRightIcon className="h-4 w-4 shrink-0 lg:h-3.5 lg:w-3.5" />
+            </Link>
+          )}
+          <LanguageSwitcher compact />
+        </div>
       </div>
     </nav>
   )
@@ -184,7 +195,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
             typeLabel={typeLabel}
             status={content.status}
             badges={content.badges}
-            period={project.period}
+            period={period}
             links={detailLinks}
             doi={doi}
           />

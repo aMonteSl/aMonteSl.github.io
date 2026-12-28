@@ -1085,5 +1085,12 @@
     "goTo": "Go to image {index}",
     "close": "Close image gallery",
     "placeholderAlt": "Placeholder image"
+  },
+  "notFound": {
+    "kicker": "Error 404",
+    "title": "This page does not exist",
+    "description": "The link may be old or have a typo. You can carry on from the home page or go straight to the projects.",
+    "home": "Go to home",
+    "projects": "See projects"
   }
 }

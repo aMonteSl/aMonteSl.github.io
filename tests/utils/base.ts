@@ -5,9 +5,9 @@ export { expect }
 export const HOY = new Date('2026-12-27T12:00:00+01:00')
 
 /** Como `test`, pero falla si la página da errores de JavaScript o no encuentra algún archivo propio. */
-export const test = base.extend<{ sinErrores: void; preferencia: 'es' | 'en' | null }>({
-  /** Idioma ya elegido por el visitante; `null` simula una primera visita */
-  preferencia: ['es', { option: true }],
+export const test = base.extend<{ sinErrores: void; preferencia: 'pagina' | 'es' | 'en' | null }>({
+  /** Idioma ya elegido por el visitante; `pagina` es el de la página que se abre y `null`, una primera visita */
+  preferencia: ['pagina', { option: true }],
   sinErrores: [
     async ({ page, baseURL, preferencia }, use) => {
       const errores: string[] = []
@@ -27,7 +27,9 @@ export const test = base.extend<{ sinErrores: void; preferencia: 'es' | 'en' | n
       await page.clock.setFixedTime(HOY)
       if (preferencia) {
         await page.addInitScript((idioma) => {
-          if (!localStorage.getItem('preferred-locale')) localStorage.setItem('preferred-locale', idioma)
+          if (localStorage.getItem('preferred-locale')) return
+          const deLaPagina = location.pathname.startsWith('/es/') ? 'es' : 'en'
+          localStorage.setItem('preferred-locale', idioma === 'pagina' ? deLaPagina : idioma)
         }, preferencia)
       }
 

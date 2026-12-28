@@ -3,11 +3,10 @@
     "general": [
       "Saltar al contenido",
       "Volver a proyectos",
-      "OBT — Online Booking Tool",
       "GreenHouse — Matrícula de Honor en AST",
       "Académico",
       "Matrícula de Honor",
-      "StepByStep — Matrícula de Honor en LSMU",
+      "(idioma actual)",
       "GreenHouse",
       "— Matrícula de Honor en AST",
       "1 / 5",
@@ -62,8 +61,10 @@
   "enlaces": [
     "#main-content",
     "/es/#projects",
+    "/es/projects/honor-course-1/",
     "/es/projects/honor-course-2/",
     "/es/projects/obt/",
+    "/projects/honor-course-1/",
     "https://github.com/aMonteSl",
     "https://github.com/aMonteSl/GreenHouse",
     "https://www.linkedin.com/in/adrianmonteslinares/",

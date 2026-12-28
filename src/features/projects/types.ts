@@ -23,6 +23,7 @@ export interface Project {
   title_en?: string
   title_es?: string
   period: string
+  period_es: string
   status_en?: string
   status_es?: string
   badges_en?: string[]
@@ -93,7 +94,7 @@ export interface ProjectRelease {
 }
 
 // Localized project for display
-export interface LocalizedProject extends Omit<Project, 'title_en' | 'title_es' | 'summary_en' | 'summary_es' | 'detailSummary_en' | 'detailSummary_es' | 'highlights_en' | 'highlights_es' | 'role_en' | 'role_es' | 'status_en' | 'status_es' | 'badges_en' | 'badges_es' | 'milestones' | 'release'> {
+export interface LocalizedProject extends Omit<Project, 'period_es' | 'title_en' | 'title_es' | 'summary_en' | 'summary_es' | 'detailSummary_en' | 'detailSummary_es' | 'highlights_en' | 'highlights_es' | 'role_en' | 'role_es' | 'status_en' | 'status_es' | 'badges_en' | 'badges_es' | 'milestones' | 'release'> {
   summary: string
   detailSummary?: string
   highlights: string[]
@@ -115,12 +116,16 @@ export function getLocalizedProjectTitle(project: Project, locale: string): stri
   return (locale === 'es' ? project.title_es : project.title_en) ?? project.title
 }
 
+export function getLocalizedProjectPeriod(project: Project, locale: string): string {
+  return locale === 'es' ? project.period_es : project.period
+}
+
 // Get localized content from project
 export function getLocalizedProject(project: Project, locale: string): LocalizedProject {
   return {
     slug: project.slug,
     title: getLocalizedProjectTitle(project, locale),
-    period: project.period,
+    period: getLocalizedProjectPeriod(project, locale),
     featured: project.featured,
     type: project.type,
     tags: project.tags,

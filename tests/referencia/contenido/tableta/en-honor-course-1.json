@@ -3,11 +3,10 @@
     "general": [
       "Skip to main content",
       "Back to projects",
-      "OBT — Online Booking Tool",
       "GreenHouse — AST High Distinction",
       "Academic",
       "High Distinction",
-      "StepByStep — LSMU High Distinction",
+      "(current language)",
       "GreenHouse",
       "— AST High Distinction",
       "1 / 5",
@@ -62,6 +61,8 @@
   "enlaces": [
     "#main-content",
     "/#projects",
+    "/es/projects/honor-course-1/",
+    "/projects/honor-course-1/",
     "/projects/honor-course-2/",
     "/projects/obt/",
     "https://github.com/aMonteSl",

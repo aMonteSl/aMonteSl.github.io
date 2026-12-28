@@ -3,17 +3,18 @@
     "general": [
       "Saltar al contenido",
       "Volver a proyectos",
-      "Dependentium",
       "OBT — Online Booking Tool",
       "Trabajo",
-      "Nov 2025–Jan 2026",
-      "GreenHouse — Matrícula de Honor en AST",
+      "Nov 2025–Ene 2026",
+      "(idioma actual)",
+      "OBT",
+      "— Online Booking Tool",
       "Trabajo",
-      "Nov 2025–Jan 2026",
-      "OBT — Online Booking Tool",
+      "Nov 2025–Ene 2026",
       "Plataforma SaaS interna desarrollada durante mis prácticas en VBGroup para gestionar solicitudes de reserva de viajes de empresas cliente. El sistema cubre la recepción de solicitudes, presupuestos gestionados por agentes, flujos de aprobación, procesamiento de reservas, notificaciones automáticas por email y control de acceso por roles en cinco niveles de usuario.",
       "Narrativa del proyecto",
-      "OBT se construyó como una herramienta interna para VBGroup durante mis prácticas curriculares. Su objetivo era centralizar las solicitudes de reserva de viajes de empresas cliente y ofrecer a los agentes un flujo estructurado para revisar requisitos, preparar presupuestos, procesar reservas aprobadas y enviar confirmaciones.",
+      "OBTseconstruyócomounaherramientainternaparaVBGroupdurantemisprácticascurriculares.",
+      "Su objetivo era centralizar las solicitudes de reserva de viajes de empresas cliente y ofrecer a los agentes un flujo estructurado para revisar requisitos, preparar presupuestos, procesar reservas aprobadas y enviar confirmaciones.",
       "El backend se diseñó sobre una arquitectura MVC clara, con control de acceso basado en roles para cinco perfiles: SuperAdmin, Admin, Agent, Manager y Employee. Trabajé en la API REST, la autorización mediante middlewares, la documentación con Swagger, las colecciones de Cosmos DB, los contenedores de Azure Blob Storage y acciones aseguradas con JWT para aprobaciones interactivas desde email.",
       "El proyecto evolucionó después hacia trabajo full-stack. Contribuí al frontend con React y Vite, integré la API desde la interfaz y apoyé flujos de reserva multipaso con gestión de estado y Tailwind CSS. El resultado fue una plataforma interna práctica, enfocada en claridad operativa, flujos de aprobación seguros y entrega mantenible.",
       "Rol y contribuciones",
@@ -29,7 +30,10 @@
       "Azure CosmosDB",
       "Azure Blob Storage",
       "JWT",
-      "REST API"
+      "REST API",
+      "Siguiente proyecto",
+      "GreenHouse",
+      "— Matrícula de Honor en AST"
     ],
     "pie": [
       "Adrián Montes Linares",
@@ -43,11 +47,14 @@
     "/es/#projects",
     "/es/projects/dependentium/",
     "/es/projects/honor-course-1/",
+    "/es/projects/obt/",
+    "/projects/obt/",
     "https://github.com/aMonteSl",
     "https://www.linkedin.com/in/adrianmonteslinares/",
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/projects/honor-course-1/01-umlet-architecture.webp | ",
     "http://localhost:4183/projects/obt/logo.jpg | OBT — Online Booking Tool"
   ]
 }

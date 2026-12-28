@@ -29,6 +29,7 @@ export const ETIQUETAS = {
     correoCopiado: 'Correo copiado',
     cambiarA: { en: 'Cambiar a English', es: 'Cambiar a Español' },
     aviso: 'Este sitio está escrito en inglés y español',
+    noExiste: 'Esta página no existe',
   },
   en: {
     verGrupo: 'View group',
@@ -40,5 +41,6 @@ export const ETIQUETAS = {
     correoCopiado: 'Email copied',
     cambiarA: { en: 'Switch to English', es: 'Switch to Español' },
     aviso: 'This site is written in English and Spanish',
+    noExiste: 'This page does not exist',
   },
 } as const

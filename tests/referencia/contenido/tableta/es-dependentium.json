@@ -3,19 +3,19 @@
     "general": [
       "Saltar al contenido",
       "Volver a proyectos",
-      "Code-XR",
       "Dependentium",
       "Investigación",
       "Investigación en curso",
-      "OBT — Online Booking Tool",
+      "(idioma actual)",
+      "Dependentium",
       "1 / 4",
       "Investigación",
       "Investigación en curso",
-      "Dependentium",
       "Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
       "Web",
       "Narrativa del proyecto",
-      "Dependentium estudia el ecosistema Nix: de qué paquetes dependen los proyectos públicos, cómo cambian esas dependencias y qué vulnerabilidades conocidas arrastran a lo largo del tiempo. Forma parte del proyecto de investigación de la URJC «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00).",
+      "DependentiumestudiaelecosistemaNix:dequépaquetesdependenlosproyectospúblicos,cómocambianesasdependenciasyquévulnerabilidadesconocidasarrastranalolargodeltiempo.",
+      "Forma parte del proyecto de investigación de la URJC «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00).",
       "El primer paso es un censo del código Nix en repositorios públicos. GitHub tiene búsqueda de código, así que los ficheros .nix se encuentran rango de tamaño a rango de tamaño y después se lista el árbol git del último commit de cada repositorio. gitlab.com no tiene búsqueda global, así que se listan todos los proyectos públicos por id y pasan a ser candidatos los que tienen Nix entre sus lenguajes. Los dos barridos acaban con la misma forma: un registro JSONL por repositorio con las rutas .nix de su árbol, y los SHA de los blobs en un fichero aparte.",
       "El censo se publica en dependentium.github.io con su método, sus límites y gráficas interactivas, y se repite cada mes para medir cómo crece el uso de Nix. Es la entrada del análisis posterior de dependencias y vulnerabilidades.",
       "Rol y contribuciones",
@@ -29,7 +29,10 @@
       "Software Heritage",
       "Git",
       "JSONL",
-      "Docker"
+      "Docker",
+      "Siguiente proyecto",
+      "OBT",
+      "— Online Booking Tool"
     ],
     "pie": [
       "Adrián Montes Linares",
@@ -42,13 +45,16 @@
     "#main-content",
     "/es/#projects",
     "/es/projects/code-xr/",
+    "/es/projects/dependentium/",
     "/es/projects/obt/",
+    "/projects/dependentium/",
     "https://dependentium.github.io/",
     "https://github.com/aMonteSl",
     "https://www.linkedin.com/in/adrianmonteslinares/",
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/projects/obt/logo.jpg | ",
     "http://localhost:4183/projects/dependentium/01-nix-file-size-density.webp | Dependentium — imagen 1 de 4"
   ]
 }

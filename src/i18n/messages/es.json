@@ -1085,5 +1085,12 @@
     "goTo": "Ir a la imagen {index}",
     "close": "Cerrar la galería",
     "placeholderAlt": "Imagen de relleno"
+  },
+  "notFound": {
+    "kicker": "Error 404",
+    "title": "Esta página no existe",
+    "description": "El enlace puede ser antiguo o tener una errata. Puedes seguir desde el inicio o ir directo a los proyectos.",
+    "home": "Ir al inicio",
+    "projects": "Ver proyectos"
   }
 }
