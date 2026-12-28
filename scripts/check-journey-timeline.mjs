@@ -27,7 +27,7 @@ async function loadModules(names) {
 }
 
 const { buildJourneyItems, buildJourneyLog, getEntryEndDate, getEntryStartDate, isUpcomingEntry } =
-  await loadModules(['timelineMath', 'journeyItems', 'journeyLog']);
+  await loadModules(['timelineMath', 'journeyItems', 'journeyRows']);
 
 function assert(condition, message) {
   if (!condition) {

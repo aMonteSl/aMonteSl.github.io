@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 import type { JourneyItem } from './journeyItems'
-import type { LogRow } from './journeyLog'
+import type { LogRow } from './journeyRows'
 import { LANE_STYLES } from './timelineConfig'
 import type { JourneyLane } from './types'
 

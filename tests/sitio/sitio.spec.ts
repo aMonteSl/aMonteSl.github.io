@@ -115,6 +115,14 @@ test('ningún enlace interno está roto', async ({ page, request, baseURL }) => 
   expect(rotos).toEqual([])
 })
 
+// Se importan sin extensión: en Windows y macOS, dos nombres que solo cambian en una mayúscula rompen el build
+test('ningún módulo se distingue de otro solo por las mayúsculas', () => {
+  const modulos = readdirSync('src', { recursive: true, encoding: 'utf8' })
+    .filter((archivo) => /\.tsx?$/.test(archivo))
+    .map((archivo) => archivo.replace(/\.tsx?$/, '').toLowerCase())
+  expect(modulos.filter((modulo, i) => modulos.indexOf(modulo) !== i)).toEqual([])
+})
+
 test('el dominio propio sigue configurado', () => {
   expect(readFileSync('out/CNAME', 'utf8').trim()).toBe('adrianmonteslinares.com')
 })
