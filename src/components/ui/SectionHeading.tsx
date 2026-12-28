@@ -36,7 +36,8 @@ export function SectionHeading({
         <p
           {...revealOnScroll(0.05)}
           className={cn(
-            'text-sm sm:text-base md:text-lg text-[var(--fg-muted)] max-w-2xl mx-auto',
+            'text-sm sm:text-base md:text-lg text-[var(--fg-muted)] max-w-2xl',
+            centered && 'mx-auto',
             subtitleClassName
           )}
         >
