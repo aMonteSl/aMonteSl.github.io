@@ -16,12 +16,12 @@
       "Censo de GitHub: 196.811 repositorios y 3.489.824 ficheros .nix, encontrados con la búsqueda de código partida en ventanas de tamaño para superar su límite de 1.000 resultados por consulta.",
       "Censo de GitLab: 7,1 millones de proyectos públicos listados por id para encontrar 19.182 repositorios y 2.180.525 ficheros .nix, sin búsqueda de código global.",
       "Barridos mensuales comparados entre sí y publicados con su método, sus límites y gráficas interactivas en dependentium.github.io.",
-      "Narrativa del proyecto",
+      "Sobre el proyecto",
       "DependentiumestudiaelecosistemaNix:dequépaquetesdependenlosproyectospúblicos,cómocambianesasdependenciasyquévulnerabilidadesconocidasarrastranalolargodeltiempo.",
       "Forma parte del proyecto de investigación de la URJC «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00).",
       "El primer paso es un censo del código Nix en repositorios públicos. GitHub tiene búsqueda de código, así que los ficheros .nix se encuentran rango de tamaño a rango de tamaño y después se lista el árbol git del último commit de cada repositorio. gitlab.com no tiene búsqueda global, así que se listan todos los proyectos públicos por id y pasan a ser candidatos los que tienen Nix entre sus lenguajes. Los dos barridos acaban con la misma forma: un registro JSONL por repositorio con las rutas .nix de su árbol, y los SHA de los blobs en un fichero aparte.",
       "El censo se publica en dependentium.github.io con su método, sus límites y gráficas interactivas, y se repite cada mes para medir cómo crece el uso de Nix. Es la entrada del análisis posterior de dependencias y vulnerabilidades.",
-      "Rol y contribuciones",
+      "Qué hice yo",
       "Técnico Especialista en el proyecto desde octubre de 2026. Trabajo en el pipeline de recogida de datos en Python: barridos de GitHub y GitLab a través de sus APIs REST y GraphQL, listado de árboles git sin descargar blobs, recuperación de fuentes archivadas en Software Heritage, almacenamiento de los datasets en JSONL y ejecución de los barridos largos en Docker. También trabajo con Nix y NixOS para leer los paquetes y sus dependencias.",
       "Tecnologías",
       "Python",
@@ -38,7 +38,7 @@
     ],
     "pie": [
       "Adrián Montes Linares",
-      "Ingeniero telemático enfocado en producto full-stack, herramientas para desarrolladores y visualización XR de software.",
+      "Ingeniero telemático. Hago desarrollo full-stack, herramientas para desarrolladores y visualización XR de software.",
       "© 2026Adrián Montes Linares. Todos los derechos reservados. · Hecho con Next.js, Tailwind CSS y Framer Motion",
       "Proyectos destacados",
       "Correo copiado"

@@ -14,12 +14,12 @@
       "Real-time walking route recording with a foreground service, high-accuracy location updates, persistent notification, and wake lock management.",
       "GPX import workflow with custom XML parsing, route statistics calculation, and Room persistence for routes and points.",
       "Mobile interface with route list, live recording map, profile statistics, light/dark themes, and map styling.",
-      "Project narrative",
+      "About the project",
       "StepByStepwasmyfinalprojectforLSMU(LaboratoriodeSistemasMóvilesyUbicuos),amobileandubiquitoussystemscoursefocusedonAndroiddevelopment.",
-      "Unlike AST, this was not a project grown through many separate mini-projects: the goal was to deliver a complete mobile application for walking routes, from route creation and GPX import to live tracking, metrics, persistence, profile statistics, and theme support.",
+      "In AST the project grew assignment by assignment; here I had to deliver a complete mobile application for walking routes, from route creation and GPX import to live tracking, metrics, persistence, profile statistics, and theme support.",
       "The core of the app is real-time route recording. A ForegroundService keeps tracking active while the app can move to the background, using FusedLocationProviderClient for high-accuracy updates, a persistent notification so the user can return to the active route, START_STICKY behavior, and a PARTIAL_WAKE_LOCK to keep the CPU available during recording. The service calculates distance from consecutive location points, elapsed time, current elevation, and positive elevation gain, then broadcasts updates to the recording screen.",
-      "The project also includes GPX import through a custom parser that reads track points, elevation and timestamps, calculates route statistics, and stores the result with Room. Routes and points are modeled as separate entities with cascade behavior, allowing the app to list recorded/imported routes, show profile-level statistics, and persist the walking history. Visually, the app combines Google Maps, a dark map style, light/dark Android themes, and dedicated screens for route creation, importing, profile metrics, saving, and route detail review.",
-      "Role & contributions",
+      "The project also includes GPX import through a custom parser that reads track points, elevation and timestamps, calculates route statistics, and stores the result with Room. Routes and points are modeled as separate entities with cascade behavior, allowing the app to list recorded/imported routes, show profile-level statistics, and persist the walking history. The app uses Google Maps with a dark map style, light and dark Android themes, and separate screens for creating routes, importing them, saving them, viewing profile metrics, and reviewing each route in detail.",
+      "What I did",
       "Android project developer for the final LSMU assignment. Designed and implemented the Kotlin app structure, Room entities and repositories, GPX parser, route recording service, Google Maps integration, metrics calculation, profile statistics, theme support, and screen flows for listing, importing, recording, saving, and reviewing walking routes.",
       "Tech stack",
       "Kotlin",
@@ -54,7 +54,7 @@
     ],
     "pie": [
       "Adrián Montes Linares",
-      "Telematics Engineer focused on full-stack product work, developer tooling, and XR software visualization.",
+      "Telematics Engineer. I work on full-stack development, developer tools, and XR software visualization.",
       "© 2026Adrián Montes Linares. All rights reserved. · Built with Next.js, Tailwind CSS & Framer Motion",
       "Featured Projects"
     ]
