@@ -1,5 +1,5 @@
 // Featured projects configuration
-// Each project has i18n keys and optional links
+// Every project of projects.json is here, in the same order, with its i18n keys and optional links
 
 import { LINKS } from '@/lib/constants'
 
@@ -41,5 +41,21 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     i18nKey: 'obt',
     image: '/projects/obt/logo.jpg',
     // No links - internal project
+  },
+  {
+    id: 'greenhouse',
+    i18nKey: 'greenhouse',
+    image: '/projects/honor-course-1/01-umlet-architecture.webp',
+    links: {
+      github: LINKS.greenhouseRepo,
+    },
+  },
+  {
+    id: 'stepbystep',
+    i18nKey: 'stepbystep',
+    image: '/projects/honor-course-2/04-profile-stats.webp',
+    links: {
+      github: LINKS.stepByStepRepo,
+    },
   },
 ] as const

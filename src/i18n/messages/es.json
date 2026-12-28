@@ -57,6 +57,16 @@
         "subtitle": "Herramienta interna de VBGroup desarrollada end-to-end: backend en Express/TypeScript con integraciones cloud y frontend en React + Tailwind.",
         "metric": "Herramienta interna"
       },
+      "greenhouse": {
+        "title": "GreenHouse",
+        "subtitle": "Sistema de invernadero en C++ con usuarios por roles, sensores, cámaras y persistencia en ficheros.",
+        "metric": "Matrícula de Honor"
+      },
+      "stepbystep": {
+        "title": "StepByStep",
+        "subtitle": "App Android/Kotlin para rutas andando: graba rutas en tiempo real, importa ficheros GPX y calcula distancia, tiempo y desnivel.",
+        "metric": "Matrícula de Honor"
+      },
       "github": "GitHub",
       "docs": "Docs",
       "website": "Web",
