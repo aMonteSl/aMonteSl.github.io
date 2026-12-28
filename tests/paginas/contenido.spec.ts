@@ -1,4 +1,4 @@
-import { abrir, expect, test } from '../utils/base'
+import { abrir, expect, test, recorrer } from '../utils/base'
 import { extraer } from '../utils/extraer'
 import { comprobarContenido, referencia } from '../utils/referencia'
 import { RUTAS } from '../utils/rutas'
@@ -28,8 +28,13 @@ test.describe('con animaciones', () => {
 
   for (const { id, ruta, nombre } of RUTAS.filter(({ idioma }) => idioma === 'es')) {
     test(`nada se queda oculto en ${ruta}`, async ({ page }, { project }) => {
-      await abrir(page, ruta)
+      await page.goto(ruta, { waitUntil: 'networkidle' })
+      const { cabecera } = (await extraer(page)).textos
+      // Desde el final: arriba, lo que ha salido por debajo de la pantalla espera su próxima entrada
+      await recorrer(page, { volver: false })
       const { textos } = await extraer(page)
+      // La cabecera se pliega al bajar
+      textos.cabecera = cabecera
       // El destacado de la portada va rotando, así que su texto depende del momento
       if (nombre === 'inicio') delete textos.home
       const esperado = referencia<{ textos: typeof textos }>(`animado/${project.name}/${id}`, { textos })

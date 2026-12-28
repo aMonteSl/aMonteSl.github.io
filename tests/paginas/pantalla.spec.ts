@@ -52,7 +52,8 @@ test.describe('con animaciones', () => {
     const llevarA = (altura: number) =>
       frase.evaluate((el, altura) => window.scrollBy({ top: el.getBoundingClientRect().top - innerHeight * altura, behavior: 'instant' }), altura)
 
-    expect(await luz()).toBe(0)
+    // La página puede estar aún arrancando
+    await expect.poll(luz).toBe(0)
     await llevarA(0.6)
     await expect.poll(luz).toBeGreaterThan(0.1)
     expect(await luz()).toBeLessThan(1)

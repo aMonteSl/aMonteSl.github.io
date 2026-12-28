@@ -46,8 +46,9 @@ export async function abrir(page: Page, ruta: string) {
   await recorrer(page)
 }
 
-export async function recorrer(page: Page) {
-  await page.evaluate(async () => {
+/** Baja por toda la página y, si no se dice otra cosa, vuelve arriba */
+export async function recorrer(page: Page, { volver = true } = {}) {
+  await page.evaluate(async (volver) => {
     // Dos fotogramas dibujados garantizan que la página se entera de cada parada, aunque el equipo vaya cargado
     const fotograma = () => new Promise((listo) => requestAnimationFrame(listo))
     const pausa = async () => {
@@ -60,9 +61,9 @@ export async function recorrer(page: Page) {
       window.scrollTo({ top: y, behavior: 'instant' })
       await pausa()
     }
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    if (volver) window.scrollTo({ top: 0, behavior: 'instant' })
     await document.fonts.ready
-  })
+  }, volver)
   await asentar(page)
 }
 
