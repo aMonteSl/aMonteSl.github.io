@@ -48,23 +48,3 @@ export interface JourneyEntry {
   /** Tech tags (optional) */
   tags?: string[]
 }
-
-/** Lane configuration for visual rendering */
-export interface LaneConfig {
-  lane: JourneyLane
-  colorVar: string
-  labelKey: string
-}
-
-/** Year marker for the timeline axis */
-export interface YearMarker {
-  year: number
-  isStart?: boolean
-  isEnd?: boolean
-}
-
-/** Reference to a highlight that is hovered or selected on the timeline */
-export interface ActiveHighlightRef {
-  entryId: string
-  highlightId: string
-}

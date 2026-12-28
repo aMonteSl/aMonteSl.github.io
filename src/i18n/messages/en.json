@@ -15,7 +15,7 @@
     "publications": "Publications",
     "testimonials": "Professional References",
     "certifications": "Certifications & Achievements",
-    "contact": "Let's Connect",
+    "contact": "Contact",
     "emailCopied": "Email copied",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
@@ -29,13 +29,13 @@
     "name": "Adrián Montes Linares",
     "headline": "Telematics Engineer · Master's student in Telecommunications Engineering",
     "headlineSub": "Systems, Cloud, Full-Stack and XR developer tools",
-    "aboutMe": "Telematics Engineer from URJC, graduated in January 2026, with experience in software development, systems, and data visualization. Author of Code-XR, an open-source VS Code extension published at IEEE VISSOFT 2025, focused on visual analysis of code metrics in XR environments. Currently enrolled in the Master's Degree in Telecommunications Engineering at UPM, specializing in Machine Learning and Big Data, while working as a Specialist Technician on a URJC research project on dependencies in complex collections of software modules, after an extracurricular Cloud & Systems N2 internship at SATEC. Interested in software analytics, code repositories, and applied research.",
+    "aboutMe": "I'm a Telematics Engineer from URJC, graduated in January 2026, with experience in software development, systems, and data visualization. I'm the author of Code-XR, an open-source VS Code extension for analyzing code metrics visually in XR environments, published at IEEE VISSOFT 2025. I'm now studying for the Master's Degree in Telecommunications Engineering at UPM, specializing in Machine Learning and Big Data, and working as a Specialist Technician on a URJC research project on dependencies in complex collections of software modules. Before that I did an extracurricular Cloud & Systems N2 internship at SATEC. I'm interested in software analytics, code repositories, and applied research.",
     "aboutMeUpcoming": "Telematics Engineer from URJC, graduated in January 2026, with experience in software development, systems, and data visualization. Author of Code-XR, an open-source VS Code extension published at IEEE VISSOFT 2025, focused on visual analysis of code metrics in XR environments. Currently enrolled in the Master's Degree in Telecommunications Engineering at UPM, specializing in Machine Learning and Big Data. After an extracurricular Cloud & Systems N2 internship at SATEC, joining a URJC research project on dependencies in complex collections of software modules as a Specialist Technician on October 8, 2026. Interested in software analytics, code repositories, and applied research.",
     "readMore": "Read more",
     "readLess": "Show less",
     "ctaProjects": "View Projects",
     "ctaResume": "Download CV",
-    "availabilityLabel": "Currently active",
+    "availabilityLabel": "Right now",
     "availabilityLabelUpcoming": "Starting soon",
     "availabilityText": "URJC research, since Oct 2026",
     "availabilityTextUpcoming": "URJC research, from Oct 8",
@@ -54,8 +54,18 @@
       },
       "obt": {
         "title": "OBT",
-        "subtitle": "Internal VBGroup tool built end-to-end: Express/TypeScript backend with cloud integrations and a React + Tailwind frontend.",
+        "subtitle": "Internal VBGroup tool for travel bookings: Express/TypeScript backend with cloud services and a React + Tailwind frontend.",
         "metric": "Internal tool"
+      },
+      "greenhouse": {
+        "title": "GreenHouse",
+        "subtitle": "Academic C++ greenhouse system with role-based users, sensors, cameras and file persistence.",
+        "metric": "High Distinction"
+      },
+      "stepbystep": {
+        "title": "StepByStep",
+        "subtitle": "Android/Kotlin walking-route app: records routes in real time, imports GPX files and calculates distance, time and elevation.",
+        "metric": "High Distinction"
       },
       "github": "GitHub",
       "docs": "Docs",
@@ -101,12 +111,12 @@
   },
   "profile": {
     "title": "About Me",
-    "subtitle": "A clearer view of where my engineering profile is heading",
+    "subtitle": "What I've done so far and what I'm working on",
     "imageAlt": "Adrián Montes profile photo",
     "name": "Adrián Montes Linares",
     "role": "Telematics Engineer and Master's student in Telecommunications Engineering (UPM), with experience in Cloud, Systems N2, Full-Stack development, and XR software visualization",
-    "bio1": "I am a Telematics Engineer from Universidad Rey Juan Carlos, graduated in January 2026. My profile combines software development, systems, cloud operations, and data visualization, with a practical focus on maintainable tools and clear documentation.",
-    "bio2": "I currently combine the master's degree at UPM with a Specialist Technician position in the URJC research project “Dependencies in complex collections of software modules” (PID2022-139551NB-I00), funded by the Spanish State Research Agency. Before that, from March to September 2026, I completed an extracurricular internship at SATEC in Cloud & Systems N2, where I worked on support requests, incidents, infrastructure operation, virtual machines, vulnerability patching, SSH/RDP access, and tools such as Nagios, AMS, Veeam Backup, NetApp, and VMware.",
+    "bio1": "I am a Telematics Engineer from Universidad Rey Juan Carlos, graduated in January 2026. I have worked in software development, systems, cloud operations, and data visualization. I care about building tools that can be maintained and are well documented.",
+    "bio2": "I currently combine the master's degree at UPM with a Specialist Technician position in the URJC research project “Dependencies in complex collections of software modules” (PID2022-139551NB-I00), funded by the Spanish State Research Agency. That work takes me to FOSDEM 2027, in Brussels, as a speaker with the talk “Every public Nix repository on GitHub and GitLab”. Before this position, from March to September 2026, I completed an extracurricular internship at SATEC in Cloud & Systems N2, where I worked on support requests, incidents, infrastructure operation, virtual machines, vulnerability patching, SSH/RDP access, and tools such as Nagios, AMS, Veeam Backup, NetApp, and VMware.",
     "bio2Upcoming": "On October 8, 2026, I join the URJC research project “Dependencies in complex collections of software modules” (PID2022-139551NB-I00), funded by the Spanish State Research Agency, as a Specialist Technician, combining it with the master's degree at UPM. Until September 2026, I completed an extracurricular internship at SATEC in Cloud & Systems N2, where I worked on support requests, incidents, infrastructure operation, virtual machines, vulnerability patching, SSH/RDP access, and tools such as Nagios, AMS, Veeam Backup, NetApp, and VMware.",
     "stats": {
       "experience": "Experience",
@@ -114,7 +124,7 @@
       "experienceValueUpcoming": "SATEC Cloud & Systems N2, VBGroup Full-Stack internship, Code-XR, VISSOFT 2025",
       "education": "Education",
       "educationValue": "Telematics Engineering (URJC, Jan 2026) · Master's in Telecommunications Engineering at UPM, in progress since Sep 2026",
-      "focus": "Current Focus",
+      "focus": "What I focus on",
       "focusValue": "Systems, cloud, developer tooling, XR visualization, Machine Learning, and Big Data",
       "languages": "Languages",
       "languagesValue": "Spanish native, English C1 (Oxford Test of English Advanced)",
@@ -122,8 +132,8 @@
       "mindsetValue": "Technical curiosity, Quality-driven approach, Continuous learning"
     },
     "kicker": "Profile",
-    "operatingKicker": "Operating profile",
-    "bio3": "Before that, during my curricular internship at VBGroup, I worked as a Junior Full-Stack Developer on OBT, an internal platform built with Express.js, TypeScript, Cosmos DB, Azure Blob Storage, React, Vite, and Tailwind. I am now enrolled in the Master's Degree in Telecommunications Engineering at UPM, following the Machine Learning and Big Data specialization.",
+    "operatingKicker": "In short",
+    "bio3": "Before that, during my curricular internship at VBGroup, I was a Junior Full-Stack Developer on OBT, an internal platform built with Express.js, TypeScript, Cosmos DB, Azure Blob Storage, React, Vite, and Tailwind. The master's I am doing now at UPM is the Master's Degree in Telecommunications Engineering, with the Machine Learning and Big Data specialization.",
     "pills": {
       "research": "URJC research · Specialist Technician",
       "researchUpcoming": "Upcoming: URJC research",
@@ -132,15 +142,15 @@
       "upm": "UPM Master's · ML & Big Data",
       "english": "English C1 (Oxford)"
     },
-    "snapshotTitle": "Current direction",
-    "snapshotBody": "Systems and cloud give me operational depth; full-stack development gives me product delivery; XR, software analytics, Machine Learning, and Big Data define the research and tooling direction I want to keep building.",
+    "snapshotTitle": "Where I'm heading",
+    "snapshotBody": "My background is in systems, cloud and full-stack development. I want to keep doing research and building tools in XR, software analytics, Machine Learning and Big Data.",
     "proof": {
       "vbgroup": {
         "label": "Curricular internship",
         "value": "Full-Stack at VBGroup"
       },
       "codexr": {
-        "label": "Research tooling",
+        "label": "Research tool",
         "value": "Code-XR / VISSOFT 2025"
       },
       "english": {
@@ -154,7 +164,7 @@
   },
   "skills": {
     "title": "Skills",
-    "subtitle": "A practical map of technologies grouped by use, context, and current depth.",
+    "subtitle": "The technologies I've used, grouped by type, with my current level in each.",
     "actions": {
       "viewDetails": "View details",
       "close": "Close",
@@ -274,16 +284,16 @@
       },
       "javascript": {
         "label": "JavaScript",
-        "summary": "Primary language for web tooling and UI experiences.",
+        "summary": "The language I use most for the web, for both tooling and interfaces.",
         "purpose": "Scripting and dynamic web behavior for frontends.",
         "h1": "Implemented dynamic UI logic and tooling integrations.",
         "h2": "Used in runtime and build-time tooling."
       },
       "typescript": {
         "label": "TypeScript",
-        "summary": "Typed superset of JavaScript for safer, scalable frontends.",
-        "purpose": "Typed web development and large-scale UI tooling.",
-        "h1": "Structured UI logic with typed modules.",
+        "summary": "JavaScript with types, for frontends that can grow without breaking.",
+        "purpose": "Web development and tooling with types.",
+        "h1": "Organized UI logic into typed modules.",
         "h2": "Integrated type-safety into build pipelines."
       },
       "html": {
@@ -333,21 +343,21 @@
         "summary": "Primary UI library for personal web products.",
         "purpose": "Reusable UI systems for web products.",
         "h1": "Built reusable component systems.",
-        "h2": "Iterated on UX with hooks and state patterns."
+        "h2": "Improved the user experience with hooks and state patterns."
       },
       "vite": {
         "label": "Vite",
         "summary": "Used for fast iteration in frontend prototypes.",
         "purpose": "Fast frontend iteration and tooling.",
-        "h1": "Set up build pipelines for quick feedback.",
+        "h1": "Set up the build to see changes quickly.",
         "h2": "Optimized dev workflows with modern tooling."
       },
       "tailwind": {
         "label": "Tailwind CSS",
         "summary": "Primary styling system for design consistency.",
-        "purpose": "Consistent, scalable styling for UI work.",
+        "purpose": "Keep the same styles across the whole interface.",
         "h1": "Built responsive layouts with utility classes.",
-        "h2": "Maintained a cohesive visual language."
+        "h2": "Kept a consistent visual style."
       },
       "bootstrap": {
         "label": "Bootstrap",
@@ -366,9 +376,9 @@
       "babiaXr": {
         "label": "Babia-XR",
         "summary": "Used for XR data visualization with Code-XR.",
-        "purpose": "XR visual encodings for Code-XR.",
-        "h1": "Integrated metric streams into XR layouts.",
-        "h2": "Configured visual encodings for clarity."
+        "purpose": "Show Code-XR metrics in XR.",
+        "h1": "Brought code metrics into XR scenes.",
+        "h2": "Configured how each metric looks in the scene."
       },
       "ros2": {
         "label": "ROS 2",
@@ -389,7 +399,7 @@
         "summary": "Used in personal projects requiring relational storage.",
         "purpose": "Reliable relational storage for APIs.",
         "h1": "Managed schemas and migrations for APIs.",
-        "h2": "Connected services with reliable persistence."
+        "h2": "Connected services to the database."
       },
       "azureCosmos": {
         "label": "Azure Cosmos DB",
@@ -484,7 +494,7 @@
       },
       "aiModels": {
         "label": "Multiple AI Models",
-        "summary": "Used to compare outputs and speed up ideation.",
+        "summary": "I use them to compare results and come up with ideas faster.",
         "purpose": "Compare model behavior for task fit.",
         "h1": "Evaluated model behavior for specific tasks.",
         "h2": "Integrated AI assistance into workflows."
@@ -543,12 +553,12 @@
         "summary": "API documentation tooling used to describe and test backend endpoints.",
         "purpose": "Readable API contracts for development and review.",
         "h1": "Documented REST endpoints for backend collaboration.",
-        "h2": "Kept API behavior easier to inspect and validate."
+        "h2": "This makes it easier to check how the API behaves."
       },
       "jwt": {
         "label": "JWT",
         "summary": "Token-based security used for protected actions and email workflows.",
-        "purpose": "Secure stateless actions and role-sensitive flows.",
+        "purpose": "Protect actions without storing a session, based on the user's role.",
         "h1": "Protected interactive approval actions.",
         "h2": "Integrated token validation with backend routes."
       },
@@ -577,7 +587,7 @@
         "label": "Google Maps",
         "summary": "Map platform used in StepByStep route recording screens.",
         "purpose": "Map-based route creation and review.",
-        "h1": "Integrated live location context in the route UI.",
+        "h1": "Showed the live location on the route screen.",
         "h2": "Combined map interactions with recording metrics."
       },
       "gpx": {
@@ -605,8 +615,8 @@
         "label": "MPAndroidChart",
         "summary": "Android charting library used for visual route and profile metrics.",
         "purpose": "Present route metrics visually in the app.",
-        "h1": "Supported profile and activity statistics.",
-        "h2": "Added clearer feedback around walking data."
+        "h1": "Displayed profile and activity statistics.",
+        "h2": "Made walking data easier to understand."
       },
       "doxygen": {
         "label": "Doxygen",
@@ -619,8 +629,8 @@
         "label": "UML",
         "summary": "Modeling language used to reason about object-oriented architecture.",
         "purpose": "Represent classes and relationships before implementation.",
-        "h1": "Clarified the GreenHouse object model.",
-        "h2": "Supported cleaner C++ design decisions."
+        "h1": "Defined the GreenHouse object model.",
+        "h2": "Helped me make better design decisions in C++."
       },
       "umlet": {
         "label": "UMLET",
@@ -641,7 +651,7 @@
         "summary": "Command-line automation used for development and project workflows.",
         "purpose": "Automate local tasks and technical checks.",
         "h1": "Used scripts to support builds and utilities.",
-        "h2": "Improved repeatability in development workflows."
+        "h2": "Made repeated tasks run the same way every time."
       },
       "filePersistence": {
         "label": "File Persistence",
@@ -661,18 +671,18 @@
         "label": "WebXR",
         "summary": "Browser XR layer used for immersive software visualization experiences.",
         "purpose": "Bring software metrics into immersive environments.",
-        "h1": "Supported XR exploration of project structures.",
-        "h2": "Connected web scenes with developer tooling."
+        "h1": "Made it possible to explore a project's structure in XR.",
+        "h2": "Connected web scenes with developer tools."
       },
       "mvvm": {
         "label": "MVVM",
         "summary": "App architecture pattern used in Android screens and view models.",
         "purpose": "Separate UI state from app logic.",
         "h1": "Structured StepByStep screens around view models.",
-        "h2": "Kept route data flow easier to reason about."
+        "h2": "This makes each route's data easier to follow."
       }
     },
-    "kicker": "Capability map",
+    "kicker": "Technologies",
     "legend": {
       "label": "Level scale"
     },
@@ -682,56 +692,56 @@
     },
     "categoryDetails": {
       "languages": {
-        "summary": "Programming languages used across coursework, open-source work, systems exercises, and product prototypes.",
-        "h1": "Strongest depth sits around TypeScript, JavaScript, Python, and structured C/C++ coursework.",
-        "h2": "Lower-level and academic languages remain represented when they support systems understanding."
+        "summary": "Languages I've used in coursework, open-source work, systems exercises, and product prototypes.",
+        "h1": "The ones I know best are TypeScript, JavaScript, and Python. I also did a good amount of C and C++ at university.",
+        "h2": "I also list the low-level and university ones, because they helped me understand how systems work."
       },
       "backend": {
-        "summary": "Backend skills focused on API design, Node.js ecosystems, documentation, and practical delivery in project work.",
-        "h1": "Express, REST APIs, Swagger, JWT, and Django cover the main service patterns represented in projects, with Nest.js as a complementary framework.",
-        "h2": "The emphasis is maintainable endpoints, clear contracts, and integration with frontend and storage layers."
+        "summary": "API design, Node.js, and documentation, applied in my projects.",
+        "h1": "I've used Express, REST APIs, Swagger, JWT, and Django in my projects. I know Nest.js as a complement.",
+        "h2": "I try to keep endpoints easy to maintain, with clear contracts and well connected to the frontend and storage."
       },
       "frontend": {
-        "summary": "Frontend stack used to build portfolio, dashboards, internal tools, and research-facing interfaces.",
-        "h1": "React, Vite, Tailwind, and UI composition form the strongest part of this group.",
-        "h2": "The focus is responsive layouts, reusable components, and polished user-facing workflows."
+        "summary": "What I've used for this portfolio, dashboards, internal tools, and research interfaces.",
+        "h1": "What I know best is React, Vite, Tailwind, and composing interfaces.",
+        "h2": "I make sure layouts adapt to every screen, components can be reused, and the site is comfortable to use."
       },
       "xrRobotics": {
-        "summary": "XR and immersive tooling around Code-XR, WebXR scenes, VS Code extension work, and research prototypes.",
-        "h1": "This group connects software analysis with spatial visualization and interactive developer tooling.",
-        "h2": "Robotics appears as a foundation, while XR tooling carries the main project depth."
+        "summary": "My XR work around Code-XR: WebXR scenes, the VS Code extension, and research prototypes.",
+        "h1": "This is where software analysis, 3D visualization, and interactive developer tools meet.",
+        "h2": "I know the basics of robotics. Most of the project work is in XR."
       },
       "databasesCloud": {
-        "summary": "Storage and cloud technologies used in internal tooling, Android persistence, and academic systems work.",
-        "h1": "Room, SQL, PostgreSQL, JSON persistence, Cosmos DB, and Azure Blob cover different storage contexts.",
-        "h2": "The practical focus is data modeling, persistence, and connecting storage choices to product requirements."
+        "summary": "Storage and cloud technologies I've used in internal tools, on Android, and at university.",
+        "h1": "I've stored data with Room, SQL, PostgreSQL, JSON, Cosmos DB, and Azure Blob, depending on the project.",
+        "h2": "Mostly I model the data, persist it, and choose the storage based on what the product needs."
       },
       "tools": {
         "summary": "Developer, systems, mobile, documentation, security, and delivery tools used across projects and internships.",
-        "h1": "The group is intentionally broad because it represents the operating layer around implementation work.",
-        "h2": "Daily tools are mixed with academic/security tooling and project-specific documentation workflows."
+        "h1": "It's a broad group because it covers everything needed around the code.",
+        "h2": "Some I use every day; others come from university, security work, or the documentation of a specific project."
       },
       "methodologies": {
-        "summary": "Ways of organizing work, UI state, delivery flow, and collaboration across academic and practical projects.",
-        "h1": "MVVM appears through Android work, while Agile and Azure DevOps support delivery practices.",
-        "h2": "The value here is less about labels and more about structure, traceability, and iteration."
+        "summary": "How I organize work, UI state, delivery, and collaboration in university and practical projects.",
+        "h1": "I've used MVVM on Android, and Agile and Azure DevOps to organize delivery.",
+        "h2": "They help me keep work in order, trace each change, and improve in iterations."
       },
       "other": {
-        "summary": "AI-assisted and workflow acceleration practices used carefully as support around engineering work.",
-        "h1": "These tools help with exploration, review, and speed, without replacing engineering judgment.",
-        "h2": "The emphasis is practical assistance, clear validation, and keeping outputs grounded in real project context."
+        "summary": "I use AI to support development and to speed up some tasks.",
+        "h1": "It helps me explore, review, and move faster. The technical decisions are mine.",
+        "h2": "I check what it generates against the project before using it."
       }
     }
   },
   "projects": {
     "title": "Featured projects",
-    "subtitle": "A concise selection of projects showing product work, research tooling, systems, and XR visualization.",
+    "subtitle": "Projects from work, research and university, with what I did in each one.",
     "ctaAll": "See details",
     "empty": "Projects coming soon.",
     "back": "Back to projects",
     "overview": "Overview",
     "highlights": "Highlights",
-    "role": "Role & contributions",
+    "role": "What I did",
     "tech": "Tech stack",
     "links": {
       "repo": "Repository",
@@ -747,7 +757,7 @@
     "publicationVenue": "VISSOFT @ ICSME 2025 (IEEE)",
     "publicationDoi": "DOI: {doi}",
     "detail": {
-      "summaryTitle": "Project narrative",
+      "summaryTitle": "About the project",
       "milestones": "Versions & milestones"
     },
     "release": {
@@ -776,16 +786,17 @@
       "next": "Next project"
     },
     "gallery": "Project gallery",
-    "kicker": "Selected work"
+    "kicker": "What I've built"
   },
   "journey": {
     "title": "Professional Journey",
-    "subtitle": "Experience, education, and key milestones",
+    "subtitle": "Where I've worked, what I've studied and what I've achieved",
     "present": "Present",
     "hoverHint": "Select an item to view details",
     "selectedMilestone": "Selected milestone",
     "ongoing": "Active",
     "upcoming": "Upcoming",
+    "ended": "End",
     "startsOn": "Starts {date}",
     "viewMore": "View more",
     "clickYearHint": "Select a year to see monthly details",
@@ -800,21 +811,21 @@
       "urjc": {
         "role": "Telematics Engineering Degree",
         "org": "Universidad Rey Juan Carlos (URJC)",
-        "desc": "Comprehensive training in software engineering, networks, and systems. Progressive specialization in full-stack development and XR technologies. Final thesis linked to VISSOFT 2025.",
+        "desc": "A degree covering software engineering, networks, and systems, where I gradually specialized in full-stack development and XR technologies. My final thesis is linked to VISSOFT 2025.",
         "highlights": {
-          "ast": "Honors — AST (C++)",
-          "lsmu": "Honors — LSMU (Kotlin)"
+          "ast": "Honors in AST (C++)",
+          "lsmu": "Honors in LSMU (Kotlin)"
         }
       },
       "adyra": {
         "role": "Technology Collaborator",
         "org": "Adyra Ingeniería (family business)",
-        "desc": "Automation of internal processes through scripts and digital tools. Optimization of time and reduction of manual errors in day-to-day operations."
+        "desc": "I automated internal processes with scripts and digital tools, to save time and reduce manual errors in daily work."
       },
       "vbgroup": {
         "role": "Full Stack Developer Junior",
         "org": "VBGroup (Curricular Internship)",
-        "desc": "End-to-end development of internal tool for management/operations. Backend with Express.js and TypeScript, integrating Azure Cosmos DB and Blob Storage. Frontend with React + Tailwind. Teamwork under Agile/Scrum.",
+        "desc": "End-to-end development of an internal management and operations tool. The backend uses Express.js and TypeScript with Azure Cosmos DB and Blob Storage; the frontend, React and Tailwind. We worked as a team with Agile/Scrum.",
         "highlights": {
           "fullstack": "Promoted to Full Stack"
         }
@@ -822,21 +833,22 @@
       "codexr": {
         "role": "Author & Lead Developer",
         "org": "Code-XR (Open Source)",
-        "desc": "Active VS Code extension for XR/3D visualization of software metrics. Started as a final degree project, accepted at VISSOFT @ ICSME 2025, released as version 1.1.0 outside the thesis context, and evolved into version 1.2.0 in July 2026, which added the dependency graph, the two Git analyses and cross-network sessions. Still under active development.",
+        "desc": "VS Code extension for visualizing software metrics in XR/3D. It started as my final degree project and was accepted at VISSOFT @ ICSME 2025. Version 1.1.0 was released outside the thesis, version 1.2.0, in July 2026, added the dependency graph, the two Git analyses and cross-network sessions, and version 1.2.1, in November, brought its own metrics engine. I'm still developing it.",
         "highlights": {
           "v008Poster": "v0.0.8 - VISSOFT poster track",
           "v100Defense": "v1.0.0 - university defense",
           "v110Release": "v1.1.0 - public release",
-          "v120Release": "v1.2.0 - public release"
+          "v120Release": "v1.2.0 - public release",
+          "v121Release": "v1.2.1 - public release"
         }
       },
       "vissoft": {
-        "role": "Distinguished Artifact Award — VISSOFT 2025",
+        "role": "Distinguished Artifact Award at VISSOFT 2025",
         "org": "IEEE VISSOFT @ ICSME 2025",
         "desc": "Research paper on XR visualization of software metrics, published at IEEE VISSOFT 2025 (co-located with ICSME 2025) and recognized with the Distinguished Artifact Award."
       },
       "hackathonUrjc": {
-        "role": "Hackathon URJC 2024 — circular-economy challenge",
+        "role": "Hackathon URJC 2024: circular-economy challenge",
         "org": "Universidad Rey Juan Carlos (URJC)",
         "desc": "First Hackathon URJC (March 1–2, 2024, Móstoles campus). I worked on the ideation, prototyping, and final pitch of a university token model for the circular-economy challenge: students earn tokens by contributing (tutoring, notes, activities) and spend them on campus services."
       },
@@ -848,7 +860,7 @@
       "satecCloud": {
         "role": "Systems N2 / Cloud Engineer",
         "org": "SATEC (Extracurricular Internship)",
-        "desc": "Extracurricular internship focused on systems, N2 support, cloud environments, infrastructure operation, and professional documentation. From March 14 to September 28, 2026."
+        "desc": "Extracurricular systems internship: N2 support, cloud environments, infrastructure operation, and professional documentation. From March 14 to September 28, 2026."
       },
       "masterTelecomUPM": {
         "role": "Master's Degree in Telecommunications Engineering",
@@ -859,9 +871,14 @@
         "role": "Specialist Technician (Research)",
         "org": "Universidad Rey Juan Carlos (URJC)",
         "desc": "Specialist Technician in the research project “Dependencies in complex collections of software modules” (PID2022-139551NB-I00), funded by the Spanish State Research Agency (AEI) and led by Jesús M. González Barahona and Francisco Gortázar. From October 8, 2026, combined with the master's degree at UPM."
+      },
+      "fosdem": {
+        "role": "Speaker at FOSDEM 2027",
+        "org": "FOSDEM (Brussels), Nix and NixOS devroom",
+        "desc": "Talk “Every public Nix repository on GitHub and GitLab”, about the analysis of public Nix repositories on GitHub and GitLab that we do at Dependentium. FOSDEM is an international free and open-source software event held in Brussels."
       }
     },
-    "kicker": "Career stream",
+    "kicker": "Career",
     "today": "Today",
     "back": "Back",
     "start": "Start",
@@ -882,7 +899,7 @@
     "by": "Built with Next.js, Tailwind CSS & Framer Motion",
     "sections": {
       "navigation": "Navigation",
-      "connect": "Connect",
+      "connect": "Contact",
       "resources": "Resources"
     },
     "links": {
@@ -893,22 +910,22 @@
       "journey": "Professional Journey",
       "testimonials": "Professional References",
       "certifications": "Certifications & Achievements",
-      "contact": "Let's Connect",
+      "contact": "Contact",
       "uses": "Uses",
       "cv": "Download CV",
       "source": "Source Code"
     },
-    "brand": "Telematics Engineer focused on full-stack product work, developer tooling, and XR software visualization."
+    "brand": "Telematics Engineer. I work on full-stack development, developer tools, and XR software visualization."
   },
   "contact": {
     "kicker": "Contact",
-    "title": "Let's Connect",
-    "subtitle": "Have a project in mind or want to chat? I'd love to hear from you.",
+    "title": "Let's talk",
+    "subtitle": "If you have a project in mind or want to ask me something, write to me.",
     "cta": "Send me an email",
     "email": "Email",
     "or": "or reach me on",
-    "available": "Available for collaborations, freelance work, and full-time opportunities.",
-    "availabilityLabel": "Available for selected collaborations"
+    "available": "Available for collaborations and freelance work.",
+    "availabilityLabel": "Open to offers"
   },
   "uses": {
     "title": "Uses",
@@ -925,11 +942,11 @@
     "items": {
       "vscode": {
         "name": "Visual Studio Code",
-        "desc": "My main editor. Customized with themes, extensions, and keybindings for max productivity."
+        "desc": "My main editor, with my own themes, extensions, and keybindings."
       },
       "copilot": {
         "name": "GitHub Copilot",
-        "desc": "AI pair programmer that helps me write code faster and explore new patterns."
+        "desc": "It helps me write code faster and try other ways of doing things."
       },
       "claudeCode": {
         "name": "Claude Code",
@@ -949,7 +966,7 @@
       },
       "docker": {
         "name": "Docker",
-        "desc": "Containerization for consistent dev/prod environments."
+        "desc": "Containers, to have the same environment in development and production."
       },
       "postman": {
         "name": "Postman",
@@ -957,11 +974,11 @@
       },
       "figma": {
         "name": "Figma",
-        "desc": "UI/UX design and prototyping. Great for collaboration on design systems."
+        "desc": "For UI/UX design, prototyping, and working together on design systems."
       },
       "notion": {
         "name": "Notion",
-        "desc": "All-in-one workspace for notes, planning, and project management."
+        "desc": "For notes, planning, and project management."
       },
       "obsidian": {
         "name": "Obsidian",
@@ -969,11 +986,11 @@
       },
       "dellMonitor": {
         "name": "Dell 27\" 4K Monitor",
-        "desc": "Sharp display for coding and design work. USB-C with 65W charging."
+        "desc": "For coding and design work. USB-C with 65W charging."
       },
       "keyboard": {
         "name": "Mechanical Keyboard",
-        "desc": "Compact layout with tactile switches for a satisfying coding experience."
+        "desc": "Compact, with tactile switches."
       },
       "chrome": {
         "name": "Google Chrome",
@@ -981,14 +998,14 @@
       },
       "reactDevtools": {
         "name": "React Developer Tools",
-        "desc": "Essential for debugging React component trees and performance."
+        "desc": "For debugging React component trees and performance."
       }
     }
   },
   "testimonials": {
     "kicker": "Recommendations",
     "title": "Professional References",
-    "subtitle": "Verified recommendation letters summarized with privacy in mind. The full documents are available on request.",
+    "subtitle": "Verified recommendation letters, summarized here for privacy. If you'd like to read one in full, just ask me.",
     "availableOnRequest": "Full letter available on request.",
     "types": {
       "professional": "Professional internship",
@@ -1043,15 +1060,15 @@
   },
   "certificates": {
     "title": "Certifications & Achievements",
-    "subtitle": "Professional credentials, publications, and recognitions",
+    "subtitle": "Degrees, certificates, publications and awards",
     "kicker": "Professional record",
     "completed": "Completed",
     "inProgress": "In Progress",
     "planned": "Planned",
     "statusDescriptions": {
-      "completed": "Degrees, awards, and confirmed academic recognitions.",
-      "in-progress": "Degrees and credentials currently in progress.",
-      "planned": "Upcoming credentials on the roadmap."
+      "completed": "My degree, English C1, awards and honors.",
+      "in-progress": "What I'm studying now.",
+      "planned": "What I want to get next."
     },
     "oxfordC1": "Oxford Test of English Advanced — CEFR C1",
     "oxfordC1Issuer": "Oxford University Press · certified by the University of Oxford",
@@ -1084,5 +1101,12 @@
     "goTo": "Go to image {index}",
     "close": "Close image gallery",
     "placeholderAlt": "Placeholder image"
+  },
+  "notFound": {
+    "kicker": "Error 404",
+    "title": "This page does not exist",
+    "description": "The link may be old or have a typo. You can carry on from the home page or go straight to the projects.",
+    "home": "Go to home",
+    "projects": "See projects"
   }
 }

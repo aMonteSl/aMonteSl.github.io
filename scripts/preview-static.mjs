@@ -23,6 +23,8 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.pdf': 'application/pdf',
+  // Page data for in-app navigation: Next reloads the whole page unless it arrives as text
+  '.txt': 'text/plain; charset=utf-8',
 }
 
 function resolveRequestPath(url) {

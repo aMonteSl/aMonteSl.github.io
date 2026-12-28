@@ -1,4 +1,6 @@
-'use client'
+import { LitStatement } from '@/components/ui'
+import { revealOnScroll } from '@/lib/motion'
+import { ProjectDetailSection } from './ProjectDetailSection'
 
 interface ProjectDetailSummaryProps {
   title: string
@@ -7,20 +9,37 @@ interface ProjectDetailSummaryProps {
   role: string
 }
 
-export function ProjectDetailSummary({ title, body, roleTitle, role }: ProjectDetailSummaryProps) {
-  return (
-    <section className="rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 p-5 backdrop-blur-sm sm:p-6 lg:p-5">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{title}</p>
-      <div className="mt-3 max-w-4xl space-y-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base lg:text-[13px] lg:leading-[1.62] xl:columns-2 xl:gap-7">
-        {body.split('\n').filter(Boolean).map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
+/** Splits after the first sentence; a version number such as 1.2.0 has no space after its dots */
+function splitFirstSentence(text: string): [string, string] {
+  const end = text.indexOf('. ')
+  return end === -1 ? [text, ''] : [text.slice(0, end + 1), text.slice(end + 2)]
+}
 
-      <div className="mt-4 border-t border-[var(--border)]/60 pt-4">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-muted)]/70">{roleTitle}</p>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)] lg:text-[13px] lg:leading-[1.58]">{role}</p>
-      </div>
-    </section>
+export function ProjectDetailSummary({ title, body, roleTitle, role }: ProjectDetailSummaryProps) {
+  const [opening, ...paragraphs] = body.split('\n').filter(Boolean)
+  const [statement, afterStatement] = splitFirstSentence(opening ?? '')
+
+  return (
+    <>
+      <ProjectDetailSection title={title}>
+        <LitStatement className="text-xl sm:text-3xl xl:text-4xl">{statement}</LitStatement>
+        <div className="mt-6 max-w-[46rem] space-y-5 text-base leading-[1.75] text-[var(--fg-muted)] sm:mt-8 lg:text-[1.0625rem]">
+          {[afterStatement, ...paragraphs].filter(Boolean).map((paragraph) => (
+            <p key={paragraph} {...revealOnScroll()}>
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </ProjectDetailSection>
+
+      <ProjectDetailSection title={roleTitle}>
+        <p
+          {...revealOnScroll()}
+          className="max-w-[46rem] text-base leading-[1.75] text-[var(--fg-muted)] lg:text-[1.0625rem]"
+        >
+          {role}
+        </p>
+      </ProjectDetailSection>
+    </>
   )
 }

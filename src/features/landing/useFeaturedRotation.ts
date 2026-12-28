@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useMotionValue } from 'framer-motion'
 import { CAROUSEL_ROTATION_INTERVAL_MS } from '@/lib/timing'
-import { useMediaQuery } from '@/lib/hooks/useMediaQuery'
+import { useReducedMotion } from '@/lib/motion'
 
 const ROTATION_INTERVAL_MS = CAROUSEL_ROTATION_INTERVAL_MS
 
@@ -23,7 +23,7 @@ export function useFeaturedRotation<T>(items: readonly T[]) {
   const [isOffscreen, setIsOffscreen] = useState(false)
   const [isTabHidden, setIsTabHidden] = useState(false)
   // Reactive: the rotation stops (and restarts) as soon as the OS setting changes.
-  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const prefersReducedMotion = useReducedMotion()
   // The bar's 0-1 progress lives in a motion value so it animates without re-rendering the Hero every frame.
   const progress = useMotionValue(0)
   const elapsedRef = useRef(0)

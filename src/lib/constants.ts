@@ -14,6 +14,8 @@ export const LINKS = {
   codeXrRepo: 'https://github.com/Code-XR-Project/Code-XR',
   codeXrDocs: 'https://code-xr.adrianmonteslinares.com/',
   dependentium: 'https://dependentium.github.io/',
+  greenhouseRepo: 'https://github.com/aMonteSl/GreenHouse',
+  stepByStepRepo: 'https://github.com/aMonteSl/StepByStep',
   codeXrMarketplace:
     'https://marketplace.visualstudio.com/items?itemName=aMonteSl.code-xr',
   codeXrDoi: 'https://doi.org/10.1109/VISSOFT67405.2025.00034',
@@ -25,6 +27,8 @@ export const LINKS = {
 
   oxfordC1Verify: 'https://go.oup.com/oxfordtestofenglish/verify',
   upm: 'https://www.upm.es',
+  fosdemTalk:
+    'https://fosdem.org/2027/schedule/event/fosdem-2027-13268-every-public-nix-repository-on-github-and-gitlab-how-to-find-them-all-and-what-they-show/',
   hackathonUrjc: 'https://eventos.urjc.es/111906/detail/hackathon-urjc.html',
 } as const
 

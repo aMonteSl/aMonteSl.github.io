@@ -1,0 +1,61 @@
+{
+  "idioma": "es",
+  "titulo": "Dependentium | Adrián Montes Linares",
+  "metas": [
+    "author: Adrián Montes Linares",
+    "creator: Adrián Montes Linares",
+    "description: Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
+    "googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+    "keywords: Adrián Montes Linares,Adrián Montes,Telematics Engineer,Software Engineer,React,TypeScript,Node.js,XR,WebXR,Code-XR,VISSOFT,ICSME 2025,Universidad Politécnica de Madrid,UPM,Machine Learning,Big Data,Cloud,Systems N2,Model Context Protocol,MCP,Oxford Test of English C1,Portfolio",
+    "og:description: Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
+    "og:image: https://adrianmonteslinares.com/projects/dependentium/01-nix-file-size-density.webp",
+    "og:image:alt: Dependentium | Adrián Montes Linares",
+    "og:image:height: 630",
+    "og:image:width: 1200",
+    "og:locale: es_ES",
+    "og:locale:alternate: en_US",
+    "og:site_name: Adrián Montes Portfolio",
+    "og:title: Dependentium | Adrián Montes Linares",
+    "og:type: website",
+    "og:url: https://adrianmonteslinares.com/es/projects/dependentium/",
+    "robots: index, follow",
+    "theme-color: #040304",
+    "twitter:card: summary_large_image",
+    "twitter:description: Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
+    "twitter:image: https://adrianmonteslinares.com/projects/dependentium/01-nix-file-size-density.webp",
+    "twitter:title: Dependentium | Adrián Montes Linares",
+    "viewport: width=device-width, initial-scale=1, viewport-fit=cover"
+  ],
+  "enlaces": [
+    "alternate en https://adrianmonteslinares.com/projects/dependentium/",
+    "alternate es https://adrianmonteslinares.com/es/projects/dependentium/",
+    "alternate x-default https://adrianmonteslinares.com/projects/dependentium/",
+    "canonical  https://adrianmonteslinares.com/es/projects/dependentium/",
+    "icon  /favicons/favicon-32x32.png",
+    "icon  /favicons/favicon.ico",
+    "manifest  /favicons/site.webmanifest"
+  ],
+  "datosEstructurados": [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "@id": "https://adrianmonteslinares.com/es/projects/dependentium/#project",
+      "name": "Dependentium",
+      "description": "Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
+      "url": "https://adrianmonteslinares.com/es/projects/dependentium/",
+      "image": "https://adrianmonteslinares.com/projects/dependentium/01-nix-file-size-density.webp",
+      "author": {
+        "@id": "https://adrianmonteslinares.com/#person",
+        "@type": "Person",
+        "name": "Adrián Montes Linares"
+      },
+      "inLanguage": "es",
+      "sameAs": [
+        "https://dependentium.github.io/"
+      ]
+    }
+  ],
+  "titulares": [
+    "Dependentium"
+  ]
+}

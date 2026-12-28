@@ -1,167 +1,39 @@
-const DAY_MS = 86_400_000;
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import ts from 'typescript';
 
-function toLocalDate({ year, month, day }) {
-  return new Date(year, month - 1, day);
-}
+const JOURNEY_DIR = fileURLToPath(new URL('../src/features/journey/', import.meta.url));
 
-function getDaysInYear(year) {
-  return Math.round((new Date(year + 1, 0, 1).getTime() - new Date(year, 0, 1).getTime()) / DAY_MS);
-}
+/** Loads the real TypeScript modules, compiled to a temporary folder. They only import each other. */
+async function loadModules(names) {
+  const outDir = mkdtempSync(path.join(tmpdir(), 'journey-'));
 
-function dateToYearPercent(date) {
-  const yearStart = new Date(date.year, 0, 1);
-  const elapsedDays = Math.round((toLocalDate(date).getTime() - yearStart.getTime()) / DAY_MS);
-  return (elapsedDays / (getDaysInYear(date.year) - 1)) * 100;
-}
-
-function isPastHalfOfYear(today) {
-  return dateToYearPercent(today) > 50;
-}
-
-function isUpcomingEntry(entry, today) {
-  return toLocalDate(getEntryStartDate(entry)).getTime() > toLocalDate(today).getTime();
-}
-
-function getEntryEndDate(entry, today) {
-  if (entry.endYear === null) {
-    return isUpcomingEntry(entry, today) ? getEntryStartDate(entry) : today;
-  }
-
-  return {
-    year: entry.endYear,
-    month: entry.endMonth ?? 12,
-    day: entry.endDay ?? 31,
-  };
-}
-
-function getEntryStartDate(entry) {
-  return {
-    year: entry.startYear,
-    month: entry.startMonth ?? 1,
-    day: entry.startDay ?? 1,
-  };
-}
-
-function getHighlightDate(highlight) {
-  return {
-    year: highlight.year,
-    month: highlight.month ?? 1,
-    day: highlight.day ?? 1,
-  };
-}
-
-function hasScheduledContentInYear(entries, year, today) {
-  const yearStart = new Date(year, 0, 1).getTime();
-  const yearEnd = new Date(year, 11, 31).getTime();
-
-  return entries.some((entry) => {
-    const startTime = toLocalDate(getEntryStartDate(entry)).getTime();
-    const endTime = toLocalDate(getEntryEndDate(entry, today)).getTime();
-
-    if (startTime <= yearEnd && endTime >= yearStart) {
-      return true;
+  try {
+    writeFileSync(path.join(outDir, 'package.json'), '{"type":"module"}');
+    for (const name of names) {
+      const { outputText } = ts.transpileModule(readFileSync(path.join(JOURNEY_DIR, `${name}.ts`), 'utf8'), {
+        compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+      });
+      writeFileSync(path.join(outDir, `${name}.js`), outputText.replace(/from '(\.\/[^']+)'/g, "from '$1.js'"));
     }
 
-    return entry.highlights?.some((highlight) => getHighlightDate(highlight).year === year) ?? false;
-  });
-}
-
-function getLatestScheduledYear(entries, today, minimumEndYear) {
-  const years = entries.flatMap((entry) => [
-    entry.startYear,
-    entry.endYear ?? today.year,
-    ...(entry.highlights?.map((highlight) => getHighlightDate(highlight).year) ?? []),
-  ]);
-
-  return Math.max(minimumEndYear, today.year, ...years);
-}
-
-function getVisibleTimelineYears(entries, today, timelineStartYear, minimumEndYear) {
-  const scheduledEndYear = getLatestScheduledYear(entries, today, minimumEndYear);
-  const previewEndYear = isPastHalfOfYear(today) ? today.year + 1 : today.year;
-  const timelineEndYear = Math.max(scheduledEndYear, previewEndYear);
-  const years = [];
-
-  for (let year = timelineStartYear; year <= timelineEndYear; year += 1) {
-    years.push(year);
+    const modules = await Promise.all(names.map((name) => import(pathToFileURL(path.join(outDir, `${name}.js`)).href)));
+    return Object.assign({}, ...modules);
+  } finally {
+    rmSync(outDir, { recursive: true, force: true });
   }
-
-  return years;
 }
 
-function getYearState(year, entries, today) {
-  const hasContent = hasScheduledContentInYear(entries, year, today);
-  const isFuture = year > today.year;
-  const isPreview = isFuture && !hasContent;
-
-  return {
-    year,
-    hasContent,
-    isCurrent: year === today.year,
-    isFuture,
-    isPreview,
-    isClickable: !isPreview && (year <= today.year || hasContent),
-  };
-}
+const { buildJourneyItems, buildJourneyLog, getEntryEndDate, getEntryStartDate, isUpcomingEntry } =
+  await loadModules(['timelineMath', 'journeyItems', 'journeyRows']);
 
 function assert(condition, message) {
   if (!condition) {
     throw new Error(message);
   }
 }
-
-const baseEntries = [
-  {
-    id: 'codexr',
-    startYear: 2025,
-    startMonth: 1,
-    startDay: 14,
-    endYear: null,
-    highlights: [{ id: 'v120Release', year: 2026, month: 7, day: 30 }],
-  },
-  {
-    id: 'masterTelecomUPM',
-    startYear: 2026,
-    startMonth: 9,
-    startDay: 7,
-    endYear: null,
-  },
-  {
-    id: 'oxfordC1',
-    startYear: 2026,
-    startMonth: 3,
-    startDay: 1,
-    endYear: 2026,
-    endMonth: 9,
-    endDay: 4,
-  },
-];
-
-const beforeHalf = { year: 2026, month: 6, day: 23 };
-const afterHalf = { year: 2026, month: 7, day: 3 };
-const nextYear = { year: 2027, month: 1, day: 10 };
-
-assert(!getVisibleTimelineYears(baseEntries, beforeHalf, 2020, 2026).includes(2027), '2027 must not preview before half-year without scheduled content.');
-
-const afterHalfYears = getVisibleTimelineYears(baseEntries, afterHalf, 2020, 2026);
-assert(afterHalfYears.includes(2027), '2027 must preview after half-year.');
-assert(getYearState(2027, baseEntries, afterHalf).isPreview, 'Preview 2027 must be marked as preview.');
-assert(!getYearState(2027, baseEntries, afterHalf).isClickable, 'Preview 2027 must not be clickable without content.');
-
-const planned2027Entries = [
-  ...baseEntries,
-  { id: 'future2027', startYear: 2027, startMonth: 3, startDay: 1, endYear: 2027, endMonth: 3, endDay: 1 },
-];
-assert(getVisibleTimelineYears(planned2027Entries, beforeHalf, 2020, 2026).includes(2027), 'Scheduled 2027 content must create 2027.');
-assert(getYearState(2027, planned2027Entries, beforeHalf).isClickable, 'Scheduled 2027 must be clickable.');
-
-const planned2028Entries = [
-  ...baseEntries,
-  { id: 'future2028', startYear: 2028, startMonth: 5, startDay: 1, endYear: 2028, endMonth: 5, endDay: 1 },
-];
-assert(getVisibleTimelineYears(planned2028Entries, beforeHalf, 2020, 2026).at(-1) === 2028, 'Timeline must grow through 2028 when 2028 is scheduled.');
-
-assert(hasScheduledContentInYear(baseEntries, 2027, nextYear), 'Ongoing entries must occupy the current new year.');
 
 const upcomingRole = { id: 'urjcResearch', startYear: 2026, startMonth: 10, startDay: 8, endYear: null };
 const beforeStart = { year: 2026, month: 10, day: 5 };
@@ -173,5 +45,36 @@ assert(isUpcomingEntry(upcomingRole, beforeStart), 'An open entry starting after
 assert(sameDate(getEntryEndDate(upcomingRole, beforeStart), getEntryStartDate(upcomingRole)), 'An upcoming open entry must end on its start date, never before it.');
 assert(!isUpcomingEntry(upcomingRole, onStart), 'An entry must stop being upcoming on its start date.');
 assert(sameDate(getEntryEndDate(upcomingRole, afterStart), afterStart), 'A started open entry must run until today.');
+
+const datedEntries = [
+  { id: 'later', startYear: 2025, startMonth: 1, startDay: 14, endYear: null, highlights: [
+    { id: 'second', year: 2026, month: 3, day: 22 },
+    { id: 'first', year: 2025, month: 9, day: 7 },
+  ] },
+  { id: 'earlier', startYear: 2024, startMonth: 3, startDay: 1, endYear: 2024, endMonth: 3, endDay: 1 },
+  upcomingRole,
+];
+const [earlier, later, upcoming] = buildJourneyItems(datedEntries, beforeStart);
+
+assert(earlier.id === 'earlier' && later.id === 'later' && upcoming.id === 'urjcResearch', 'Items must be sorted by start date.');
+assert(later.milestones.map(({ id }) => id).join() === 'first,second', 'Milestones must be sorted by date.');
+assert(earlier.status === 'completed' && earlier.isPoint, 'A one-day entry must be a completed point.');
+assert(later.status === 'ongoing' && !later.isPoint && sameDate(later.end, beforeStart), 'An open entry must be an ongoing bar until today.');
+assert(upcoming.status === 'upcoming' && upcoming.isPoint, 'An entry that has not started must be an upcoming point.');
+
+const log = buildJourneyLog(
+  buildJourneyItems([...datedEntries, { id: 'finished', startYear: 2022, startMonth: 9, startDay: 1, endYear: 2025, endMonth: 11, endDay: 2 }], beforeStart),
+  beforeStart,
+);
+const crossing = (id) => log.find((row) => row.id === id).through.map((item) => item.id).join();
+
+assert(
+  log.map(({ id }) => id).join() ===
+    'year-2026,urjcResearch,today,later-second,year-2025,finished-end,later-first,later,year-2024,earlier,year-2023,year-2022,finished,root',
+  'The log must list every start, milestone, end and year once, newest first, keeping years without events.',
+);
+assert(log.filter((row) => row.isPlanned).map(({ id }) => id).join() === 'year-2026,urjcResearch', 'Only what is after today is planned.');
+assert(crossing('later-first') === 'finished' && crossing('year-2025') === 'later', 'A branch must cross the rows between its start and its end.');
+assert(crossing('earlier') === 'finished' && crossing('finished') === '', 'A branch must not go below its start.');
 
 console.log('Journey timeline checks passed.');

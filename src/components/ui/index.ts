@@ -8,25 +8,17 @@ export type { AvatarProps } from './Avatar'
 export { Container } from './Container'
 export type { ContainerProps } from './Container'
 
-export { Badge } from './Badge'
-export type { BadgeProps } from './Badge'
-
-export { Chip } from './Chip'
-export type { ChipProps } from './Chip'
-
 export { SectionHeading } from './SectionHeading'
 export {
-  DividerLine,
   IconButton,
   Kicker,
   LinkButton,
+  MetaLine,
   MetricTile,
   SectionHeader,
   SectionShell,
-  StatusPill,
-  Surface,
 } from './layout'
-export type { SectionHeaderProps, SectionShellProps, SurfaceProps, MetricTileProps } from './layout'
+export type { SectionHeaderProps, SectionShellProps, MetricTileProps } from './layout'
 
 export { ImageCarousel } from './ImageCarousel'
 
@@ -35,8 +27,6 @@ export {
   ArrowRightIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  CheckIcon,
-  ClockIcon,
   CloseIcon,
   EmailIcon,
   ExternalLinkIcon,
@@ -46,9 +36,8 @@ export {
   GoogleScholarIcon,
   MenuIcon,
   PauseIcon,
-  PinIcon,
   PlayIcon,
-  SparkIcon,
 } from './icons'
 export type { ImageCarouselProps, AspectRatioPreset } from './ImageCarousel'
 export type { SectionHeadingProps } from './SectionHeading'
+export { LitStatement } from './LitStatement'

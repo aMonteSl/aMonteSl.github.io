@@ -43,3 +43,7 @@ next-env.d.ts
 
 # deploy counter
 .deploycount
+
+# tests
+/test-results/
+/playwright-report/

@@ -71,17 +71,16 @@ export function ProfileSection() {
   const t = useTranslations('profile')
 
   return (
-    <SectionShell id="profile" className="pt-14 sm:pt-16 lg:pt-20">
+    <SectionShell id="profile" size="full" className="pt-14 sm:pt-16 lg:pt-20">
         <SectionHeader
           kicker={t('kicker')}
           title={t('title')}
           subtitle={t('subtitle')}
           align="left"
+          size="display"
         />
 
-        <div className="mx-auto max-w-6xl">
-          <ProfileBio />
-        </div>
+        <ProfileBio />
     </SectionShell>
   )
 }

@@ -1,0 +1,81 @@
+{
+  "Grado en Ingeniería Telemática": [
+    "Grado en Ingeniería Telemática",
+    "Universidad Rey Juan Carlos (URJC)",
+    "Carrera de ingeniería de software, redes y sistemas, en la que me fui especializando en desarrollo full-stack y tecnologías XR. El TFG está vinculado a VISSOFT 2025."
+  ],
+  "Matrícula de Honor en AST (C++)": [
+    "Matrícula de Honor en AST (C++)"
+  ],
+  "Matrícula de Honor en LSMU (Kotlin)": [
+    "Matrícula de Honor en LSMU (Kotlin)"
+  ],
+  "Colaborador Tecnológico": [
+    "Colaborador Tecnológico",
+    "Adyra Ingeniería (empresa familiar)",
+    "Automaticé procesos internos con scripts y herramientas digitales, para ahorrar tiempo y reducir errores manuales en el día a día."
+  ],
+  "Desarrollador Full Stack Junior": [
+    "Desarrollador Full Stack Junior",
+    "VBGroup (Prácticas curriculares)",
+    "Desarrollo end-to-end de una herramienta interna de gestión y operaciones. El backend usa Express.js y TypeScript, con Azure Cosmos DB y Blob Storage; el frontend, React y Tailwind. Trabajamos en equipo con Agile/Scrum."
+  ],
+  "Ascenso a Full Stack": [
+    "Ascenso a Full Stack"
+  ],
+  "Autor & Lead Developer": [
+    "Autor & Lead Developer",
+    "Code-XR (Open Source)",
+    "Extensión de VS Code para visualizar métricas de software en XR/3D. Empezó como trabajo fin de grado y fue aceptada en VISSOFT @ ICSME 2025. La versión 1.1.0 ya salió fuera del TFG, la 1.2.0, de julio de 2026, añadió el grafo de dependencias, los dos análisis de Git y las sesiones entre redes, y la 1.2.1, de noviembre, estrenó un motor de métricas propio. Sigo desarrollándola."
+  ],
+  "v0.0.8 - poster track en VISSOFT": [
+    "v0.0.8 - poster track en VISSOFT"
+  ],
+  "v1.0.0 - defensa universitaria": [
+    "v1.0.0 - defensa universitaria"
+  ],
+  "v1.1.0 - release pública": [
+    "v1.1.0 - release pública"
+  ],
+  "v1.2.0 - release pública": [
+    "v1.2.0 - release pública"
+  ],
+  "v1.2.1 - release pública": [
+    "v1.2.1 - release pública"
+  ],
+  "Distinguished Artifact Award en VISSOFT 2025": [
+    "Distinguished Artifact Award en VISSOFT 2025",
+    "IEEE VISSOFT @ ICSME 2025",
+    "Artículo de investigación sobre visualización XR de métricas de software, publicado en IEEE VISSOFT 2025 (junto a ICSME 2025) y reconocido con el Distinguished Artifact Award."
+  ],
+  "Hackatón URJC 2024: reto de economía circular": [
+    "Hackatón URJC 2024: reto de economía circular",
+    "Universidad Rey Juan Carlos (URJC)",
+    "Primer Hackatón URJC (1 y 2 de marzo de 2024, campus de Móstoles). Trabajé en la ideación, el prototipado y el pitch final de un modelo de tokens universitarios para el reto de economía circular: los estudiantes ganan tokens por contribuir (tutorías, apuntes, actividades) y los gastan en servicios del campus."
+  ],
+  "Oxford Test of English Advanced — C1 certificado": [
+    "Oxford Test of English Advanced — C1 certificado",
+    "Oxford University Press · certificado por la Universidad de Oxford",
+    "Examen realizado el 4 de septiembre de 2026: nivel global C1 del MCER (146/170). Verificable por terceros a través del servicio oficial de Oxford University Press."
+  ],
+  "Ingeniero de Sistemas N2 / Cloud": [
+    "Ingeniero de Sistemas N2 / Cloud",
+    "SATEC (Prácticas extracurriculares)",
+    "Prácticas extracurriculares de sistemas: soporte N2, entornos cloud, operación de infraestructura y documentación profesional. Del 14 de marzo al 28 de septiembre de 2026."
+  ],
+  "Máster Universitario en Ingeniería de Telecomunicación": [
+    "Máster Universitario en Ingeniería de Telecomunicación",
+    "Universidad Politécnica de Madrid (UPM)",
+    "Máster oficial en la UPM, iniciado en septiembre de 2026, con intensificación en Aprendizaje Automático y Big Data dentro de Ingeniería de Telecomunicación. Lo compagino con un puesto de Técnico Especialista en un proyecto de investigación de la URJC a partir de octubre de 2026."
+  ],
+  "Técnico Especialista (Investigación)": [
+    "Técnico Especialista (Investigación)",
+    "Universidad Rey Juan Carlos (URJC)",
+    "Técnico Especialista en el proyecto de investigación «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00), financiado por la Agencia Estatal de Investigación (AEI) y dirigido por Jesús M. González Barahona y Francisco Gortázar. A partir del 8 de octubre de 2026, compaginado con el máster en la UPM."
+  ],
+  "Ponente en FOSDEM 2027": [
+    "Ponente en FOSDEM 2027",
+    "FOSDEM (Bruselas), devroom Nix and NixOS",
+    "Charla «Every public Nix repository on GitHub and GitLab», sobre el análisis de repositorios Nix públicos en GitHub y GitLab que hacemos en Dependentium. FOSDEM es un evento internacional de software libre que se celebra en Bruselas."
+  ]
+}

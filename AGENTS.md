@@ -5,7 +5,7 @@
 **Portfolio Website** for Adrián Montes Linares  
 - **URL**: https://adrianmonteslinares.com/  
 - **Purpose**: Personal developer portfolio showcasing skills, projects, and CV  
-- **Status**: Live — all landing sections shipped (hero, profile, projects, skills, journey, references, certifications, contact). Content is kept in sync with the latest CV in `public/cv/` (September 2026 revision).
+- **Status**: Live — all landing sections shipped (hero, profile, projects, skills, journey, references, certifications, contact). Content is kept in sync with the latest CV in `public/cv/` (December 2026 revision).
 
 ### Current Goals
 1. **Keep content truthful**: every claim on the site must match the latest CV (`public/cv/*_NTF.pdf`) and the Code-XR changelog; never expose private data (phone, date of birth, certificate numbers)
@@ -22,7 +22,7 @@
 | React | React | 19.x |
 | Styling | Tailwind CSS | 4.x |
 | Animation | Framer Motion | 12.x |
-| 3D Background | Three.js + React Three Fiber | 0.180 / 9.x |
+| Animated background | Plain WebGL shader (`src/features/landing/Silk.tsx`) | - |
 | i18n | next-intl | latest |
 | Deployment | GitHub Pages (static export) | — |
 
@@ -65,7 +65,7 @@ src/
 ├── lib/                          # Shared utilities
 │   ├── constants.ts              # Routes, links, socials, CV URL
 │   ├── utils.ts                  # cn() helper, etc.
-│   └── motion.ts                 # Framer Motion presets
+│   └── motion/                   # Easing, durations, reduced-motion hook, scroll-in entrance, image flight between pages
 │
 ├── content/                      # Static content data
 │   ├── projects.json
@@ -126,6 +126,9 @@ npm run dev
 # Production build (static export)
 npm run build
 
+# Tests: content, links and look of every page (see tests/README.md)
+npm test
+
 # Lint
 npm run lint
 
@@ -181,7 +184,7 @@ A migration/feature is complete when:
 | Purpose | Path |
 |---------|------|
 | Next.js config | `next.config.ts` |
-| Tailwind config | `tailwind.config.ts` |
+| Tailwind theme | `src/app/globals.css` |
 | TypeScript config | `tsconfig.json` |
 | ESLint config | `eslint.config.mjs` |
 | Deploy workflow | `.github/workflows/deploy.yml` |

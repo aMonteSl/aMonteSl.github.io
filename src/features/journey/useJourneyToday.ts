@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { startTransition, useEffect, useState } from 'react'
 import { BUILD_DATE, JOURNEY_ENTRIES } from '@/content/journey'
 import { isUpcomingEntry, parseJourneyDate, toJourneyDate, type JourneyDate } from './timelineMath'
 
@@ -22,7 +22,9 @@ export function useJourneyToday(): JourneyDate {
 
   useEffect(() => {
     const queryToday = new URLSearchParams(window.location.search).get('journeyToday') ?? undefined
-    setToday(parseJourneyDate(window.__JOURNEY_TODAY__) ?? parseJourneyDate(queryToday) ?? toJourneyDate(new Date()))
+    const now = parseJourneyDate(window.__JOURNEY_TODAY__) ?? parseJourneyDate(queryToday) ?? toJourneyDate(new Date())
+    // It draws the whole journey again: in small steps, so it does not hold up the entrance of the page
+    startTransition(() => setToday(now))
   }, [])
 
   return today

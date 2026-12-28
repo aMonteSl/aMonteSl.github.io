@@ -6,17 +6,7 @@ import { Container, SectionHeading } from '@/components/ui'
 import { LanguageSwitcher } from '@/features/language'
 import { localizePath, useLocale, useTranslations } from '@/i18n'
 import { USES_ITEMS, USES_CATEGORIES} from '@/content/uses'
-import type { UsesCategory } from '@/content/uses'
-import { fadeInUp, EASING, DURATION } from '@/lib/motion'
-
-const CATEGORY_ICONS: Record<UsesCategory, string> = {
-  editor: 'ED',
-  terminal: 'TM',
-  devTools: 'DV',
-  design: 'DS',
-  hardware: 'HW',
-  browser: 'BR',
-}
+import { revealOnScroll, EASING, DURATION } from '@/lib/motion'
 
 export function UsesPageClient() {
   const t = useTranslations('uses')
@@ -35,8 +25,8 @@ export function UsesPageClient() {
         <div className="py-12 sm:py-16 md:py-20">
           {/* Back link + language switcher: this page has no header, so the
               switcher here is the only way to change language. */}
-          <motion.div
-            {...fadeInUp(0)}
+          <div
+            {...revealOnScroll(0)}
             className="mb-8 flex items-center justify-between gap-3"
           >
             <a
@@ -49,7 +39,7 @@ export function UsesPageClient() {
               {t('backHome')}
             </a>
             <LanguageSwitcher />
-          </motion.div>
+          </div>
 
           <SectionHeading
             title={t('title')}
@@ -60,34 +50,31 @@ export function UsesPageClient() {
           {/* Categories */}
           <div className="space-y-12 sm:space-y-16">
             {groupedItems.map(({ category, items }, catIndex) => (
-              <motion.div
+              <div
                 key={category}
-                {...fadeInUp(catIndex * 0.05)}
+                {...revealOnScroll(catIndex * 0.05)}
               >
                 {/* Category header */}
-                <h3 className="text-lg sm:text-xl font-semibold text-[var(--fg)] mb-6 flex items-center gap-3">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--accent)]/20 bg-[var(--accent)]/8 text-[0.65rem] font-semibold tracking-wide text-[var(--accent)]">
-                    {CATEGORY_ICONS[category]}
-                  </span>
+                <h3 className="text-lg sm:text-xl font-semibold text-[var(--fg)] mb-5">
                   {t(`categories.${category}`)}
                 </h3>
 
                 {/* Items grid */}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
                   {items.map((item) => {
                     const content = (
                       <motion.div
-                        className="group h-full rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 transition-all duration-200 hover:border-[var(--accent)]/30 hover:shadow-lg hover:shadow-[var(--accent)]/5"
+                        className="group h-full border-t border-[var(--copper)]/40 pb-2 pt-4 transition-colors duration-200 hover:border-[var(--accent)]"
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.985 }}
                         transition={{ duration: DURATION.fast, ease: EASING }}
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex-1 min-w-0">
-                            <h4 className="text-sm font-medium text-[var(--fg)] mb-1 group-hover:text-[var(--accent)] transition-colors">
+                            <h4 className="text-base font-medium text-[var(--fg)] mb-1 group-hover:text-[var(--accent)] transition-colors">
                               {t(`items.${item.id}.name`)}
                             </h4>
-                            <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
+                            <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
                               {t(`items.${item.id}.desc`)}
                             </p>
                           </div>
@@ -123,7 +110,7 @@ export function UsesPageClient() {
                     )
                   })}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

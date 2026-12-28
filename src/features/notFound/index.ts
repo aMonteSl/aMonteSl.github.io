@@ -1,0 +1,1 @@
+export { NotFoundPageClient } from './NotFoundPageClient'

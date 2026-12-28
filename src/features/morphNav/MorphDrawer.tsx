@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useScroll } from 'framer-motion'
 import { useMorphNav } from '@/features/morphNav/MorphNavProvider'
 import {
   floatingButtonVariants,
@@ -10,11 +10,15 @@ import {
 } from '@/features/morphNav/morphVariants'
 import { SidebarPanel } from '@/features/morphNav/SidebarPanel'
 import { CloseIcon, MenuIcon } from '@/components/ui'
+import { NAV_ITEMS } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 import { useTranslations } from '@/i18n'
 
 /** DOM id of the drawer dialog, referenced by the `aria-controls` of its triggers. */
 export const MORPH_NAV_DRAWER_ID = 'morph-nav-drawer'
+
+const FLOATING_PLACE_CLASS =
+  'fixed left-[max(1rem,env(safe-area-inset-left))] z-40 bottom-[max(1rem,env(safe-area-inset-bottom))] h-14 w-14 xl:hidden'
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -25,8 +29,10 @@ const FOCUSABLE_SELECTOR =
  * Owns the modal behaviour: body scroll lock, focus handling, Tab trap and Escape.
  */
 export function MorphDrawer() {
-  const { isMorphed, isDrawerOpen, openDrawer, closeDrawer } = useMorphNav()
+  const { isMorphed, menuPath, activeSection, isDrawerOpen, openDrawer, closeDrawer } = useMorphNav()
   const t = useTranslations('nav')
+  const { scrollYProgress } = useScroll()
+  const activeItem = NAV_ITEMS.find(({ href }) => href === `#${activeSection}`)
   const drawerRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -98,30 +104,46 @@ export function MorphDrawer() {
 
   return (
     <>
-      {/* Floating button: appears once the header has morphed away */}
-      <AnimatePresence>
+      {/* Marks the floating button's place, so the path to it is known before it exists */}
+      <span data-nav-menu-slot aria-hidden="true" className={cn(FLOATING_PLACE_CLASS, 'pointer-events-none invisible')} />
+
+      {/* Floating button: the header's hamburger, once the header has gone */}
+      <AnimatePresence custom={menuPath}>
         {isMorphed && (
           <motion.button
             type="button"
+            custom={menuPath}
             initial="hidden"
             animate="visible"
             exit="hidden"
             variants={floatingButtonVariants}
             onClick={openDrawer}
             className={cn(
-              'fixed left-[max(1rem,env(safe-area-inset-left))] z-40 bottom-[max(1rem,env(safe-area-inset-bottom))] xl:hidden',
-              'flex h-14 w-14 items-center justify-center rounded-full shadow-lg shadow-black/40',
+              FLOATING_PLACE_CLASS,
+              'flex items-center justify-center rounded-full shadow-lg shadow-black/40',
               'border border-[var(--accent)]/30 bg-[var(--accent)] text-[#120d0b]',
-              'transition-transform hover:scale-105 active:scale-95'
+              'transition-[scale] hover:scale-105 active:scale-95'
             )}
             aria-label={t('openMenu')}
             aria-expanded={isDrawerOpen}
             aria-controls={isDrawerOpen ? MORPH_NAV_DRAWER_ID : undefined}
           >
+            {/* How far down the page we are, like the line on the desktop sidebar's edge */}
+            <svg aria-hidden="true" viewBox="0 0 64 64" className="absolute -inset-[5px] -rotate-90 fill-none [stroke-width:2]">
+              <circle cx="32" cy="32" r="31" className="stroke-[var(--bg)]/70" />
+              <motion.circle cx="32" cy="32" r="31" className="stroke-[var(--fg)]" style={{ pathLength: scrollYProgress }} />
+            </svg>
             <MenuIcon className="h-6 w-6" />
           </motion.button>
         )}
       </AnimatePresence>
+
+      {/* Names each section as it begins; remounting it by key replays the CSS animation */}
+      {isMorphed && !isDrawerOpen && activeItem && activeItem.key !== 'home' && (
+        <span key={activeItem.key} aria-hidden="true" className="section-toast xl:hidden">
+          {t(activeItem.key)}
+        </span>
+      )}
 
       <AnimatePresence>
         {isDrawerOpen && (
@@ -159,7 +181,7 @@ export function MorphDrawer() {
                 ref={closeButtonRef}
                 type="button"
                 onClick={closeDrawer}
-                className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)]/70 bg-[var(--card)]/70 text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+                className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
                 aria-label={t('closeMenu')}
               >
                 <CloseIcon className="h-5 w-5" />

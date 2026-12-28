@@ -1,0 +1,163 @@
+{
+  "idioma": "es",
+  "titulo": "Adrián Montes Linares | Ingeniero Telemático, autor de Code-XR",
+  "metas": [
+    "author: Adrián Montes Linares",
+    "creator: Adrián Montes Linares",
+    "description: Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación en la UPM. Autor de Code-XR, extensión open source de VS Code para la visualización XR de métricas de software, publicada en IEEE VISSOFT 2025.",
+    "googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+    "keywords: Adrián Montes Linares,Adrián Montes,Telematics Engineer,Software Engineer,React,TypeScript,Node.js,XR,WebXR,Code-XR,VISSOFT,ICSME 2025,Universidad Politécnica de Madrid,UPM,Machine Learning,Big Data,Cloud,Systems N2,Model Context Protocol,MCP,Oxford Test of English C1,Portfolio",
+    "og:description: Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación en la UPM. Autor de Code-XR, extensión open source de VS Code para la visualización XR de métricas de software, publicada en IEEE VISSOFT 2025.",
+    "og:image: https://adrianmonteslinares.com/images/og/portfolio.png",
+    "og:image:alt: Adrián Montes Linares | Ingeniero Telemático, autor de Code-XR",
+    "og:image:height: 630",
+    "og:image:width: 1200",
+    "og:locale: es_ES",
+    "og:locale:alternate: en_US",
+    "og:site_name: Adrián Montes Portfolio",
+    "og:title: Adrián Montes Linares | Ingeniero Telemático, autor de Code-XR",
+    "og:type: website",
+    "og:url: https://adrianmonteslinares.com/es/",
+    "robots: index, follow",
+    "theme-color: #040304",
+    "twitter:card: summary_large_image",
+    "twitter:description: Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación en la UPM. Autor de Code-XR, extensión open source de VS Code para la visualización XR de métricas de software, publicada en IEEE VISSOFT 2025.",
+    "twitter:image: https://adrianmonteslinares.com/images/og/portfolio.png",
+    "twitter:title: Adrián Montes Linares | Ingeniero Telemático, autor de Code-XR",
+    "viewport: width=device-width, initial-scale=1, viewport-fit=cover"
+  ],
+  "enlaces": [
+    "alternate en https://adrianmonteslinares.com/",
+    "alternate es https://adrianmonteslinares.com/es/",
+    "alternate x-default https://adrianmonteslinares.com/",
+    "canonical  https://adrianmonteslinares.com/es/",
+    "icon  /favicons/favicon-32x32.png",
+    "icon  /favicons/favicon.ico",
+    "manifest  /favicons/site.webmanifest"
+  ],
+  "datosEstructurados": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfilePage",
+          "@id": "https://adrianmonteslinares.com/es/#profile",
+          "url": "https://adrianmonteslinares.com/es/",
+          "name": "Adrián Montes Linares | Ingeniero Telemático, autor de Code-XR",
+          "description": "Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación en la UPM. Autor de Code-XR, extensión open source de VS Code para la visualización XR de métricas de software, publicada en IEEE VISSOFT 2025.",
+          "inLanguage": "es",
+          "mainEntity": {
+            "@id": "https://adrianmonteslinares.com/#person"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://adrianmonteslinares.com/#person",
+          "name": "Adrián Montes Linares",
+          "alternateName": [
+            "Adrián Montes",
+            "Adrian Montes",
+            "Adrián Montes Linares",
+            "Adrian Montes Linares",
+            "aMonteSl"
+          ],
+          "givenName": "Adrián",
+          "familyName": "Montes Linares",
+          "jobTitle": [
+            "Telematics Engineer",
+            "Software Engineer"
+          ],
+          "description": "Telematics Engineer (URJC, 2026) and Master's student in Telecommunications Engineering at UPM, specializing in Machine Learning and Big Data. Author of Code-XR, an open-source VS Code extension for XR software visualization published at IEEE VISSOFT 2025. Specialist Technician in a URJC research project on dependencies in complex collections of software modules; former Cloud & Systems N2 intern at SATEC.",
+          "url": "https://adrianmonteslinares.com",
+          "email": "mailto:adrian.adyra@gmail.com",
+          "image": "https://adrianmonteslinares.com/images/profile/hero-320.jpg",
+          "sameAs": [
+            "https://github.com/aMonteSl",
+            "https://www.linkedin.com/in/adrianmonteslinares/",
+            "https://servicios.urjc.es/pdi/ver/adrian.montes",
+            "https://orcid.org/0009-0003-7538-0490",
+            "https://scholar.google.com/citations?user=_usWbwIAAAAJ"
+          ],
+          "worksFor": {
+            "@type": "CollegeOrUniversity",
+            "name": "Universidad Rey Juan Carlos",
+            "url": "https://www.urjc.es"
+          },
+          "alumniOf": {
+            "@type": "EducationalOrganization",
+            "name": "Universidad Rey Juan Carlos",
+            "url": "https://www.urjc.es"
+          },
+          "affiliation": {
+            "@type": "EducationalOrganization",
+            "name": "Universidad Politécnica de Madrid",
+            "alternateName": "UPM",
+            "url": "https://www.upm.es"
+          },
+          "hasCredential": [
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Oxford Test of English Advanced - CEFR C1",
+              "credentialCategory": "Language certificate",
+              "educationalLevel": "CEFR C1",
+              "dateCreated": "2026-09-04",
+              "recognizedBy": {
+                "@type": "Organization",
+                "name": "Oxford University Press",
+                "url": "https://www.oxfordtestofenglish.com"
+              }
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Bachelor's Degree in Telematics Engineering",
+              "credentialCategory": "degree",
+              "dateCreated": "2026-01",
+              "recognizedBy": {
+                "@type": "EducationalOrganization",
+                "name": "Universidad Rey Juan Carlos",
+                "url": "https://www.urjc.es"
+              }
+            }
+          ],
+          "knowsLanguage": [
+            "es",
+            "en"
+          ],
+          "award": [
+            "Distinguished Artifact Award — IEEE VISSOFT 2025 (Code-XR)"
+          ],
+          "knowsAbout": [
+            "TypeScript",
+            "React",
+            "Next.js",
+            "Node.js",
+            "WebXR",
+            "Software Engineering",
+            "Data Visualization",
+            "Azure",
+            "Machine Learning",
+            "Big Data",
+            "Cloud Infrastructure",
+            "Linux",
+            "Prompt Engineering",
+            "Model Context Protocol (MCP)"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://adrianmonteslinares.com/#website",
+          "url": "https://adrianmonteslinares.com",
+          "name": "Adrián Montes Portfolio",
+          "description": "Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación en la UPM. Autor de Code-XR, extensión open source de VS Code para la visualización XR de métricas de software, publicada en IEEE VISSOFT 2025.",
+          "publisher": {
+            "@id": "https://adrianmonteslinares.com/#person"
+          },
+          "inLanguage": "es"
+        }
+      ]
+    }
+  ],
+  "titulares": [
+    "Adrián Montes Linares"
+  ]
+}

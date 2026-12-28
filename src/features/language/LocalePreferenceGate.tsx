@@ -2,38 +2,25 @@
 
 import { useEffect } from 'react'
 import { useLocale, localizePath } from '@/i18n'
-import { getBrowserLanguages, negotiateLocale } from './negotiate'
-
-export const PREFERRED_LOCALE_STORAGE_KEY = 'preferred-locale'
+import { getPreferredLocale, savePreferredLocale } from './preference'
 
 function isRootPath(pathname: string): boolean {
   return pathname === '/' || pathname === '/index.html'
 }
 
+/** The bare domain opens in the visitor's language, on every visit and keeping the rest of the link */
 export function LocalePreferenceGate() {
   const { locale } = useLocale()
 
   useEffect(() => {
-    if (typeof window === 'undefined') {
-      return
-    }
+    const { pathname, search, hash } = window.location
+    if (!isRootPath(pathname)) return
 
-    const storedLocale = window.localStorage.getItem(PREFERRED_LOCALE_STORAGE_KEY)
-    if (storedLocale) {
-      return
-    }
+    const preferredLocale = getPreferredLocale()
+    if (preferredLocale === locale) return
 
-    if (!isRootPath(window.location.pathname)) {
-      return
-    }
-
-    const preferredLocale = negotiateLocale(getBrowserLanguages())
-    if (preferredLocale === locale) {
-      return
-    }
-
-    window.localStorage.setItem(PREFERRED_LOCALE_STORAGE_KEY, preferredLocale)
-    window.location.replace(localizePath('/', preferredLocale))
+    savePreferredLocale(preferredLocale)
+    window.location.replace(`${localizePath('/', preferredLocale)}${search}${hash}`)
   }, [locale])
 
   return null

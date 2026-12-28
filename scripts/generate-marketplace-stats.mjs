@@ -148,11 +148,12 @@ async function fetchCodeXrStats() {
 
   const data = await response.json()
   const extension = data?.results?.[0]?.extensions?.[0]
-  const downloadStat = extension?.statistics?.find((stat) => stat.statisticName === 'downloadCount')
-  const downloadCount = Number(downloadStat?.value)
+  const statistic = (name) => Number(extension?.statistics?.find((stat) => stat.statisticName === name)?.value)
+  // Total downloads, as on the Code-XR site: installs from VS Code plus direct downloads from the Marketplace.
+  const downloadCount = statistic('install') + statistic('downloadCount')
 
   if (!Number.isFinite(downloadCount)) {
-    throw new Error('downloadCount statistic not found')
+    throw new Error('install or downloadCount statistic not found')
   }
 
   return {

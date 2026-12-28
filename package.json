@@ -20,10 +20,13 @@
     "gen:images": "node scripts/generate-images.mjs",
     "gen:og": "node scripts/generate-og.mjs",
     "translate": "node scripts/translate.mjs",
-    "check-translations": "node scripts/check-translations.mjs"
+    "check-translations": "node scripts/check-translations.mjs",
+    "test": "playwright test",
+    "test:contenido": "playwright test --grep-invert aspecto",
+    "test:aspecto": "playwright test aspecto",
+    "test:informe": "playwright show-report"
   },
   "dependencies": {
-    "@react-three/fiber": "^9.3.0",
     "@swc/helpers": "^0.5.18",
     "clsx": "^2.1.1",
     "country-flag-icons": "^1.6.4",
@@ -33,24 +36,20 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-icons": "^5.5.0",
-    "tailwind-merge": "^3.3.1",
-    "three": "^0.180.0"
+    "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.180.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.3",
-    "gh-pages": "^6.3.0",
     "nodemon": "^3.1.11",
     "sharp": "^0.34.3",
     "tailwindcss": "^4",
-    "tailwindcss-fluid-spacing": "^0.4.0",
-    "tailwindcss-fluid-type": "^2.0.7",
     "typescript": "^5"
   }
 }

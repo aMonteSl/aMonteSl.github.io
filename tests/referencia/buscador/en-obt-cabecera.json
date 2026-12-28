@@ -1,0 +1,59 @@
+{
+  "idioma": "en",
+  "titulo": "OBT — Online Booking Tool | Adrián Montes Linares",
+  "metas": [
+    "author: Adrián Montes Linares",
+    "creator: Adrián Montes Linares",
+    "description: Internal SaaS platform developed during my VBGroup internship to manage travel booking requests for client companies. The system supports request intake, agent-managed cost estimates, approval flows, reservation processing, automated email notifications, and role-based access across five user tiers.",
+    "googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+    "keywords: Adrián Montes Linares,Adrián Montes,Telematics Engineer,Software Engineer,React,TypeScript,Node.js,XR,WebXR,Code-XR,VISSOFT,ICSME 2025,Universidad Politécnica de Madrid,UPM,Machine Learning,Big Data,Cloud,Systems N2,Model Context Protocol,MCP,Oxford Test of English C1,Portfolio",
+    "og:description: Internal SaaS platform developed during my VBGroup internship to manage travel booking requests for client companies. The system supports request intake, agent-managed cost estimates, approval flows, reservation processing, automated email notifications, and role-based access across five user tiers.",
+    "og:image: https://adrianmonteslinares.com/projects/obt/logo.jpg",
+    "og:image:alt: OBT — Online Booking Tool | Adrián Montes Linares",
+    "og:image:height: 630",
+    "og:image:width: 1200",
+    "og:locale: en_US",
+    "og:locale:alternate: es_ES",
+    "og:site_name: Adrián Montes Portfolio",
+    "og:title: OBT — Online Booking Tool | Adrián Montes Linares",
+    "og:type: website",
+    "og:url: https://adrianmonteslinares.com/projects/obt/",
+    "robots: index, follow",
+    "theme-color: #040304",
+    "twitter:card: summary_large_image",
+    "twitter:description: Internal SaaS platform developed during my VBGroup internship to manage travel booking requests for client companies. The system supports request intake, agent-managed cost estimates, approval flows, reservation processing, automated email notifications, and role-based access across five user tiers.",
+    "twitter:image: https://adrianmonteslinares.com/projects/obt/logo.jpg",
+    "twitter:title: OBT — Online Booking Tool | Adrián Montes Linares",
+    "viewport: width=device-width, initial-scale=1, viewport-fit=cover"
+  ],
+  "enlaces": [
+    "alternate en https://adrianmonteslinares.com/projects/obt/",
+    "alternate es https://adrianmonteslinares.com/es/projects/obt/",
+    "alternate x-default https://adrianmonteslinares.com/projects/obt/",
+    "canonical  https://adrianmonteslinares.com/projects/obt/",
+    "icon  /favicons/favicon-32x32.png",
+    "icon  /favicons/favicon.ico",
+    "manifest  /favicons/site.webmanifest"
+  ],
+  "datosEstructurados": [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "@id": "https://adrianmonteslinares.com/projects/obt/#project",
+      "name": "OBT — Online Booking Tool",
+      "description": "Internal SaaS platform developed during my VBGroup internship to manage travel booking requests for client companies. The system supports request intake, agent-managed cost estimates, approval flows, reservation processing, automated email notifications, and role-based access across five user tiers.",
+      "url": "https://adrianmonteslinares.com/projects/obt/",
+      "image": "https://adrianmonteslinares.com/projects/obt/logo.jpg",
+      "author": {
+        "@id": "https://adrianmonteslinares.com/#person",
+        "@type": "Person",
+        "name": "Adrián Montes Linares"
+      },
+      "inLanguage": "en",
+      "sameAs": []
+    }
+  ],
+  "titulares": [
+    "OBT — Online Booking Tool"
+  ]
+}

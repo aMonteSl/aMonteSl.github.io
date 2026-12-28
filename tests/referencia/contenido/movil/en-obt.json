@@ -1,0 +1,60 @@
+{
+  "textos": {
+    "general": [
+      "Skip to main content",
+      "OBT",
+      "OBT",
+      "— Online Booking Tool",
+      "Work",
+      "Nov 2025–Jan 2026",
+      "Internal SaaS platform developed during my VBGroup internship to manage travel booking requests for client companies. The system supports request intake, agent-managed cost estimates, approval flows, reservation processing, automated email notifications, and role-based access across five user tiers.",
+      "Highlights",
+      "Designed a role-based backend with five profiles (SuperAdmin, Admin, Agent, Manager, and Employee), built to scale, using MVC and middleware-driven access control.",
+      "Implemented interactive JWT-secured email actions for cost estimate approvals, travel notifications, and booking confirmations.",
+      "Started with the backend and database design, then also worked on the React frontend: state management, booking workflows, and REST API integration.",
+      "About the project",
+      "OBTwasbuiltasaninternaltoolforVBGroupduringmycurricularinternship.",
+      "Its purpose was to centralize travel booking requests from client companies and give agents a structured workflow to review requirements, prepare cost estimates, process approved reservations, and send confirmations.",
+      "The backend was designed around a clean MVC architecture with role-based access control for five profiles: SuperAdmin, Admin, Agent, Manager, and Employee. I worked on the REST API, middleware-based authorization, Swagger documentation, Cosmos DB collections, Azure Blob Storage containers, and JWT-secured actions for interactive email approvals.",
+      "The project later became full-stack. I worked on the React and Vite frontend, connected the UI to the API, and helped with the multi-step booking flows, using state management and Tailwind CSS.",
+      "What I did",
+      "I started on backend architecture and development, and moved to full-stack as the platform grew. Designed REST API architecture with Express.js, TypeScript, and Swagger; implemented JWT-based email security, RBAC middleware, and MVC patterns; and structured Cosmos DB collections and Azure Blob Storage containers for travel data, cost estimates, and user documents. Later I worked on the React + Vite frontend: multi-step booking workflows, state management, Tailwind UI, and API integration.",
+      "Tech stack",
+      "Express.js",
+      "TypeScript",
+      "Swagger",
+      "TSDoc",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Azure CosmosDB",
+      "Azure Blob Storage",
+      "JWT",
+      "REST API",
+      "Next project",
+      "GreenHouse",
+      "— AST High Distinction"
+    ],
+    "pie": [
+      "Adrián Montes Linares",
+      "Telematics Engineer. I work on full-stack development, developer tools, and XR software visualization.",
+      "© 2026Adrián Montes Linares. All rights reserved. · Built with Next.js, Tailwind CSS & Framer Motion",
+      "Featured Projects"
+    ]
+  },
+  "enlaces": [
+    "#main-content",
+    "/#projects",
+    "/es/projects/obt/",
+    "/projects/dependentium/",
+    "/projects/honor-course-1/",
+    "/projects/obt/",
+    "https://github.com/aMonteSl",
+    "https://www.linkedin.com/in/adrianmonteslinares/",
+    "mailto:adrian.adyra@gmail.com"
+  ],
+  "imagenes": [
+    "/projects/honor-course-1/01-umlet-architecture.webp | ",
+    "http://localhost:4183/projects/obt/logo.jpg | OBT — Online Booking Tool"
+  ]
+}

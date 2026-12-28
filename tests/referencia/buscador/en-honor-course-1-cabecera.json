@@ -1,0 +1,61 @@
+{
+  "idioma": "en",
+  "titulo": "GreenHouse — AST High Distinction | Adrián Montes Linares",
+  "metas": [
+    "author: Adrián Montes Linares",
+    "creator: Adrián Montes Linares",
+    "description: Academic C++ greenhouse system developed for AST (Ampliación de Sistemas Telemáticos), a URJC telematics course focused on building telematic applications through progressive practical work. The final project integrated object-oriented design, role-based users, sensors, cameras, hardware abstraction, file persistence, UML diagrams with UMLET, and Doxygen documentation. It was awarded Matrícula de Honor, the highest academic distinction in the course.",
+    "googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+    "keywords: Adrián Montes Linares,Adrián Montes,Telematics Engineer,Software Engineer,React,TypeScript,Node.js,XR,WebXR,Code-XR,VISSOFT,ICSME 2025,Universidad Politécnica de Madrid,UPM,Machine Learning,Big Data,Cloud,Systems N2,Model Context Protocol,MCP,Oxford Test of English C1,Portfolio",
+    "og:description: Academic C++ greenhouse system developed for AST (Ampliación de Sistemas Telemáticos), a URJC telematics course focused on building telematic applications through progressive practical work. The final project integrated object-oriented design, role-based users, sensors, cameras, hardware abstraction, file persistence, UML diagrams with UMLET, and Doxygen documentation. It was awarded Matrícula de Honor, the highest academic distinction in the course.",
+    "og:image: https://adrianmonteslinares.com/projects/honor-course-1/01-umlet-architecture.webp",
+    "og:image:alt: GreenHouse — AST High Distinction | Adrián Montes Linares",
+    "og:image:height: 630",
+    "og:image:width: 1200",
+    "og:locale: en_US",
+    "og:locale:alternate: es_ES",
+    "og:site_name: Adrián Montes Portfolio",
+    "og:title: GreenHouse — AST High Distinction | Adrián Montes Linares",
+    "og:type: article",
+    "og:url: https://adrianmonteslinares.com/projects/honor-course-1/",
+    "robots: index, follow",
+    "theme-color: #040304",
+    "twitter:card: summary_large_image",
+    "twitter:description: Academic C++ greenhouse system developed for AST (Ampliación de Sistemas Telemáticos), a URJC telematics course focused on building telematic applications through progressive practical work. The final project integrated object-oriented design, role-based users, sensors, cameras, hardware abstraction, file persistence, UML diagrams with UMLET, and Doxygen documentation. It was awarded Matrícula de Honor, the highest academic distinction in the course.",
+    "twitter:image: https://adrianmonteslinares.com/projects/honor-course-1/01-umlet-architecture.webp",
+    "twitter:title: GreenHouse — AST High Distinction | Adrián Montes Linares",
+    "viewport: width=device-width, initial-scale=1, viewport-fit=cover"
+  ],
+  "enlaces": [
+    "alternate en https://adrianmonteslinares.com/projects/honor-course-1/",
+    "alternate es https://adrianmonteslinares.com/es/projects/honor-course-1/",
+    "alternate x-default https://adrianmonteslinares.com/projects/honor-course-1/",
+    "canonical  https://adrianmonteslinares.com/projects/honor-course-1/",
+    "icon  /favicons/favicon-32x32.png",
+    "icon  /favicons/favicon.ico",
+    "manifest  /favicons/site.webmanifest"
+  ],
+  "datosEstructurados": [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "@id": "https://adrianmonteslinares.com/projects/honor-course-1/#project",
+      "name": "GreenHouse — AST High Distinction",
+      "description": "Academic C++ greenhouse system developed for AST (Ampliación de Sistemas Telemáticos), a URJC telematics course focused on building telematic applications through progressive practical work. The final project integrated object-oriented design, role-based users, sensors, cameras, hardware abstraction, file persistence, UML diagrams with UMLET, and Doxygen documentation. It was awarded Matrícula de Honor, the highest academic distinction in the course.",
+      "url": "https://adrianmonteslinares.com/projects/honor-course-1/",
+      "image": "https://adrianmonteslinares.com/projects/honor-course-1/01-umlet-architecture.webp",
+      "author": {
+        "@id": "https://adrianmonteslinares.com/#person",
+        "@type": "Person",
+        "name": "Adrián Montes Linares"
+      },
+      "inLanguage": "en",
+      "sameAs": [
+        "https://github.com/aMonteSl/GreenHouse"
+      ]
+    }
+  ],
+  "titulares": [
+    "GreenHouse — AST High Distinction"
+  ]
+}

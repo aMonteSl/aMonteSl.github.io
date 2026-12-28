@@ -48,4 +48,42 @@ async function updateSpanishHtmlLang() {
   console.log(`postbuild: patched lang="es" in ${updated} Spanish HTML file(s).`);
 }
 
+/**
+ * React serves large <Suspense> blocks hidden at the end of the page, with a script that moves them into
+ * place. The home page only uses them to start up in small steps, so here they go back where they belong:
+ * the content must be there without JavaScript.
+ */
+async function inlineSuspenseBlocks() {
+  let moved = 0;
+
+  for (const filePath of await findHtmlFiles(OUT_DIR)) {
+    let html = await readFile(filePath, 'utf8');
+
+    for (const [, id] of [...html.matchAll(/<template id="B:([0-9a-f]+)"><\/template>/g)]) {
+      const slot = `<!--$?--><template id="B:${id}"></template><!--/$-->`;
+      const opening = `<div hidden id="S:${id}">`;
+      const reveal = `$RC("B:${id}","S:${id}")</script>`;
+      const start = html.indexOf(opening);
+      const scriptStart = html.lastIndexOf('</div><script>', html.indexOf(reveal));
+
+      if (!html.includes(slot) || start < 0 || scriptStart < start) {
+        throw new Error(`postbuild: unknown Suspense markup in ${filePath} (block ${id}).`);
+      }
+
+      const content = html.slice(start + opening.length, scriptStart);
+      html = html.slice(0, start) + html.slice(html.indexOf(reveal) + reveal.length);
+      html = html.replace(slot, () => `<!--$-->${content}<!--/$-->`);
+      moved += 1;
+    }
+
+    if (/ hidden id="S:|\$RC\(/.test(html)) {
+      throw new Error(`postbuild: Suspense content left hidden in ${filePath}.`);
+    }
+    await writeFile(filePath, html);
+  }
+
+  console.log(`postbuild: put ${moved} Suspense block(s) back in place.`);
+}
+
 await updateSpanishHtmlLang();
+await inlineSuspenseBlocks();

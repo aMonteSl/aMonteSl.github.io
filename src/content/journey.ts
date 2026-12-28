@@ -1,38 +1,6 @@
-import { JourneyEntry, LaneConfig } from '@/features/journey/types'
+import type { JourneyEntry } from '@/features/journey/types'
 import { parseJourneyDate, type JourneyDate } from '@/features/journey/timelineMath'
 import { LINKS } from '@/lib/constants'
-
-/**
- * Lane configuration - defines colors for each track
- * Using CSS variables for theming consistency
- */
-export const LANE_CONFIG: LaneConfig[] = [
-  {
-    lane: 'education',
-    colorVar: '--stream-education',
-    labelKey: 'journey.legend.education',
-  },
-  {
-    lane: 'work',
-    colorVar: '--stream-work',
-    labelKey: 'journey.legend.work',
-  },
-  {
-    lane: 'project',
-    colorVar: '--stream-project',
-    labelKey: 'journey.legend.project',
-  },
-  {
-    lane: 'achievement',
-    colorVar: '--stream-achievement',
-    labelKey: 'journey.legend.achievement',
-  },
-  {
-    lane: 'learning',
-    colorVar: '--stream-learning',
-    labelKey: 'journey.legend.learning',
-  },
-]
 
 /**
  * Journey entries - based on CV
@@ -157,6 +125,7 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
       { id: 'v100Defense', labelKey: 'journey.entries.codexr.highlights.v100Defense', year: 2025, month: 10, day: 20 },
       { id: 'v110Release', labelKey: 'journey.entries.codexr.highlights.v110Release', year: 2026, month: 3, day: 22 },
       { id: 'v120Release', labelKey: 'journey.entries.codexr.highlights.v120Release', year: 2026, month: 7, day: 30 },
+      { id: 'v121Release', labelKey: 'journey.entries.codexr.highlights.v121Release', year: 2026, month: 11, day: 27 },
     ],
     tags: ['VS Code API', 'A-Frame', 'XR', 'TypeScript'],
     link: 'https://github.com/Code-XR-Project/Code-XR',
@@ -194,6 +163,22 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
     endDay: 7,
     link: 'https://vissoft.info',
   },
+  {
+    id: 'fosdem',
+    type: 'achievement',
+    lane: 'achievement',
+    roleKey: 'journey.entries.fosdem.role',
+    orgKey: 'journey.entries.fosdem.org',
+    descKey: 'journey.entries.fosdem.desc',
+    startYear: 2027,
+    startMonth: 1,
+    startDay: 30,
+    endYear: 2027,
+    endMonth: 1,
+    endDay: 30,
+    tags: ['Nix', 'NixOS', 'Open Source'],
+    link: LINKS.fosdemTalk,
+  },
 
   // === LEARNING (Lane 5 - Certifications and learning goals) ===
   {
@@ -214,10 +199,6 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
   },
 ]
 
-/** Timeline boundaries */
-export const TIMELINE_START = 2020
-export const TIMELINE_END = 2026
-
 /**
  * "Today" the static HTML is prerendered with: the build date (Madrid time) injected by
  * next.config.ts, identical in the server and client bundles so hydration never mismatches.
@@ -231,33 +212,3 @@ export const BUILD_DATE: JourneyDate = parseJourneyDate(process.env.NEXT_PUBLIC_
 
 /** Work entry the hero and profile describe as the current (or upcoming) role */
 export const CURRENT_ROLE_ID = 'urjcResearch'
-
-/** Convert a date to a decimal year (for precise positioning) */
-export function dateToDecimalYear(year: number, month?: number, day?: number): number {
-  const m = month ?? 1
-  const d = day ?? 1
-  // Approximate: each month is ~1/12 of a year, each day ~1/365
-  const monthFraction = (m - 1) / 12
-  const dayFraction = (d - 1) / 365
-  return year + monthFraction + dayFraction
-}
-
-/** Convert a decimal year to percentage position on timeline */
-export function decimalYearToPercent(decimalYear: number): number {
-  const range = TIMELINE_END - TIMELINE_START
-  return ((decimalYear - TIMELINE_START) / range) * 100
-}
-
-/** Get all years for the timeline axis */
-export function getTimelineYears(): number[] {
-  const years: number[] = []
-  for (let y = TIMELINE_START; y <= TIMELINE_END; y++) {
-    years.push(y)
-  }
-  return years
-}
-
-/** Get entries for a specific lane */
-export function getEntriesByLane(lane: JourneyEntry['lane']): JourneyEntry[] {
-  return JOURNEY_ENTRIES.filter((e) => e.lane === lane)
-}
