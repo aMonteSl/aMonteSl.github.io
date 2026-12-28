@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { CloseIcon, ExternalLinkIcon } from '@/components/ui'
+import { CloseIcon, ExternalLinkIcon, MetaLine } from '@/components/ui'
 import { revealOnScroll } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import type { LocalizedProjectRelease, LocalizedProjectReleaseFeature } from '../detail'
@@ -88,7 +88,7 @@ function ReleaseFeatureCard({
               {feature.bullets.map((bullet) => (
                 <li key={bullet} className="relative pl-4 text-sm leading-relaxed text-[var(--fg-muted)]">
                   <span
-                    className="absolute left-0 top-[0.5em] h-1.5 w-1.5 rounded-full bg-[var(--accent)]/70"
+                    className="absolute left-0 top-[0.75em] h-px w-2 bg-[var(--accent)]"
                     aria-hidden
                   />
                   {bullet}
@@ -98,7 +98,7 @@ function ReleaseFeatureCard({
           )}
 
           {(videoId || feature.docsUrl) && (
-          <div className="mt-auto flex flex-wrap items-center gap-x-3 pt-4 gap-y-2">
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 pt-4">
           {videoId && (
             <button
               type="button"
@@ -107,9 +107,9 @@ function ReleaseFeatureCard({
                 onFlip(feature.id)
               }}
               aria-label={`${watchLabel}: ${feature.title}`}
-              className="inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors duration-200 group-hover:border-[var(--accent)]/50 group-hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 pointer-coarse:min-h-11"
+              className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-semibold text-[var(--accent)] transition-colors duration-200 group-hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 pointer-coarse:min-h-11"
             >
-              <PlayIcon className="h-3 w-3 text-[var(--accent)]" />
+              <PlayIcon className="h-3 w-3" />
               {watchLabel}
             </button>
           )}
@@ -120,7 +120,7 @@ function ReleaseFeatureCard({
               rel="noopener"
               onClick={(event) => event.stopPropagation()}
               aria-label={`${docsLabel}: ${feature.title}`}
-              className="inline-flex min-h-10 w-fit items-center gap-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 pointer-coarse:min-h-11"
+              className="inline-flex min-h-10 w-fit items-center gap-1.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 pointer-coarse:min-h-11"
             >
               <ExternalLinkIcon className="h-3 w-3" />
               {docsLabel}
@@ -143,7 +143,7 @@ function ReleaseFeatureCard({
                 type="button"
                 onClick={onClose}
                 aria-label={closeLabel}
-                className="-my-2 -mr-2 inline-flex size-10 shrink-0 items-center justify-center rounded-full text-[var(--fg-muted)] transition-colors hover:bg-white/10 hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
+                className="-my-2 -mr-2 inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:bg-white/10 hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
               >
                 <CloseIcon className="h-4 w-4" />
               </button>
@@ -222,12 +222,10 @@ export function ProjectReleaseHighlights({
       layout="above"
       title={release.title}
       aside={
-        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-medium text-[var(--fg-muted)]">
-          <span className="rounded-full border border-[var(--accent)]/24 bg-black/16 px-2.5 py-1 font-mono text-xs text-[var(--fg)]">
-            v{release.version}
-          </span>
+        <MetaLine className="mt-4">
+          <span>v{release.version}</span>
           <span>{release.date}</span>
-        </p>
+        </MetaLine>
       }
     >
       {release.codename && (
@@ -241,13 +239,13 @@ export function ProjectReleaseHighlights({
       </p>
 
       {(release.tutorialUrl || release.writtenTutorialUrl) && (
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-x-6">
           {release.tutorialUrl && (
             <a
               href={release.tutorialUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 min-h-11 px-4 py-2 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--fg)] underline decoration-[var(--copper)] underline-offset-4 transition-colors hover:text-[var(--accent)]"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               {tutorialLabel}
@@ -258,7 +256,7 @@ export function ProjectReleaseHighlights({
               href={release.writtenTutorialUrl}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 min-h-11 px-4 py-2 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--fg)] underline decoration-[var(--copper)] underline-offset-4 transition-colors hover:text-[var(--accent)]"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               {writtenTutorialLabel}

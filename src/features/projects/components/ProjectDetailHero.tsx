@@ -1,6 +1,6 @@
 'use client'
 
-import { ImageCarousel, StatusPill } from '@/components/ui'
+import { ImageCarousel, MetaLine } from '@/components/ui'
 import { imageFrame } from '@/lib/motion'
 import type { ProjectDetailLink } from '../detail'
 import { ProjectDetailLinks } from './ProjectDetailLinks'
@@ -48,20 +48,14 @@ export function ProjectDetailHero({ slug, title, summary, images, typeLabel, sta
         </div>
 
         <div className="hero-enter flex min-w-0 flex-col [animation-delay:180ms]">
-          <div className="flex flex-wrap gap-2">
-            {typeLabel && <StatusPill tone="xr">{typeLabel}</StatusPill>}
-            {status && <StatusPill tone="success">{status}</StatusPill>}
+          <MetaLine>
+            {typeLabel && <span>{typeLabel}</span>}
+            {status && <span className="text-[var(--success)]">{status}</span>}
             {badges.map((badge) => (
-              <StatusPill key={badge} tone="xr">
-                {badge}
-              </StatusPill>
+              <span key={badge}>{badge}</span>
             ))}
-            {!status && (
-              <span className="inline-flex min-h-7 items-center rounded-full border border-[var(--border)]/75 bg-black/14 px-3 py-1 text-xs font-medium text-[var(--fg-muted)]">
-                {period}
-              </span>
-            )}
-          </div>
+            {!status && <span>{period}</span>}
+          </MetaLine>
 
           <p className="mt-5 text-pretty text-base leading-relaxed text-[var(--fg-muted)] xl:text-[1.0625rem]">{summary}</p>
 
@@ -71,7 +65,7 @@ export function ProjectDetailHero({ slug, title, summary, images, typeLabel, sta
                 href={doi.url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="mb-3 inline-flex min-h-9 w-fit max-w-full items-center break-all rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 font-mono text-[11px] text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)] pointer-coarse:min-h-11"
+                className="mb-3 inline-flex min-h-9 w-fit max-w-full items-center break-all text-sm text-[var(--fg-muted)] underline decoration-[var(--copper)] underline-offset-4 transition-colors hover:text-[var(--accent)] pointer-coarse:min-h-11"
               >
                 DOI {doi.code}
               </a>

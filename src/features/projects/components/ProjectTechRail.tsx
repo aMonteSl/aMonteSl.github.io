@@ -14,13 +14,13 @@ export function ProjectTechRail({ title, tech }: ProjectTechRailProps) {
 
   return (
     <ProjectDetailSection title={title}>
-      <ul {...revealOnScroll()} className="flex flex-wrap gap-2 sm:gap-2.5">
+      <ul {...revealOnScroll()} className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 xl:grid-cols-4">
         {tech.map((item) => {
           const Icon = getTechIcon(item)
           return (
             <li
               key={item}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--copper)]/35 bg-[var(--surface)]/60 px-4 py-2.5 text-sm font-medium text-[var(--fg)] sm:text-base"
+              className="flex min-w-0 items-center gap-3 text-base font-medium text-[var(--fg)] sm:text-lg"
               translate="no"
             >
               <Icon className="size-4 shrink-0 text-[var(--accent)] sm:size-5" aria-hidden="true" />

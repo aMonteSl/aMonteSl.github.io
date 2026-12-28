@@ -45,10 +45,6 @@ export function Footer({ className }: FooterProps = {}) {
 
   return (
     <footer className={cn('relative overflow-hidden border-t border-[var(--border)] bg-[var(--card)]/30', className)}>
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute bottom-0 left-1/2 h-[14rem] w-[min(42rem,90vw)] -translate-x-1/2 rounded-full bg-[var(--accent)]/4 blur-[120px]" />
-      </div>
-
       <Container>
         <div className="relative py-10 sm:py-14">
           <div className="mb-9 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.25fr_1.05fr_0.75fr_0.75fr] lg:gap-10">
@@ -60,7 +56,7 @@ export function Footer({ className }: FooterProps = {}) {
             </div>
 
             <div className="min-w-0">
-              <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[var(--fg-muted)]/60">
+              <h3 className="mb-4 text-sm font-semibold text-[var(--fg)]">
                 {t('sections.navigation')}
               </h3>
               <ul className="grid grid-cols-1 gap-x-5 gap-y-1 xs:grid-cols-2">
@@ -78,7 +74,7 @@ export function Footer({ className }: FooterProps = {}) {
             </div>
 
             <div className="min-w-0">
-              <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[var(--fg-muted)]/60">
+              <h3 className="mb-4 text-sm font-semibold text-[var(--fg)]">
                 {t('sections.resources')}
               </h3>
               <ul className="space-y-1">
@@ -101,10 +97,10 @@ export function Footer({ className }: FooterProps = {}) {
             </div>
 
             <div className="min-w-0">
-              <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[var(--fg-muted)]/60">
+              <h3 className="mb-4 text-sm font-semibold text-[var(--fg)]">
                 {t('sections.connect')}
               </h3>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="-ml-3.5 flex flex-wrap items-center">
                 {socialLinks.map((link) => (
                   <motion.a
                     key={link.icon}
@@ -112,7 +108,7 @@ export function Footer({ className }: FooterProps = {}) {
                     target={link.icon !== 'email' ? '_blank' : undefined}
                     rel={link.icon !== 'email' ? 'noopener noreferrer' : undefined}
                     onClick={link.icon === 'email' ? copyEmail : undefined}
-                    className="flex size-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg-muted)] transition-colors duration-200 hover:border-[var(--accent)]/40 hover:text-[var(--fg)]"
+                    className="flex size-11 items-center justify-center text-[var(--fg-muted)] transition-colors duration-200 hover:text-[var(--fg)]"
                     aria-label={link.label}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.95 }}

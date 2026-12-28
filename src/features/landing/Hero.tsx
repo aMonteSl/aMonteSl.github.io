@@ -9,10 +9,9 @@ import {
   Kicker,
   LinkButton,
   LinkedInIcon,
+  MetaLine,
   MetricTile,
   SectionShell,
-  StatusPill,
-  Surface,
 } from '@/components/ui'
 import { useTranslations, useLocale } from '@/i18n'
 import { revealOnScroll } from '@/lib/motion'
@@ -29,17 +28,7 @@ import { HeroName } from './HeroName'
 
 type SocialKey = (typeof SOCIAL_LINKS)[number]['key']
 
-const METRIC_TILE_CLASS = 'lg:short:p-3'
 const METRIC_DETAIL_CLASS = 'lg:short:max-xl:hidden'
-
-function BriefcaseIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-    </svg>
-  )
-}
 
 const iconMap: Record<string, React.FC<{ className?: string }>> = {
   github: GitHubIcon,
@@ -84,7 +73,6 @@ export function Hero() {
       // The hero owns the first screen on every device: the name spans it from edge to edge and the rest fills what is left
       className={`flex min-h-svh flex-col pt-20 pb-14 sm:pt-24 md:pt-24 md:pb-14 lg:pt-20 lg:pb-14 lg:short:pb-11 ${SIDEBAR_BLEED_CLASS}`}
       innerClassName="flex flex-1 flex-col"
-      tone="xr"
     >
       {/* CSS entrance (.hero-enter): the first screen is visible before hydration */}
       <div className="hero-enter">
@@ -98,15 +86,7 @@ export function Hero() {
       <div className="mt-7 grid flex-1 grid-cols-1 gap-8 sm:mt-9 lg:mt-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10 lg:short:mt-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] xl:gap-10 2xl:gap-14">
         {/* From xl the portrait and the featured project are two columns, one at each side of the text */}
         <div className="grid grid-cols-1 gap-8 sm:max-lg:grid-cols-2 max-lg:order-2 lg:content-between lg:gap-6 xl:contents">
-          <Surface
-            variant="xr"
-            className="hero-enter technical-frame flex flex-col p-5 [animation-delay:160ms] sm:p-6 lg:short:p-5 xl:order-1"
-          >
-            <div className="flex items-center justify-between gap-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-muted)]/55">
-              <span>XR FIELD</span>
-              <span>MD-ES / 2026</span>
-            </div>
-
+          <div className="hero-enter flex flex-col [animation-delay:160ms] xl:order-1">
             <div className="flex flex-1 items-center justify-center py-10 lg:max-xl:py-8 xl:py-6">
               <div
                 {...revealOnScroll()}
@@ -120,7 +100,7 @@ export function Hero() {
                 </div>
               </div>
             </div>
-          </Surface>
+          </div>
 
           <div className="hero-enter flex flex-col [animation-delay:240ms] xl:order-3">
             <FeaturedProjectCard
@@ -143,25 +123,21 @@ export function Hero() {
             {t('headline')}
           </h2>
 
-          <div className="hero-enter mt-6 flex flex-wrap items-center gap-3 [animation-delay:120ms] lg:short:mt-4">
-            <StatusPill tone="success">
-              <BriefcaseIcon className="h-3.5 w-3.5" />
-              {t(isRoleUpcoming ? 'availabilityLabelUpcoming' : 'availabilityLabel')}
-            </StatusPill>
-            <StatusPill tone="muted">{t(isRoleUpcoming ? 'availabilityTextUpcoming' : 'availabilityText')}</StatusPill>
-            <StatusPill tone="xr">{t('location')}</StatusPill>
-          </div>
+          <MetaLine className="hero-enter mt-6 [animation-delay:120ms] lg:short:mt-4">
+            <span className="text-[var(--success)]">{t(isRoleUpcoming ? 'availabilityLabelUpcoming' : 'availabilityLabel')}</span>
+            <span>{t(isRoleUpcoming ? 'availabilityTextUpcoming' : 'availabilityText')}</span>
+            <span>{t('location')}</span>
+          </MetaLine>
 
           <div className="hero-enter relative mt-7 flex flex-wrap items-center gap-3 [animation-delay:160ms] lg:short:mt-5">
             <LinkButton href={cvUrl} download rel="noopener">
               {t('ctaResume')}
-              <ArrowRightIcon className="h-4 w-4" />
             </LinkButton>
             <LinkButton href="#projects" className="border-[var(--border)]/80 bg-[var(--surface)]/60 text-[var(--fg)] hover:bg-[var(--surface-strong)]">
               {t('ctaProjects')}
             </LinkButton>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               {SOCIAL_LINKS.map((link) => {
                 const Icon = iconMap[link.icon]
                 return (
@@ -172,7 +148,7 @@ export function Hero() {
                     rel={link.key === 'email' ? undefined : 'noopener noreferrer'}
                     onClick={link.key === 'email' ? copyEmail : undefined}
                     aria-label={socialLabels[link.key]}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)]/75 bg-[var(--surface)]/55 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:text-[var(--fg)]"
+                    className="inline-flex h-11 w-11 items-center justify-center text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
                   >
                     {Icon && <Icon className="h-5 w-5" />}
                   </a>
@@ -214,9 +190,9 @@ export function Hero() {
       </div>
 
       <div className="hero-enter mt-8 grid w-full grid-cols-1 gap-3 [animation-delay:280ms] sm:grid-cols-3 lg:mt-7 lg:gap-6 lg:short:mt-5">
-        <MetricTile label={t(`${roleMetric}.label`)} value={t(`${roleMetric}.value`)} detail={t(`${roleMetric}.detail`)} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
-        <MetricTile label={t('metrics.research.label')} value={t('metrics.research.value')} detail={t('metrics.research.detail')} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
-        <MetricTile label={t('metrics.next.label')} value={t('metrics.next.value')} detail={t('metrics.next.detail')} className={METRIC_TILE_CLASS} detailClassName={METRIC_DETAIL_CLASS} />
+        <MetricTile label={t(`${roleMetric}.label`)} value={t(`${roleMetric}.value`)} detail={t(`${roleMetric}.detail`)} detailClassName={METRIC_DETAIL_CLASS} />
+        <MetricTile label={t('metrics.research.label')} value={t('metrics.research.value')} detail={t('metrics.research.detail')} detailClassName={METRIC_DETAIL_CLASS} />
+        <MetricTile label={t('metrics.next.label')} value={t('metrics.next.value')} detail={t('metrics.next.detail')} detailClassName={METRIC_DETAIL_CLASS} />
       </div>
     </SectionShell>
   )

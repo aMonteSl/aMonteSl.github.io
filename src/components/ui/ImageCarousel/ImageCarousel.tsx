@@ -354,7 +354,7 @@ export function ImageCarousel({
       {hasMultipleImages && showCounter && (
         <div
           className={cn(
-            'absolute top-3 right-3 z-10 rounded-full px-2 py-1 text-xs font-medium backdrop-blur-sm',
+            'absolute top-3 right-3 z-10 rounded-md px-2 py-1 text-xs font-medium backdrop-blur-sm',
             controlsOnLight
               ? 'bg-black/68 text-white shadow-sm shadow-black/25'
               : 'bg-black/50 text-white'
@@ -377,7 +377,7 @@ export function ImageCarousel({
             className={cn(
               'absolute left-3 top-1/2 -translate-y-1/2 z-10',
               arrowSizeClasses[arrowSize],
-              'rounded-full bg-black/50',
+              'rounded-md bg-black/50',
               'flex items-center justify-center',
               'text-white/80 hover:text-white hover:bg-black/70',
               ARROW_VISIBILITY_CLASSES,
@@ -397,7 +397,7 @@ export function ImageCarousel({
             className={cn(
               'absolute right-3 top-1/2 -translate-y-1/2 z-10',
               arrowSizeClasses[arrowSize],
-              'rounded-full bg-black/50',
+              'rounded-md bg-black/50',
               'flex items-center justify-center',
               'text-white/80 hover:text-white hover:bg-black/70',
               ARROW_VISIBILITY_CLASSES,
@@ -418,7 +418,7 @@ export function ImageCarousel({
           onSelect={manualGoTo}
           onLight={controlsOnLight}
           className={cn(
-            'absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full px-1 py-0.5 transition-colors duration-300',
+            'absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-md px-1 py-0.5 transition-colors duration-300',
             controlsOnLight && 'bg-white/18 backdrop-blur-[2px]'
           )}
         />

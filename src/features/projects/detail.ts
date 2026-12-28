@@ -1,6 +1,6 @@
 import { LINKS } from '@/lib/constants'
 import type { Locale } from '@/i18n'
-import type { Project, ProjectMilestone, ProjectType } from './types'
+import type { Project, ProjectMilestone } from './types'
 
 export interface ProjectDetailLink {
   label: string
@@ -52,10 +52,6 @@ export function getAdjacentProjects(currentSlug: string, projects: Project[]): {
     prev: currentIndex > 0 ? projects[currentIndex - 1] : null,
     next: currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null,
   }
-}
-
-export function getTypeBadgeVariant(type?: ProjectType): 'default' | 'outline' {
-  return type === 'openSource' || type === 'personal' ? 'default' : 'outline'
 }
 
 export function getLocalizedProjectDetail(project: Project, locale: Locale): LocalizedProjectDetail {

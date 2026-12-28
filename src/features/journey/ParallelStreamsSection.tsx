@@ -12,7 +12,7 @@ export function ParallelStreamsSection() {
   const journey = useJourneyState()
 
   return (
-    <SectionShell id="journey" size="full" tone="xr">
+    <SectionShell id="journey" size="full">
       <div className="lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10 xl:gap-8 2xl:gap-16">
         {/* From lg the title turns into a spine as tall as the screen that stays beside the log */}
         <div className="journey-spine-column">

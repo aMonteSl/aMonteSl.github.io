@@ -139,15 +139,9 @@
       font-size: min(calc(var(--height) * 1.02 / var(--line-em)), 8rem);
       white-space: nowrap;
     }
-
-    [data-reveal-part="draw"] {
-      width: 1px;
-      height: 1.5rem;
-    }
   }
 
-  .journey-spine[data-reveal="entering"] [data-reveal-part="rise"],
-  .journey-spine[data-reveal="entering"] [data-reveal-part="draw"] {
+  .journey-spine[data-reveal="entering"] [data-reveal-part="rise"] {
     animation-name: reveal-fade;
   }
 }
@@ -273,7 +267,7 @@
 
 .journey-commit {
   border: 1px solid transparent;
-  border-radius: 0.875rem;
+  border-radius: var(--radius-xl);
   transition:
     background-color var(--dur-base) var(--ease),
     border-color var(--dur-base) var(--ease);
@@ -285,7 +279,7 @@
 
 .journey-commit[data-open="true"] {
   border-color: color-mix(in srgb, var(--color) 32%, transparent);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--color) 11%, var(--surface)), var(--surface) 60%);
+  background: color-mix(in srgb, var(--color) 6%, var(--surface));
 }
 
 /* A plus that turns into a cross */

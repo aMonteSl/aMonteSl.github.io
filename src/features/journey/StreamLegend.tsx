@@ -14,14 +14,14 @@ interface StreamLegendProps {
 
 /**
  * StreamLegend - Visual key explaining lane colors
- * Compact pill-style design with interactive filtering
+ * Each lane can be hidden and shown again
  */
 export function StreamLegend({ visibleLanes, onToggleLane }: StreamLegendProps) {
   const t = useTranslations('journey')
 
   return (
     <div
-      className="flex flex-wrap items-center justify-center gap-3 sm:gap-4"
+      className="flex flex-wrap items-center gap-x-6 gap-y-1"
       role="group"
       aria-label={t('legendLabel')}
     >
@@ -36,22 +36,20 @@ export function StreamLegend({ visibleLanes, onToggleLane }: StreamLegendProps) 
             type="button"
             onClick={() => onToggleLane(lane)}
             className={cn(
-              'flex min-h-9 items-center gap-2 rounded-full px-3 py-1.5 pointer-coarse:min-h-11 pointer-coarse:px-4',
+              'flex min-h-9 items-center gap-2 py-1.5 pointer-coarse:min-h-11',
               // No transform here: framer drives the hover/tap scale
-              'transition-[opacity,background-color,box-shadow] duration-300 cursor-pointer',
-              isVisible
-                ? 'bg-[var(--card)]/60 ring-1 ring-[var(--border)]/30 hover:ring-[var(--border)]/60'
-                : 'bg-[var(--card)]/30 ring-1 ring-[var(--border)]/10 opacity-50',
-              'text-xs font-medium'
+              'transition-opacity duration-300 cursor-pointer',
+              !isVisible && 'line-through opacity-50',
+              'text-sm font-medium'
             )}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
             aria-pressed={isVisible}
             title={t(isVisible ? 'legendHide' : 'legendShow', { lane: label })}
           >
-            {/* Color dot */}
+            {/* Its line in the log */}
             <motion.span
-              className={cn('w-2 h-2 rounded-full', styles.bg)}
+              className={cn('h-0.5 w-5', styles.bg)}
               animate={{ opacity: isVisible ? 1 : 0.3 }}
               aria-hidden="true"
             />

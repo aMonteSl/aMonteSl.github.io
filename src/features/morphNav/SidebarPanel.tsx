@@ -67,11 +67,6 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
       )}
     >
       <div className={cn('relative border border-transparent text-center', inDrawer ? 'mb-5 p-4' : 'mb-3 p-3')}>
-        <motion.div
-          aria-hidden="true"
-          style={aroundStyle}
-          className="absolute -inset-px rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 shadow-[0_18px_60px_rgba(0,0,0,0.22)]"
-        />
         <motion.button
           type="button"
           onClick={() => navigateTo('home')}
@@ -110,7 +105,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
               rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
               onClick={href.startsWith('mailto:') ? copyEmail : undefined}
               className={cn(
-                'flex items-center justify-center rounded-xl border border-[var(--border)]/70 bg-[var(--surface)]/35 text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/35 hover:bg-[var(--accent)]/8 hover:text-[var(--fg)]',
+                'flex items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:bg-[var(--accent)]/8 hover:text-[var(--fg)]',
                 inDrawer ? 'h-11' : 'h-9 pointer-coarse:h-11'
               )}
               aria-label={key}
@@ -158,7 +153,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
               data-nav-highlight
               aria-hidden="true"
               role="presentation"
-              className="absolute inset-x-0 top-0 !m-0 rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 transition-[translate] duration-[var(--dur-slow)] ease-[var(--ease)] motion-reduce:transition-none"
+              className="absolute inset-x-0 top-0 !m-0 rounded-lg bg-[var(--accent)]/12 transition-[translate] duration-[var(--dur-slow)] ease-[var(--ease)] motion-reduce:transition-none"
               style={{ height: highlight.height, translate: `0 ${highlight.top}px`, ...aroundStyle }}
             />
           )}
@@ -184,7 +179,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]',
                     isActive
                       ? 'text-[var(--fg)]'
-                      : 'text-[var(--fg-muted)] hover:border-[var(--border)]/70 hover:bg-[var(--surface)]/45 hover:text-[var(--fg)]'
+                      : 'text-[var(--fg-muted)] hover:bg-[var(--surface)]/45 hover:text-[var(--fg)]'
                   )}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -193,7 +188,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
                     className={cn(
                       'h-2 w-2 shrink-0 rounded-full transition-colors',
                       isActive
-                        ? 'bg-[var(--accent)] shadow-[0_0_12px_rgba(220,162,147,0.65)]'
+                        ? 'bg-[var(--accent)]'
                         : index < activeIndex
                           ? 'bg-[var(--accent)]/45'
                           : 'bg-[var(--fg-muted)]/25 group-hover:bg-[var(--accent)]/50'

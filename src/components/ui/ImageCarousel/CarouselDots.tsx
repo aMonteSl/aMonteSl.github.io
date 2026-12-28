@@ -39,7 +39,7 @@ interface CarouselDotsProps {
 
 /**
  * Pagination dots shared by the inline strip and the lightbox.
- * Each dot keeps its 8px visual but is wrapped in a 24px-wide button whose
+ * Each one is a short bar is wrapped in a 24px-wide button whose
  * hit area is stretched to 40px tall with a pseudo-element.
  */
 export function CarouselDots({ total, current, onSelect, onLight = false, className }: CarouselDotsProps) {
@@ -66,7 +66,7 @@ export function CarouselDots({ total, current, onSelect, onLight = false, classN
               onSelect(index)
             }}
             className={cn(
-              'group/dot relative flex h-6 min-w-6 items-center justify-center rounded-full px-1',
+              'group/dot relative flex h-6 min-w-6 items-center justify-center rounded-md px-1',
               "before:absolute before:inset-x-0 before:-inset-y-2 before:content-['']",
               'focus:outline-none focus-visible:ring-2',
               onLight ? 'focus-visible:ring-black/45' : 'focus-visible:ring-white/50'
@@ -77,8 +77,7 @@ export function CarouselDots({ total, current, onSelect, onLight = false, classN
             <span
               aria-hidden="true"
               className={cn(
-                'h-2 rounded-full transition-all duration-300',
-                isActive ? 'w-6' : 'w-2',
+                'h-[3px] w-4 transition-all duration-300',
                 isEdge && 'scale-75 opacity-60',
                 isActive
                   ? onLight

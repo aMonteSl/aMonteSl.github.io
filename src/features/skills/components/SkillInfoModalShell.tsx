@@ -119,7 +119,7 @@ export function SkillInfoModalShell({
             'relative flex max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden',
             'rounded-2xl border bg-[var(--card)]/95 backdrop-blur-xl',
             'shadow-2xl shadow-black/30',
-            tone.border
+            'border-[var(--copper)]/35'
           )}
           role="dialog"
           aria-modal="true"
@@ -128,7 +128,7 @@ export function SkillInfoModalShell({
           {/* Header stays put; only the body below scrolls, so the close button is always reachable. */}
           <div className="flex shrink-0 items-start gap-4 border-b border-[var(--border)]/40 px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
             {Icon && (
-              <div className={cn('shrink-0 self-center rounded-xl border p-3', tone.bg, tone.border)}>
+              <div className={cn('shrink-0 self-center')}>
                 <Icon className={cn('h-8 w-8', tone.text)} aria-hidden="true" />
               </div>
             )}
@@ -162,10 +162,10 @@ export function SkillInfoModalShell({
                   {t(`proficiency.${level}`)}
                 </span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-[var(--border)]/50">
+              <div className="h-1 overflow-hidden bg-[var(--border)]/50">
                 <div
                   className={cn(
-                    'h-full rounded-full transition-all duration-500',
+                    'h-full transition-all duration-500',
                     tone.bar,
                     proficiencyWidth[level]
                   )}

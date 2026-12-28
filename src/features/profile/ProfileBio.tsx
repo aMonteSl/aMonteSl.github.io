@@ -2,7 +2,7 @@
 
 import { revealOnScroll } from '@/lib/motion'
 import { useTranslations } from '@/i18n'
-import { Kicker, LitStatement, MetricTile, StatusPill, Surface } from '@/components/ui'
+import { Kicker, LitStatement } from '@/components/ui'
 import { CURRENT_ROLE_ID } from '@/content/journey'
 import { useEntryPhase } from '@/features/journey'
 
@@ -15,12 +15,12 @@ export function ProfileBio({ className }: ProfileBioProps) {
   // Copy about the current role switches on its start date (see useEntryPhase)
   const isRoleUpcoming = useEntryPhase(CURRENT_ROLE_ID) === 'upcoming'
 
-  const pills = [
-    { label: t(isRoleUpcoming ? 'pills.researchUpcoming' : 'pills.research'), tone: 'success' as const },
-    { label: t('pills.satec'), tone: 'accent' as const },
-    { label: t('pills.vbgroup'), tone: 'accent' as const },
-    { label: t('pills.upm'), tone: 'xr' as const },
-    { label: t('pills.english'), tone: 'success' as const },
+  const credentials = [
+    t(isRoleUpcoming ? 'pills.researchUpcoming' : 'pills.research'),
+    t('pills.satec'),
+    t('pills.vbgroup'),
+    t('pills.upm'),
+    t('pills.english'),
   ]
 
   const stats = [
@@ -49,13 +49,11 @@ export function ProfileBio({ className }: ProfileBioProps) {
             {t('role')}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {pills.map((pill) => (
-              <StatusPill key={pill.label} tone={pill.tone}>
-                {pill.label}
-              </StatusPill>
+          <ul className="mt-6 divide-y divide-[var(--copper)]/25 border-y border-[var(--copper)]/25 text-sm font-medium text-[var(--fg)] sm:text-base">
+            {credentials.map((credential) => (
+              <li key={credential} className="py-2.5">{credential}</li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <div {...revealOnScroll(0.1)} className="min-w-0 space-y-5 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
@@ -65,20 +63,23 @@ export function ProfileBio({ className }: ProfileBioProps) {
         </div>
       </div>
 
-      <div {...revealOnScroll(0)} className="mt-12 grid gap-3 sm:grid-cols-3 lg:mt-16">
+      <div {...revealOnScroll(0)} className="mt-12 grid gap-x-8 gap-y-6 sm:grid-cols-3 lg:mt-16 lg:gap-x-12">
         {proofs.map((proof) => (
-          <Surface key={proof} variant="flat" className="p-5 lg:p-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)]/58">{t(`proof.${proof}.label`)}</p>
-            <p className="mt-3 text-xl font-semibold leading-tight text-[var(--fg)] lg:text-2xl">{t(`proof.${proof}.value`)}</p>
-          </Surface>
+          <div key={proof} className="border-t border-[var(--copper)]/40 pt-4">
+            <p className="text-sm text-[var(--fg-soft)]">{t(`proof.${proof}.label`)}</p>
+            <p className="mt-1.5 text-xl font-semibold leading-tight text-[var(--fg)] lg:text-3xl lg:tracking-tight">{t(`proof.${proof}.value`)}</p>
+          </div>
         ))}
       </div>
 
-      <div {...revealOnScroll(0.1)} className="mt-3 grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+      <dl {...revealOnScroll(0.1)} className="mt-10 divide-y divide-[var(--copper)]/25 border-y border-[var(--copper)]/25 lg:mt-14">
         {stats.map((stat) => (
-          <MetricTile key={stat.label} label={stat.label} value={stat.value} className="lg:p-6" />
+          <div key={stat.label} className="gap-x-8 py-4 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] sm:items-baseline">
+            <dt className="text-sm text-[var(--fg-soft)]">{stat.label}</dt>
+            <dd className="mt-1 text-base font-medium text-[var(--fg)] sm:mt-0">{stat.value}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </div>
   )
 }

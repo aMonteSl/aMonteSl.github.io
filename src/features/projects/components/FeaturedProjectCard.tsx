@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { ImageCarousel } from '@/components/ui'
+import { ImageCarousel, MetaLine } from '@/components/ui'
 import { LINKS } from '@/lib/constants'
 import { imageFrame, liftImage, revealOnScroll } from '@/lib/motion'
 import { localizePath, useLocale, useTranslations } from '@/i18n'
@@ -83,7 +83,7 @@ export function FeaturedProjectCard({
 
       <div className="grid min-w-0 grid-cols-1 gap-x-10 p-5 sm:p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-7">
         <div className="@container min-w-0">
-          <ProjectCardMeta period={status ? undefined : period} status={status} badges={badges} typeLabel={typeLabel} index={0} featured />
+          <ProjectCardMeta period={status ? undefined : period} status={status} badges={badges} typeLabel={typeLabel} />
 
           <h3 className="mt-5 whitespace-nowrap text-[min(24cqw,9rem)] font-semibold leading-none tracking-[-0.045em] text-[var(--fg)] transition-colors group-hover:text-[var(--accent)] lg:mt-4">
             {title}
@@ -93,7 +93,7 @@ export function FeaturedProjectCard({
             href={LINKS.codeXrDoi}
             target="_blank"
             rel="noreferrer noopener"
-            className="mt-5 inline-flex min-h-9 w-fit pointer-coarse:min-h-11 max-w-full items-center break-all rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1 text-[11px] font-mono text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)] lg:mt-4"
+            className="mt-5 inline-flex min-h-9 w-fit pointer-coarse:min-h-11 max-w-full items-center break-all text-sm text-[var(--fg-muted)] underline decoration-[var(--copper)] underline-offset-4 transition-colors hover:text-[var(--accent)] lg:mt-4"
             onClick={(event) => event.stopPropagation()}
           >
             DOI 10.1109/VISSOFT67405.2025.00034
@@ -105,11 +105,11 @@ export function FeaturedProjectCard({
             {summary}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-1.5 lg:mt-4">
+          <MetaLine className="mt-5 text-[var(--fg-soft)] lg:mt-4">
             {tags.slice(0, 6).map((tag) => (
               <TechTag key={tag} tech={tag} />
             ))}
-          </div>
+          </MetaLine>
 
           <div className="mt-5 border-t border-[var(--border)]/60 pt-4 lg:mt-auto">
             <ProjectCardLinks links={links} />

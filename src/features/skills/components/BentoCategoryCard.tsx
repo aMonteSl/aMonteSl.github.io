@@ -8,7 +8,7 @@ import { SkillChip } from './SkillChip'
 import { cn } from '@/lib/utils'
 import { revealOnScroll } from '@/lib/motion'
 import { getCategoryProficiency, getProficiencyTone } from '../proficiency'
-import { SkillLevelBadge } from './SkillLevelBadge'
+import { MetaLine } from '@/components/ui'
 
 /** Seconds between a card and its first chip, between chips, and the longest a chip can wait */
 const CHIPS_AFTER_CARD = 0.12
@@ -53,15 +53,13 @@ export function BentoCategoryCard({
     <div
       {...revealOnScroll(revealDelay)}
       className={cn(
-        'group @container relative flex cursor-pointer flex-col rounded-2xl p-5 lg:min-h-[min(44svh,26rem)] lg:p-6',
-        'bg-[var(--surface)]/50 backdrop-blur-md',
+        'group @container relative flex cursor-pointer flex-col rounded-2xl p-5 lg:min-h-[min(34svh,20rem)] lg:p-6',
+        'bg-[var(--surface)]/50',
         'border',
         'hover:bg-[var(--surface-strong)]/55',
         'transition-[background-color,border-color] duration-300',
-        'shadow-lg shadow-black/10',
         'focus-visible:outline-none focus-visible:ring-2',
-        categoryTone.border,
-        categoryTone.borderHover,
+        'border-[var(--copper)]/25 hover:border-[var(--copper)]/60',
         categoryTone.ring,
         sizeClasses[size]
       )}
@@ -76,17 +74,6 @@ export function BentoCategoryCard({
         }
       }}
     >
-      <div 
-        className="absolute inset-0 rounded-2xl opacity-30 pointer-events-none"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)
-          `,
-          backgroundSize: '20px 20px',
-        }}
-      />
-
       <CardGlow />
 
       <div className="relative z-10 flex flex-1 flex-col">
@@ -102,15 +89,13 @@ export function BentoCategoryCard({
             </p>
           )}
           </div>
-          <div className="flex shrink-0 items-center gap-2 @sm:flex-col @sm:items-end">
-            <span className="rounded-full border border-[var(--border)]/80 bg-black/18 px-2 py-1 text-[10px] font-semibold text-[var(--fg-muted)]/65">
-              {skills.length}
-            </span>
-            <SkillLevelBadge level={categoryLevel} label={t(`proficiency.${categoryLevel}`)} />
-          </div>
+          <MetaLine className="shrink-0">
+            <span>{skills.length}</span>
+            <span className={categoryTone.text}>{t(`proficiency.${categoryLevel}`)}</span>
+          </MetaLine>
         </div>
 
-        <div className="mb-5 flex flex-wrap gap-2 sm:gap-2.5">
+        <div className="-mx-2 mb-5 flex flex-wrap gap-x-2 gap-y-1">
           {skills.map((skillId, chipIndex) => {
             const skill = SKILLS[skillId]
             const Icon = getSkillIcon(skill.iconKey)
@@ -130,7 +115,7 @@ export function BentoCategoryCard({
           })}
         </div>
 
-        <div className="mt-auto border-t border-[var(--border)]/35 pt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--fg-muted)]/60 transition-colors group-hover:text-[var(--accent)]">
+        <div className="mt-auto pt-3 text-sm font-medium text-[var(--fg-soft)] transition-colors group-hover:text-[var(--accent)]">
           {t('actions.viewCategory')}
         </div>
       </div>

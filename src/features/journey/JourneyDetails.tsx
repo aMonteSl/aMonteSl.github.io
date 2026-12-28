@@ -1,6 +1,6 @@
 'use client'
 
-import { Badge } from '@/components/ui'
+import { MetaLine } from '@/components/ui'
 import { useTranslations } from '@/i18n'
 import type { JourneyItem } from './journeyItems'
 import type { JourneyState } from './useJourneyState'
@@ -45,14 +45,11 @@ export function JourneyDetails({ journey, item, milestoneId }: JourneyDetailsPro
       )}
 
       {tags.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5">
+        <MetaLine>
           {tags.map((tag) => (
-            <li key={tag} className="flex">
-              {/* The transition of the badge would delay it when the panel becomes visible */}
-              <Badge className="px-2 py-0.5 transition-none">{tag}</Badge>
-            </li>
+            <span key={tag}>{tag}</span>
           ))}
-        </ul>
+        </MetaLine>
       )}
 
       {link && (

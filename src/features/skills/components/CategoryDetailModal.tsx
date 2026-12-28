@@ -35,26 +35,25 @@ export function CategoryDetailModal({ categoryId, onClose }: CategoryDetailModal
       titleId="skill-category-modal-title"
       onClose={onClose}
     >
-      <div className="mb-6 rounded-xl border border-[var(--border)]/60 bg-black/15 p-4">
+      <div className="mb-6">
         <h3 className="mb-3 text-sm font-medium text-[var(--fg)]">
           {t('categoryModal.distribution')}
         </h3>
-        {/* Below xs a tile cell is ~50px wide, too narrow for a 10px uppercase "Intermediate", so the tiles
+        {/* Below xs a tile cell is ~50px wide, too narrow for "Intermediate", so the tiles
             become count + label rows; from xs they are the three-up tiles again, compact until sm. */}
-        <div className="grid grid-cols-1 gap-2 xs:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 xs:grid-cols-3">
           {distribution.map(({ level: distributionLevel, count }) => {
             const distributionTone = getProficiencyTone(distributionLevel)
             return (
               <div
                 key={distributionLevel}
                 className={cn(
-                  'flex items-center gap-3 rounded-lg border px-3 py-2 xs:block xs:p-2 xs:text-center sm:p-3',
-                  distributionTone.border,
-                  distributionTone.bg
+                  'flex items-baseline gap-3 border-t pt-2 xs:block',
+                  distributionTone.border
                 )}
               >
                 <div className={cn('text-lg font-semibold', distributionTone.text)}>{count}</div>
-                <div className="min-w-0 break-words text-[10px] uppercase tracking-[0.06em] text-[var(--fg-muted)] hyphens-auto xs:mt-1 sm:tracking-[0.14em]">
+                <div className="min-w-0 break-words text-sm text-[var(--fg-muted)] hyphens-auto">
                   {t(`proficiency.${distributionLevel}`)}
                 </div>
               </div>
@@ -67,7 +66,7 @@ export function CategoryDetailModal({ categoryId, onClose }: CategoryDetailModal
         <h3 className="mb-3 text-sm font-medium text-[var(--fg)]">
           {t('categoryModal.skills')}
         </h3>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-x-5 gap-y-2.5">
           {category.skills.map((skillId) => {
             const skill = SKILLS[skillId]
             const Icon = getSkillIcon(skill.iconKey)
@@ -76,11 +75,7 @@ export function CategoryDetailModal({ categoryId, onClose }: CategoryDetailModal
             return (
               <span
                 key={skillId}
-                className={cn(
-                  'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs',
-                  'bg-black/20 text-[var(--fg-muted)]',
-                  skillTone.border
-                )}
+                className="inline-flex items-center gap-2 text-sm text-[var(--fg-muted)]"
               >
                 <Icon className={cn('h-3.5 w-3.5', skillTone.text)} aria-hidden="true" />
                 {t(skill.labelKey)}

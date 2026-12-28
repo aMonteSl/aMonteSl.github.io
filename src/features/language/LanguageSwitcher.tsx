@@ -28,7 +28,7 @@ export function LanguageSwitcher({ compact = false, onSelect }: LanguageSwitcher
 
   return (
     <div
-      className="flex items-center gap-0.5 rounded-full bg-[var(--card)]/50 p-0.5 backdrop-blur-sm"
+      className="flex items-center gap-0.5"
       role="group"
       aria-label={t('selection')}
     >
@@ -51,11 +51,11 @@ export function LanguageSwitcher({ compact = false, onSelect }: LanguageSwitcher
             aria-pressed={isActive}
             title={localeNames[loc]}
             className={cn(
-              'relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 py-1.5',
+              'relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2.5 py-1.5',
               'transition-all duration-200',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]',
               isActive
-                ? 'bg-[var(--accent)]/15 shadow-sm'
+                ? 'bg-[var(--accent)]/15'
                 : 'opacity-60 hover:opacity-100 hover:bg-[var(--card)]',
               compact && isActive && 'max-md:hidden'
             )}

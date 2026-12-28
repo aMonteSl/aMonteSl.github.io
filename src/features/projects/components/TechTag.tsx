@@ -121,43 +121,9 @@ function getTechIcon(tech: string): IconType {
   return techIconMap[key] ?? FaCode
 }
 
-interface TechTagProps {
-  tech: string
-  className?: string
-}
-
-/**
- * Renders a tech tag with icon above and text below
- * Uses website colors for cohesive integration
- */
-export function TechTag({ tech, className = '' }: TechTagProps) {
-  const Icon = getTechIcon(tech)
-
-  return (
-    <div
-      className={`
-        flex flex-col items-center gap-1 px-2 py-1.5
-        rounded-lg bg-[var(--card)]/60 
-        border border-[var(--border)]/40
-        transition-all duration-200
-        hover:border-[var(--accent)]/40 hover:bg-[var(--card)]/80
-        group
-        ${className}
-      `}
-      title={tech}
-    >
-      <Icon
-        className="w-4 h-4 text-[var(--accent)] opacity-80 group-hover:opacity-100 transition-opacity"
-        aria-hidden="true"
-      />
-      <span
-        className="text-[11px] text-[var(--fg-muted)] leading-none whitespace-nowrap group-hover:text-[var(--fg)] transition-colors"
-        translate="no"
-      >
-        {tech}
-      </span>
-    </div>
-  )
+/** Name of a technology on a card */
+export function TechTag({ tech }: { tech: string }) {
+  return <span translate="no">{tech}</span>
 }
 
 /**

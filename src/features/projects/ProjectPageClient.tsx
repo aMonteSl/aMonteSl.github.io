@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   ArrowLeftIcon,
-  Badge,
   ChevronLeftIcon,
   ChevronRightIcon,
 } from '@/components/ui'
@@ -19,7 +18,6 @@ import {
   getAdjacentProjects,
   getLocalizedProjectDetail,
   getProjectDoi,
-  getTypeBadgeVariant,
 } from './detail'
 import { ProjectDetailHero } from './components/ProjectDetailHero'
 import { ProjectDetailLayout } from './components/ProjectDetailLayout'
@@ -151,15 +149,11 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
             {name}
             {rest && <span className="max-md:hidden"> — {rest}</span>}
           </p>
-          <div className="mt-1 hidden items-center justify-center gap-2 sm:flex">
+          <div className="mt-0.5 hidden items-center justify-center gap-3 text-xs text-[var(--fg-soft)] sm:flex">
             {typeLabel && (
-              <Badge variant={getTypeBadgeVariant(project.type)} className="px-2 py-0.5 text-[10px]">
-                {typeLabel}
-              </Badge>
+              <span>{typeLabel}</span>
             )}
-            <span className="truncate text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--fg-muted)]/70">
-              {content.status ?? period}
-            </span>
+            <span className="truncate">{content.status ?? period}</span>
           </div>
         </div>
 

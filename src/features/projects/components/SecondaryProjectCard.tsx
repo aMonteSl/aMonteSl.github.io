@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { ImageCarousel } from '@/components/ui'
+import { ImageCarousel, MetaLine } from '@/components/ui'
 import { imageFrame, liftImage, revealOnScroll } from '@/lib/motion'
 import { localizePath, useLocale, useTranslations } from '@/i18n'
 import { TechTag } from './TechTag'
@@ -91,9 +91,8 @@ export function SecondaryProjectCard({
           />
         ) : (
           <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-black/18">
-            <div className="absolute inset-x-6 top-1/2 h-px bg-[linear-gradient(90deg,transparent,var(--accent),transparent)] opacity-30" />
             <div className="text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]/72">
+              <p className="text-sm font-medium text-[var(--accent)]">
                 {typeLabel ?? t('types.academic')}
               </p>
               <p className="mt-2 text-xs text-[var(--fg-muted)]/68">{period}</p>
@@ -103,7 +102,7 @@ export function SecondaryProjectCard({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col p-5 lg:flex-none sm:p-6 xl:p-7">
-        <ProjectCardMeta period={period} status={status} badges={badges} typeLabel={typeLabel} index={index} />
+        <ProjectCardMeta period={period} status={status} badges={badges} typeLabel={typeLabel} />
 
         <h3 className="mt-4 text-balance text-2xl font-semibold leading-tight tracking-tight lg:text-[clamp(1.75rem,2.3vw,2.75rem)] text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
           {title}
@@ -113,16 +112,12 @@ export function SecondaryProjectCard({
           {summary}
         </p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-1.5">
+        <MetaLine className="mt-5 text-[var(--fg-soft)]">
           {tags.slice(0, MAX_TAGS).map((tag) => (
             <TechTag key={tag} tech={tag} />
           ))}
-          {tags.length > MAX_TAGS && (
-            <span className="rounded-lg bg-[var(--border)]/20 px-2 py-1 text-xs font-medium text-[var(--accent)]/70">
-              +{tags.length - MAX_TAGS}
-            </span>
-          )}
-        </div>
+          {tags.length > MAX_TAGS && <span>+{tags.length - MAX_TAGS}</span>}
+        </MetaLine>
 
         <div className="mt-auto border-t border-[var(--border)]/55 pt-4 xl:pt-5">
           <ProjectCardLinks links={links} />

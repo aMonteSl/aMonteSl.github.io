@@ -147,7 +147,7 @@ export function Lightbox({
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/18 bg-black/55 text-white/82 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-white/18 bg-black/55 text-white/82 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
                 aria-label={t('close')}
               >
                 <CloseIcon className="h-5 w-5" />
@@ -179,7 +179,7 @@ export function Lightbox({
                       event.stopPropagation()
                       onPrev()
                     }}
-                    className="absolute left-3 top-1/2 z-20 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-black/58 text-white/82 transition-colors hover:bg-white/10 hover:text-white sm:left-4"
+                    className="absolute left-3 top-1/2 z-20 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-md border border-white/18 bg-black/58 text-white/82 transition-colors hover:bg-white/10 hover:text-white sm:left-4"
                     aria-label={t('previous')}
                   >
                     <ChevronLeftIcon className="h-5 w-5" />
@@ -190,7 +190,7 @@ export function Lightbox({
                       event.stopPropagation()
                       onNext()
                     }}
-                    className="absolute right-3 top-1/2 z-20 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-black/58 text-white/82 transition-colors hover:bg-white/10 hover:text-white sm:right-4"
+                    className="absolute right-3 top-1/2 z-20 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-md border border-white/18 bg-black/58 text-white/82 transition-colors hover:bg-white/10 hover:text-white sm:right-4"
                     aria-label={t('next')}
                   >
                     <ChevronRightIcon className="h-5 w-5" />
@@ -200,7 +200,7 @@ export function Lightbox({
                     total={total}
                     current={currentIndex}
                     onSelect={onSelect}
-                    className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full border border-white/12 bg-black/58 px-2 py-1 backdrop-blur-sm"
+                    className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-md border border-white/12 bg-black/58 px-2 py-1 backdrop-blur-sm"
                   />
 
                   {showProgress && (

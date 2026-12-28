@@ -61,7 +61,7 @@ function RowContent({ row, journey }: { row: LogRow; journey: JourneyState }) {
       return (
         <h3 className="flex items-center gap-4 text-sm font-semibold tabular-nums tracking-[0.08em] lg:text-3xl lg:tracking-tight text-[var(--accent)]">
           {row.year}
-          <span className="h-px flex-1 bg-gradient-to-r from-[var(--accent)]/25 to-transparent" aria-hidden="true" />
+          <span className="h-px flex-1 bg-[var(--copper)]/30" aria-hidden="true" />
         </h3>
       )
     case 'end':
