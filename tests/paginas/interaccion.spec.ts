@@ -129,6 +129,10 @@ for (const idioma of IDIOMAS) {
       await asentar(page)
       ahora[(await punto.getAttribute('aria-label')) ?? ''] = await frasesDe(page, '#home')
     }
+    const proyectos = JSON.parse(readFileSync('src/content/projects.json', 'utf8')) as { title: string }[]
+    const vistos = Object.values(ahora).map((frases) => frases.join(' '))
+    const ausentes = proyectos.map(({ title }) => title.split(' — ')[0]).filter((nombre, i) => !vistos[i]?.includes(nombre))
+    expect.soft(ausentes, 'Proyectos que faltan en la portada').toEqual([])
     comprobarFichas(referencia(`fichas/${project.name}/${idioma}-destacados`, ahora), ahora)
   })
 

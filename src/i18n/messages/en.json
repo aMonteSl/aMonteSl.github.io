@@ -57,6 +57,16 @@
         "subtitle": "Internal VBGroup tool built end-to-end: Express/TypeScript backend with cloud integrations and a React + Tailwind frontend.",
         "metric": "Internal tool"
       },
+      "greenhouse": {
+        "title": "GreenHouse",
+        "subtitle": "Academic C++ greenhouse system with role-based users, sensors, cameras and file persistence.",
+        "metric": "High Distinction"
+      },
+      "stepbystep": {
+        "title": "StepByStep",
+        "subtitle": "Android/Kotlin walking-route app: records routes in real time, imports GPX files and calculates distance, time and elevation.",
+        "metric": "High Distinction"
+      },
       "github": "GitHub",
       "docs": "Docs",
       "website": "Website",

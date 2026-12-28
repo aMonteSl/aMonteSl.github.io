@@ -14,6 +14,8 @@ export const LINKS = {
   codeXrRepo: 'https://github.com/Code-XR-Project/Code-XR',
   codeXrDocs: 'https://code-xr.adrianmonteslinares.com/',
   dependentium: 'https://dependentium.github.io/',
+  greenhouseRepo: 'https://github.com/aMonteSl/GreenHouse',
+  stepByStepRepo: 'https://github.com/aMonteSl/StepByStep',
   codeXrMarketplace:
     'https://marketplace.visualstudio.com/items?itemName=aMonteSl.code-xr',
   codeXrDoi: 'https://doi.org/10.1109/VISSOFT67405.2025.00034',
