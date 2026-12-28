@@ -9,6 +9,9 @@ import { REDUCED_MOTION_QUERY } from './useReducedMotion'
  *   <div {...imageFrame(slug)}><ImageCarousel … /></div>   in both pages
  *   liftImage(slug)                                         right before navigating
  *
+ * `passImage` turns the page instead: the picture shown leaves by one side while the next page's comes in
+ * by the other. `animateOnBack` does either of them when the visitor goes back or forward.
+ *
  * Navigation never waits for it. With reduced motion, no image or an old browser, `liftImage`
  * does nothing and the page simply changes.
  */
@@ -16,7 +19,7 @@ export function imageFrame(key: string) {
   return {
     'data-image-frame': key,
     ref: (frame: HTMLElement | null) => {
-      if (!frame || flight?.key !== key) return
+      if (!frame || flight?.key !== key || flight.origin === frame) return
       requestAnimationFrame(() => landWhenSettled(frame, key))
     },
   }
@@ -24,15 +27,24 @@ export function imageFrame(key: string) {
 
 interface Flight {
   key: string
+  /** Frame with the same key in the page being left: not the destination, even if React renders it again */
+  origin: HTMLElement | null
   image: HTMLImageElement
+  /** Holds everything below, cut at the edges of the page: otherwise phones zoom out to show what sticks out */
+  stage: HTMLElement
   /** Page-coloured layer between the flying image and the pages, so one dissolves into the other */
   veil: HTMLElement
-  from: Placement
+  /** Where it takes off from, or the side it comes in by: 1 from the right, -1 from the left */
+  from: Placement | Side
+  /** The picture that makes room for one coming in by a side */
+  leaving?: HTMLImageElement
   landing: boolean
   timeout: number
   /** The image waiting under the flying one, hidden until it lands */
   destination?: HTMLImageElement
 }
+
+export type Side = 1 | -1
 
 /** Where an image is painted, and how much of it its frame lets through */
 interface Placement {
@@ -48,6 +60,13 @@ interface Placement {
 
 /** If the next page takes longer than this, the image lets go and the current page comes back */
 const MAX_WAIT_MS = 1500
+/** Size of the pictures at the edge of the screen when the page is turned */
+const PASSING_SCALE = 0.86
+/** Turning the page crosses the whole screen: it takes a little longer than a card */
+const PASSING_MS = 800
+/** Below the project's own bar, which stays put while the page is turned */
+const PASSING_LAYER = 29
+const LIFT_LAYER = 60
 /** Going back, the browser restores the scroll position a few frames after the page is there */
 const MAX_SCROLL_WAIT_MS = 300
 
@@ -55,75 +74,119 @@ let flight: Flight | null = null
 
 const cssEase = (easing: readonly number[]) => `cubic-bezier(${easing.join(', ')})`
 
+const canFly = () =>
+  typeof Element.prototype.animate === 'function' && !window.matchMedia(REDUCED_MOTION_QUERY).matches
+
+const findFrame = (key: string) => document.querySelector<HTMLElement>(`[data-image-frame="${CSS.escape(key)}"]`)
+
+/** The picture in a frame and where the visitor was seeing it, or nothing if it was off the screen */
+function pickUp(frame: HTMLElement | null, seenAtY: number) {
+  const source = frame && shownImage(frame)
+  if (!source) return null
+
+  const from = measure(source)
+  from.top += window.scrollY - seenAtY
+  if (from.top + from.height <= 0 || from.top >= window.innerHeight) return null
+  return { src: source.currentSrc || source.src, from }
+}
+
 /**
  * @param seenAtY Scroll position the visitor was seeing, when the browser may have moved it already
  */
 export function liftImage(key: string, seenAtY = window.scrollY) {
   endFlight()
-  if (typeof Element.prototype.animate !== 'function') return
-  if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return
+  if (!canFly()) return
 
-  const frame = document.querySelector<HTMLElement>(`[data-image-frame="${CSS.escape(key)}"]`)
-  const source = frame && shownImage(frame)
-  if (!source) return
+  const origin = findFrame(key)
+  const picked = pickUp(origin, seenAtY)
+  if (!picked) return
 
-  const from = measure(source)
-  from.top += window.scrollY - seenAtY
-  if (from.top + from.height <= 0 || from.top >= window.innerHeight) return
+  const image = flyingImage(picked.src, LIFT_LAYER + 1)
+  place(image, picked.from)
+  image.style.clipPath = clipPath(picked.from)
+  takeOff({ key, origin, image, from: picked.from }, LIFT_LAYER)
+}
 
+/**
+ * Turns the page: the picture in the frame `key` leaves and `next` comes in by the given side.
+ * `next.src` should be loaded beforehand, or it comes in empty.
+ */
+export function passImage(key: string, next: { key: string; src: string }, side: Side, seenAtY = window.scrollY) {
+  endFlight()
+  if (!canFly()) return
+
+  const picked = pickUp(findFrame(key), seenAtY)
+  let leaving: HTMLImageElement | undefined
+  if (picked) {
+    leaving = flyingImage(picked.src, PASSING_LAYER)
+    place(leaving, picked.from)
+    leaving.style.clipPath = clipPath(picked.from)
+    leaving.style.transformOrigin = 'center'
+  }
+
+  const image = flyingImage(next.src, PASSING_LAYER)
+  image.style.visibility = 'hidden'
+  takeOff({ key: next.key, origin: findFrame(next.key), image, from: side, leaving }, PASSING_LAYER)
+}
+
+function flyingImage(src: string, layer: number) {
   const image = document.createElement('img')
-  image.src = source.currentSrc || source.src
+  // Painted in the same frame as the veil: decoded later, the picture would blink
+  image.decoding = 'sync'
+  image.src = src
   image.alt = ''
   image.setAttribute('aria-hidden', 'true')
   Object.assign(image.style, {
     position: 'fixed',
-    zIndex: '61',
+    zIndex: String(layer),
     maxWidth: 'none',
+    objectFit: 'contain',
     pointerEvents: 'none',
     transformOrigin: '0 0',
     willChange: 'transform, clip-path',
-    clipPath: clipPath(from),
   })
-  place(image, from)
+  return image
+}
 
+function takeOff(start: Pick<Flight, 'key' | 'origin' | 'image' | 'from' | 'leaving'>, layer: number) {
   const veil = document.createElement('div')
   veil.setAttribute('aria-hidden', 'true')
   Object.assign(veil.style, {
     position: 'fixed',
     inset: '0',
-    zIndex: '60',
+    zIndex: String(layer),
     pointerEvents: 'none',
     background: 'var(--bg)',
   })
 
-  document.body.append(veil, image)
+  const stage = document.createElement('div')
+  stage.dataset.imageFlight = ''
+  Object.assign(stage.style, { position: 'absolute', inset: '0', overflow: 'hidden', pointerEvents: 'none' })
+  stage.append(veil, ...(start.leaving ? [start.leaving] : []), start.image)
+  document.body.append(stage)
   veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DURATION.fast * 1000, easing: cssEase(EASING) })
 
-  flight = { key, image, veil, from, landing: false, timeout: window.setTimeout(endFlight, MAX_WAIT_MS) }
+  flight = { ...start, stage, veil, landing: false, timeout: window.setTimeout(endFlight, MAX_WAIT_MS) }
 }
 
-interface BackFlight {
-  key: string
-  /** Page the image goes back to */
-  toPath: string
-  seenAtY: number
-}
+/** What to do on the way to each path; `seenAtY` is the scroll position the visitor was seeing */
+type BackRoutes = Record<string, (seenAtY: number) => void>
 
-let backFlight: BackFlight | null = null
+let back: { routes: BackRoutes; seenAtY: number } | null = null
 
-/** While the returned cleanup has not run, going back to `toPath` lifts the image too */
-export function liftImageOnBack(key: string, toPath: string) {
-  const armed: BackFlight = { key, toPath, seenAtY: window.scrollY }
+/** While the returned cleanup has not run, the browser's back and forward buttons animate towards these paths */
+export function animateOnBack(routes: BackRoutes) {
+  const armed = { routes, seenAtY: window.scrollY }
   // Going back, the browser may scroll before `popstate`; the scroll event always comes later
   const rememberScroll = () => {
     armed.seenAtY = window.scrollY
   }
 
-  backFlight = armed
+  back = armed
   window.addEventListener('scroll', rememberScroll, { passive: true })
   return () => {
     window.removeEventListener('scroll', rememberScroll)
-    if (backFlight === armed) backFlight = null
+    if (back === armed) back = null
   }
 }
 
@@ -132,11 +195,12 @@ export function liftImageOnBack(key: string, toPath: string) {
 if (typeof window !== 'undefined') window.addEventListener('popstate', handleBack)
 
 function handleBack(event: PopStateEvent) {
-  if (!backFlight) return
+  if (!back) return
 
-  const { key, toPath, seenAtY } = backFlight
+  const { routes, seenAtY } = back
   const trim = (path: string) => path.replace(/\/$/, '')
-  if (trim(window.location.pathname) !== trim(toPath)) return
+  const path = Object.keys(routes).find((route) => trim(route) === trim(window.location.pathname))
+  if (path === undefined) return
 
   // The page's smooth scrolling would slide through the whole page on the way to the card
   const root = document.documentElement
@@ -146,7 +210,7 @@ function handleBack(event: PopStateEvent) {
   }, MAX_SCROLL_WAIT_MS)
 
   // Swiping back on a phone already plays the system's own animation
-  if (!event.hasUAVisualTransition) liftImage(key, seenAtY)
+  if (!event.hasUAVisualTransition) routes[path](seenAtY)
 }
 
 /** Waits for the scroll position to stop jumping and bring the destination into view */
@@ -163,7 +227,7 @@ function landOn(frame: HTMLElement, key: string) {
   if (!flight || flight.key !== key) return
 
   const current = flight
-  const { image, veil, from } = current
+  const { image, veil, leaving } = current
   const destination = shownImage(frame)
   current.landing = true
   clearTimeout(current.timeout)
@@ -173,6 +237,7 @@ function landOn(frame: HTMLElement, key: string) {
     .finished.then(() => veil.remove(), () => {})
 
   showWithoutEntrance(frame)
+  if (typeof current.from === 'number') leaving?.animate(leaveBy(current.from), PASSING)
   if (!destination || !isOnScreen(destination)) {
     dissolve(current)
     return
@@ -180,6 +245,8 @@ function landOn(frame: HTMLElement, key: string) {
 
   // Both ends show the lifted picture; the destination may be on another slide of its gallery
   const to = measure(destination, image)
+  const from = typeof current.from === 'number' ? besideScreen(to, current.from) : current.from
+  image.style.visibility = ''
   destination.style.visibility = 'hidden'
   current.destination = destination
 
@@ -198,12 +265,34 @@ function landOn(frame: HTMLElement, key: string) {
         },
         { transform: 'none', clipPath: clipPath(to) },
       ],
-      { duration: DURATION.enter * 1000, easing: cssEase(EASING_SOFT) },
+      typeof current.from === 'number'
+        ? PASSING
+        : { duration: DURATION.enter * 1000, easing: cssEase(EASING_SOFT) },
     )
     .finished.then(() => {
       destination.style.visibility = ''
       dissolve(current)
     }, () => {})
+}
+
+const PASSING: KeyframeAnimationOptions = { duration: PASSING_MS, easing: cssEase(EASING), fill: 'forwards' }
+
+/** Both pictures travel the same distance, like two frames of one film */
+const leaveBy = (side: Side) => [
+  { transform: 'none' },
+  { transform: `translateX(${-side * window.innerWidth}px) scale(${PASSING_SCALE})` },
+]
+
+function besideScreen(to: Placement, side: Side): Placement {
+  const shrink = (value: number) => value * PASSING_SCALE
+  return {
+    left: to.left + side * window.innerWidth + (to.width - shrink(to.width)) / 2,
+    top: to.top + (to.height - shrink(to.height)) / 2,
+    width: shrink(to.width),
+    height: shrink(to.height),
+    crop: to.crop.map(shrink) as Placement['crop'],
+    radii: to.radii,
+  }
 }
 
 /** Hands over to the page underneath: its picture, corners and controls show through */
@@ -219,8 +308,7 @@ function endFlight() {
   if (!flight) return
 
   clearTimeout(flight.timeout)
-  flight.image.remove()
-  flight.veil.remove()
+  flight.stage.remove()
   if (flight.destination) flight.destination.style.visibility = ''
   flight = null
 }

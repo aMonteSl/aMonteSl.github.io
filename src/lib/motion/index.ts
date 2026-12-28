@@ -1,5 +1,5 @@
 export { DURATION, EASING, EASING_OUT, EASING_SOFT, EASING_SPRING } from './tokens'
-export { imageFrame, liftImage, liftImageOnBack } from './imageFlight'
+export { animateOnBack, imageFrame, liftImage, passImage, type Side } from './imageFlight'
 export { revealByParts, revealOnScroll, revealPart } from './reveal'
 export { lightOnScroll } from './litText'
 export { useReducedMotion } from './useReducedMotion'

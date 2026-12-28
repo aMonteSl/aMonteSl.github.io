@@ -255,6 +255,26 @@ body::before {
 }
 
 /*
+ * Project page. Its name spans the page like the home's titles, with a ceiling so the picture
+ * stays on the first screen; `--line-em` is its estimated width (ProjectName).
+ */
+@layer components {
+  .project-name {
+    font-size: min(calc(98cqw / var(--line-em)), 25cqw, 19svh);
+    /* Room for the descenders, which `.hero-word` would cut */
+    line-height: 1.16;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    margin-block: -0.12em -0.1em;
+  }
+}
+
+/* The line that joins the milestones, across on wide screens and down on the rest */
+.milestone-line {
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 25%, transparent));
+}
+
+/*
  * Hero name (HeroName.tsx). Each letter rises from behind the baseline of its word. `--lift` (0-1) is set around the pointer; it uses `translate` so it never
  * fights the entrance. Without motion the letters stay inline, exactly like plain text.
  */

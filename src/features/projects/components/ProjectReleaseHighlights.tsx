@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { CloseIcon, ExternalLinkIcon } from '@/components/ui'
+import { revealOnScroll } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import type { LocalizedProjectRelease, LocalizedProjectReleaseFeature } from '../detail'
+import { ProjectDetailSection } from './ProjectDetailSection'
 
 interface ProjectReleaseHighlightsProps {
   release: LocalizedProjectRelease
@@ -61,7 +63,7 @@ function ReleaseFeatureCard({
   }, [feature.id, onFlip, videoId])
 
   return (
-    <div className={cn('min-h-[19rem]', videoId && '[perspective:1400px]')}>
+    <div {...revealOnScroll()} className={cn('min-h-[19rem]', videoId && '[perspective:1400px]')}>
       <div
         className={cn(
           'relative h-full transition-transform duration-500 ease-out [transform-style:preserve-3d] motion-reduce:transition-none',
@@ -71,20 +73,20 @@ function ReleaseFeatureCard({
         <article
           onClick={videoId ? handleCardClick : undefined}
           className={cn(
-            'flex h-full min-w-0 flex-col rounded-xl border border-[var(--border)]/55 bg-black/14 p-4 [backface-visibility:hidden]',
+            'flex h-full min-w-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)]/60 p-5 [backface-visibility:hidden]',
             videoId &&
               'group cursor-pointer transition-colors duration-200 hover:border-[var(--accent)]/45 hover:bg-black/24'
           )}
           inert={isFlipped}
         >
-          <h3 className="text-sm font-semibold leading-snug text-[var(--fg)]">{feature.title}</h3>
+          <h3 className="text-lg font-semibold leading-snug tracking-[-0.015em] text-[var(--fg)]">{feature.title}</h3>
 
-          <p className="mt-2 text-xs leading-relaxed text-[var(--fg-muted)]">{feature.description}</p>
+          <p className="mt-2.5 text-sm leading-relaxed text-[var(--fg-muted)]">{feature.description}</p>
 
           {feature.bullets.length > 0 && (
             <ul className="mt-3 space-y-1.5">
               {feature.bullets.map((bullet) => (
-                <li key={bullet} className="relative pl-4 text-xs leading-relaxed text-[var(--fg-muted)]">
+                <li key={bullet} className="relative pl-4 text-sm leading-relaxed text-[var(--fg-muted)]">
                   <span
                     className="absolute left-0 top-[0.5em] h-1.5 w-1.5 rounded-full bg-[var(--accent)]/70"
                     aria-hidden
@@ -96,7 +98,7 @@ function ReleaseFeatureCard({
           )}
 
           {(videoId || feature.docsUrl) && (
-          <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div className="mt-auto flex flex-wrap items-center gap-x-3 pt-4 gap-y-2">
           {videoId && (
             <button
               type="button"
@@ -130,7 +132,7 @@ function ReleaseFeatureCard({
 
         {videoId && (
           <div
-            className="absolute inset-0 flex flex-col overflow-hidden rounded-xl border border-[var(--accent)]/40 bg-black/45 p-3 [backface-visibility:hidden] [transform:rotateY(180deg)]"
+            className="absolute inset-0 flex flex-col overflow-hidden rounded-xl border border-[var(--accent)]/40 bg-[var(--charcoal)] p-3 [backface-visibility:hidden] [transform:rotateY(180deg)]"
             inert={!isFlipped}
           >
             <div className="flex items-center justify-between gap-2">
@@ -216,20 +218,25 @@ export function ProjectReleaseHighlights({
   }
 
   return (
-    <section className="rounded-2xl border border-[var(--border)]/70 bg-[var(--surface)]/45 p-5 backdrop-blur-sm sm:p-6 lg:p-5">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{release.title}</p>
-        <span className="rounded-full border border-[var(--accent)]/24 bg-black/16 px-2.5 py-1 font-mono text-[11px] text-[var(--fg)]">
-          v{release.version}
-        </span>
-        <span className="text-xs font-medium text-[var(--fg-muted)]">{release.date}</span>
-      </div>
-
+    <ProjectDetailSection
+      layout="above"
+      title={release.title}
+      aside={
+        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-medium text-[var(--fg-muted)]">
+          <span className="rounded-full border border-[var(--accent)]/24 bg-black/16 px-2.5 py-1 font-mono text-xs text-[var(--fg)]">
+            v{release.version}
+          </span>
+          <span>{release.date}</span>
+        </p>
+      }
+    >
       {release.codename && (
-        <p className="mt-3 text-lg font-semibold text-[var(--fg)] sm:text-xl">{release.codename}</p>
+        <p {...revealOnScroll()} className="text-xl font-medium tracking-[-0.02em] text-[var(--accent)] sm:text-3xl">
+          {release.codename}
+        </p>
       )}
 
-      <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[var(--fg-muted)] lg:text-[13px] lg:leading-[1.62]">
+      <p {...revealOnScroll()} className="mt-3 max-w-[46rem] text-base leading-[1.75] text-[var(--fg-muted)] lg:text-[1.0625rem]">
         {release.intro}
       </p>
 
@@ -240,7 +247,7 @@ export function ProjectReleaseHighlights({
               href={release.tutorialUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 min-h-11 px-4 py-2 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               {tutorialLabel}
@@ -251,7 +258,7 @@ export function ProjectReleaseHighlights({
               href={release.writtenTutorialUrl}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 px-3 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/24 bg-black/16 min-h-11 px-4 py-2 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)]/45 hover:text-[var(--fg)]"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               {writtenTutorialLabel}
@@ -260,7 +267,7 @@ export function ProjectReleaseHighlights({
         </div>
       )}
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {release.features.map((feature) => (
           <ReleaseFeatureCard
             key={feature.id}
@@ -275,6 +282,6 @@ export function ProjectReleaseHighlights({
           />
         ))}
       </div>
-    </section>
+    </ProjectDetailSection>
   )
 }

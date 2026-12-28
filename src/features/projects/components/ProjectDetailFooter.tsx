@@ -24,7 +24,7 @@ export function ProjectDetailFooter() {
   const { copiedEmail, copyEmail } = useEmailCopyFeedback()
 
   return (
-    <footer className="rounded-2xl border border-[var(--border)]/60 bg-[var(--surface)]/30 px-4 py-4 backdrop-blur-sm sm:px-5">
+    <footer className="mt-10 border-t border-[var(--border)] pt-6 lg:mt-16">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-[var(--fg)]">{SITE.author}</p>

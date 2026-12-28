@@ -96,6 +96,8 @@ export interface ImageCarouselProps {
   rounded?: boolean
   /** CSS object-fit for images. Default: 'cover' */
   objectFit?: 'cover' | 'contain'
+  /** Fills what a `contain` image leaves empty with a blurred copy of it. Default: false */
+  ambient?: boolean
   /** Whether clicking the image opens a full-screen gallery. Default: false */
   enableLightbox?: boolean
 }
@@ -129,6 +131,7 @@ export function ImageCarousel({
   arrowSize = 'md',
   rounded = true,
   objectFit = 'cover',
+  ambient = false,
   enableLightbox = false,
 }: ImageCarouselProps) {
   const t = useTranslations('carousel')
@@ -320,6 +323,14 @@ export function ImageCarousel({
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: 'easeInOut' }}
         >
+          {/* Blurred small and then enlarged: a fraction of the work of blurring it at full size */}
+          {ambient && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 m-auto size-1/4 scale-[4.6] bg-cover bg-center opacity-35 blur-[10px]"
+              style={{ backgroundImage: `url("${currentImage}")` }}
+            />
+          )}
           <Image
             src={currentImage}
             alt={imageAlt}

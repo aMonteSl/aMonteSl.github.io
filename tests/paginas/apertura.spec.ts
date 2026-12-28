@@ -14,7 +14,7 @@ async function vigilarVuelos(page: Page) {
     ventana.vuelos = 0
     new MutationObserver((cambios) => {
       for (const { addedNodes } of cambios) {
-        for (const nodo of addedNodes) if (nodo instanceof HTMLImageElement && nodo.parentElement === document.body) ventana.vuelos!++
+        for (const nodo of addedNodes) if (nodo instanceof HTMLElement && 'imageFlight' in nodo.dataset) ventana.vuelos! += nodo.querySelectorAll('img').length
       }
     }).observe(document, { childList: true, subtree: true })
   })
@@ -36,7 +36,7 @@ async function llegarATarjeta(page: Page) {
 
 /** Ni imágenes sueltas ni imágenes escondidas: la página queda como si no hubiera habido animación */
 async function sinRestos(page: Page) {
-  await expect(page.locator('body > img, body > div[aria-hidden="true"][style*="z-index: 60"]')).toHaveCount(0)
+  await expect(page.locator('[data-image-flight]')).toHaveCount(0)
   await expect(page.locator(`[data-image-frame="${PROYECTO}"] img`).last()).toBeVisible()
 }
 
@@ -91,6 +91,60 @@ test.describe('con animaciones', () => {
     await sinRestos(page)
   })
 
+  test('pasar de un proyecto a otro cruza las dos imágenes, también con el botón atrás', async ({ page }) => {
+    await page.goto('/es/projects/code-xr/', { waitUntil: 'networkidle' })
+    await page.locator('nav').getByRole('link', { name: 'Siguiente proyecto' }).click()
+    await expect(page).toHaveURL(DETALLE)
+    expect(await vuelos(page)).toBe(2)
+    await sinRestos(page)
+    expect(await altura(page)).toBe(0)
+
+    await page.goBack()
+    await expect(page).toHaveURL('/es/projects/code-xr/')
+    await expect.poll(() => vuelos(page)).toBe(4)
+    await expect(page.locator('[data-image-flight]')).toHaveCount(0)
+    await expect(page.locator('[data-image-frame="code-xr"] img').last()).toBeVisible()
+  })
+
+  test('el panel del final abre el siguiente proyecto con su imagen y atrás la devuelve', async ({ page }) => {
+    await page.goto('/es/projects/code-xr/', { waitUntil: 'networkidle' })
+    const panel = page.locator(`a:has([data-image-frame="${PROYECTO}"])`)
+    await panel.evaluate((el) => window.scrollBy({ top: el.getBoundingClientRect().top - 100, behavior: 'instant' }))
+    await page.waitForTimeout(1000)
+    const inicial = await altura(page)
+
+    await panel.click()
+    await expect(page).toHaveURL(DETALLE)
+    expect(await vuelos(page)).toBe(1)
+    await sinRestos(page)
+    expect(await altura(page)).toBe(0)
+
+    await page.goBack()
+    await expect(page).toHaveURL('/es/projects/code-xr/')
+    await expect.poll(() => vuelos(page)).toBe(2)
+    await sinRestos(page)
+    expect(Math.abs((await altura(page)) - inicial)).toBeLessThan(5)
+    await expect(panel).toBeInViewport()
+  })
+
+  test('las imágenes que cruzan no ensanchan la página', async ({ page }) => {
+    // En un móvil, lo que se sale por un lado aleja toda la página de golpe
+    await page.goto('/es/projects/code-xr/', { waitUntil: 'networkidle' })
+    await page.evaluate(() => {
+      const ventana = window as Window & { sobra?: number }
+      const medir = () => {
+        const { scrollWidth, clientWidth } = document.documentElement
+        ventana.sobra = Math.max(ventana.sobra ?? 0, scrollWidth - clientWidth)
+        requestAnimationFrame(medir)
+      }
+      medir()
+    })
+    await page.locator('nav').getByRole('link', { name: 'Siguiente proyecto' }).click()
+    await expect(page).toHaveURL(DETALLE)
+    await sinRestos(page)
+    expect(await page.evaluate(() => (window as Window & { sobra?: number }).sobra)).toBe(0)
+  })
+
   test('sin soporte del navegador, el proyecto se abre igual', async ({ page }) => {
     await llegarATarjeta(page)
     await page.evaluate(() => {
@@ -111,5 +165,14 @@ test('con movimiento reducido no vuela ninguna imagen', async ({ page }) => {
   await page.goBack()
   await expect(page).toHaveURL(INICIO)
   await expect(tarjeta(page)).toBeInViewport()
+  expect(await vuelos(page)).toBe(0)
+})
+
+test('con movimiento reducido se pasa de proyecto sin que cruce nada', async ({ page }) => {
+  await vigilarVuelos(page)
+  await page.goto('/es/projects/code-xr/', { waitUntil: 'networkidle' })
+  await page.locator('nav').getByRole('link', { name: 'Siguiente proyecto' }).click()
+  await expect(page).toHaveURL(DETALLE)
+  await sinRestos(page)
   expect(await vuelos(page)).toBe(0)
 })

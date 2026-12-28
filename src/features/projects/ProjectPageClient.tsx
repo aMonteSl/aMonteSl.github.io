@@ -3,14 +3,14 @@
 import { useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
 import {
   ArrowLeftIcon,
   Badge,
   ChevronLeftIcon,
   ChevronRightIcon,
 } from '@/components/ui'
-import { liftImage, liftImageOnBack } from '@/lib/motion'
+import { whenIdle } from '@/lib/idle'
+import { animateOnBack, liftImage, passImage, type Side } from '@/lib/motion'
 import { localizeHash, localizePath, useLocale, useTranslations } from '@/i18n'
 import { getProjects } from './data'
 import {
@@ -24,11 +24,15 @@ import { ProjectDetailHero } from './components/ProjectDetailHero'
 import { ProjectDetailLayout } from './components/ProjectDetailLayout'
 import { ProjectDetailSummary } from './components/ProjectDetailSummary'
 import { ProjectDetailFooter } from './components/ProjectDetailFooter'
+import { ProjectNextPanel } from './components/ProjectNextPanel'
 import { ProjectMilestones } from './components/ProjectMilestones'
 import { ProjectReleaseHighlights } from './components/ProjectReleaseHighlights'
 import { ProjectTechRail } from './components/ProjectTechRail'
 import type { Project } from './types'
 import { getLocalizedProjectTitle, getProjectImagePaths } from './types'
+
+/** Set when a project is opened from the panel at the end of another: going back returns the picture there */
+let openedFromPanel: { from: string; to: string } | null = null
 
 interface ProjectPageClientProps {
   project: Project
@@ -64,38 +68,79 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
     })
   }, [locale, project.slug, projects, router])
 
-  // Back button: the image returns to its card
-  useEffect(() => liftImageOnBack(project.slug, localizePath('/', locale)), [locale, project.slug])
+  // Back and forward buttons: the image returns to where it came from, or the page is turned
+  useEffect(() => {
+    // By slug: the page's project arrives from the server, it is not the same object as the one in the list
+    const position = projects.findIndex((item) => item.slug === project.slug)
+    const toProject = (target: Project, side: Side) => (seenAtY: number) => {
+      const cameFromItsPanel = openedFromPanel?.from === target.slug && openedFromPanel.to === project.slug
+      openedFromPanel = null
+      if (cameFromItsPanel) liftImage(project.slug, seenAtY)
+      else passImage(project.slug, openingImage(target), side, seenAtY)
+    }
+
+    return animateOnBack({
+      [localizePath('/', locale)]: (seenAtY) => liftImage(project.slug, seenAtY),
+      ...Object.fromEntries(
+        projects
+          .filter((target) => target.slug !== project.slug)
+          .map((target) => [
+            localizePath(`/projects/${target.slug}`, locale),
+            toProject(target, projects.indexOf(target) > position ? 1 : -1),
+          ])
+      ),
+    })
+  }, [locale, project.slug, projects])
+
+  // The pictures of the projects next to this one, ready to come in
+  useEffect(
+    () =>
+      whenIdle(() => {
+        for (const neighbour of [prev, next]) if (neighbour) new Image().src = openingImage(neighbour).src
+      }),
+    [prev, next]
+  )
+
+  const turnTo = (target: Project, side: Side) => {
+    openedFromPanel = null
+    passImage(project.slug, openingImage(target), side)
+  }
+
+  // The last project leads to the first one
+  const following = next ?? projects.find((item) => item.slug !== project.slug)
 
   const prevTitle = prev ? getLocalizedProjectTitle(prev, locale) : undefined
   const nextTitle = next ? getLocalizedProjectTitle(next, locale) : undefined
 
   const nav = (
     <nav className="sticky top-0 z-30 border-b border-[var(--border)]/55 bg-[var(--bg)]/82 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-7xl items-center gap-1.5 px-2 py-2 sm:gap-2 sm:px-5 sm:py-2.5 lg:px-8">
-        <Link
-          href={localizeHash('#projects', locale)}
-          onNavigate={() => liftImage(project.slug)}
-          aria-label={t('back')}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-transparent px-2.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--border)]/70 hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] sm:min-w-0 sm:justify-start"
-        >
-          <ArrowLeftIcon className="h-5 w-5 sm:h-4 sm:w-4" />
-          <span className="hidden sm:inline">{t('back')}</span>
-        </Link>
-
-        {prev && (
+      <div className="mx-auto grid w-full max-w-[110rem] grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] items-center gap-1.5 px-2 py-2 sm:gap-2 sm:px-5 sm:py-2.5 lg:px-9">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <Link
-            href={localizePath(`/projects/${prev.slug}`, locale)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] md:min-w-0 md:max-w-44 md:justify-start md:px-2.5"
-            aria-label={t('navigation.prev')}
-            title={prevTitle}
+            href={localizeHash('#projects', locale)}
+            onNavigate={() => liftImage(project.slug)}
+            aria-label={t('back')}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-transparent px-2.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--border)]/70 hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] sm:min-w-0 sm:justify-start"
           >
-            <ChevronLeftIcon className="h-4 w-4 shrink-0 md:h-3.5 md:w-3.5" />
-            <span className="hidden truncate md:inline">{prevTitle}</span>
+            <ArrowLeftIcon className="h-5 w-5 sm:h-4 sm:w-4" />
+            <span className="hidden whitespace-nowrap sm:inline">{t('back')}</span>
           </Link>
-        )}
 
-        <div className="min-w-0 flex-1 text-center">
+          {prev && (
+            <Link
+              href={localizePath(`/projects/${prev.slug}`, locale)}
+              onNavigate={() => turnTo(prev, -1)}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] md:min-w-0 md:max-w-44 md:justify-start md:px-2.5"
+              aria-label={t('navigation.prev')}
+              title={prevTitle}
+            >
+              <ChevronLeftIcon className="h-4 w-4 shrink-0 md:h-3.5 md:w-3.5" />
+              <span className="hidden truncate md:inline">{prevTitle}</span>
+            </Link>
+          )}
+        </div>
+
+        <div className="hero-enter min-w-0 text-center">
           <p className="truncate text-sm font-semibold text-[var(--fg)]">{title}</p>
           <div className="mt-1 hidden items-center justify-center gap-2 sm:flex">
             {typeLabel && (
@@ -112,7 +157,8 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
         {next && (
           <Link
             href={localizePath(`/projects/${next.slug}`, locale)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] md:min-w-0 md:max-w-44 md:justify-start md:px-2.5"
+            onNavigate={() => turnTo(next, 1)}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] justify-self-end md:min-w-0 md:max-w-44 md:justify-start md:px-2.5"
             aria-label={t('navigation.next')}
             title={nextTitle}
           >
@@ -127,52 +173,68 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
   return (
     <>
       <ProjectDetailBackground />
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.28 }}>
-        <ProjectDetailLayout
-          nav={nav}
-          hero={
-            <ProjectDetailHero
-              slug={project.slug}
-              title={title}
-              summary={content.summary}
-              images={galleryImages}
-              typeLabel={typeLabel}
-              status={content.status}
-              badges={content.badges}
-              period={project.period}
-              links={detailLinks}
-              doi={doi}
+      <ProjectDetailLayout
+        nav={nav}
+        hero={
+          <ProjectDetailHero
+            slug={project.slug}
+            title={title}
+            summary={content.summary}
+            images={galleryImages}
+            typeLabel={typeLabel}
+            status={content.status}
+            badges={content.badges}
+            period={project.period}
+            links={detailLinks}
+            doi={doi}
+          />
+        }
+        release={
+          content.release ? (
+            <ProjectReleaseHighlights
+              release={content.release}
+              watchLabel={t('release.watch')}
+              tutorialLabel={t('release.tutorial')}
+              writtenTutorialLabel={t('release.writtenTutorial')}
+              closeLabel={t('release.close')}
+              youtubeLabel={t('release.youtube')}
+              docsLabel={t('release.docs')}
             />
-          }
-          release={
-            content.release ? (
-              <ProjectReleaseHighlights
-                release={content.release}
-                watchLabel={t('release.watch')}
-                tutorialLabel={t('release.tutorial')}
-                writtenTutorialLabel={t('release.writtenTutorial')}
-                closeLabel={t('release.close')}
-                youtubeLabel={t('release.youtube')}
-                docsLabel={t('release.docs')}
-              />
-            ) : undefined
-          }
-          summary={
-            <ProjectDetailSummary
-              title={t('detail.summaryTitle')}
-              body={content.detailSummary}
-              roleTitle={t('role')}
-              role={content.role}
+          ) : undefined
+        }
+        summary={
+          <ProjectDetailSummary
+            title={t('detail.summaryTitle')}
+            body={content.detailSummary}
+            roleTitle={t('role')}
+            role={content.role}
+          />
+        }
+        milestones={<ProjectMilestones title={t('detail.milestones')} milestones={content.milestones} />}
+        tech={<ProjectTechRail title={t('tech')} tech={project.tech} />}
+        next={
+          following && (
+            <ProjectNextPanel
+              slug={following.slug}
+              title={getLocalizedProjectTitle(following, locale)}
+              image={openingImage(following).src}
+              href={localizePath(`/projects/${following.slug}`, locale)}
+              label={t('navigation.next')}
+              onNavigate={() => {
+                openedFromPanel = { from: project.slug, to: following.slug }
+                liftImage(following.slug)
+              }}
             />
-          }
-          milestones={<ProjectMilestones title={t('detail.milestones')} milestones={content.milestones} />}
-          tech={<ProjectTechRail title={t('tech')} tech={project.tech} />}
-          footer={<ProjectDetailFooter />}
-        />
-      </motion.div>
+          )
+        }
+        footer={<ProjectDetailFooter />}
+      />
     </>
   )
 }
+
+/** The picture a project page opens with */
+const openingImage = (project: Project) => ({ key: project.slug, src: getProjectImagePaths(project)[0] })
 
 function ProjectDetailBackground() {
   return (
