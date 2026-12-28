@@ -7,6 +7,7 @@
  * Keep them as full literals: Tailwind v4 only generates classes it can see in source.
  */
 export const SIDEBAR_WIDTH_CLASS = 'w-[17rem]'
+export const SIDEBAR_WIDTH_PX = 17 * 16
 
 /** Applied to the home content and footer at xl+ (17rem sidebar + 2rem gutter). */
 export const SIDEBAR_CONTENT_OFFSET_CLASS = 'xl:ml-[17rem] xl:pl-8'
