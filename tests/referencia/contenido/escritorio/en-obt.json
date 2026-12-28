@@ -8,12 +8,19 @@
       "Work",
       "Nov 2025–Jan 2026",
       "GreenHouse — AST High Distinction",
+      "(current language)",
+      "OBT",
+      "— Online Booking Tool",
       "Work",
       "Nov 2025–Jan 2026",
-      "OBT — Online Booking Tool",
       "Internal SaaS platform developed during my VBGroup internship to manage travel booking requests for client companies. The system supports request intake, agent-managed cost estimates, approval flows, reservation processing, automated email notifications, and role-based access across five user tiers.",
+      "Highlights",
+      "Designed a scalable role-based backend with five profiles: SuperAdmin, Admin, Agent, Manager, and Employee, using MVC patterns and middleware-driven access control.",
+      "Implemented interactive JWT-secured email actions for cost estimate approvals, travel notifications, and booking confirmations.",
+      "Started with backend and database design, then expanded into React frontend work, state management, booking workflows, and REST API integration.",
       "Project narrative",
-      "OBT was built as an internal tool for VBGroup during my curricular internship. Its purpose was to centralize travel booking requests from client companies and give agents a structured workflow to review requirements, prepare cost estimates, process approved reservations, and send confirmations.",
+      "OBTwasbuiltasaninternaltoolforVBGroupduringmycurricularinternship.",
+      "Its purpose was to centralize travel booking requests from client companies and give agents a structured workflow to review requirements, prepare cost estimates, process approved reservations, and send confirmations.",
       "The backend was designed around a clean MVC architecture with role-based access control for five profiles: SuperAdmin, Admin, Agent, Manager, and Employee. I worked on the REST API, middleware-based authorization, Swagger documentation, Cosmos DB collections, Azure Blob Storage containers, and JWT-secured actions for interactive email approvals.",
       "The project later expanded into full-stack work. I contributed to the React and Vite frontend, integrated the API from the UI, and supported multi-step booking flows with state management and Tailwind CSS. The result was a practical internal platform focused on operational clarity, secure approval flows, and maintainable delivery.",
       "Role & contributions",
@@ -29,7 +36,10 @@
       "Azure CosmosDB",
       "Azure Blob Storage",
       "JWT",
-      "REST API"
+      "REST API",
+      "Next project",
+      "GreenHouse",
+      "— AST High Distinction"
     ],
     "pie": [
       "Adrián Montes Linares",
@@ -41,13 +51,16 @@
   "enlaces": [
     "#main-content",
     "/#projects",
+    "/es/projects/obt/",
     "/projects/dependentium/",
     "/projects/honor-course-1/",
+    "/projects/obt/",
     "https://github.com/aMonteSl",
     "https://www.linkedin.com/in/adrianmonteslinares/",
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/projects/honor-course-1/01-umlet-architecture.webp | ",
     "http://localhost:4183/projects/obt/logo.jpg | OBT — Online Booking Tool"
   ]
 }

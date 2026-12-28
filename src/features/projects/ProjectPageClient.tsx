@@ -27,6 +27,7 @@ import { ProjectDetailSummary } from './components/ProjectDetailSummary'
 import { ProjectDetailFooter } from './components/ProjectDetailFooter'
 import { splitProjectTitle } from './components/ProjectName'
 import { ProjectNextPanel } from './components/ProjectNextPanel'
+import { ProjectHighlights } from './components/ProjectHighlights'
 import { ProjectMilestones } from './components/ProjectMilestones'
 import { ProjectReleaseHighlights } from './components/ProjectReleaseHighlights'
 import { ProjectTechRail } from './components/ProjectTechRail'
@@ -200,6 +201,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
             doi={doi}
           />
         }
+        highlights={<ProjectHighlights title={t('highlights')} highlights={content.highlights} />}
         release={
           content.release ? (
             <ProjectReleaseHighlights

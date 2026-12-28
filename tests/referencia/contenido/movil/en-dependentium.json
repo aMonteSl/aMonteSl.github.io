@@ -3,14 +3,19 @@
     "general": [
       "Skip to main content",
       "Dependentium",
+      "Dependentium",
       "1 / 4",
       "Research",
       "Ongoing research",
-      "Dependentium",
       "Research project at URJC on Nix packages, their dependencies and their known vulnerabilities over time. Its first public result is the Nix Census: every public repository with .nix files that could be found on GitHub and gitlab.com, close to 200,000 on GitHub and 19,000 on GitLab, refreshed with a new sweep every month.",
       "Website",
+      "Highlights",
+      "GitHub census: 196,811 repositories and 3,489,824 .nix files, found with code search split into size windows to get past its 1,000-results-per-query limit.",
+      "GitLab census: 7.1 million public projects listed by id to find 19,182 repositories and 2,180,525 .nix files, with no global code search available.",
+      "Monthly sweeps compared with each other, published with their method, limits and interactive charts at dependentium.github.io.",
       "Project narrative",
-      "Dependentium studies the Nix ecosystem: which packages public projects depend on, how those dependencies change, and which known vulnerabilities they carry over time. It is part of the URJC research project \"Dependencies in complex collections of software modules\" (PID2022-139551NB-I00).",
+      "DependentiumstudiestheNixecosystem:whichpackagespublicprojectsdependon,howthosedependencieschange,andwhichknownvulnerabilitiestheycarryovertime.",
+      "It is part of the URJC research project \"Dependencies in complex collections of software modules\" (PID2022-139551NB-I00).",
       "The first step is a census of Nix code in public repositories. GitHub has code search, so .nix files are found size range by size range and each repository's git tree is then listed from its last commit. gitlab.com has no global code search, so every public project is listed by id and the ones whose languages include Nix become candidates. Both sweeps end in the same shape: one JSONL record per repository with the .nix paths of its tree, and the blob SHAs in a separate file.",
       "The census is published at dependentium.github.io with its method, its limits and interactive charts, and it is repeated every month to measure how the use of Nix grows. It is the input for the later analysis of dependencies and vulnerabilities.",
       "Role & contributions",
@@ -24,7 +29,10 @@
       "Software Heritage",
       "Git",
       "JSONL",
-      "Docker"
+      "Docker",
+      "Next project",
+      "OBT",
+      "— Online Booking Tool"
     ],
     "pie": [
       "Adrián Montes Linares",
@@ -36,7 +44,9 @@
   "enlaces": [
     "#main-content",
     "/#projects",
+    "/es/projects/dependentium/",
     "/projects/code-xr/",
+    "/projects/dependentium/",
     "/projects/obt/",
     "https://dependentium.github.io/",
     "https://github.com/aMonteSl",
@@ -44,6 +54,7 @@
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/projects/obt/logo.jpg | ",
     "http://localhost:4183/projects/dependentium/01-nix-file-size-density.webp | Dependentium — image 1 of 4"
   ]
 }
