@@ -116,7 +116,7 @@
     "name": "Adrián Montes Linares",
     "role": "Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación (UPM), con experiencia en Cloud, Sistemas N2, desarrollo Full-Stack y visualización XR de software",
     "bio1": "Soy Ingeniero Telemático por la Universidad Rey Juan Carlos, titulado en enero de 2026. He trabajado en desarrollo software, sistemas, operación cloud y visualización de datos. Me importa que las herramientas que hago se puedan mantener y estén bien documentadas.",
-    "bio2": "Actualmente compagino el máster en la UPM con un puesto de Técnico Especialista en el proyecto de investigación de la URJC «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00), financiado por la Agencia Estatal de Investigación. Antes, de marzo a septiembre de 2026, hice prácticas extracurriculares en SATEC dentro de Cloud & Sistemas N2, donde trabajé con peticiones de soporte, incidencias, operación de infraestructura, máquinas virtuales, parcheo de vulnerabilidades, acceso SSH/RDP y herramientas como Nagios, AMS, Veeam Backup, NetApp y VMware.",
+    "bio2": "Actualmente compagino el máster en la UPM con un puesto de Técnico Especialista en el proyecto de investigación de la URJC «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00), financiado por la Agencia Estatal de Investigación. Ese trabajo me lleva a FOSDEM 2027, en Bruselas, como ponente de la charla «Every public Nix repository on GitHub and GitLab». Antes de este puesto, de marzo a septiembre de 2026, hice prácticas extracurriculares en SATEC dentro de Cloud & Sistemas N2, donde trabajé con peticiones de soporte, incidencias, operación de infraestructura, máquinas virtuales, parcheo de vulnerabilidades, acceso SSH/RDP y herramientas como Nagios, AMS, Veeam Backup, NetApp y VMware.",
     "bio2Upcoming": "El 8 de octubre de 2026 me incorporo como Técnico Especialista al proyecto de investigación de la URJC «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00), financiado por la Agencia Estatal de Investigación, y lo compaginaré con el máster en la UPM. Hasta septiembre de 2026 hice prácticas extracurriculares en SATEC dentro de Cloud & Sistemas N2, donde trabajé con requests, incidencias, operación de infraestructura, máquinas virtuales, parcheo de vulnerabilidades, acceso SSH/RDP y herramientas como Nagios, AMS, Veeam Backup, NetApp y VMware.",
     "stats": {
       "experience": "Experiencia",
@@ -833,12 +833,13 @@
       "codexr": {
         "role": "Autor & Lead Developer",
         "org": "Code-XR (Open Source)",
-        "desc": "Extensión de VS Code para visualizar métricas de software en XR/3D. Empezó como trabajo fin de grado y fue aceptada en VISSOFT @ ICSME 2025. La versión 1.1.0 ya salió fuera del TFG, y la 1.2.0, de julio de 2026, añadió el grafo de dependencias, los dos análisis de Git y las sesiones entre redes. Sigo desarrollándola.",
+        "desc": "Extensión de VS Code para visualizar métricas de software en XR/3D. Empezó como trabajo fin de grado y fue aceptada en VISSOFT @ ICSME 2025. La versión 1.1.0 ya salió fuera del TFG, la 1.2.0, de julio de 2026, añadió el grafo de dependencias, los dos análisis de Git y las sesiones entre redes, y la 1.2.1, de noviembre, estrenó un motor de métricas propio. Sigo desarrollándola.",
         "highlights": {
           "v008Poster": "v0.0.8 - poster track en VISSOFT",
           "v100Defense": "v1.0.0 - defensa universitaria",
           "v110Release": "v1.1.0 - release pública",
-          "v120Release": "v1.2.0 - release pública"
+          "v120Release": "v1.2.0 - release pública",
+          "v121Release": "v1.2.1 - release pública"
         }
       },
       "vissoft": {
@@ -870,6 +871,11 @@
         "role": "Técnico Especialista (Investigación)",
         "org": "Universidad Rey Juan Carlos (URJC)",
         "desc": "Técnico Especialista en el proyecto de investigación «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00), financiado por la Agencia Estatal de Investigación (AEI) y dirigido por Jesús M. González Barahona y Francisco Gortázar. A partir del 8 de octubre de 2026, compaginado con el máster en la UPM."
+      },
+      "fosdem": {
+        "role": "Ponente en FOSDEM 2027",
+        "org": "FOSDEM (Bruselas), devroom Nix and NixOS",
+        "desc": "Charla «Every public Nix repository on GitHub and GitLab», sobre el análisis de repositorios Nix públicos en GitHub y GitLab que hacemos en Dependentium. FOSDEM es un evento internacional de software libre que se celebra en Bruselas."
       }
     },
     "kicker": "Trayectoria técnica",
@@ -918,7 +924,7 @@
     "cta": "Envíame un email",
     "email": "Correo",
     "or": "o contacta conmigo en",
-    "available": "Disponible para colaboraciones, trabajos freelance y oportunidades a tiempo completo.",
+    "available": "Disponible para colaboraciones y trabajos freelance.",
     "availabilityLabel": "Abierto a propuestas"
   },
   "uses": {

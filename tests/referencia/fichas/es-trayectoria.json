@@ -26,7 +26,7 @@
   "Autor & Lead Developer": [
     "Autor & Lead Developer",
     "Code-XR (Open Source)",
-    "Extensión de VS Code para visualizar métricas de software en XR/3D. Empezó como trabajo fin de grado y fue aceptada en VISSOFT @ ICSME 2025. La versión 1.1.0 ya salió fuera del TFG, y la 1.2.0, de julio de 2026, añadió el grafo de dependencias, los dos análisis de Git y las sesiones entre redes. Sigo desarrollándola."
+    "Extensión de VS Code para visualizar métricas de software en XR/3D. Empezó como trabajo fin de grado y fue aceptada en VISSOFT @ ICSME 2025. La versión 1.1.0 ya salió fuera del TFG, la 1.2.0, de julio de 2026, añadió el grafo de dependencias, los dos análisis de Git y las sesiones entre redes, y la 1.2.1, de noviembre, estrenó un motor de métricas propio. Sigo desarrollándola."
   ],
   "v0.0.8 - poster track en VISSOFT": [
     "v0.0.8 - poster track en VISSOFT"
@@ -39,6 +39,9 @@
   ],
   "v1.2.0 - release pública": [
     "v1.2.0 - release pública"
+  ],
+  "v1.2.1 - release pública": [
+    "v1.2.1 - release pública"
   ],
   "Distinguished Artifact Award en VISSOFT 2025": [
     "Distinguished Artifact Award en VISSOFT 2025",
@@ -69,5 +72,10 @@
     "Técnico Especialista (Investigación)",
     "Universidad Rey Juan Carlos (URJC)",
     "Técnico Especialista en el proyecto de investigación «Dependencias en colecciones complejas de módulos software» (PID2022-139551NB-I00), financiado por la Agencia Estatal de Investigación (AEI) y dirigido por Jesús M. González Barahona y Francisco Gortázar. A partir del 8 de octubre de 2026, compaginado con el máster en la UPM."
+  ],
+  "Ponente en FOSDEM 2027": [
+    "Ponente en FOSDEM 2027",
+    "FOSDEM (Bruselas), devroom Nix and NixOS",
+    "Charla «Every public Nix repository on GitHub and GitLab», sobre el análisis de repositorios Nix públicos en GitHub y GitLab que hacemos en Dependentium. FOSDEM es un evento internacional de software libre que se celebra en Bruselas."
   ]
 }

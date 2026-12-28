@@ -27,6 +27,8 @@ export const LINKS = {
 
   oxfordC1Verify: 'https://go.oup.com/oxfordtestofenglish/verify',
   upm: 'https://www.upm.es',
+  fosdemTalk:
+    'https://fosdem.org/2027/schedule/event/fosdem-2027-13268-every-public-nix-repository-on-github-and-gitlab-how-to-find-them-all-and-what-they-show/',
   hackathonUrjc: 'https://eventos.urjc.es/111906/detail/hackathon-urjc.html',
 } as const
 

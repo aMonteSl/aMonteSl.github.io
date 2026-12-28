@@ -116,7 +116,7 @@
     "name": "Adrián Montes Linares",
     "role": "Telematics Engineer and Master's student in Telecommunications Engineering (UPM), with experience in Cloud, Systems N2, Full-Stack development, and XR software visualization",
     "bio1": "I am a Telematics Engineer from Universidad Rey Juan Carlos, graduated in January 2026. I have worked in software development, systems, cloud operations, and data visualization. I care about building tools that can be maintained and are well documented.",
-    "bio2": "I currently combine the master's degree at UPM with a Specialist Technician position in the URJC research project “Dependencies in complex collections of software modules” (PID2022-139551NB-I00), funded by the Spanish State Research Agency. Before that, from March to September 2026, I completed an extracurricular internship at SATEC in Cloud & Systems N2, where I worked on support requests, incidents, infrastructure operation, virtual machines, vulnerability patching, SSH/RDP access, and tools such as Nagios, AMS, Veeam Backup, NetApp, and VMware.",
+    "bio2": "I currently combine the master's degree at UPM with a Specialist Technician position in the URJC research project “Dependencies in complex collections of software modules” (PID2022-139551NB-I00), funded by the Spanish State Research Agency. That work takes me to FOSDEM 2027, in Brussels, as a speaker with the talk “Every public Nix repository on GitHub and GitLab”. Before this position, from March to September 2026, I completed an extracurricular internship at SATEC in Cloud & Systems N2, where I worked on support requests, incidents, infrastructure operation, virtual machines, vulnerability patching, SSH/RDP access, and tools such as Nagios, AMS, Veeam Backup, NetApp, and VMware.",
     "bio2Upcoming": "On October 8, 2026, I join the URJC research project “Dependencies in complex collections of software modules” (PID2022-139551NB-I00), funded by the Spanish State Research Agency, as a Specialist Technician, combining it with the master's degree at UPM. Until September 2026, I completed an extracurricular internship at SATEC in Cloud & Systems N2, where I worked on support requests, incidents, infrastructure operation, virtual machines, vulnerability patching, SSH/RDP access, and tools such as Nagios, AMS, Veeam Backup, NetApp, and VMware.",
     "stats": {
       "experience": "Experience",
@@ -833,12 +833,13 @@
       "codexr": {
         "role": "Author & Lead Developer",
         "org": "Code-XR (Open Source)",
-        "desc": "VS Code extension for visualizing software metrics in XR/3D. It started as my final degree project and was accepted at VISSOFT @ ICSME 2025. Version 1.1.0 was released outside the thesis, and version 1.2.0, in July 2026, added the dependency graph, the two Git analyses and cross-network sessions. I'm still developing it.",
+        "desc": "VS Code extension for visualizing software metrics in XR/3D. It started as my final degree project and was accepted at VISSOFT @ ICSME 2025. Version 1.1.0 was released outside the thesis, version 1.2.0, in July 2026, added the dependency graph, the two Git analyses and cross-network sessions, and version 1.2.1, in November, brought its own metrics engine. I'm still developing it.",
         "highlights": {
           "v008Poster": "v0.0.8 - VISSOFT poster track",
           "v100Defense": "v1.0.0 - university defense",
           "v110Release": "v1.1.0 - public release",
-          "v120Release": "v1.2.0 - public release"
+          "v120Release": "v1.2.0 - public release",
+          "v121Release": "v1.2.1 - public release"
         }
       },
       "vissoft": {
@@ -870,6 +871,11 @@
         "role": "Specialist Technician (Research)",
         "org": "Universidad Rey Juan Carlos (URJC)",
         "desc": "Specialist Technician in the research project “Dependencies in complex collections of software modules” (PID2022-139551NB-I00), funded by the Spanish State Research Agency (AEI) and led by Jesús M. González Barahona and Francisco Gortázar. From October 8, 2026, combined with the master's degree at UPM."
+      },
+      "fosdem": {
+        "role": "Speaker at FOSDEM 2027",
+        "org": "FOSDEM (Brussels), Nix and NixOS devroom",
+        "desc": "Talk “Every public Nix repository on GitHub and GitLab”, about the analysis of public Nix repositories on GitHub and GitLab that we do at Dependentium. FOSDEM is an international free and open-source software event held in Brussels."
       }
     },
     "kicker": "Career",
@@ -918,7 +924,7 @@
     "cta": "Send me an email",
     "email": "Email",
     "or": "or reach me on",
-    "available": "Available for collaborations, freelance work, and full-time opportunities.",
+    "available": "Available for collaborations and freelance work.",
     "availabilityLabel": "Open to offers"
   },
   "uses": {
