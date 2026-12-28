@@ -1,21 +1,26 @@
 'use client'
 
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { cubicBezier, motion, useScroll, useTransform } from 'framer-motion'
 import { useMorphNav } from '@/features/morphNav/MorphNavProvider'
 import { SIDEBAR_WIDTH_CLASS } from '@/features/morphNav/layout'
 import { SidebarPanel } from '@/features/morphNav/SidebarPanel'
 import { MorphDrawer } from '@/features/morphNav/MorphDrawer'
+import { EASING_OUT } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
+const unroll = cubicBezier(...EASING_OUT)
+
 /**
- * The morphing sidebar that appears as user scrolls past the hero (from `xl`).
+ * The sidebar the header folds into once the hero has gone by (from `xl`).
  * Below `xl` the same content lives in the drawer rendered by `MorphDrawer`.
  */
 export function MorphSidebar() {
-  const { progress, isMorphed, prefersReducedMotion } = useMorphNav()
+  const { flight, isMorphed, prefersReducedMotion } = useMorphNav()
 
-  // The sidebar slides in as the header hands over (see MorphNavProvider)
-  const x = useTransform(progress, [0, 1], [-24, 0])
+  // Its backdrop unrolls downwards from the header while the links travel to their rows (NavFlight)
+  const backdropHeight = useTransform(flight, (value) => unroll(value))
+  const backdropOpacity = useTransform(flight, [0, 0.15], [0, 1])
+  const edgeOpacity = useTransform(flight, [0.6, 1], [0, 1])
   const { scrollYProgress } = useScroll()
   // Reduced motion is resolved inside the transform: framer ignores a style that turns from a
   // motion value into a plain number
@@ -25,32 +30,29 @@ export function MorphSidebar() {
 
   return (
     <>
-      {/* Desktop sidebar - uses scroll-based transforms for smooth reveal */}
+      {/* Desktop sidebar */}
       <motion.aside
-        style={{
-          opacity: progress,
-          x,
-          pointerEvents: isMorphed ? 'auto' : 'none',
-        }}
-        className={cn(
-          'fixed inset-y-0 left-0 z-30 hidden flex-col xl:flex',
-          SIDEBAR_WIDTH_CLASS,
-          'border-r border-[var(--border)]/70 bg-[var(--bg)]/92 backdrop-blur-xl',
-          'pt-16'
-        )}
+        style={{ pointerEvents: isMorphed ? 'auto' : 'none' }}
+        className={cn('fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-transparent pt-16 xl:flex', SIDEBAR_WIDTH_CLASS)}
         // Invisible until the header hands over, so the keyboard skips it too
         inert={!isMorphed}
         aria-hidden={!isMorphed}
       >
-        <div
+        <motion.div
           aria-hidden="true"
+          style={{ scaleY: backdropHeight, opacity: backdropOpacity }}
+          className="absolute inset-0 -right-px origin-top border-r border-[var(--border)]/70 bg-[var(--bg)]/92 backdrop-blur-xl"
+        />
+        <motion.div
+          aria-hidden="true"
+          style={{ opacity: edgeOpacity }}
           className="pointer-events-none absolute bottom-0 right-[-1px] top-0 w-px bg-[var(--border)]/35"
         >
           <motion.div
             className="h-full w-px origin-top bg-[var(--accent)] shadow-[0_0_18px_rgba(220,162,147,0.45)]"
             style={{ scaleY: pageProgressScale }}
           />
-        </div>
+        </motion.div>
         <SidebarPanel />
       </motion.aside>
 

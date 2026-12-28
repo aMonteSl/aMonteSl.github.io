@@ -43,7 +43,7 @@ function HomeContent() {
 
 export function HomePageClient() {
   return (
-    <MorphNavProvider morphStart={100} morphEnd={450}>
+    <MorphNavProvider>
       <HomeContent />
     </MorphNavProvider>
   )

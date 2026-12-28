@@ -1,64 +1,38 @@
 // Framer Motion variants for the morph navigation system
 
 import { EASING, EASING_OUT } from '@/lib/motion'
+import type { FlightPath } from '@/features/morphNav/useHandOff'
+
+/** Slower to start than EASING_OUT: used on one axis only, it bends the path */
+const ARC = [0.65, 0, 0.2, 1] as const
 
 /**
- * Header variants - fades out once the sidebar has taken over (the scroll moves it up meanwhile)
- */
-export const headerVariants = {
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.3,
-      ease: EASING_OUT,
-    },
-  },
-  hidden: {
-    opacity: 0,
-    transition: {
-      duration: 0.25,
-      ease: EASING,
-    },
-  },
-}
-
-/**
- * Sidebar item variants for staggered entrance
- */
-export const sidebarItemVariants = {
-  hidden: {
-    opacity: 0,
-    x: -16,
-  },
-  visible: (i: number) => ({
-    opacity: 1,
-    x: 0,
-    transition: {
-      delay: i * 0.05,
-      duration: 0.25,
-      ease: EASING_OUT,
-    },
-  }),
-}
-
-/**
- * Mobile floating button variants
+ * Floating menu button: the header's hamburger travels to the corner and becomes it, and back.
+ * `custom` is the path between both.
  */
 export const floatingButtonVariants = {
-  hidden: {
+  hidden: ({ dx, dy, scale }: FlightPath) => ({
+    x: -dx,
+    y: -dy,
+    scale: 1 / scale,
     opacity: 0,
-    scale: 0.8,
     transition: {
-      duration: 0.2,
-      ease: EASING,
-    },
-  },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.25,
+      duration: 0.5,
       ease: EASING_OUT,
+      x: { duration: 0.5, ease: ARC },
+      opacity: { duration: 0.2, delay: 0.3 },
+    },
+  }),
+  visible: {
+    x: 0,
+    y: 0,
+    scale: 1,
+    opacity: 1,
+    transition: {
+      duration: 0.65,
+      ease: EASING_OUT,
+      x: { duration: 0.65, ease: ARC },
+      opacity: { duration: 0.15 },
     },
   },
 }
