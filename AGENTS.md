@@ -5,7 +5,7 @@
 **Portfolio Website** for Adrián Montes Linares  
 - **URL**: https://adrianmonteslinares.com/  
 - **Purpose**: Personal developer portfolio showcasing skills, projects, and CV  
-- **Status**: Live — all landing sections shipped (hero, profile, projects, skills, journey, references, certifications, contact). Content is kept in sync with the latest CV in `public/cv/` (September 2026 revision).
+- **Status**: Live — all landing sections shipped (hero, profile, projects, skills, journey, references, certifications, contact). Content is kept in sync with the latest CV in `public/cv/` (December 2026 revision).
 
 ### Current Goals
 1. **Keep content truthful**: every claim on the site must match the latest CV (`public/cv/*_NTF.pdf`) and the Code-XR changelog; never expose private data (phone, date of birth, certificate numbers)
