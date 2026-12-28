@@ -2,8 +2,6 @@
   "Go to project 1": [
     "Portfolio",
     "AdriánMontesLinares",
-    "XR FIELD",
-    "MD-ES / 2026",
     "Featured",
     "Code-XR",
     "VS Code extension: your codebase as a 3D city you walk through as you edit",
@@ -46,8 +44,6 @@
   "Go to project 2": [
     "Portfolio",
     "AdriánMontesLinares",
-    "XR FIELD",
-    "MD-ES / 2026",
     "Featured",
     "Dependentium",
     "Research on Nix packages, their dependencies and their known vulnerabilities over time, across public GitHub and GitLab repositories.",
@@ -86,8 +82,6 @@
   "Go to project 3": [
     "Portfolio",
     "AdriánMontesLinares",
-    "XR FIELD",
-    "MD-ES / 2026",
     "Featured",
     "OBT",
     "Internal VBGroup tool built end-to-end: Express/TypeScript backend with cloud integrations and a React + Tailwind frontend.",
@@ -126,8 +120,6 @@
   "Go to project 4": [
     "Portfolio",
     "AdriánMontesLinares",
-    "XR FIELD",
-    "MD-ES / 2026",
     "Featured",
     "GreenHouse",
     "Academic C++ greenhouse system with role-based users, sensors, cameras and file persistence.",
@@ -166,8 +158,6 @@
   "Go to project 5": [
     "Portfolio",
     "AdriánMontesLinares",
-    "XR FIELD",
-    "MD-ES / 2026",
     "Featured",
     "StepByStep",
     "Android/Kotlin walking-route app: records routes in real time, imports GPX files and calculates distance, time and elevation.",
