@@ -42,6 +42,7 @@ cada día. Antes de publicar `out/` a mano, compila con `npm run build`.
 - **Aspecto**: capturas en los tres tamaños, con el movimiento reducido. Solo se comparan en Linux.
 - **Apertura de proyectos**: la imagen viaja de la tarjeta a la cabecera y vuelve, sin dejar restos ni perder la posición; de un proyecto a otro, las dos imágenes se cruzan; no lo hace con movimiento reducido ni sin soporte del navegador.
 - **Con animaciones activas**: tras recorrer la página, ningún texto se queda oculto.
+- **Al volver a subir**: cada animación se rearma solo cuando ha salido por debajo de la pantalla, y no se repite al llegar desde abajo ni en la portada.
 
 No comprueban si las animaciones son fluidas ni si los enlaces externos responden.
 

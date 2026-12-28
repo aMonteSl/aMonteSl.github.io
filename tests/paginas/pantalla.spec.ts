@@ -45,7 +45,7 @@ test.describe('con animaciones', () => {
     expect(c.y + c.height).toBeGreaterThanOrEqual(t.y + t.height)
   })
 
-  test('la frase de «Sobre mí» se ilumina al bajar y se queda encendida', async ({ page }) => {
+  test('la frase de «Sobre mí» se ilumina al bajar y solo se apaga al salir por abajo', async ({ page }) => {
     await page.goto('/es/', { waitUntil: 'networkidle' })
     const frase = page.locator('#profile p:has(.lit-word)')
     const luz = () => frase.evaluate((el) => (el.hasAttribute('data-lit') ? Number(el.style.getPropertyValue('--lit')) : 1))
@@ -58,8 +58,13 @@ test.describe('con animaciones', () => {
     expect(await luz()).toBeLessThan(1)
     await llevarA(0)
     await expect.poll(luz).toBe(1)
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await llevarA(0.6)
+    await page.waitForTimeout(100)
     expect(await luz()).toBe(1)
+    await llevarA(0.9)
+    await expect.poll(luz).toBeLessThan(0.5)
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await expect.poll(luz).toBe(0)
   })
 
   test('las referencias que se apilan caben enteras en la pantalla', async ({ page }) => {
