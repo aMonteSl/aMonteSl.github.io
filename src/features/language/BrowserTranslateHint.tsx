@@ -29,6 +29,7 @@ export function BrowserTranslateHint() {
       return
     }
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- only the browser knows its language, after hydration
     setVisible(true)
   }, [])
 

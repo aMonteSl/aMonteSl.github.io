@@ -18,7 +18,7 @@
 
 | Category | Technology | Version |
 |----------|------------|---------|
-| Framework | Next.js (App Router) | 15.x |
+| Framework | Next.js (App Router) | 16.x |
 | React | React | 19.x |
 | Styling | Tailwind CSS | 4.x |
 | Animation | Framer Motion | 12.x |
