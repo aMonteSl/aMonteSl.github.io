@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLocale, useTranslations, locales, localeInfo, localizePath, type Locale } from '@/i18n'
 import { cn } from '@/lib/utils'
@@ -127,7 +126,7 @@ function LanguageLink({ option, onSelect, inPlace = Boolean(onSelect), className
   const { locale } = useLocale()
   const pathname = usePathname()
   const t = useTranslations('language')
-  const { name, direction } = localeInfo[option]
+  const { name } = localeInfo[option]
   const isActive = option === locale
 
   const props = {
@@ -150,9 +149,7 @@ function LanguageLink({ option, onSelect, inPlace = Boolean(onSelect), className
     children: <span lang={option}>{children}</span>,
   }
 
-  // A page that turns around has to be laid out again from the start: it is loaded whole
-  if (direction !== localeInfo[locale].direction) return <a {...props} />
-
-  // Not fetched ahead: every link in sight would download a whole language
-  return <Link {...props} prefetch={false} />
+  // The page is loaded whole: the browser reads its language only then, and its translator needs it.
+  // Arabic also turns the page around, which has to be laid out from the start.
+  return <a {...props} />
 }

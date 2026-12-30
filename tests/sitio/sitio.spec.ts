@@ -241,6 +241,19 @@ test.describe('otros idiomas', () => {
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
   })
 
+  // El traductor del navegador solo mira el idioma de la página al cargarla
+  for (const { idioma } of OTROS_IDIOMAS) {
+    test(`pasar de español a ${idioma} carga la página de nuevo`, async ({ page }) => {
+      await page.goto('/es/uses/')
+      await page.evaluate(() => Object.assign(window, { mismaPagina: true }))
+      await page.getByRole('button', { name: ETIQUETAS.es.elegirIdioma }).click()
+      await page.locator(`a[hreflang=${idioma}]`).click()
+      await expect(page).toHaveURL(`/${idioma}/uses/`)
+      await expect(page.locator('html')).toHaveAttribute('lang', idioma)
+      expect(await page.evaluate(() => 'mismaPagina' in window)).toBe(false)
+    })
+  }
+
   test('todos los idiomas tienen los mismos textos', () => {
     execFileSync(process.execPath, ['scripts/check-translations.mjs'])
   })
