@@ -56,7 +56,8 @@ const STYLES = `
   .shot { max-width: 564px; max-height: 510px; border-radius: 12px }
 `
 
-const escapeHtml = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+// The hyphen that does not break keeps "Full-Stack" in one line
+const escapeHtml = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/-/g, '\u2011')
 
 async function toDataUrl(file) {
   const png = await sharp(path.join(ROOT, 'public', file)).png().toBuffer()
