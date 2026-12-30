@@ -769,6 +769,11 @@ body::before {
   --font-script: var(--font-arabic);
 }
 
+/* While Inter loads, its stand-in is Arial, which on Windows has Arabic letters of its own and would win */
+html:lang(ar) body {
+  font-family: Inter, var(--font-script), sans-serif;
+}
+
 /* Tight or loose tracking breaks the joined letters of Arabic and Hindi, and crowds Chinese */
 :lang(ar, hi) :not([translate="no"], [translate="no"] *),
 :lang(zh) :is(.display-title, .display-title *, .lit-word) {
