@@ -17,6 +17,9 @@ function getLastModified(): string {
 }
 
 const nextConfig: NextConfig = {
+  // Sin esto, `next dev` escribe sus propias instrucciones en AGENTS.md
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   output: "export",              // Imprescindible para GitHub Pages
   env: {
     NEXT_PUBLIC_BUILD_DATE: buildDate,

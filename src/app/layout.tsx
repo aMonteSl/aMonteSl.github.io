@@ -85,7 +85,7 @@ export default function RootLayout({
 }>) {
   return (
     // The build sets the language and the direction of the other versions (postprocess-static-export.mjs)
-    <html lang="en" dir="ltr" className={`${inter.variable} ${arabic.variable} ${devanagari.variable}`} suppressHydrationWarning>
+    <html lang="en" dir="ltr" data-scroll-behavior="smooth" className={`${inter.variable} ${arabic.variable} ${devanagari.variable}`} suppressHydrationWarning>
       <head>
         {/* The hero portrait (Avatar size="hero") is the largest image on the first screen */}
         <link

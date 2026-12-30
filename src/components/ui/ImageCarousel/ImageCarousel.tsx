@@ -206,6 +206,7 @@ export function ImageCarousel({
   })
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the server has no document for the portal
     setIsMounted(true)
   }, [])
 
