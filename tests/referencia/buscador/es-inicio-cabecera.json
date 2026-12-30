@@ -4,11 +4,11 @@
   "metas": [
     "author: Adrián Montes Linares",
     "creator: Adrián Montes Linares",
-    "description: Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación en la UPM. Autor de Code-XR, extensión open source de VS Code para la visualización XR de métricas de software, publicada en IEEE VISSOFT 2025.",
+    "description: Ingeniero Telemático y estudiante de máster en la UPM. Autor de Code-XR, extensión open source de VS Code para visualizar software en XR (IEEE VISSOFT 2025).",
     "googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
     "keywords: Adrián Montes Linares,Adrián Montes,Telematics Engineer,Software Engineer,React,TypeScript,Node.js,XR,WebXR,Code-XR,VISSOFT,ICSME 2025,Universidad Politécnica de Madrid,UPM,Machine Learning,Big Data,Cloud,Systems N2,Model Context Protocol,MCP,Oxford Test of English C1,Portfolio",
-    "og:description: Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación en la UPM. Autor de Code-XR, extensión open source de VS Code para la visualización XR de métricas de software, publicada en IEEE VISSOFT 2025.",
-    "og:image: https://adrianmonteslinares.com/images/og/portfolio.png",
+    "og:description: Ingeniero Telemático y estudiante de máster en la UPM. Autor de Code-XR, extensión open source de VS Code para visualizar software en XR (IEEE VISSOFT 2025).",
+    "og:image: https://adrianmonteslinares.com/images/og/portfolio-es.png",
     "og:image:alt: Adrián Montes Linares | Ingeniero Telemático, autor de Code-XR",
     "og:image:height: 630",
     "og:image:width: 1200",
@@ -26,8 +26,8 @@
     "robots: index, follow",
     "theme-color: #040304",
     "twitter:card: summary_large_image",
-    "twitter:description: Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación en la UPM. Autor de Code-XR, extensión open source de VS Code para la visualización XR de métricas de software, publicada en IEEE VISSOFT 2025.",
-    "twitter:image: https://adrianmonteslinares.com/images/og/portfolio.png",
+    "twitter:description: Ingeniero Telemático y estudiante de máster en la UPM. Autor de Code-XR, extensión open source de VS Code para visualizar software en XR (IEEE VISSOFT 2025).",
+    "twitter:image: https://adrianmonteslinares.com/images/og/portfolio-es.png",
     "twitter:title: Adrián Montes Linares | Ingeniero Telemático, autor de Code-XR",
     "viewport: width=device-width, initial-scale=1, viewport-fit=cover"
   ],
@@ -54,7 +54,7 @@
           "@id": "https://adrianmonteslinares.com/es/#profile",
           "url": "https://adrianmonteslinares.com/es/",
           "name": "Adrián Montes Linares | Ingeniero Telemático, autor de Code-XR",
-          "description": "Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación en la UPM. Autor de Code-XR, extensión open source de VS Code para la visualización XR de métricas de software, publicada en IEEE VISSOFT 2025.",
+          "description": "Ingeniero Telemático y estudiante de máster en la UPM. Autor de Code-XR, extensión open source de VS Code para visualizar software en XR (IEEE VISSOFT 2025).",
           "inLanguage": "es",
           "mainEntity": {
             "@id": "https://adrianmonteslinares.com/#person"
@@ -80,7 +80,7 @@
           "description": "Telematics Engineer (URJC, 2026) and Master's student in Telecommunications Engineering at UPM, specializing in Machine Learning and Big Data. Author of Code-XR, an open-source VS Code extension for XR software visualization published at IEEE VISSOFT 2025. Specialist Technician in a URJC research project on dependencies in complex collections of software modules; former Cloud & Systems N2 intern at SATEC.",
           "url": "https://adrianmonteslinares.com",
           "email": "mailto:adrian.adyra@gmail.com",
-          "image": "https://adrianmonteslinares.com/images/profile/hero-320.jpg",
+          "image": "https://adrianmonteslinares.com/images/profile/hero-320@2x.jpg",
           "sameAs": [
             "https://github.com/aMonteSl",
             "https://www.linkedin.com/in/adrianmonteslinares/",
@@ -158,11 +158,19 @@
           "@id": "https://adrianmonteslinares.com/#website",
           "url": "https://adrianmonteslinares.com",
           "name": "Adrián Montes Portfolio",
-          "description": "Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación en la UPM. Autor de Code-XR, extensión open source de VS Code para la visualización XR de métricas de software, publicada en IEEE VISSOFT 2025.",
+          "description": "Telematics Engineer and Master's student at UPM. Author of Code-XR, an open-source VS Code extension for XR software visualization (IEEE VISSOFT 2025).",
           "publisher": {
             "@id": "https://adrianmonteslinares.com/#person"
           },
-          "inLanguage": "es"
+          "inLanguage": [
+            "en",
+            "es",
+            "zh",
+            "hi",
+            "ar",
+            "fr",
+            "de"
+          ]
         }
       ]
     }

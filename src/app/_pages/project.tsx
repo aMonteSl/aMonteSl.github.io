@@ -14,7 +14,7 @@ export const projectParams = () => getProjects().map(({ slug }) => ({ slug }))
 
 export async function projectMetadata(locale: Locale, { params }: ProjectPageProps): Promise<Metadata> {
   const project = getProjectBySlug((await params).slug)
-  return project ? buildProjectMetadata(project, locale, getProjectSeoImage(project)) : {}
+  return project ? buildProjectMetadata(project, locale) : {}
 }
 
 export async function ProjectPage({ locale, Shell, params }: ProjectPageProps & { locale: Locale; Shell: LocaleShell }) {

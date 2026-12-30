@@ -6,8 +6,17 @@ import { getProjectText, type Project } from '@/features/projects'
 import { isUpcomingEntry } from '@/features/journey/timelineMath'
 import { BUILD_DATE, CURRENT_ROLE_ID, JOURNEY_ENTRIES } from '@/content/journey'
 
-export const OG_IMAGE = '/images/og/portfolio.png'
-export const LAST_MODIFIED = '2026-12-07'
+/** Share images, 1200x630, drawn by scripts/generate-og.mjs: the home in each language and one per project */
+export function getHomeOgImage(locale: Locale): string {
+  return locale === defaultLocale ? '/images/og/portfolio.png' : `/images/og/portfolio-${locale}.png`
+}
+
+export function getProjectOgImage(project: Project): string {
+  return `/images/og/${project.slug}.png`
+}
+
+/** Day of the last commit (next.config.ts), so the daily rebuild does not announce changes that did not happen */
+export const LAST_MODIFIED = process.env.NEXT_PUBLIC_LAST_MODIFIED
 
 const PERSON_SUMMARY =
   "Telematics Engineer (URJC, 2026) and Master's student in Telecommunications Engineering at UPM, specializing in Machine Learning and Big Data. Author of Code-XR, an open-source VS Code extension for XR software visualization published at IEEE VISSOFT 2025."
@@ -46,7 +55,7 @@ export function buildPageMetadata({
   pathname,
   title,
   description,
-  image = OG_IMAGE,
+  image = getHomeOgImage(locale),
   type = 'website',
 }: {
   locale: Locale
@@ -115,24 +124,20 @@ export function buildUsesMetadata(locale: Locale): Metadata {
   return buildPageMetadata({
     locale,
     pathname: '/uses',
-    title: `Uses | ${SITE.author}`,
+    title: `${allBundles[locale].messages.uses.title} | ${SITE.author}`,
     description: allBundles[locale].messages.uses.metaDescription,
   })
 }
 
-export function buildProjectMetadata(
-  project: Project,
-  locale: Locale,
-  image?: string,
-): Metadata {
-  const { title, summary: description } = getProjectText(project, locale, allBundles[locale].projects)
+export function buildProjectMetadata(project: Project, locale: Locale): Metadata {
+  const { seoTitle, seoDescription } = getProjectText(project, locale, allBundles[locale].projects)
 
   return buildPageMetadata({
     locale,
     pathname: `/projects/${project.slug}`,
-    title: `${title} | ${SITE.author}`,
-    description,
-    image,
+    title: `${seoTitle} | ${SITE.author}`,
+    description: seoDescription,
+    image: getProjectOgImage(project),
     type: project.type === 'academic' ? 'article' : 'website',
   })
 }
@@ -171,7 +176,7 @@ export function buildHomeJsonLd(locale: Locale): Record<string, unknown> {
         description: getPersonDescription(),
         url: SITE.url,
         email: LINKS.email,
-        image: absoluteUrl('/images/profile/hero-320.jpg'),
+        image: absoluteUrl('/images/profile/hero-320@2x.jpg'),
         sameAs: [LINKS.github, LINKS.linkedin, LINKS.urjcProfile, LINKS.orcid, LINKS.googleScholar],
         worksFor: {
           '@type': 'CollegeOrUniversity',
@@ -238,11 +243,11 @@ export function buildHomeJsonLd(locale: Locale): Record<string, unknown> {
         '@id': `${SITE.url}/#website`,
         url: SITE.url,
         name: SITE.name,
-        description: allBundles[locale].messages.meta.description,
+        description: allBundles[defaultLocale].messages.meta.description,
         publisher: {
           '@id': `${SITE.url}/#person`,
         },
-        inLanguage: locale,
+        inLanguage: [...locales],
       },
     ],
   }
@@ -251,20 +256,19 @@ export function buildHomeJsonLd(locale: Locale): Record<string, unknown> {
 export function buildProjectJsonLd(
   project: Project,
   locale: Locale,
-  image?: string,
+  image: string,
 ): Record<string, unknown> {
   const url = getRouteUrl(`/projects/${project.slug}`, locale)
   const { title, summary: description } = getProjectText(project, locale, allBundles[locale].projects)
   const type = project.slug === 'code-xr' ? 'SoftwareApplication' : 'CreativeWork'
 
-  return {
-    '@context': 'https://schema.org',
+  const work = {
     '@type': type,
     '@id': `${url}#project`,
     name: title,
     description,
     url,
-    image: absoluteUrl(image || OG_IMAGE),
+    image: absoluteUrl(image),
     author: {
       '@id': `${SITE.url}/#person`,
       '@type': 'Person',
@@ -281,5 +285,19 @@ export function buildProjectJsonLd(
           award: 'Distinguished Artifact Award, IEEE VISSOFT 2025',
         }
       : {}),
+  }
+
+  // Google shows this path in place of the address
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.author, item: getRouteUrl('/', locale) },
+      { '@type': 'ListItem', position: 2, name: title, item: url },
+    ],
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [work, breadcrumb],
   }
 }

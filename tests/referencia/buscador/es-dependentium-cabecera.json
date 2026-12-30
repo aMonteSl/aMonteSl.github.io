@@ -1,15 +1,15 @@
 {
   "idioma": "es",
-  "titulo": "Dependentium | Adrián Montes Linares",
+  "titulo": "Dependentium: investigación sobre Nix | Adrián Montes Linares",
   "metas": [
     "author: Adrián Montes Linares",
     "creator: Adrián Montes Linares",
-    "description: Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
+    "description: Investigación de la URJC sobre paquetes Nix, sus dependencias y vulnerabilidades. Su Nix Census reúne cerca de 200.000 repositorios públicos de GitHub.",
     "googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
     "keywords: Adrián Montes Linares,Adrián Montes,Telematics Engineer,Software Engineer,React,TypeScript,Node.js,XR,WebXR,Code-XR,VISSOFT,ICSME 2025,Universidad Politécnica de Madrid,UPM,Machine Learning,Big Data,Cloud,Systems N2,Model Context Protocol,MCP,Oxford Test of English C1,Portfolio",
-    "og:description: Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
-    "og:image: https://adrianmonteslinares.com/projects/dependentium/01-nix-file-size-density.webp",
-    "og:image:alt: Dependentium | Adrián Montes Linares",
+    "og:description: Investigación de la URJC sobre paquetes Nix, sus dependencias y vulnerabilidades. Su Nix Census reúne cerca de 200.000 repositorios públicos de GitHub.",
+    "og:image: https://adrianmonteslinares.com/images/og/dependentium.png",
+    "og:image:alt: Dependentium: investigación sobre Nix | Adrián Montes Linares",
     "og:image:height: 630",
     "og:image:width: 1200",
     "og:locale: es_ES",
@@ -20,15 +20,15 @@
     "og:locale:alternate: hi_IN",
     "og:locale:alternate: zh_CN",
     "og:site_name: Adrián Montes Portfolio",
-    "og:title: Dependentium | Adrián Montes Linares",
+    "og:title: Dependentium: investigación sobre Nix | Adrián Montes Linares",
     "og:type: website",
     "og:url: https://adrianmonteslinares.com/es/projects/dependentium/",
     "robots: index, follow",
     "theme-color: #040304",
     "twitter:card: summary_large_image",
-    "twitter:description: Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
-    "twitter:image: https://adrianmonteslinares.com/projects/dependentium/01-nix-file-size-density.webp",
-    "twitter:title: Dependentium | Adrián Montes Linares",
+    "twitter:description: Investigación de la URJC sobre paquetes Nix, sus dependencias y vulnerabilidades. Su Nix Census reúne cerca de 200.000 repositorios públicos de GitHub.",
+    "twitter:image: https://adrianmonteslinares.com/images/og/dependentium.png",
+    "twitter:title: Dependentium: investigación sobre Nix | Adrián Montes Linares",
     "viewport: width=device-width, initial-scale=1, viewport-fit=cover"
   ],
   "enlaces": [
@@ -48,20 +48,41 @@
   "datosEstructurados": [
     {
       "@context": "https://schema.org",
-      "@type": "CreativeWork",
-      "@id": "https://adrianmonteslinares.com/es/projects/dependentium/#project",
-      "name": "Dependentium",
-      "description": "Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
-      "url": "https://adrianmonteslinares.com/es/projects/dependentium/",
-      "image": "https://adrianmonteslinares.com/projects/dependentium/01-nix-file-size-density.webp",
-      "author": {
-        "@id": "https://adrianmonteslinares.com/#person",
-        "@type": "Person",
-        "name": "Adrián Montes Linares"
-      },
-      "inLanguage": "es",
-      "sameAs": [
-        "https://dependentium.github.io/"
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": "https://adrianmonteslinares.com/es/projects/dependentium/#project",
+          "name": "Dependentium",
+          "description": "Proyecto de investigación en la URJC sobre paquetes Nix, sus dependencias y sus vulnerabilidades conocidas a lo largo del tiempo. Su primer resultado público es el Nix Census: todos los repositorios públicos con ficheros .nix que se han podido encontrar en GitHub y gitlab.com, cerca de 200.000 en GitHub y 19.000 en GitLab, con un barrido nuevo cada mes.",
+          "url": "https://adrianmonteslinares.com/es/projects/dependentium/",
+          "image": "https://adrianmonteslinares.com/projects/dependentium/01-nix-file-size-density.webp",
+          "author": {
+            "@id": "https://adrianmonteslinares.com/#person",
+            "@type": "Person",
+            "name": "Adrián Montes Linares"
+          },
+          "inLanguage": "es",
+          "sameAs": [
+            "https://dependentium.github.io/"
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Adrián Montes Linares",
+              "item": "https://adrianmonteslinares.com/es/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Dependentium",
+              "item": "https://adrianmonteslinares.com/es/projects/dependentium/"
+            }
+          ]
+        }
       ]
     }
   ],

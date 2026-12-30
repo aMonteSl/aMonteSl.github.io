@@ -92,6 +92,25 @@ test.describe('sin JavaScript', () => {
   }
 })
 
+test('Google y las vistas previas: descripción corta y propia, e imagen con las medidas que se anuncian', async ({ request }) => {
+  const descripciones = new Map<string, string>()
+  for (const { ruta } of [...RUTAS, ...RUTAS_OTROS_IDIOMAS]) {
+    const html = await (await request.get(ruta)).text()
+    const leer = (nombre: string) => html.match(new RegExp(`<meta (?:name|property)="${nombre}" content="([^"]*)"`))?.[1] ?? ''
+
+    const descripcion = leer('description').replace(/&#x27;/g, "'").replace(/&amp;/g, '&')
+    expect.soft(descripcion.length, `${ruta}: Google corta hacia los 160 caracteres`).toBeLessThanOrEqual(160)
+    expect.soft(descripciones.get(descripcion), `${ruta} repite la descripción de otra página`).toBeUndefined()
+    descripciones.set(descripcion, ruta)
+
+    const imagen = await request.get(new URL(leer('og:image')).pathname)
+    expect.soft(imagen.ok(), `${ruta}: existe la imagen para compartir`).toBe(true)
+    const { width, height } = await sharp(await imagen.body()).metadata()
+    expect.soft([width, height], ruta).toEqual([1200, 630])
+    expect.soft([leer('og:image:width'), leer('og:image:height')], ruta).toEqual(['1200', '630'])
+  }
+})
+
 test('ningún enlace interno está roto', async ({ page, request, baseURL }) => {
   const rotos: string[] = []
   const anclas = new Map<string, Set<string>>()

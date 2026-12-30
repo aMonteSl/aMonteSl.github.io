@@ -30,6 +30,10 @@ export interface Project {
   badges_es?: string[]
   featured?: boolean
   type?: ProjectType
+  seoTitle_en: string
+  seoTitle_es: string
+  seoDescription_en: string
+  seoDescription_es: string
   summary_en: string
   summary_es: string
   detailSummary_en?: string
@@ -99,6 +103,9 @@ export interface ProjectText {
   period: string
   status?: string
   badges?: string[]
+  /** For Google and link previews: title without the author's name, and description under 160 characters */
+  seoTitle: string
+  seoDescription: string
   summary: string
   detailSummary?: string
   highlights: string[]
@@ -131,6 +138,8 @@ export function getProjectText(project: Project, locale: string, texts: ProjectT
     period: isSpanish ? project.period_es : project.period,
     status: isSpanish ? project.status_es : project.status_en,
     badges: isSpanish ? project.badges_es : project.badges_en,
+    seoTitle: isSpanish ? project.seoTitle_es : project.seoTitle_en,
+    seoDescription: isSpanish ? project.seoDescription_es : project.seoDescription_en,
     summary: isSpanish ? project.summary_es : project.summary_en,
     detailSummary: isSpanish ? project.detailSummary_es : project.detailSummary_en,
     highlights: isSpanish ? project.highlights_es : project.highlights_en,

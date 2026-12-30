@@ -7,6 +7,8 @@
       "最佳项目",
       "获奖项目"
     ],
+    "seoTitle": "Code-XR：在 VS Code 中把代码变成 3D 城市",
+    "seoDescription": "VS Code 开源扩展，把代码变成一座 3D 城市，可以在浏览器或 VR 中漫步。在 IEEE VISSOFT 2025 获奖。",
     "summary": "Code-XR 是一款 VS Code 开源扩展，把代码库变成一座可以在浏览器中漫步的 3D 城市，并在你编辑时持续更新。无需头显，也支持 VR。当前版本 1.2.1 把四种分析放在同一张桌面上：代码城市、可导航的依赖图、两个 Git 版本的并排比较，以及可播放的整个项目历史影片；此外还有可以与你网络之外的人共享的房间。",
     "detailSummary": "Code-XR 的起点是让软件指标比传统的静态仪表盘更容易理解。最初的目标是把实时代码分析与沉浸式 XR 场景连接起来，让人可以从 Visual Studio Code 出发，在空间中探索文件、目录和完整项目，并让场景随代码的变化而更新。0.0.8 版是与 VISSOFT @ ICSME 2025 相关的研究版本。2025 年 10 月，我在大学答辩委员会面前展示了 1.0.0 版，当时基本的文件和目录分析已经可用。2026 年 3 月 22 日，我发布了 1.1.0 版，改进了性能和协作，加入了虚拟屏幕、更安全的场景内图表重新映射、更完整的指标、改进的文件、目录和项目流程，以及更稳健的 Python 配置。\n2026 年 7 月 30 日，我发布了 1.2.0 版“Threads, Timelines & Global Networks”，把扩展变成了共享的 XR 工作空间。同一个底座现在提供四种分析，切换时不会丢失任何一种的状态：经典的代码城市、有三种布局的可导航 3D 依赖图、比较 Git 历史中两个时间点的双桌面，以及把整个仓库像影片一样重放的 Project Evolution。协作方面增加了持久身份和内置头像。会话可以通过由六位配对码保护的 Cloudflare 出站隧道，向你网络之外的人开放。房间里还有一份六个标签页的用户指南，不用摘下头显就能查阅。沉浸式行为是在使用 Meta 的 Immersive Web Emulator 模拟的 WebXR 会话中从头到尾调试的，使用的是桌面浏览器和模拟器，而不是实体头显。打包后的扩展也从 39.2 MB 缩小到 6.1 MB。\n2026 年 11 月 27 日，我发布了 1.2.1 版“Sharper Metrics, Same Code-XR”，这是一个维护版本。现在所有指标都来自 Code-XR 自己的分析引擎，它取代了 Lizard 并修正了一些数值。新版本增加了三个函数级指标（认知复杂度、Halstead 和可维护性指数）和五种语言：Rust、Dart、Shell、PowerShell 和 R。你还可以从文件跳转到它在场景中的位置，从依赖图在编辑器中打开文件，以及用二维码在头显上打开场景。",
     "highlights": [
@@ -109,6 +111,8 @@
     "title": "Dependentium",
     "period": "2026 年 10 月 - 至今",
     "status": "研究进行中",
+    "seoTitle": "Dependentium：Nix 依赖关系研究",
+    "seoDescription": "URJC 的科研项目，研究 Nix 软件包、依赖关系和已知漏洞。其 Nix Census 收录了 GitHub 上接近 200,000 个公开仓库。",
     "summary": "URJC 的科研项目，研究 Nix 软件包、它们的依赖关系以及已知漏洞随时间的变化。首个公开成果是 Nix Census：收录在 GitHub 和 gitlab.com 上能找到的所有含 .nix 文件的公开仓库，GitHub 上接近 200,000 个，GitLab 上 19,000 个，每月重新扫描更新。",
     "detailSummary": "Dependentium 研究 Nix 生态系统：公开项目依赖哪些软件包、这些依赖如何变化，以及它们随时间带有哪些已知漏洞。它属于 URJC 的科研项目“Dependencies in complex collections of software modules”（PID2022-139551NB-I00）。\n第一步是对公开仓库中的 Nix 代码进行普查。GitHub 有代码搜索，因此按文件大小逐段查找 .nix 文件，再从每个仓库的最后一次提交列出其 git 树。gitlab.com 没有全局代码搜索，因此按 id 列出所有公开项目，语言中包含 Nix 的项目成为候选。两种扫描的结果格式相同：每个仓库一条 JSONL 记录，包含其树中的 .nix 路径，blob 的 SHA 则存放在单独的文件中。\n普查结果连同方法、局限和交互式图表一起发布在 dependentium.github.io，并且每月重复一次，以衡量 Nix 使用的增长。它是后续依赖关系和漏洞分析的数据来源。",
     "highlights": [
@@ -122,6 +126,8 @@
   "obt": {
     "title": "OBT — 在线预订工具",
     "period": "2025 年 11 月–2026 年 1 月",
+    "seoTitle": "OBT：企业差旅在线预订工具",
+    "seoDescription": "我在 VBGroup 实习期间开发的内部 SaaS 平台，用于管理企业差旅：请求、费用估算、审批和预订。",
     "summary": "我在 VBGroup 实习期间开发的内部 SaaS 平台，用于管理客户公司的差旅预订请求。系统支持接收请求、由代理处理费用估算、审批流程、预订处理、自动邮件通知，以及五级用户的基于角色的访问。",
     "detailSummary": "OBT 是我在课程实习期间为 VBGroup 开发的内部工具。它的目的是集中处理客户公司的差旅预订请求，并为代理提供一套有条理的流程，用来查看需求、准备费用估算、处理已批准的预订并发送确认。\n后端采用清晰的 MVC 架构，并为五种身份提供基于角色的访问控制：SuperAdmin、Admin、Agent、Manager 和 Employee。我负责 REST API、基于中间件的授权、Swagger 文档、Cosmos DB 集合、Azure Blob Storage 容器，以及用于邮件交互审批的 JWT 保护操作。\n项目后来发展为全栈。我参与了 React 和 Vite 前端，把界面连接到 API，并用状态管理和 Tailwind CSS 协助完成多步预订流程。",
     "highlights": [
@@ -135,6 +141,8 @@
     "title": "GreenHouse — AST 课程最高荣誉",
     "period": "2024 年 5 月",
     "status": "最高荣誉",
+    "seoTitle": "GreenHouse：C++ 温室系统",
+    "seoDescription": "用 C++ 开发的温室系统，包含传感器、摄像头、用户角色和 UML 设计。URJC 远程信息课程的期末项目，获最高荣誉。",
     "summary": "为 AST（Ampliación de Sistemas Telemáticos）开发的 C++ 温室系统。AST 是 URJC 的一门远程信息课程，通过循序渐进的实践来构建远程信息应用。最终项目整合了面向对象设计、用户角色、传感器、摄像头、硬件抽象、文件持久化、用 UMLET 绘制的 UML 图和 Doxygen 文档。它获得了 Matrícula de Honor，即该课程的最高学术荣誉。",
     "detailSummary": "GreenHouse 是 AST 的期末项目，在 URJC 的这门课中，代码随着一次次实践作业不断演进。目标是用面向对象编程在 C++ 中构建一个完整的温室管理系统。最终版本把用户、传感器、摄像头、硬件接口、持久化、文档和 UML 设计整合为一个系统。\n架构以主类 GreenHouse 为中心，它协调 AlarmSensors、ManageCameras、MonitoringSystem 和 UsersServer。系统包括 Admin、Employee 和 Guest 用户；用户数据库/服务器层；RGB 和温度摄像头；温度、空气质量、湿度、气压、光照和 pH 传感器；以及屏幕、键盘和开关的硬件抽象。它还把用户和传感器保存在 users.txt、users.dat、sensors.txt 和 sensors.dat 等文本和二进制文件中。\n课程进行到一半左右，老师直接告诉我，凭当时的成果最多只能拿到 5/10。我检查了自己的 C++ 和面向对象设计哪里有问题，在复活节假期里更有条理地重建了架构，改进了文档和图表，最终交付为我赢得了第一个 Matrícula de Honor。这是我最自豪的大学项目之一，因为它来自纠正我自己的设计错误。",
     "highlights": [
@@ -170,6 +178,8 @@
     "title": "StepByStep — LSMU 课程最高荣誉",
     "period": "2025 年 5 月",
     "status": "最高荣誉",
+    "seoTitle": "StepByStep：Android 步行路线应用",
+    "seoDescription": "用 Kotlin 开发的 Android 应用，实时记录步行路线，导入 GPX 文件，显示距离、时间和爬升。获课程最高荣誉。",
     "summary": "作为 LSMU 期末项目开发的 Android/Kotlin 步行路线应用。StepByStep 实时记录路线、导入 GPX 文件、保存路线数据，计算距离、时间、海拔和爬升，并以浅色和深色主题展示个人统计。",
     "detailSummary": "StepByStep 是我在 LSMU（Laboratorio de Sistemas Móviles y Ubicuos）的期末项目，这是一门以 Android 开发为主的移动与普适系统课程。在 AST 中，项目随作业逐步增长；而在这里，我需要交付一款完整的步行路线应用，从创建路线和导入 GPX 到实时跟踪、指标、持久化、个人统计和主题支持。\n应用的核心是实时记录路线。ForegroundService 让应用进入后台时仍保持跟踪，它使用 FusedLocationProviderClient 获取高精度更新，用常驻通知让用户返回正在进行的路线，采用 START_STICKY 行为，并用 PARTIAL_WAKE_LOCK 在记录期间保持 CPU 可用。该服务根据连续的位置点计算距离、已用时间、当前海拔和累计爬升，然后把更新广播到记录界面。\n项目还包括 GPX 导入：自定义解析器读取轨迹点、海拔和时间戳，计算路线统计，并用 Room 保存结果。路线和轨迹点被建模为带级联行为的独立实体，因此应用可以列出记录或导入的路线、展示个人统计并保存步行历史。应用使用深色样式的 Google 地图、浅色和深色 Android 主题，并为创建、导入、保存路线、查看个人指标和查看每条路线的详情提供了独立的界面。",
     "highlights": [
