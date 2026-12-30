@@ -3,7 +3,6 @@
     "general": [
       "Skip to main content",
       "Back to Home",
-      "EN",
       "Talk at FOSDEM 2027, Brussels",
       "Every public Nix repository on GitHub and GitLab",
       "How to find them all, and what they show",
@@ -102,5 +101,13 @@
     "https://www.linkedin.com/in/adrianmonteslinares/",
     "mailto:adrian.adyra@gmail.com"
   ],
-  "imagenes": []
+  "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | "
+  ]
 }
