@@ -1,6 +1,7 @@
 import type { LocaleBundle } from '../bundle'
 import type { Locale } from '../config'
 import { arBundle } from './ar'
+import { deBundle } from './de'
 import { enBundle } from './en'
 import { esBundle } from './es'
 import { frBundle } from './fr'
@@ -15,4 +16,5 @@ export const allBundles: Record<Locale, LocaleBundle> = {
   hi: hiBundle,
   ar: arBundle,
   fr: frBundle,
+  de: deBundle,
 }

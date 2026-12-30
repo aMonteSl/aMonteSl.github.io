@@ -9,6 +9,7 @@ const TRANSLATIONS = [
   { locale: 'hi', dir: 'ltr' },
   { locale: 'ar', dir: 'rtl' },
   { locale: 'fr', dir: 'ltr' },
+  { locale: 'de', dir: 'ltr' },
 ];
 
 async function findHtmlFiles(dir) {

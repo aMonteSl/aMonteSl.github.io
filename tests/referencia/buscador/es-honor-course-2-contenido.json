@@ -12,6 +12,7 @@
       "हिन्दी",
       "العربية",
       "Français",
+      "Deutsch",
       "StepByStep— Matrícula de Honor en LSMU",
       "1 / 4",
       "AcadémicoMatrícula de Honor",
@@ -70,6 +71,7 @@
   "enlaces": [
     "#main-content",
     "/ar/projects/honor-course-2/",
+    "/de/projects/honor-course-2/",
     "/es/#projects",
     "/es/projects/code-xr/",
     "/es/projects/honor-course-1/",
