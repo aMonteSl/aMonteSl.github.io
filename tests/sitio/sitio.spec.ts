@@ -150,6 +150,33 @@ test.describe('idioma', () => {
       await expect(page).toHaveURL('/es/')
     })
 
+    test('la portada en inglés no llega a verse antes de pasar a español', async ({ page }) => {
+      const vistas: string[] = []
+      await page.exposeFunction('apuntar', (vista: string) => vistas.push(vista))
+      await page.addInitScript(() => {
+        const mirar = () => {
+          const titulo = document.querySelector('h1')
+          if (titulo && getComputedStyle(titulo).visibility === 'visible') {
+            ;(window as unknown as { apuntar: (vista: string) => void }).apuntar(location.pathname)
+          } else requestAnimationFrame(mirar)
+        }
+        requestAnimationFrame(mirar)
+      })
+      // Una red lenta deja tiempo de sobra para que se viera la primera página
+      await page.route('**/es/', async (ruta) => {
+        await new Promise((listo) => setTimeout(listo, 1500))
+        await ruta.continue()
+      })
+      await page.goto('/')
+      await expect(page).toHaveURL('/es/')
+      await expect.poll(() => vistas).toEqual(['/es/'])
+    })
+
+    test('manda el primer idioma del navegador que tenga la web', async ({ page }) => {
+      await page.goto('/?browserLanguages=fr-FR,es-MX,en')
+      await expect(page).toHaveURL('/es/?browserLanguages=fr-FR,es-MX,en')
+    })
+
     test('al pasar a español se conserva el resto del enlace', async ({ page }) => {
       await page.goto('/?utm_source=prueba#projects')
       await expect(page).toHaveURL('/es/?utm_source=prueba#projects')
@@ -172,6 +199,16 @@ test.describe('visitante que ya eligió español', () => {
   test('vuelve a la versión en español al entrar por la raíz', async ({ page }) => {
     await page.goto('/')
     await expect(page).toHaveURL('/es/')
+  })
+})
+
+test.describe('visitante que ya eligió inglés', () => {
+  test.use({ preferencia: 'en' })
+
+  test('se queda en inglés aunque su navegador esté en español', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await expect(page).toHaveURL('/')
+    await expect(page.locator('h1')).toBeVisible()
   })
 })
 

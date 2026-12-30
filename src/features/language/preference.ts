@@ -1,7 +1,7 @@
 import { locales, type Locale } from '@/i18n'
 import { getBrowserLanguages, negotiateLocale } from './negotiate'
 
-const STORAGE_KEY = 'preferred-locale'
+export const STORAGE_KEY = 'preferred-locale'
 
 /** Browsers that block storage throw on any access to it: the choice then lasts as long as the page */
 let remembered: Locale | null = null
