@@ -6,7 +6,7 @@ export const defaultLocale: Locale = 'en'
 interface LocaleInfo {
   /** Name of the language, written in the language itself */
   name: string
-  /** The same in two or three letters, for the language switcher */
+  /** The same in two or three letters, under its flag in the navigation panel */
   shortName: string
   direction: 'ltr' | 'rtl'
   /** For dates. Every language keeps the 0-9 digits, as the rest of the texts do. */

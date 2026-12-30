@@ -3,7 +3,6 @@
     "general": [
       "Skip to main content",
       "Back to Home",
-      "EN",
       "Uses",
       "Tools, software, and hardware I use daily for development.",
       "Editor & IDE",
@@ -77,6 +76,7 @@
     "/#testimonials",
     "/ar/uses/",
     "/cv/CV_Color_Adrian_Montes_Linares_EN_NTF.pdf",
+    "/de/uses/",
     "/es/uses/",
     "/fr/uses/",
     "/hi/uses/",
@@ -102,5 +102,13 @@
     "https://www.postman.com",
     "mailto:adrian.adyra@gmail.com"
   ],
-  "imagenes": []
+  "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | "
+  ]
 }

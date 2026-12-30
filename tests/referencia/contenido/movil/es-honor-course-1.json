@@ -3,7 +3,6 @@
     "general": [
       "Saltar al contenido",
       "GreenHouse",
-      "ES",
       "GreenHouse",
       "— Matrícula de Honor en AST",
       "1 / 5",
@@ -62,6 +61,7 @@
   "enlaces": [
     "#main-content",
     "/ar/projects/honor-course-1/",
+    "/de/projects/honor-course-1/",
     "/es/#projects",
     "/es/projects/honor-course-1/",
     "/es/projects/honor-course-2/",
@@ -76,6 +76,13 @@
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/projects/honor-course-2/01-routes-list.webp | ",
     "http://localhost:4183/projects/honor-course-1/01-umlet-architecture.webp | GreenHouse — Matrícula de Honor en AST — imagen 1 de 5"
   ]

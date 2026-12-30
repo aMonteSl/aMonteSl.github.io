@@ -3,7 +3,6 @@
     "general": [
       "Skip to main content",
       "GreenHouse",
-      "EN",
       "GreenHouse",
       "— AST High Distinction",
       "1 / 5",
@@ -63,6 +62,7 @@
     "#main-content",
     "/#projects",
     "/ar/projects/honor-course-1/",
+    "/de/projects/honor-course-1/",
     "/es/projects/honor-course-1/",
     "/fr/projects/honor-course-1/",
     "/hi/projects/honor-course-1/",
@@ -76,6 +76,13 @@
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/projects/honor-course-2/01-routes-list.webp | ",
     "http://localhost:4183/projects/honor-course-1/01-umlet-architecture.webp | GreenHouse — AST High Distinction — image 1 of 5"
   ]

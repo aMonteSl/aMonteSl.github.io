@@ -3,7 +3,6 @@
     "general": [
       "Saltar al contenido",
       "OBT",
-      "ES",
       "OBT",
       "— Online Booking Tool",
       "Trabajo",
@@ -46,6 +45,7 @@
   "enlaces": [
     "#main-content",
     "/ar/projects/obt/",
+    "/de/projects/obt/",
     "/es/#projects",
     "/es/projects/dependentium/",
     "/es/projects/honor-course-1/",
@@ -59,6 +59,13 @@
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/projects/honor-course-1/01-umlet-architecture.webp | ",
     "http://localhost:4183/projects/obt/logo.jpg | OBT — Online Booking Tool"
   ]

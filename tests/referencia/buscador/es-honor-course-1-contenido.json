@@ -6,7 +6,6 @@
       "GreenHouse — Matrícula de Honor en AST",
       "AcadémicoMatrícula de Honor",
       "StepByStep — Matrícula de Honor en LSMU",
-      "ES",
       "English",
       "Español",
       "中文",
@@ -85,6 +84,13 @@
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/projects/honor-course-1/01-umlet-architecture.webp | GreenHouse — Matrícula de Honor en AST — imagen 1 de 5",
     "/projects/honor-course-2/01-routes-list.webp | "
   ]

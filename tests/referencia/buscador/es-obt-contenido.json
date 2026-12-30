@@ -6,7 +6,6 @@
       "OBT — Online Booking Tool",
       "TrabajoNov 2025–Ene 2026",
       "GreenHouse — Matrícula de Honor en AST",
-      "ES",
       "English",
       "Español",
       "中文",
@@ -68,6 +67,13 @@
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/projects/honor-course-1/01-umlet-architecture.webp | ",
     "/projects/obt/logo.jpg | OBT — Online Booking Tool"
   ]
