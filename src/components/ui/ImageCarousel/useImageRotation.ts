@@ -55,6 +55,7 @@ export function useImageRotation({ total, interval, paused, isVisible }: UseImag
   )
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- leaving the screen starts the turn over
     if (!isVisible) reset()
   }, [isVisible, reset])
 
