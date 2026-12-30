@@ -1,6 +1,6 @@
 import { defaultLocale, locales, type Locale } from '@/i18n'
 
-const BROWSER_LANGUAGES_QUERY_PARAM = 'browserLanguages'
+export const BROWSER_LANGUAGES_QUERY_PARAM = 'browserLanguages'
 
 function baseLanguage(tag: string): string {
   return tag.trim().toLowerCase().split('-')[0]

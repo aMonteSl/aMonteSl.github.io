@@ -1,5 +1,6 @@
 export { LanguageSwitcher } from './LanguageSwitcher'
 export { LocalePreferenceGate } from './LocalePreferenceGate'
+export { LocaleRedirectScript } from './LocaleRedirectScript'
 export { getPreferredLocale } from './preference'
 export { BrowserTranslateHint, BROWSER_TRANSLATE_HINT_DISMISSED_KEY } from './BrowserTranslateHint'
 export { getBrowserLanguages, hasSupportedLanguage, negotiateLocale } from './negotiate'
