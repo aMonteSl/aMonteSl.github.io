@@ -135,9 +135,9 @@ export function buildTalkMetadata(locale: Locale): Metadata {
 export function buildTalkJsonLd(locale: Locale): Record<string, unknown> {
   const url = getRouteUrl(FOSDEM_TALK.path, locale)
   const { title, subtitle, start, end, room, speakers, image, links, videoUrl } = FOSDEM_TALK
-  const location = {
+  const venue = {
     '@type': 'Place',
-    name: `Université libre de Bruxelles, Campus du Solbosch, ${room}`,
+    name: 'Université libre de Bruxelles, Campus du Solbosch',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Avenue Franklin D. Roosevelt 50',
@@ -160,7 +160,7 @@ export function buildTalkJsonLd(locale: Locale): Record<string, unknown> {
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     isAccessibleForFree: true,
-    location,
+    location: { ...venue, name: `${venue.name}, ${room}` },
     performer: speakers.map((name) => ({
       '@type': 'Person',
       ...(name === SITE.author ? { '@id': `${SITE.url}/#person`, url: SITE.url } : {}),
@@ -173,7 +173,7 @@ export function buildTalkJsonLd(locale: Locale): Record<string, unknown> {
       url: 'https://fosdem.org/2027/',
       startDate: '2027-01-30',
       endDate: '2027-01-31',
-      location,
+      location: venue,
     },
     sameAs: [links.programme],
     ...(videoUrl ? { recordedIn: { '@type': 'VideoObject', name: title, url: videoUrl } } : {}),
