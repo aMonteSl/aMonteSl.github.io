@@ -5,7 +5,6 @@
       "Volver a proyectosGreenHouse — Matrícula de Honor en AST",
       "StepByStep — Matrícula de Honor en LSMU",
       "AcadémicoMatrícula de Honor",
-      "ES",
       "English",
       "Español",
       "中文",
@@ -86,6 +85,13 @@
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/projects/code-xr/xr-room-v1-2-0.webp | ",
     "/projects/honor-course-2/01-routes-list.webp | StepByStep — Matrícula de Honor en LSMU — imagen 1 de 4"
   ]

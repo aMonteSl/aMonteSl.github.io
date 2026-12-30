@@ -6,7 +6,6 @@
       "Dependentium",
       "InvestigaciónInvestigación en curso",
       "OBT — Online Booking Tool",
-      "ES",
       "English",
       "Español",
       "中文",
@@ -70,6 +69,13 @@
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/projects/dependentium/01-nix-file-size-density.webp | Dependentium — imagen 1 de 4",
     "/projects/obt/logo.jpg | "
   ]

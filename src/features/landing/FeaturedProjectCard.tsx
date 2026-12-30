@@ -144,9 +144,9 @@ function FeaturedProjectPanel({ project, isActive, restingOffset }: FeaturedProj
         </div>
       </div>
 
-      <h4 className="truncate text-lg font-semibold leading-7 text-[var(--fg)] xl:text-2xl xl:leading-9">
+      <h3 className="truncate text-lg font-semibold leading-7 text-[var(--fg)] xl:text-2xl xl:leading-9">
         {t(`featuredProject.${project.i18nKey}.title`)}
-      </h4>
+      </h3>
 
       <p className="mt-1 line-clamp-5 text-sm leading-5 text-[var(--fg-muted)] xs:line-clamp-4 sm:line-clamp-3">
         {t(`featuredProject.${project.i18nKey}.subtitle`)}
@@ -221,9 +221,9 @@ export function FeaturedProjectCard({
       <div className="absolute -top-3 end-4 z-10">
         <div className="relative">
           <div className="rounded-t-md border border-b-0 border-[var(--border)]/80 bg-[var(--surface)]/55 px-3 py-1 ring-1 ring-[var(--border)]/40 backdrop-blur-md">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <h2 className="inline text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
               {t('featuredProject.badge')}
-            </span>
+            </h2>
           </div>
           <div className="absolute bottom-0 start-0 end-0 h-px bg-[var(--surface)]/55" />
         </div>

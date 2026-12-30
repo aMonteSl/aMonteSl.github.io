@@ -346,3 +346,16 @@ test('copiar el correo avisa de que se ha copiado', async ({ page, context }) =>
   await expect(page.locator('#contact')).toContainText(ETIQUETAS.es.correoCopiado)
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(direccion)
 })
+
+for (const { ruta } of RUTAS) {
+  test(`títulos en orden y ningún control dentro de otro en ${ruta}`, async ({ page }) => {
+    await page.goto(ruta, { waitUntil: 'networkidle' })
+    const { niveles, anidados } = await page.evaluate(() => ({
+      niveles: [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].map((titulo) => Number(titulo.tagName[1])),
+      anidados: [...document.querySelectorAll(':is(a, button, [role=button]) :is(a, button, [tabindex])')].map((control) => control.outerHTML.slice(0, 120)),
+    }))
+    expect(niveles.filter((nivel) => nivel === 1), 'Un solo título principal').toHaveLength(1)
+    expect(niveles.filter((nivel, i) => i > 0 && nivel > niveles[i - 1] + 1), 'Niveles de título que se saltan').toEqual([])
+    expect(anidados).toEqual([])
+  })
+}

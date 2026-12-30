@@ -3,7 +3,6 @@
     "general": [
       "Saltar al contenido",
       "Volver al Inicio",
-      "ES",
       "English",
       "Español",
       "中文",
@@ -111,5 +110,13 @@
     "https://www.postman.com",
     "mailto:adrian.adyra@gmail.com"
   ],
-  "imagenes": []
+  "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | "
+  ]
 }

@@ -4,8 +4,7 @@
       "Saltar al contenido"
     ],
     "cabecera": [
-      "Adrián M.",
-      "ES"
+      "Adrián M."
     ],
     "home": [
       "Portfolio",
@@ -494,6 +493,7 @@
     "/",
     "/ar/",
     "/cv/CV_Color_Adrian_Montes_Linares_NTF.pdf",
+    "/de/",
     "/documents/distinghuished_artifact_award.pdf",
     "/es/",
     "/es/#certifications",
@@ -538,6 +538,13 @@
     "mailto:adrian.adyra@gmail.com?subject=Contact%20-%20Adrian%20Montes%20Linares"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/images/profile/avatar-40.jpg | Portrait of Adrián Montes",
     "/images/profile/hero-196.jpg | Portrait of Adrián Montes",
     "/images/profile/hero-320.jpg | Portrait of Adrián Montes",
