@@ -1,3 +1,4 @@
+import { FOSDEM_TALK } from '@/content/talk'
 import type { JourneyEntry } from '@/features/journey/types'
 import { parseJourneyDate, type JourneyDate } from '@/features/journey/timelineMath'
 import { LINKS } from '@/lib/constants'
@@ -177,7 +178,7 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
     endMonth: 1,
     endDay: 30,
     tags: ['Nix', 'NixOS', 'Open Source'],
-    link: LINKS.fosdemTalk,
+    page: FOSDEM_TALK.path,
   },
 
   // === LEARNING (Lane 5 - Certifications and learning goals) ===

@@ -913,6 +913,7 @@
       "certifications": "Certifications et distinctions",
       "contact": "Contact",
       "uses": "Mes outils",
+      "talk": "Conférence à FOSDEM 2027",
       "cv": "Télécharger le CV (en anglais)",
       "source": "Code source"
     },
@@ -927,6 +928,60 @@
     "or": "ou retrouvez-moi sur",
     "available": "Disponible pour des collaborations et des missions freelance.",
     "availabilityLabel": "Ouvert aux propositions"
+  },
+  "talk": {
+    "metaDescription": "Adrián Montes Linares à FOSDEM 2027 (Bruxelles, 30 janvier) : comment nous trouvons les dépôts publics avec du code Nix sur GitHub et GitLab.",
+    "backHome": "Retour à l'accueil",
+    "kicker": "Conférence à FOSDEM 2027, Bruxelles",
+    "summary": "Il n'existait aucune liste de tous les dépôts publics qui contiennent du code Nix, alors nous en construisons une à Dependentium. Dans cette conférence, nous expliquons comment nous les trouvons sur GitHub et GitLab, les difficultés propres à chaque plateforme et ce que montrent les données.",
+    "facts": {
+      "date": "Date",
+      "time": "Heure",
+      "timeZone": "Heure de Bruxelles",
+      "room": "Salle",
+      "venue": "Bâtiment U, campus du Solbosch de l'ULB, Bruxelles",
+      "track": "Devroom",
+      "speakers": "Intervenants",
+      "entry": "Entrée",
+      "entryValue": "Gratuite, sans inscription"
+    },
+    "links": {
+      "programme": "Voir dans le programme de FOSDEM",
+      "calendar": "Ajouter au calendrier",
+      "census": "Voir les données sur Dependentium"
+    },
+    "about": {
+      "title": "De quoi il s'agit",
+      "statement": "Pour étudier l'évolution des paquets Nix, il faut d'abord savoir où se trouve le code Nix.",
+      "body": "Dependentium est un projet de recherche de l'Universidad Rey Juan Carlos qui étudie comment les dépendances et les vulnérabilités connues des paquets Nix changent au fil du temps. Pour cela, il nous faut tous les dépôts publics qui ont au moins un fichier .nix. Les résultats sont publics et nous prévoyons de refaire la recherche chaque mois."
+    },
+    "method": {
+      "title": "Comment nous les trouvons",
+      "github": {
+        "label": "GitHub",
+        "text": "La recherche de code renvoie au maximum 1 000 résultats par requête. Nous découpons la recherche par taille de fichier, et aussi par dépôt, nom de fichier et mots, jusqu'à ce que chaque morceau tienne dans cette limite."
+      },
+      "gitlab": {
+        "label": "GitLab",
+        "text": "Les comptes gratuits ne peuvent pas chercher du code dans tous les projets. Nous parcourons tous les projets publics par leur ID, plus de 7 millions, et nous ne listons les fichiers que de ceux dont les langages n'excluent pas Nix."
+      },
+      "both": {
+        "label": "Sur les deux",
+        "text": "Nous listons les fichiers .nix de chaque dépôt avec git, à un commit fixe, pour ne pas consommer le quota de l'API."
+      }
+    },
+    "figures": {
+      "title": "Ce que nous avons trouvé jusqu'ici",
+      "repositories": "dépôts publics avec des fichiers .nix",
+      "files": "{files} fichiers .nix",
+      "note": "Chiffres publiés le 3 décembre 2026. Les plus récents sont toujours sur le site de Dependentium."
+    },
+    "materials": {
+      "title": "Diapositives et vidéo",
+      "slides": "Voir les diapositives",
+      "video": "Voir la vidéo",
+      "pending": "Elles seront sur cette page dès leur publication. FOSDEM enregistre toutes ses conférences."
+    }
   },
   "uses": {
     "title": "Mes outils",

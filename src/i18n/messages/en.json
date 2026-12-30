@@ -913,6 +913,7 @@
       "certifications": "Certifications & Achievements",
       "contact": "Contact",
       "uses": "Uses",
+      "talk": "FOSDEM 2027 talk",
       "cv": "Download CV",
       "source": "Source Code"
     },
@@ -927,6 +928,60 @@
     "or": "or reach me on",
     "available": "Available for collaborations and freelance work.",
     "availabilityLabel": "Open to offers"
+  },
+  "talk": {
+    "metaDescription": "Adrián Montes Linares at FOSDEM 2027 (Brussels, 30 January): how we find every public repository with Nix code on GitHub and GitLab, and what they show.",
+    "backHome": "Back to Home",
+    "kicker": "Talk at FOSDEM 2027, Brussels",
+    "summary": "There was no list of all the public repositories that contain Nix code, so at Dependentium we are building one. In this talk we explain how we find them on GitHub and GitLab, what got in the way on each platform, and what the data shows.",
+    "facts": {
+      "date": "Date",
+      "time": "Time",
+      "timeZone": "Brussels time",
+      "room": "Room",
+      "venue": "Building U, ULB Solbosch campus, Brussels",
+      "track": "Devroom",
+      "speakers": "Speakers",
+      "entry": "Entry",
+      "entryValue": "Free, no registration needed"
+    },
+    "links": {
+      "programme": "See it in the FOSDEM programme",
+      "calendar": "Add it to your calendar",
+      "census": "See the data at Dependentium"
+    },
+    "about": {
+      "title": "What it is about",
+      "statement": "To study how Nix packages change, we first need to know where the Nix code is.",
+      "body": "Dependentium is a research project at Universidad Rey Juan Carlos that studies how the dependencies and the known vulnerabilities of Nix packages change over time. For that we need every public repository with at least one .nix file. The results are public, and we plan to repeat the search every month."
+    },
+    "method": {
+      "title": "How we find them",
+      "github": {
+        "label": "GitHub",
+        "text": "Code search returns at most 1,000 results per query. We split the search by file size, and also by repository, file name and words, until each piece fits under that limit."
+      },
+      "gitlab": {
+        "label": "GitLab",
+        "text": "Free accounts cannot search code across all projects. We go through every public project by its ID, more than 7 million, and only list the files of those whose languages do not rule out Nix."
+      },
+      "both": {
+        "label": "On both",
+        "text": "We list the .nix files of each repository with git, at a fixed commit, so we do not use up the API quota."
+      }
+    },
+    "figures": {
+      "title": "What we have found so far",
+      "repositories": "public repositories with .nix files",
+      "files": "{files} .nix files",
+      "note": "Figures published on 3 December 2026. The latest ones are always on the Dependentium website."
+    },
+    "materials": {
+      "title": "Slides and video",
+      "slides": "See the slides",
+      "video": "Watch the video",
+      "pending": "They will be on this page once they are published. FOSDEM records all its talks."
+    }
   },
   "uses": {
     "title": "Uses",

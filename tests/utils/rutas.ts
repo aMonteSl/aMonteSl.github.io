@@ -5,6 +5,7 @@ export const PROYECTOS = ['code-xr', 'dependentium', 'obt', 'honor-course-1', 'h
 const PAGINAS = [
   { nombre: 'inicio', ruta: '/' },
   { nombre: 'uses', ruta: '/uses/' },
+  { nombre: 'fosdem', ruta: '/talks/fosdem-2027/' },
   ...PROYECTOS.map((slug) => ({ nombre: slug, ruta: `/projects/${slug}/` })),
 ]
 
@@ -12,7 +13,7 @@ export const IDIOMAS: Idioma[] = ['es', 'en']
 
 export const conIdioma = (ruta: string, idioma: Idioma) => (idioma === 'es' ? `/es${ruta}` : ruta)
 
-/** Las 14 páginas de la web: siete en cada idioma */
+/** Las 16 páginas de la web: ocho en cada idioma */
 export const RUTAS = IDIOMAS.flatMap((idioma) =>
   PAGINAS.map(({ nombre, ruta }) => ({ idioma, id: `${idioma}-${nombre}`, nombre, ruta: conIdioma(ruta, idioma) })),
 )

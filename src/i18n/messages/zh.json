@@ -913,6 +913,7 @@
       "certifications": "证书与成就",
       "contact": "联系",
       "uses": "我的装备",
+      "talk": "FOSDEM 2027 演讲",
       "cv": "下载简历（英文）",
       "source": "源代码"
     },
@@ -927,6 +928,60 @@
     "or": "或通过以下方式联系我",
     "available": "欢迎合作和自由职业项目。",
     "availabilityLabel": "欢迎联系"
+  },
+  "talk": {
+    "metaDescription": "Adrián Montes Linares 在 FOSDEM 2027（布鲁塞尔，2027年1月30日）的演讲：我们如何在 GitHub 和 GitLab 上找到所有包含 Nix 代码的公开仓库，以及数据说明了什么。",
+    "backHome": "回到首页",
+    "kicker": "FOSDEM 2027 演讲，布鲁塞尔",
+    "summary": "过去没有一份包含 Nix 代码的公开仓库的完整清单，所以我们在 Dependentium 正在制作一份。在这场演讲中，我们会介绍如何在 GitHub 和 GitLab 上找到这些仓库、两个平台各有哪些困难，以及数据说明了什么。",
+    "facts": {
+      "date": "日期",
+      "time": "时间",
+      "timeZone": "布鲁塞尔时间",
+      "room": "会议室",
+      "venue": "布鲁塞尔自由大学（ULB）Solbosch 校区 U 楼",
+      "track": "分会场",
+      "speakers": "演讲者",
+      "entry": "入场",
+      "entryValue": "免费，无需注册"
+    },
+    "links": {
+      "programme": "在 FOSDEM 日程中查看",
+      "calendar": "添加到日历",
+      "census": "在 Dependentium 查看数据"
+    },
+    "about": {
+      "title": "演讲内容",
+      "statement": "要研究 Nix 软件包如何变化，首先要知道 Nix 代码在哪里。",
+      "body": "Dependentium 是胡安·卡洛斯国王大学（URJC）的科研项目，研究 Nix 软件包的依赖和已知漏洞如何随时间变化。为此，我们需要找到所有至少包含一个 .nix 文件的公开仓库。结果是公开的，我们计划每月重复一次搜索。"
+    },
+    "method": {
+      "title": "我们如何找到它们",
+      "github": {
+        "label": "GitHub",
+        "text": "代码搜索每次查询最多返回 1,000 条结果。我们按文件大小拆分搜索，也按仓库、文件名和单词拆分，直到每一部分都不超过这个上限。"
+      },
+      "gitlab": {
+        "label": "GitLab",
+        "text": "免费账户无法在所有项目中搜索代码。我们按 ID 逐个查看全部公开项目，超过 700 万个，只列出所用语言不排除 Nix 的项目的文件。"
+      },
+      "both": {
+        "label": "两个平台",
+        "text": "我们用 git 在固定的提交上列出每个仓库的 .nix 文件，这样不会耗尽 API 配额。"
+      }
+    },
+    "figures": {
+      "title": "目前的发现",
+      "repositories": "个包含 .nix 文件的公开仓库",
+      "files": "{files} 个 .nix 文件",
+      "note": "数据发布于2026年12月3日。最新数据始终在 Dependentium 网站上。"
+    },
+    "materials": {
+      "title": "幻灯片和视频",
+      "slides": "查看幻灯片",
+      "video": "观看视频",
+      "pending": "发布后会放在本页。FOSDEM 会录制所有演讲。"
+    }
   },
   "uses": {
     "title": "我的装备",

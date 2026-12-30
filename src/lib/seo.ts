@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { LINKS, SITE } from '@/lib/constants'
 import { defaultLocale, localeInfo, locales, localizePath, type Locale } from '@/i18n'
 import { allBundles } from '@/i18n/bundles/all'
+import { FOSDEM_TALK } from '@/content/talk'
 import { getProjectText, type Project } from '@/features/projects'
 import { isUpcomingEntry } from '@/features/journey/timelineMath'
 import { BUILD_DATE, CURRENT_ROLE_ID, JOURNEY_ENTRIES } from '@/content/journey'
@@ -118,6 +119,65 @@ export function buildUsesMetadata(locale: Locale): Metadata {
     title: `Uses | ${SITE.author}`,
     description: allBundles[locale].messages.uses.metaDescription,
   })
+}
+
+export function buildTalkMetadata(locale: Locale): Metadata {
+  return buildPageMetadata({
+    locale,
+    pathname: FOSDEM_TALK.path,
+    title: `${FOSDEM_TALK.title} | ${FOSDEM_TALK.event}`,
+    description: allBundles[locale].messages.talk.metaDescription,
+    image: FOSDEM_TALK.image,
+    type: 'article',
+  })
+}
+
+export function buildTalkJsonLd(locale: Locale): Record<string, unknown> {
+  const url = getRouteUrl(FOSDEM_TALK.path, locale)
+  const { title, subtitle, start, end, room, speakers, image, links, videoUrl } = FOSDEM_TALK
+  const location = {
+    '@type': 'Place',
+    name: `Université libre de Bruxelles, Campus du Solbosch, ${room}`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Avenue Franklin D. Roosevelt 50',
+      postalCode: '1050',
+      addressLocality: 'Brussels',
+      addressCountry: 'BE',
+    },
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'EducationEvent',
+    '@id': `${absoluteUrl(localizePath(FOSDEM_TALK.path, defaultLocale))}#event`,
+    name: `${title}: ${subtitle}`,
+    description: allBundles[locale].messages.talk.metaDescription,
+    url,
+    image: absoluteUrl(image),
+    startDate: start,
+    endDate: end,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    isAccessibleForFree: true,
+    location,
+    performer: speakers.map((name) => ({
+      '@type': 'Person',
+      ...(name === SITE.author ? { '@id': `${SITE.url}/#person`, url: SITE.url } : {}),
+      name,
+    })),
+    organizer: { '@type': 'Organization', name: 'FOSDEM', url: 'https://fosdem.org/' },
+    superEvent: {
+      '@type': 'Event',
+      name: FOSDEM_TALK.event,
+      url: 'https://fosdem.org/2027/',
+      startDate: '2027-01-30',
+      endDate: '2027-01-31',
+      location,
+    },
+    sameAs: [links.programme],
+    ...(videoUrl ? { recordedIn: { '@type': 'VideoObject', name: title, url: videoUrl } } : {}),
+  }
 }
 
 export function buildProjectMetadata(

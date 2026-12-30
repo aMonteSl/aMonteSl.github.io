@@ -2,6 +2,7 @@
 
 import { localizeHash, localizePath, useTranslations, useLocale } from '@/i18n'
 import { Container, EmailIcon, ExternalLinkIcon, GitHubIcon, GoogleScholarIcon, LinkedInIcon, OrcidIcon } from '@/components/ui'
+import { FOSDEM_TALK } from '@/content/talk'
 import { LINKS, SITE, getCvUrl } from '@/lib/constants'
 import { useEmailCopyFeedback } from '@/lib/hooks/useEmailCopyFeedback'
 import { motion } from 'framer-motion'
@@ -28,6 +29,7 @@ export function Footer({ className }: FooterProps = {}) {
     { label: t('links.certifications'), href: localizeHash('#certifications', locale) },
     { label: t('links.contact'), href: localizeHash('#contact', locale) },
     { label: t('links.uses'), href: localizePath('/uses', locale) },
+    { label: t('links.talk'), href: localizePath(FOSDEM_TALK.path, locale) },
   ]
 
   const resourceLinks = [

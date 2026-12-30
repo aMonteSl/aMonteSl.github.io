@@ -1,11 +1,12 @@
+import { FOSDEM_TALK } from '@/content/talk'
 import { LINKS } from '@/lib/constants'
-import type { Locale } from '@/i18n'
+import { localizePath, type Locale } from '@/i18n'
 import { getProjectText, localizeMilestones, type LocalizedProjectMilestone, type Project, type ProjectTexts } from './types'
 
 export interface ProjectDetailLink {
   label: string
   url: string
-  kind?: 'repo' | 'web' | 'marketplace' | 'doi' | 'ieee' | 'award' | 'certificate'
+  kind?: 'repo' | 'web' | 'marketplace' | 'doi' | 'ieee' | 'award' | 'certificate' | 'talk'
 }
 
 export interface LocalizedProjectReleaseFeature {
@@ -75,6 +76,7 @@ export function getLocalizedProjectDetail(project: Project, locale: Locale, text
 
 export function buildProjectDetailLinks(
   project: Project,
+  locale: Locale,
   labels: {
     repo: string
     web: string
@@ -101,6 +103,10 @@ export function buildProjectDetailLinks(
     links.push({ label: labels.ieee, url: LINKS.codeXrIeee, kind: 'ieee' })
     links.push({ label: labels.award, url: LINKS.codeXrAward, kind: 'award' })
     links.push({ label: labels.certificate, url: LINKS.codeXrAwardCertificate, kind: 'certificate' })
+  }
+
+  if (project.slug === 'dependentium') {
+    links.push({ label: FOSDEM_TALK.event, url: localizePath(FOSDEM_TALK.path, locale), kind: 'talk' })
   }
 
   return links

@@ -1,0 +1,1 @@
+export { TalkPageClient } from './TalkPageClient'

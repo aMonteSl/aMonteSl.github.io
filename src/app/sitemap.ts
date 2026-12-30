@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { FOSDEM_TALK } from '@/content/talk'
 import { getProjects } from '@/features/projects'
 import { absoluteUrl, LAST_MODIFIED } from '@/lib/seo'
 import { defaultLocale, locales, localizePath, type Locale } from '@/i18n'
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = locales.flatMap((locale) => [
     localizedEntry('/', locale, 1, 'monthly'),
     localizedEntry('/uses', locale, 0.5, 'monthly'),
+    localizedEntry(FOSDEM_TALK.path, locale, 0.7, 'monthly'),
   ])
 
   const projectPages = getProjects().flatMap((project) =>

@@ -1,7 +1,7 @@
 'use client'
 
 import { MetaLine } from '@/components/ui'
-import { useTranslations } from '@/i18n'
+import { localizePath, useLocale, useTranslations } from '@/i18n'
 import type { JourneyItem } from './journeyItems'
 import type { JourneyState } from './useJourneyState'
 
@@ -15,7 +15,9 @@ interface JourneyDetailsProps {
 /** Everything about an entry. Opened from a milestone, it also says which entry it belongs to. */
 export function JourneyDetails({ journey, item, milestoneId }: JourneyDetailsProps) {
   const t = useTranslations('journey')
-  const { tags = [], link } = item.entry
+  const { locale } = useLocale()
+  const { tags = [], link, page } = item.entry
+  const href = page ? localizePath(page, locale) : link
 
   return (
     <div className="space-y-4 px-3 pb-4 pt-1 sm:px-4">
@@ -52,11 +54,11 @@ export function JourneyDetails({ journey, item, milestoneId }: JourneyDetailsPro
         </MetaLine>
       )}
 
-      {link && (
+      {href && (
         <a
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={href}
+          target={page ? undefined : '_blank'}
+          rel={page ? undefined : 'noopener noreferrer'}
           className="group/link inline-flex min-h-9 items-center gap-1.5 rounded-md text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] pointer-coarse:min-h-11"
         >
           {t('viewMore')}
