@@ -13,6 +13,7 @@
       "हिन्दी",
       "العربية",
       "Français",
+      "Deutsch",
       "Dependentium",
       "1 / 4",
       "InvestigaciónInvestigación en curso",
@@ -54,6 +55,7 @@
   "enlaces": [
     "#main-content",
     "/ar/projects/dependentium/",
+    "/de/projects/dependentium/",
     "/es/#projects",
     "/es/projects/code-xr/",
     "/es/projects/dependentium/",
