@@ -77,19 +77,17 @@ export function BentoCategoryCard({
       <CardGlow />
 
       <div className="relative z-10 flex flex-1 flex-col">
-        {/* Narrow cards drop the badge stack under the title as a row; wide cards keep it on the right. */}
+        {/* Narrow cards leave the count and the level under the description; wide ones put them on the title's line. */}
         <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <div className="min-w-0 grow basis-full @sm:basis-0">
-          <h3 className="mb-2 text-balance text-2xl font-semibold leading-tight tracking-tight text-[var(--fg)] @md:text-3xl">
+          <h3 className="min-w-0 grow basis-full text-balance text-2xl font-semibold leading-8 tracking-tight text-[var(--fg)] @sm:basis-0 @md:text-3xl @md:leading-8">
             {t(titleKey)}
           </h3>
           {descriptionKey && (
-            <p className="text-sm text-[var(--fg-muted)]/80 line-clamp-2">
+            <p className="basis-full text-sm text-[var(--fg-muted)]/80 @sm:order-last">
               {t(descriptionKey)}
             </p>
           )}
-          </div>
-          <MetaLine className="shrink-0">
+          <MetaLine className="shrink-0 @sm:mt-1.5">
             <span>{skills.length}</span>
             <span className={categoryTone.text}>{t(`proficiency.${categoryLevel}`)}</span>
           </MetaLine>

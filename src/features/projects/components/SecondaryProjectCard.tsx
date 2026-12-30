@@ -70,9 +70,9 @@ export function SecondaryProjectCard({
       }}
       onPointerEnter={() => router.prefetch(detailHref)}
       onFocus={() => router.prefetch(detailHref)}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl max-sm:rounded-none max-sm:border-x-0 lg:min-h-[min(calc(100svh-4rem),46rem)] border border-[var(--border)]/70 bg-[var(--surface)]/48 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/60"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl max-sm:rounded-none max-sm:border-x-0 border lg:row-span-2 lg:grid lg:min-h-[min(calc(100svh-4rem),46rem)] lg:grid-rows-subgrid lg:gap-y-0 border-[var(--border)]/70 bg-[var(--surface)]/48 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--accent)]/35 hover:bg-[var(--surface-strong)]/60"
     >
-      <div {...imageFrame(slug)} className="border-b border-[var(--border)]/55 lg:flex lg:flex-1">
+      <div {...imageFrame(slug)} className="border-b border-[var(--border)]/55 lg:flex">
         {hasImage ? (
           <ImageCarousel
             images={images}
@@ -101,7 +101,7 @@ export function SecondaryProjectCard({
         )}
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col p-5 lg:flex-none sm:p-6 xl:p-7">
+      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6 xl:p-7">
         <ProjectCardMeta period={period} status={status} badges={badges} typeLabel={typeLabel} />
 
         <h3 className="mt-4 text-balance text-2xl font-semibold leading-tight tracking-tight lg:text-[clamp(1.75rem,2.3vw,2.75rem)] text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">

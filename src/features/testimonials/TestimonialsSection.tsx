@@ -4,11 +4,14 @@ import { useTranslations } from 'next-intl'
 import { MetaLine, SectionHeader, SectionShell } from '@/components/ui'
 import { revealOnScroll, revealPart } from '@/lib/motion'
 import { RECOMMENDATIONS, type Recommendation } from '@/content/testimonials'
+import { useLocale } from '@/i18n'
+import { formatMonth } from '@/lib/formatMonth'
 import { cn } from '@/lib/utils'
 
 const FIRST_IDS: Recommendation['id'][] = ['david-moreno', 'satec-luis']
 
 function RecommendationPanel({ recommendation }: { recommendation: Recommendation }) {
+  const { locale } = useLocale()
   const t = useTranslations('testimonials')
 
   return (
@@ -42,7 +45,7 @@ function RecommendationPanel({ recommendation }: { recommendation: Recommendatio
             {t(recommendation.roleKey)}
           </p>
           <p className="mt-1 text-xs text-[var(--fg-muted)] sm:text-sm">
-            {recommendation.organization} · {recommendation.date}
+            {recommendation.organization} · {formatMonth(recommendation.date, locale)}
           </p>
         </div>
 

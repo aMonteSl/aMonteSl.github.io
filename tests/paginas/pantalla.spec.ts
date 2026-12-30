@@ -26,6 +26,24 @@ for (const ruta of ['/', '/es/']) {
   })
 }
 
+for (const ancho of [1100, 1440, 2233]) {
+  test(`los textos en columnas quedan a la misma altura a ${ancho} px`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'escritorio', 'Solo hay columnas en pantallas anchas')
+    await page.setViewportSize({ width: ancho, height: 1000 })
+    await page.goto('/es/', { waitUntil: 'networkidle' })
+
+    // «En resumen»: la lista de la izquierda acaba donde acaba el último párrafo
+    const finLista = await page.locator('#profile ul').evaluate((el) => el.getBoundingClientRect().bottom)
+    const finTexto = await page.getByText('Antes, en mis prácticas curriculares').evaluate((el) => el.getBoundingClientRect().bottom)
+    expect(Math.abs(finLista - finTexto)).toBeLessThan(2)
+
+    // Proyectos: los títulos de cada fila empiezan a la vez
+    const alturas = await page.locator('#projects article h3').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top))
+    expect(Math.abs(alturas[1] - alturas[2])).toBeLessThan(2)
+    expect(Math.abs(alturas[3] - alturas[4])).toBeLessThan(2)
+  })
+}
+
 test.describe('con animaciones', () => {
   test.use({ contextOptions: { reducedMotion: 'no-preference' } })
 

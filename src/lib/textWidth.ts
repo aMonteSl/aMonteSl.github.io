@@ -17,3 +17,16 @@ const TRACKING = -0.045
 export function estimateWidth(text: string) {
   return [...text].reduce((width, glyph) => width + glyphWidth(glyph) + TRACKING, 0)
 }
+
+/**
+ * Gap that Inter Semibold leaves to the left of a capital, in em. At display size it shows, so a
+ * title is pulled back by it to start in line with the text around it.
+ */
+export function sideBearing(text: string) {
+  const first = text.normalize('NFD').charAt(0)
+  if (/[BDEFHIKLMNPRU]/.test(first)) return 0.0625
+  if (/[CGOQZ]/.test(first)) return 0.045
+  if (/[JST]/.test(first)) return 0.03
+  if (/[AVWXY]/.test(first)) return 0.015
+  return 0
+}

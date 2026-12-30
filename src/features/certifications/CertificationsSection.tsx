@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import { ExternalLinkIcon, LinkButton, MetaLine, SectionHeader, SectionShell } from '@/components/ui'
 import { localizePath, useLocale } from '@/i18n'
 import { revealOnScroll } from '@/lib/motion'
+import { formatMonth } from '@/lib/formatMonth'
 import { cn } from '@/lib/utils'
 import { CERTIFICATIONS, type Certification } from '@/content/certifications'
 
@@ -16,28 +17,6 @@ const STATUS_LABELS = {
   'in-progress': 'inProgress',
   planned: 'planned',
 } as const
-
-function formatCertificationDate(date: string, locale: string) {
-  if (!date) return ''
-
-  if (/^\d{4}-Q[1-4]$/.test(date)) {
-    const [year, quarter] = date.split('-')
-    return `${quarter} ${year}`
-  }
-
-  if (/^\d{4}-\d{2}$/.test(date)) {
-    const [year, month] = date.split('-')
-    return new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(
-      new Date(Number(year), Number(month) - 1, 1),
-    )
-  }
-
-  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    return new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(new Date(date))
-  }
-
-  return date
-}
 
 const TRANSLATED_NAMES = [
   'oxfordC1',
@@ -121,7 +100,7 @@ function HeadlineAward({ cert }: { cert: Certification }) {
         <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--bg)_12%,color-mix(in_srgb,var(--bg)_55%,transparent)_60%,color-mix(in_srgb,var(--bg)_50%,transparent))]" />
       </div>
 
-      <p className="text-base font-medium text-[var(--fg)] sm:text-xl">{formatCertificationDate(cert.date, locale)}</p>
+      <p className="text-base font-medium text-[var(--fg)] sm:text-xl">{formatMonth(cert.date, locale)}</p>
 
       <div>
         <h3 className="text-balance font-semibold leading-none tracking-[-0.04em] text-[var(--fg)] text-[clamp(2.4rem,min(8.2cqw,15svh),8rem)]">
@@ -212,7 +191,7 @@ function CertificationCard({
     >
       <h4 className="text-lg font-semibold leading-snug text-[var(--fg)] lg:text-xl">{name}</h4>
       <p className="mt-1 text-sm leading-relaxed text-[var(--fg-muted)]">{issuer}</p>
-      <p className="mt-1 text-sm text-[var(--fg-soft)]">{formatCertificationDate(cert.date, locale)}</p>
+      <p className="mt-1 text-sm text-[var(--fg-soft)]">{formatMonth(cert.date, locale)}</p>
 
       <CertificationTags tags={cert.tags} className="mt-3" />
 

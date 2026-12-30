@@ -11,6 +11,7 @@ export interface Recommendation {
   roleKey: string
   organization: string
   relationshipKey: string
+  /** `YYYY-MM` */
   date: string
   type: RecommendationType
   summaryKey: string
@@ -24,7 +25,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
     roleKey: 'recommendations.satec-luis.role',
     organization: 'SATEC',
     relationshipKey: 'recommendations.satec-luis.relationship',
-    date: 'Jul 2026',
+    date: '2026-07',
     type: 'professional',
     summaryKey: 'recommendations.satec-luis.summary',
     strengthKeys: [
@@ -38,9 +39,9 @@ export const RECOMMENDATIONS: Recommendation[] = [
     id: 'vbgroup-abner',
     name: 'Abner Alejandro Magaña H.',
     roleKey: 'recommendations.vbgroup-abner.role',
-    organization: 'VB Group',
+    organization: 'VBGroup',
     relationshipKey: 'recommendations.vbgroup-abner.relationship',
-    date: 'Jan 2026',
+    date: '2026-01',
     type: 'professional',
     summaryKey: 'recommendations.vbgroup-abner.summary',
     strengthKeys: [
@@ -56,7 +57,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
     roleKey: 'recommendations.david-moreno.role',
     organization: 'Universidad Rey Juan Carlos',
     relationshipKey: 'recommendations.david-moreno.relationship',
-    date: 'Jul 2025',
+    date: '2025-07',
     type: 'academic',
     summaryKey: 'recommendations.david-moreno.summary',
     strengthKeys: [
@@ -68,11 +69,11 @@ export const RECOMMENDATIONS: Recommendation[] = [
   },
   {
     id: 'vbgroup-formal',
-    name: 'VB Group',
+    name: 'VBGroup',
     roleKey: 'recommendations.vbgroup-formal.role',
     organization: 'VB Group S.L.',
     relationshipKey: 'recommendations.vbgroup-formal.relationship',
-    date: 'Jan 2026',
+    date: '2026-01',
     type: 'formal',
     summaryKey: 'recommendations.vbgroup-formal.summary',
     strengthKeys: [

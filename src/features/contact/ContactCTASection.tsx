@@ -61,7 +61,8 @@ export function ContactCTASection() {
               </div>
             </div>
 
-            <div className="min-w-0 lg:justify-self-end">
+            {/* The margin is the room of the "copied" note, so the icons line up with the button */}
+            <div className="min-w-0 lg:mb-7 lg:justify-self-end">
               <p className="text-sm text-[var(--fg-soft)] first-letter:uppercase">
                 {t('or')}
               </p>
