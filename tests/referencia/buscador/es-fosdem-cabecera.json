@@ -1,0 +1,120 @@
+{
+  "idioma": "es",
+  "titulo": "Every public Nix repository on GitHub and GitLab | FOSDEM 2027",
+  "metas": [
+    "author: Adrián Montes Linares",
+    "creator: Adrián Montes Linares",
+    "description: Adrián Montes Linares en FOSDEM 2027 (Bruselas, 30 de enero): cómo encontramos los repositorios públicos con código Nix de GitHub y GitLab, y qué muestran.",
+    "googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+    "keywords: Adrián Montes Linares,Adrián Montes,Telematics Engineer,Software Engineer,React,TypeScript,Node.js,XR,WebXR,Code-XR,VISSOFT,ICSME 2025,Universidad Politécnica de Madrid,UPM,Machine Learning,Big Data,Cloud,Systems N2,Model Context Protocol,MCP,Oxford Test of English C1,Portfolio",
+    "og:description: Adrián Montes Linares en FOSDEM 2027 (Bruselas, 30 de enero): cómo encontramos los repositorios públicos con código Nix de GitHub y GitLab, y qué muestran.",
+    "og:image: https://adrianmonteslinares.com/images/og/fosdem-2027.png",
+    "og:image:alt: Every public Nix repository on GitHub and GitLab | FOSDEM 2027",
+    "og:image:height: 630",
+    "og:image:width: 1200",
+    "og:locale: es_ES",
+    "og:locale:alternate: ar_AR",
+    "og:locale:alternate: de_DE",
+    "og:locale:alternate: en_US",
+    "og:locale:alternate: fr_FR",
+    "og:locale:alternate: hi_IN",
+    "og:locale:alternate: zh_CN",
+    "og:site_name: Adrián Montes Portfolio",
+    "og:title: Every public Nix repository on GitHub and GitLab | FOSDEM 2027",
+    "og:type: article",
+    "og:url: https://adrianmonteslinares.com/es/talks/fosdem-2027/",
+    "robots: index, follow",
+    "theme-color: #040304",
+    "twitter:card: summary_large_image",
+    "twitter:description: Adrián Montes Linares en FOSDEM 2027 (Bruselas, 30 de enero): cómo encontramos los repositorios públicos con código Nix de GitHub y GitLab, y qué muestran.",
+    "twitter:image: https://adrianmonteslinares.com/images/og/fosdem-2027.png",
+    "twitter:title: Every public Nix repository on GitHub and GitLab | FOSDEM 2027",
+    "viewport: width=device-width, initial-scale=1, viewport-fit=cover"
+  ],
+  "enlaces": [
+    "alternate ar https://adrianmonteslinares.com/ar/talks/fosdem-2027/",
+    "alternate de https://adrianmonteslinares.com/de/talks/fosdem-2027/",
+    "alternate en https://adrianmonteslinares.com/talks/fosdem-2027/",
+    "alternate es https://adrianmonteslinares.com/es/talks/fosdem-2027/",
+    "alternate fr https://adrianmonteslinares.com/fr/talks/fosdem-2027/",
+    "alternate hi https://adrianmonteslinares.com/hi/talks/fosdem-2027/",
+    "alternate x-default https://adrianmonteslinares.com/talks/fosdem-2027/",
+    "alternate zh https://adrianmonteslinares.com/zh/talks/fosdem-2027/",
+    "canonical  https://adrianmonteslinares.com/es/talks/fosdem-2027/",
+    "icon  /favicons/favicon-32x32.png",
+    "icon  /favicons/favicon.ico",
+    "manifest  /favicons/site.webmanifest"
+  ],
+  "datosEstructurados": [
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationEvent",
+      "@id": "https://adrianmonteslinares.com/talks/fosdem-2027/#event",
+      "name": "Every public Nix repository on GitHub and GitLab: How to find them all, and what they show",
+      "description": "Adrián Montes Linares en FOSDEM 2027 (Bruselas, 30 de enero): cómo encontramos los repositorios públicos con código Nix de GitHub y GitLab, y qué muestran.",
+      "url": "https://adrianmonteslinares.com/es/talks/fosdem-2027/",
+      "image": "https://adrianmonteslinares.com/images/og/fosdem-2027.png",
+      "startDate": "2027-01-30T17:10:00+01:00",
+      "endDate": "2027-01-30T17:25:00+01:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "isAccessibleForFree": true,
+      "location": {
+        "@type": "Place",
+        "name": "Université libre de Bruxelles, Campus du Solbosch, UA2.118 (Henriot)",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Avenue Franklin D. Roosevelt 50",
+          "postalCode": "1050",
+          "addressLocality": "Brussels",
+          "addressCountry": "BE"
+        }
+      },
+      "performer": [
+        {
+          "@type": "Person",
+          "@id": "https://adrianmonteslinares.com/#person",
+          "url": "https://adrianmonteslinares.com",
+          "name": "Adrián Montes Linares"
+        },
+        {
+          "@type": "Person",
+          "name": "Juan Jose"
+        },
+        {
+          "@type": "Person",
+          "name": "David Díaz García"
+        }
+      ],
+      "organizer": {
+        "@type": "Organization",
+        "name": "FOSDEM",
+        "url": "https://fosdem.org/"
+      },
+      "superEvent": {
+        "@type": "Event",
+        "name": "FOSDEM 2027",
+        "url": "https://fosdem.org/2027/",
+        "startDate": "2027-01-30",
+        "endDate": "2027-01-31",
+        "location": {
+          "@type": "Place",
+          "name": "Université libre de Bruxelles, Campus du Solbosch",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Avenue Franklin D. Roosevelt 50",
+            "postalCode": "1050",
+            "addressLocality": "Brussels",
+            "addressCountry": "BE"
+          }
+        }
+      },
+      "sameAs": [
+        "https://fosdem.org/2027/schedule/event/fosdem-2027-13268-every-public-nix-repository-on-github-and-gitlab-how-to-find-them-all-and-what-they-show/"
+      ]
+    }
+  ],
+  "titulares": [
+    "Every public Nix repository on GitHub and GitLab How to find them all, and what they show"
+  ]
+}

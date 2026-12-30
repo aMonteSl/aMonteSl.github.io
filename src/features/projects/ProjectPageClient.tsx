@@ -51,7 +51,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
   const { title, period } = getProjectText(project, locale, projectTexts)
   const [name, rest] = splitProjectTitle(title)
   const galleryImages = getProjectImagePaths(project)
-  const detailLinks = buildProjectDetailLinks(project, {
+  const detailLinks = buildProjectDetailLinks(project, locale, {
     repo: t('links.repo'),
     web: t('links.web'),
     marketplace: t('links.marketplace'),

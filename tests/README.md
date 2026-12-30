@@ -31,7 +31,7 @@ cada día. Antes de publicar `out/` a mano, compila con `npm run build`.
 
 ## Qué comprueban
 
-- **Textos, enlaces e imágenes** de las 14 páginas, en español e inglés, en móvil (390 px), tableta (820 px) y escritorio (1440 px).
+- **Textos, enlaces e imágenes** de las 16 páginas, en español e inglés, en móvil (390 px), tableta (820 px) y escritorio (1440 px).
 - **Lo que solo se ve al pulsar**: fichas de competencias, etapas y logros de la trayectoria, proyectos destacados, galerías, vídeos y menú.
 - **Lo que lee un buscador** sin JavaScript: títulos, descripciones, datos estructurados y contenido.
 - **Archivos**: imágenes con sus medidas, CV y documentos. También los textos de `es.json`, `en.json` y `projects.json`, se usen o no.

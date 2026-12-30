@@ -45,6 +45,8 @@ export interface JourneyEntry {
   highlights?: JourneyHighlight[]
   /** Optional link */
   link?: string
+  /** Page of this site about it, without the language; it replaces the link */
+  page?: string
   /** Tech tags (optional) */
   tags?: string[]
 }
