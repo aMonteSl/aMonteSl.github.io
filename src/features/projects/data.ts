@@ -1,8 +1,8 @@
 import projectsData from '@/content/projects.json'
 import type { Locale } from '@/i18n'
-import type { Project } from './types'
+import type { Project, ProjectTexts } from './types'
 import {
-  getLocalizedProject as localizeProject,
+  getLocalizedProject,
   getProjectHeroPath,
   getProjectImagePaths,
 } from './types'
@@ -15,13 +15,9 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return getProjects().find((project) => project.slug === slug)
 }
 
-export function getLocalizedProject(project: Project, locale: Locale) {
-  return localizeProject(project, locale)
-}
-
-export function getLocalizedProjects(locale: Locale) {
+export function getLocalizedProjects(locale: Locale, texts: ProjectTexts) {
   return getProjects().map((project) => ({
-    ...getLocalizedProject(project, locale),
+    ...getLocalizedProject(project, locale, texts),
     imagePaths: getProjectImagePaths(project),
   }))
 }

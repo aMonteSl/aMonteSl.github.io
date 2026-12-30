@@ -293,6 +293,8 @@ export function ImageCarousel({
     <>
     <div
       ref={containerRef}
+      // Previous is always on the left, as the arrow keys and the swipe expect
+      dir="ltr"
       className={cn(
         'group/carousel relative overflow-hidden bg-black/70 touch-pan-y touch-pinch-zoom select-none [-webkit-tap-highlight-color:transparent]',
         aspectClass,

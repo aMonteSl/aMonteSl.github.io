@@ -1,0 +1,204 @@
+{
+  "code-xr": {
+    "title": "Code-XR",
+    "period": "2025 年 1 月 - 至今",
+    "status": "积极开发中",
+    "badges": [
+      "最佳项目",
+      "获奖项目"
+    ],
+    "summary": "Code-XR 是一款 VS Code 开源扩展，把代码库变成一座可以在浏览器中漫步的 3D 城市，并在你编辑时持续更新。无需头显，也支持 VR。当前版本 1.2.1 把四种分析放在同一张桌面上：代码城市、可导航的依赖图、两个 Git 版本的并排比较，以及可播放的整个项目历史影片；此外还有可以与你网络之外的人共享的房间。",
+    "detailSummary": "Code-XR 的起点是让软件指标比传统的静态仪表盘更容易理解。最初的目标是把实时代码分析与沉浸式 XR 场景连接起来，让人可以从 Visual Studio Code 出发，在空间中探索文件、目录和完整项目，并让场景随代码的变化而更新。0.0.8 版是与 VISSOFT @ ICSME 2025 相关的研究版本。2025 年 10 月，我在大学答辩委员会面前展示了 1.0.0 版，当时基本的文件和目录分析已经可用。2026 年 3 月 22 日，我发布了 1.1.0 版，改进了性能和协作，加入了虚拟屏幕、更安全的场景内图表重新映射、更完整的指标、改进的文件、目录和项目流程，以及更稳健的 Python 配置。\n2026 年 7 月 30 日，我发布了 1.2.0 版“Threads, Timelines & Global Networks”，把扩展变成了共享的 XR 工作空间。同一个底座现在提供四种分析，切换时不会丢失任何一种的状态：经典的代码城市、有三种布局的可导航 3D 依赖图、比较 Git 历史中两个时间点的双桌面，以及把整个仓库像影片一样重放的 Project Evolution。协作方面增加了持久身份和内置头像。会话可以通过由六位配对码保护的 Cloudflare 出站隧道，向你网络之外的人开放。房间里还有一份六个标签页的用户指南，不用摘下头显就能查阅。沉浸式行为是在使用 Meta 的 Immersive Web Emulator 模拟的 WebXR 会话中从头到尾调试的，使用的是桌面浏览器和模拟器，而不是实体头显。打包后的扩展也从 39.2 MB 缩小到 6.1 MB。\n2026 年 11 月 27 日，我发布了 1.2.1 版“Sharper Metrics, Same Code-XR”，这是一个维护版本。现在所有指标都来自 Code-XR 自己的分析引擎，它取代了 Lizard 并修正了一些数值。新版本增加了三个函数级指标（认知复杂度、Halstead 和可维护性指数）和五种语言：Rust、Dart、Shell、PowerShell 和 R。你还可以从文件跳转到它在场景中的位置，从依赖图在编辑器中打开文件，以及用二维码在头显上打开场景。",
+    "highlights": [
+      "问题 -> 用静态仪表盘很难理解大型代码库、比较软件指标，也很难在审查或研究中说明结构上的热点。",
+      "方案 -> Code-XR 在 VS Code 中实时分析代码，并把指标带入 XR 场景。无需离开场景，就能共享房间、使用虚拟屏幕，并安全地重新映射图表。",
+      "成果 -> 论文发表于 IEEE VISSOFT 2025（与 ICSME 2025 同期举办），并获得杰出工件奖（Distinguished Artifact Award）。扩展已上架 VS Code Marketplace，我把它作为开源开发者工具持续维护。"
+    ],
+    "role": "我是唯一作者，全部由我完成：VS Code 扩展、Python 分析流程、JSON 持久化层、用 A-Frame/BabiaXR 生成 XR 场景、在扩展商店的发布以及文档网站。1.1.0 版着重于性能、共享房间、虚拟屏幕控制和更安全的指标重新映射。1.2.0 版增加了各语言的依赖适配器、从不执行 checkout 或 fetch 的安全 Git 快照提取、跨网络会话所用的 Cloudflare 隧道和六位配对码流程，以及房间内的用户指南。1.2.1 版用自己的分析引擎取代了外部指标库。学术指导：David Moreno Lumbreras（博士，毕业设计导师）。",
+    "milestones": [
+      {
+        "date": "VISSOFT @ ICSME 2025",
+        "title": "研究版本被 VISSOFT 接收",
+        "description": "与 VISSOFT @ ICSME 2025 论文相关的研究版本，以及第一个 XR 指标可视化流程。"
+      },
+      {
+        "date": "2025 年 10 月",
+        "title": "大学答辩版本",
+        "description": "大学答辩版本，在 VS Code 扩展中提供稳定的文件和目录分析。"
+      },
+      {
+        "date": "2026 年 3 月 22 日",
+        "title": "性能与协作版本",
+        "description": "分析流程快 18 倍，加入共享房间、虚拟屏幕、更安全的重新映射、更丰富的指标和改进的 Python 配置。"
+      },
+      {
+        "date": "2026 年 7 月 30 日",
+        "title": "Threads, Timelines & Global Networks",
+        "description": "依赖图、历史比较和 Project Evolution 与经典分析汇集到同一张 XR 桌面上，并带来协作 2.0、跨网络会话，VSIX 从 39.2 MB 缩小到 6.1 MB。"
+      },
+      {
+        "date": "2026 年 11 月 27 日",
+        "title": "Sharper Metrics, Same Code-XR",
+        "description": "自己的指标引擎、三个新的函数级指标、新增五种语言，下载大小从 6.45 MB 降到 3.24 MB。"
+      }
+    ],
+    "release": {
+      "date": "2026 年 7 月 30 日",
+      "title": "v1.2.0 的新功能",
+      "codename": "Threads, Timelines & Global Networks",
+      "intro": "“Threads”是新的依赖图，也就是把代码库连在一起的线。“Timelines”是两种 Git 分析：一种比较历史中的两个时间点，另一种重放整个历史。“Global Networks”是现在可以向完全不在你网络中的人开放的会话。2026 年 11 月的 1.2.1 版保留了这一切，并改变了指标的计算方式。",
+      "features": [
+        {
+          "title": "依赖图：项目的架构",
+          "description": "一种新的分析，回答什么依赖什么，以及改动它会影响什么。关系直接从你工作目录中的代码读取，并呈现为可导航的 3D 图。",
+          "bullets": [
+            "三种布局（force-3d、hierarchical 和带真实坐标轴的 metric-space），在 Web Worker 中计算，因此大型图也不会让场景卡住。",
+            "七个节点指标（fan-in、fan-out、度数、关系数、影响范围、循环大小、总行数）可以决定大小、高度、颜色或位置。",
+            "上限为 600 个节点和 2,000 条边：超过后，图会按文件夹分组打开，你可以进入某个分组查看。"
+          ]
+        },
+        {
+          "title": "历史比较：两个时间点之间发生了什么变化",
+          "description": "选择两个来源（工作副本、分支、标签或提交），两种状态会放到同一张双桌面上，使用相同的图表、映射和比例，因此高度上的差异就是真实的差异。",
+          "bullets": [
+            "比较卡片列出新增、删除、修改和未变的数量，以及每个指标带正负号的差值。",
+            "它从不执行 checkout 或 fetch，也从不写入 .git：你的分支、索引和文件都保持原样。",
+            "它使用本地的 git 程序，因此 GitHub、GitLab、Bitbucket 或自建服务器的用法完全一样。"
+          ]
+        },
+        {
+          "title": "Project Evolution：像影片一样的 Git 历史",
+          "description": "一张全尺寸图表，像影片一样播放仓库，从第一个版本到分支的当前状态。",
+          "bullets": [
+            "时间线按时间均匀取样，并优先选取合并和标签。你也可以选择一个范围，或按自己的顺序选择具体的帧。",
+            "播放、暂停、前后逐帧、调整速度，还可以点击时间线的任意位置跳转。",
+            "每一帧都是一次完整的分析，并标明你正在查看的版本、日期和帧号。"
+          ]
+        },
+        {
+          "title": "经典分析：无需重新运行即可更换图表",
+          "description": "这是 Code-XR 最初的分析方式：每个文件一栋建筑，大小和颜色由你选择的指标决定。现在换一种方式查看时不必重新启动它。",
+          "bullets": [
+            "在会话进行中，从 Field Mapping 面板实时更换图表类型。",
+            "现在每种图表都能正确呈现在桌面上；大型项目只显示每个指标排名靠前的文件，因此依然清晰可读。",
+            "场景内的选择器可在四种分析之间切换，并保留每一种的状态。"
+          ]
+        },
+        {
+          "title": "协作 2.0 与跨网络会话",
+          "description": "持久身份、明确的主持人和访客角色，以及可离线使用的内置动画头像。每位参与者都有自己的颜色和始终朝向你的名牌。",
+          "bullets": [
+            "会话通过 Cloudflare 出站隧道连接到你网络之外的人：你的路由器永远不需要接受新的入站连接。",
+            "入口是一个六位配对码，它会过期、限制尝试次数，并在第一次输错后立即作废。",
+            "cloudflared 锁定版本，只有在你同意后才会下载，并在运行前通过 SHA-256 验证。"
+          ]
+        },
+        {
+          "title": "房间内的用户指南，以及同步更新的 LivePanel",
+          "description": "想知道“我正在看什么”，不再需要摘下头显；VS Code 中的 2D 面板现在也提供与房间相同的分析。",
+          "bullets": [
+            "六个标签页，每个都用它所讲解的分析的颜色，另有一份根据真实分析契约生成的 24 项指标词汇表。",
+            "LivePanel 增加了依赖摘要和 2D 历史比较，并附有可搜索的逐项差值表。",
+            "同一份指南也以 guide.html 页面提供，可在 XR 之外阅读。"
+          ]
+        }
+      ]
+    }
+  },
+  "dependentium": {
+    "title": "Dependentium",
+    "period": "2026 年 10 月 - 至今",
+    "status": "研究进行中",
+    "summary": "URJC 的科研项目，研究 Nix 软件包、它们的依赖关系以及已知漏洞随时间的变化。首个公开成果是 Nix Census：收录在 GitHub 和 gitlab.com 上能找到的所有含 .nix 文件的公开仓库，GitHub 上接近 200,000 个，GitLab 上 19,000 个，每月重新扫描更新。",
+    "detailSummary": "Dependentium 研究 Nix 生态系统：公开项目依赖哪些软件包、这些依赖如何变化，以及它们随时间带有哪些已知漏洞。它属于 URJC 的科研项目“Dependencies in complex collections of software modules”（PID2022-139551NB-I00）。\n第一步是对公开仓库中的 Nix 代码进行普查。GitHub 有代码搜索，因此按文件大小逐段查找 .nix 文件，再从每个仓库的最后一次提交列出其 git 树。gitlab.com 没有全局代码搜索，因此按 id 列出所有公开项目，语言中包含 Nix 的项目成为候选。两种扫描的结果格式相同：每个仓库一条 JSONL 记录，包含其树中的 .nix 路径，blob 的 SHA 则存放在单独的文件中。\n普查结果连同方法、局限和交互式图表一起发布在 dependentium.github.io，并且每月重复一次，以衡量 Nix 使用的增长。它是后续依赖关系和漏洞分析的数据来源。",
+    "highlights": [
+      "GitHub 普查:196,811 个仓库和 3,489,824 个 .nix 文件，通过把代码搜索按文件大小分段来突破每次查询 1,000 条结果的限制。",
+      "GitLab 普查：按 id 列出 710 万个公开项目，在没有全局代码搜索的情况下找到 19,182 个仓库和 2,180,525 个 .nix 文件。",
+      "每月扫描并相互比较，连同方法、局限和交互式图表发布在 dependentium.github.io。",
+      "FOSDEM 2027（布鲁塞尔）演讲，Nix 与 NixOS 分会场：“Every public Nix repository on GitHub and GitLab”。"
+    ],
+    "role": "自 2026 年 10 月起担任项目的专业技术员。我负责 Python 数据采集流程：通过 REST 和 GraphQL API 扫描 GitHub 和 GitLab，在不下载 blob 的情况下列出 git 树，从 Software Heritage 获取归档的源代码，以 JSONL 保存数据集，并在 Docker 中运行长时间的扫描。我还使用 Nix 和 NixOS 来读取软件包及其依赖。"
+  },
+  "obt": {
+    "title": "OBT — 在线预订工具",
+    "period": "2025 年 11 月–2026 年 1 月",
+    "summary": "我在 VBGroup 实习期间开发的内部 SaaS 平台，用于管理客户公司的差旅预订请求。系统支持接收请求、由代理处理费用估算、审批流程、预订处理、自动邮件通知，以及五级用户的基于角色的访问。",
+    "detailSummary": "OBT 是我在课程实习期间为 VBGroup 开发的内部工具。它的目的是集中处理客户公司的差旅预订请求，并为代理提供一套有条理的流程，用来查看需求、准备费用估算、处理已批准的预订并发送确认。\n后端采用清晰的 MVC 架构，并为五种身份提供基于角色的访问控制：SuperAdmin、Admin、Agent、Manager 和 Employee。我负责 REST API、基于中间件的授权、Swagger 文档、Cosmos DB 集合、Azure Blob Storage 容器，以及用于邮件交互审批的 JWT 保护操作。\n项目后来发展为全栈。我参与了 React 和 Vite 前端，把界面连接到 API，并用状态管理和 Tailwind CSS 协助完成多步预订流程。",
+    "highlights": [
+      "设计了基于角色的后端，包含五种身份（SuperAdmin、Admin、Agent、Manager 和 Employee），采用 MVC 和中间件访问控制，便于扩展。",
+      "实现了由 JWT 保护的交互式邮件操作，用于批准费用估算、发送差旅通知和确认预订。",
+      "从后端和数据库设计开始，之后也参与了 React 前端：状态管理、预订流程和 REST API 集成。"
+    ],
+    "role": "我从后端架构和开发做起，随着平台的发展转为全栈。用 Express.js、TypeScript 和 Swagger 设计了 REST API 架构；实现了基于 JWT 的邮件安全、RBAC 中间件和 MVC 模式；并为差旅数据、费用估算和用户文件组织了 Cosmos DB 集合和 Azure Blob Storage 容器。之后我参与了 React + Vite 前端：多步预订流程、状态管理、Tailwind 界面和 API 集成。"
+  },
+  "honor-course-1": {
+    "title": "GreenHouse — AST 课程最高荣誉",
+    "period": "2024 年 5 月",
+    "status": "最高荣誉",
+    "summary": "为 AST（Ampliación de Sistemas Telemáticos）开发的 C++ 温室系统。AST 是 URJC 的一门远程信息课程，通过循序渐进的实践来构建远程信息应用。最终项目整合了面向对象设计、用户角色、传感器、摄像头、硬件抽象、文件持久化、用 UMLET 绘制的 UML 图和 Doxygen 文档。它获得了 Matrícula de Honor，即该课程的最高学术荣誉。",
+    "detailSummary": "GreenHouse 是 AST 的期末项目，在 URJC 的这门课中，代码随着一次次实践作业不断演进。目标是用面向对象编程在 C++ 中构建一个完整的温室管理系统。最终版本把用户、传感器、摄像头、硬件接口、持久化、文档和 UML 设计整合为一个系统。\n架构以主类 GreenHouse 为中心，它协调 AlarmSensors、ManageCameras、MonitoringSystem 和 UsersServer。系统包括 Admin、Employee 和 Guest 用户；用户数据库/服务器层；RGB 和温度摄像头；温度、空气质量、湿度、气压、光照和 pH 传感器；以及屏幕、键盘和开关的硬件抽象。它还把用户和传感器保存在 users.txt、users.dat、sensors.txt 和 sensors.dat 等文本和二进制文件中。\n课程进行到一半左右，老师直接告诉我，凭当时的成果最多只能拿到 5/10。我检查了自己的 C++ 和面向对象设计哪里有问题，在复活节假期里更有条理地重建了架构，改进了文档和图表，最终交付为我赢得了第一个 Matrícula de Honor。这是我最自豪的大学项目之一，因为它来自纠正我自己的设计错误。",
+    "highlights": [
+      "面向对象的温室架构，由 GreenHouse 作为中心协调者，警报、摄像头、监控和用户各为独立模块。",
+      "基于角色的用户，包括 Admin、Employee 和 Guest，由用户服务器/数据库层和文件持久化支撑。",
+      "用 C++ 实现传感器和硬件抽象，并用 Doxygen 注释和 UMLET 图记录类结构。"
+    ],
+    "role": "最终 GreenHouse 系统的唯一开发者。我设计了面向对象的结构，实现了 C++ 类，连接了基于角色的用户管理、传感器、摄像头、监控硬件、二进制/文本持久化和 Doxygen 文档。我用 UMLET 为类的组织建模，并从早期的实践作业一路迭代到最终的整合交付。",
+    "milestones": [
+      {
+        "date": "课程开始",
+        "title": "循序渐进的 C++ 与面向对象实践",
+        "description": "温室系统从早期的实践作业演变为最终的整合项目。"
+      },
+      {
+        "date": "期中反馈",
+        "title": "面向对象的重新设计",
+        "description": "老师指出了我最初 C++/面向对象方案中的弱点，我对设计进行了深入修改。"
+      },
+      {
+        "date": "2024 年复活节假期",
+        "title": "重建架构与完善文档",
+        "description": "集中处理类结构、UMLET 图、Doxygen 注释和文件持久化。"
+      },
+      {
+        "date": "2024 年 5 月",
+        "title": "最高荣誉（Matrícula de Honor）",
+        "description": "最终整合交付获得该课程的最高学术荣誉。"
+      }
+    ]
+  },
+  "honor-course-2": {
+    "title": "StepByStep — LSMU 课程最高荣誉",
+    "period": "2025 年 5 月",
+    "status": "最高荣誉",
+    "summary": "作为 LSMU 期末项目开发的 Android/Kotlin 步行路线应用。StepByStep 实时记录路线、导入 GPX 文件、保存路线数据，计算距离、时间、海拔和爬升，并以浅色和深色主题展示个人统计。",
+    "detailSummary": "StepByStep 是我在 LSMU（Laboratorio de Sistemas Móviles y Ubicuos）的期末项目，这是一门以 Android 开发为主的移动与普适系统课程。在 AST 中，项目随作业逐步增长；而在这里，我需要交付一款完整的步行路线应用，从创建路线和导入 GPX 到实时跟踪、指标、持久化、个人统计和主题支持。\n应用的核心是实时记录路线。ForegroundService 让应用进入后台时仍保持跟踪，它使用 FusedLocationProviderClient 获取高精度更新，用常驻通知让用户返回正在进行的路线，采用 START_STICKY 行为，并用 PARTIAL_WAKE_LOCK 在记录期间保持 CPU 可用。该服务根据连续的位置点计算距离、已用时间、当前海拔和累计爬升，然后把更新广播到记录界面。\n项目还包括 GPX 导入：自定义解析器读取轨迹点、海拔和时间戳，计算路线统计，并用 Room 保存结果。路线和轨迹点被建模为带级联行为的独立实体，因此应用可以列出记录或导入的路线、展示个人统计并保存步行历史。应用使用深色样式的 Google 地图、浅色和深色 Android 主题，并为创建、导入、保存路线、查看个人指标和查看每条路线的详情提供了独立的界面。",
+    "highlights": [
+      "实时记录步行路线，使用前台服务、高精度定位更新、常驻通知和 wake lock 管理。",
+      "GPX 导入流程，包括自定义 XML 解析、路线统计计算，以及用 Room 保存路线和轨迹点。",
+      "移动端界面，包括路线列表、实时记录地图、个人统计、浅色/深色主题和地图样式。"
+    ],
+    "role": "LSMU 期末作业的 Android 开发者。我设计并实现了 Kotlin 应用结构、Room 实体和仓库、GPX 解析器、路线记录服务、Google 地图集成、指标计算、个人统计、主题支持，以及列出、导入、记录、保存和查看步行路线的界面流程。",
+    "milestones": [
+      {
+        "date": "期末作业",
+        "title": "确定步行路线应用",
+        "description": "项目被定义为一款完整的 Android 应用，用于记录、导入、保存和查看步行路线。"
+      },
+      {
+        "date": "核心实现",
+        "title": "后台记录路线",
+        "description": "ForegroundService、Fused Location、通知、广播和 wake lock 管理让路线指标在记录期间保持更新。"
+      },
+      {
+        "date": "数据流程",
+        "title": "GPX 导入与 Room 持久化",
+        "description": "自定义 GPX 解析和 Room 实体保存了路线、轨迹点及其统计数据。"
+      },
+      {
+        "date": "2025 年 5 月",
+        "title": "LSMU 课程最高荣誉",
+        "description": "最终交付包括路线记录、导入、指标、个人统计、主题和地图界面。"
+      }
+    ]
+  }
+}

@@ -5,7 +5,7 @@
     ],
     "cabecera": [
       "Adrián Montes",
-      "(current language)"
+      "EN"
     ],
     "home": [
       "Portfolio",
@@ -43,7 +43,7 @@
       "AboutMe",
       "What I've done so far and what I'm working on",
       "Where I'm heading",
-      "Mybackgroundisinsystems,cloudandfull-stackdevelopment.IwanttokeepdoingresearchandbuildingtoolsinXR,softwareanalytics,MachineLearningandBigData.",
+      "My background is in systems, cloud and full-stackdevelopment. I want to keep doing research and building tools in XR, software analytics, Machine Learning and Big Data.",
       "In short",
       "Adrián Montes Linares",
       "Telematics Engineer and Master's student in Telecommunications Engineering (UPM), with experience in Cloud, Systems N2, Full-Stack development, and XR software visualization",
@@ -499,15 +499,19 @@
     "/#projects",
     "/#skills",
     "/#testimonials",
+    "/ar/",
     "/cv/CV_Color_Adrian_Montes_Linares_EN_NTF.pdf",
     "/documents/distinghuished_artifact_award.pdf",
     "/es/",
+    "/fr/",
+    "/hi/",
     "/projects/code-xr/",
     "/projects/dependentium/",
     "/projects/honor-course-1/",
     "/projects/honor-course-2/",
     "/projects/obt/",
     "/uses/",
+    "/zh/",
     "https://code-xr.adrianmonteslinares.com/",
     "https://conf.researchr.org/info/icsme-2025/icsme-2025-awards",
     "https://dependentium.github.io/",

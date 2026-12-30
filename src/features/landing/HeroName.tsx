@@ -93,7 +93,8 @@ export const HeroName = memo(function HeroName({ name, className }: HeroNameProp
       onPointerCancel={release}
       onClick={ripple}
     >
-      <span aria-hidden="true">
+      {/* A run of separate letters: in a right-to-left page it would read backwards */}
+      <span aria-hidden="true" dir="ltr">
         {words.map((word, wordIndex) => {
           const lettersBefore = words.slice(0, wordIndex).join('').length
           return (

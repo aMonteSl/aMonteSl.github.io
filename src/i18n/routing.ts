@@ -1,10 +1,5 @@
 import { defaultLocale, locales, type Locale } from './config'
 
-export const localePrefix = {
-  en: '',
-  es: '/es',
-} as const satisfies Record<Locale, string>
-
 export function isLocale(value: string): value is Locale {
   return locales.includes(value as Locale)
 }
@@ -26,7 +21,7 @@ export function stripLocalePrefix(pathname: string): string {
 
 export function localizePath(pathname: string, locale: Locale): string {
   const normalizedPath = stripLocalePrefix(pathname)
-  const prefix = localePrefix[locale]
+  const prefix = locale === defaultLocale ? '' : `/${locale}`
 
   if (normalizedPath === '/') {
     return prefix ? `${prefix}/` : '/'

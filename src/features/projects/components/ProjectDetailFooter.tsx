@@ -60,7 +60,7 @@ export function ProjectDetailFooter() {
           </div>
           <p
             aria-live="polite"
-            className={`mt-2 min-h-4 text-right text-[11px] font-medium text-[var(--accent)] transition-opacity ${copiedEmail ? 'opacity-100' : 'opacity-0'}`}
+            className={`mt-2 min-h-4 text-end text-[11px] font-medium text-[var(--accent)] transition-opacity ${copiedEmail ? 'opacity-100' : 'opacity-0'}`}
           >
             {tNav('emailCopied')}
           </p>

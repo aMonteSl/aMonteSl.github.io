@@ -47,7 +47,7 @@ This is a **personal portfolio website** deployed on GitHub Pages.
 
 ### Adding a translation
 1. Add key to `src/i18n/messages/en.json`
-2. Add Spanish translation to `src/i18n/messages/es.json`
+2. Add its translation to every other `src/i18n/messages/{locale}.json` (`npm run check-translations` fails if one is missing)
 3. Use `useTranslations('namespace')` in component
 
 ### Adding a new page

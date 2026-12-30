@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
-import { LocalizedShell } from '@/components/common'
+import { EsShell } from '@/components/common/shells/es'
 import { UsesPageClient } from '@/features/uses'
 import { buildUsesMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = buildUsesMetadata('es')
 
-export default function SpanishUsesPage() {
+export default function Page() {
   return (
-    <LocalizedShell locale="es">
+    <EsShell>
       <UsesPageClient />
-    </LocalizedShell>
+    </EsShell>
   )
 }

@@ -12,13 +12,13 @@ import { SidebarPanel } from '@/features/morphNav/SidebarPanel'
 import { CloseIcon, MenuIcon } from '@/components/ui'
 import { NAV_ITEMS } from '@/lib/constants'
 import { cn } from '@/lib/utils'
-import { useTranslations } from '@/i18n'
+import { useLocale, useTranslations } from '@/i18n'
 
 /** DOM id of the drawer dialog, referenced by the `aria-controls` of its triggers. */
 export const MORPH_NAV_DRAWER_ID = 'morph-nav-drawer'
 
 const FLOATING_PLACE_CLASS =
-  'fixed left-[max(1rem,env(safe-area-inset-left))] z-40 bottom-[max(1rem,env(safe-area-inset-bottom))] h-14 w-14 xl:hidden'
+  'fixed start-[max(1rem,env(safe-area-inset-left))] z-40 bottom-[max(1rem,env(safe-area-inset-bottom))] h-14 w-14 xl:hidden'
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -31,6 +31,7 @@ const FOCUSABLE_SELECTOR =
 export function MorphDrawer() {
   const { isMorphed, menuPath, activeSection, isDrawerOpen, openDrawer, closeDrawer } = useMorphNav()
   const t = useTranslations('nav')
+  const { inlineSign } = useLocale()
   const { scrollYProgress } = useScroll()
   const activeItem = NAV_ITEMS.find(({ href }) => href === `#${activeSection}`)
   const drawerRef = useRef<HTMLDivElement>(null)
@@ -163,14 +164,15 @@ export function MorphDrawer() {
             <motion.div
               ref={drawerRef}
               id={MORPH_NAV_DRAWER_ID}
+              custom={inlineSign}
               initial="closed"
               animate="open"
               exit="closed"
               variants={drawerVariants}
               onKeyDown={handleDrawerKeyDown}
               className={cn(
-                'fixed inset-y-0 left-0 z-50 flex w-[min(88vw,22rem)] max-w-[22rem] flex-col overflow-hidden pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] xl:hidden',
-                'border-r border-[var(--border)]/80 bg-[var(--bg)]',
+                'fixed inset-y-0 start-0 z-50 flex w-[min(88vw,22rem)] max-w-[22rem] flex-col overflow-hidden pt-[env(safe-area-inset-top)] ps-[env(safe-area-inset-left)] xl:hidden',
+                'border-e border-[var(--border)]/80 bg-[var(--bg)]',
                 'shadow-2xl shadow-black/60'
               )}
               role="dialog"
@@ -181,7 +183,7 @@ export function MorphDrawer() {
                 ref={closeButtonRef}
                 type="button"
                 onClick={closeDrawer}
-                className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+                className="absolute end-4 top-[max(1rem,env(safe-area-inset-top))] z-10 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
                 aria-label={t('closeMenu')}
               >
                 <CloseIcon className="h-5 w-5" />

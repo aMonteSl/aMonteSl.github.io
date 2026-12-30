@@ -1,0 +1,1114 @@
+{
+  "meta": {
+    "title": "Adrián Montes Linares | 远程信息工程师，Code-XR 作者",
+    "description": "远程信息工程师，现于马德里理工大学（UPM）攻读电信工程硕士。Code-XR 的作者，这是一款用 XR 可视化软件的 VS Code 开源扩展，发表于 IEEE VISSOFT 2025。"
+  },
+  "nav": {
+    "home": "作品集",
+    "about": "关于",
+    "profile": "关于我",
+    "skills": "技能",
+    "projects": "精选项目",
+    "journey": "职业经历",
+    "experience": "经验",
+    "education": "教育",
+    "publications": "发表成果",
+    "testimonials": "推荐信",
+    "certifications": "证书与成就",
+    "contact": "联系",
+    "emailCopied": "邮箱地址已复制",
+    "openMenu": "打开导航菜单",
+    "closeMenu": "关闭导航菜单",
+    "menuLabel": "导航菜单",
+    "mainNavigation": "主导航",
+    "sidebarNavigation": "侧边栏导航",
+    "goHome": "回到首页",
+    "menu": "菜单"
+  },
+  "hero": {
+    "name": "Adrián Montes Linares",
+    "headline": "远程信息工程师 · 电信工程硕士在读",
+    "headlineSub": "系统、云、全栈与 XR 开发者工具",
+    "aboutMe": "我是远程信息工程师，2026 年 1 月毕业于胡安·卡洛斯国王大学（URJC），有软件开发、系统和数据可视化方面的经验。我是 Code-XR 的作者，这是一款 VS Code 开源扩展，可以在 XR 环境中直观地分析代码指标，发表于 IEEE VISSOFT 2025。我目前在马德里理工大学（UPM）攻读电信工程硕士，方向为机器学习与大数据，同时在 URJC 的一个科研项目中担任专业技术员，研究复杂软件模块集合中的依赖关系。在此之前，我在 SATEC 做过云与 N2 系统方向的课外实习。我对软件分析、代码仓库和应用研究感兴趣。",
+    "aboutMeUpcoming": "我是远程信息工程师，2026 年 1 月毕业于胡安·卡洛斯国王大学（URJC），有软件开发、系统和数据可视化方面的经验。我是 Code-XR 的作者，这是一款 VS Code 开源扩展，可以在 XR 环境中直观地分析代码指标，发表于 IEEE VISSOFT 2025。我目前在马德里理工大学（UPM）攻读电信工程硕士，方向为机器学习与大数据，同时在 URJC 的一个科研项目中担任专业技术员，研究复杂软件模块集合中的依赖关系。在此之前，我在 SATEC 做过云与 N2 系统方向的课外实习。我对软件分析、代码仓库和应用研究感兴趣。",
+    "readMore": "展开",
+    "readLess": "收起",
+    "ctaProjects": "查看项目",
+    "ctaResume": "下载简历（英文）",
+    "availabilityLabel": "目前",
+    "availabilityLabelUpcoming": "即将开始",
+    "availabilityText": "URJC 科研，自 2026 年 10 月起",
+    "availabilityTextUpcoming": "URJC 科研，自 10 月 8 日起",
+    "location": "西班牙马德里",
+    "featuredProject": {
+      "badge": "精选",
+      "codeXr": {
+        "title": "Code-XR",
+        "subtitle": "VS Code 扩展：把你的代码变成一座 3D 城市，一边编辑一边在其中漫步",
+        "vissoft": "关联 VISSOFT @ ICSME 2025",
+        "metric": "{downloads}+ 次下载"
+      },
+      "dependentium": {
+        "title": "Dependentium",
+        "subtitle": "研究 Nix 软件包、它们的依赖关系以及已知漏洞随时间的变化，覆盖 GitHub 和 GitLab 上的公开仓库。",
+        "metric": "专业技术员"
+      },
+      "obt": {
+        "title": "OBT",
+        "subtitle": "VBGroup 的内部差旅预订工具：后端为 Express/TypeScript 加云服务，前端为 React + Tailwind。",
+        "metric": "内部工具"
+      },
+      "greenhouse": {
+        "title": "GreenHouse",
+        "subtitle": "大学课程中的 C++ 温室系统，包含用户角色、传感器、摄像头和文件持久化。",
+        "metric": "最高荣誉"
+      },
+      "stepbystep": {
+        "title": "StepByStep",
+        "subtitle": "Android/Kotlin 步行路线应用：实时记录路线、导入 GPX 文件，并计算距离、时间和海拔。",
+        "metric": "最高荣誉"
+      },
+      "github": "GitHub",
+      "docs": "文档",
+      "website": "网站",
+      "internal": "内部项目",
+      "marketplace": "扩展商店",
+      "goTo": "前往项目 {index}",
+      "pauseRotation": "暂停项目轮播",
+      "resumeRotation": "继续项目轮播"
+    },
+    "links": {
+      "doi": "DOI"
+    },
+    "publication": "论文",
+    "kicker": "作品集",
+    "metrics": {
+      "current": {
+        "label": "目前",
+        "value": "专业技术员",
+        "detail": "URJC 科研 · 自 2026 年 10 月起"
+      },
+      "upcoming": {
+        "label": "即将开始",
+        "value": "专业技术员",
+        "detail": "URJC 科研 · 自 2026 年 10 月 8 日起"
+      },
+      "research": {
+        "label": "科研",
+        "value": "VISSOFT 2025",
+        "detail": "Code-XR 论文"
+      },
+      "next": {
+        "label": "硕士",
+        "value": "UPM · 在读",
+        "detail": "电信工程 · 机器学习与大数据"
+      }
+    },
+    "social": {
+      "github": "GitHub",
+      "linkedin": "领英",
+      "email": "电子邮件"
+    }
+  },
+  "profile": {
+    "title": "关于我",
+    "subtitle": "我做过的事，以及我正在做的事",
+    "imageAlt": "Adrián Montes 的头像",
+    "name": "Adrián Montes Linares",
+    "role": "远程信息工程师，电信工程硕士在读（UPM），有云、N2 系统、全栈开发和 XR 软件可视化方面的经验",
+    "bio1": "我是远程信息工程师，2026 年 1 月毕业于胡安·卡洛斯国王大学。我做过软件开发、系统、云运维和数据可视化。我在意的是做出易于维护、文档清楚的工具。",
+    "bio2": "我目前一边在 UPM 读硕士，一边在 URJC 的科研项目“Dependencies in complex collections of software modules”（PID2022-139551NB-I00）中担任专业技术员，该项目由西班牙国家研究署资助。因为这份工作，我将在布鲁塞尔的 FOSDEM 2027 上作题为“Every public Nix repository on GitHub and GitLab”的演讲。在此之前，2026 年 3 月到 9 月，我在 SATEC 完成了云与 N2 系统方向的课外实习，处理支持请求、故障、基础设施运维、虚拟机、漏洞修补、SSH/RDP 访问，并使用 Nagios、AMS、Veeam Backup、NetApp 和 VMware 等工具。",
+    "bio2Upcoming": "我目前一边在 UPM 读硕士，一边在 URJC 的科研项目“Dependencies in complex collections of software modules”（PID2022-139551NB-I00）中担任专业技术员，该项目由西班牙国家研究署资助。因为这份工作，我将在布鲁塞尔的 FOSDEM 2027 上作题为“Every public Nix repository on GitHub and GitLab”的演讲。在此之前，2026 年 3 月到 9 月，我在 SATEC 完成了云与 N2 系统方向的课外实习，处理支持请求、故障、基础设施运维、虚拟机、漏洞修补、SSH/RDP 访问，并使用 Nagios、AMS、Veeam Backup、NetApp 和 VMware 等工具。",
+    "stats": {
+      "experience": "经验",
+      "experienceValue": "URJC 科研（专业技术员）、SATEC 云与 N2 系统、VBGroup 全栈实习、Code-XR、VISSOFT 2025",
+      "experienceValueUpcoming": "SATEC 云与 N2 系统、VBGroup 全栈实习、Code-XR、VISSOFT 2025",
+      "education": "教育",
+      "educationValue": "远程信息工程（URJC，2026 年 1 月）· UPM 电信工程硕士，2026 年 9 月起在读",
+      "focus": "我专注的方向",
+      "focusValue": "系统、云、开发者工具、XR 可视化、机器学习和大数据",
+      "languages": "语言",
+      "languagesValue": "西班牙语母语，英语 C1（Oxford Test of English Advanced）",
+      "mindset": "做事方式",
+      "mindsetValue": "技术好奇心、重视质量、持续学习"
+    },
+    "kicker": "简介",
+    "operatingKicker": "概括",
+    "bio3": "更早之前，我在 VBGroup 做课程实习，担任初级全栈开发者，参与内部平台 OBT 的开发，用到了 Express.js、TypeScript、Cosmos DB、Azure Blob Storage、React、Vite 和 Tailwind。我现在在 UPM 读的是电信工程硕士，方向为机器学习与大数据。",
+    "pills": {
+      "research": "URJC 科研 · 专业技术员",
+      "researchUpcoming": "即将开始：URJC 科研",
+      "satec": "SATEC 云与 N2 系统",
+      "vbgroup": "VBGroup 全栈实习",
+      "upm": "UPM 硕士 · 机器学习与大数据",
+      "english": "英语 C1（牛津）"
+    },
+    "snapshotTitle": "我的方向",
+    "snapshotBody": "我的背景是系统、云和全栈开发。我想继续做研究，并在 XR、软件分析、机器学习和大数据领域开发工具。",
+    "proof": {
+      "vbgroup": {
+        "label": "课程实习",
+        "value": "VBGroup 全栈开发"
+      },
+      "codexr": {
+        "label": "研究工具",
+        "value": "Code-XR / VISSOFT 2025"
+      },
+      "english": {
+        "label": "语言证书",
+        "value": "英语 C1 · Oxford Test of English"
+      }
+    },
+    "transition": {
+      "label": "滚动到“关于我”"
+    }
+  },
+  "skills": {
+    "title": "技能",
+    "subtitle": "我用过的技术，按类型分组，并标出我目前的水平。",
+    "actions": {
+      "viewDetails": "查看详情",
+      "close": "关闭",
+      "back": "返回总览",
+      "next": "下一项技能",
+      "prev": "上一项技能",
+      "viewCategory": "查看分组"
+    },
+    "drawer": {
+      "title": "详情"
+    },
+    "carousel": {
+      "goTo": "前往第 {index} 张"
+    },
+    "showcase": {
+      "viewMore": "查看详情",
+      "nextGroup": "下一类",
+      "prevGroup": "上一类"
+    },
+    "proficiency": {
+      "basic": "基础",
+      "intermediate": "中级",
+      "advanced": "高级"
+    },
+    "proficiencyLabel": "水平",
+    "highlights": "要点",
+    "categories": {
+      "languages": {
+        "label": "编程语言",
+        "desc": "课程和个人工具中使用的核心编程语言。"
+      },
+      "backend": {
+        "label": "后端",
+        "desc": "个人项目中使用的服务端框架和 API 工具。"
+      },
+      "frontend": {
+        "label": "前端",
+        "desc": "用于现代网页的界面框架和构建工具。"
+      },
+      "xrRobotics": {
+        "label": "XR 与机器人",
+        "desc": "用于研究原型的 XR 可视化和机器人基础。"
+      },
+      "databasesCloud": {
+        "label": "数据库与云",
+        "desc": "课程中接触过的关系型数据库和云服务。"
+      },
+      "tools": {
+        "label": "工具",
+        "desc": "日常使用的系统、安全和交付工具。"
+      },
+      "methodologies": {
+        "label": "方法论",
+        "desc": "项目中采用的开发与交付方式（CI/CD、敏捷）。"
+      },
+      "other": {
+        "label": "其他",
+        "desc": "AI 辅助开发、提示词工程和 MCP 集成。"
+      }
+    },
+    "items": {
+      "pascal": {
+        "label": "Pascal",
+        "summary": "在大学课程中用于练习结构化编程。",
+        "purpose": "学习结构化编程的基础。",
+        "h1": "在实验课中实现了基础算法。",
+        "h2": "练习了有条理的调试和控制流。"
+      },
+      "c": {
+        "label": "C",
+        "summary": "用于底层编程练习和系统课程。",
+        "purpose": "打下底层编程和内存管理的基础。",
+        "h1": "编写了注重内存使用的小工具和实验作业。",
+        "h2": "加深了对指针和数据布局的理解。"
+      },
+      "cpp": {
+        "label": "C++",
+        "summary": "用于涉及数据结构和算法的大学项目。",
+        "purpose": "在课程中练习面向对象编程和数据结构。",
+        "h1": "在课程作业中实现了面向对象的模式。",
+        "h2": "使用 STL 高效处理数据。"
+      },
+      "riscv": {
+        "label": "RISC-V 汇编",
+        "summary": "在计算机体系结构课程中学习汇编基础。",
+        "purpose": "理解指令级执行和 CPU 的工作流程。",
+        "h1": "编写小程序来理解指令的执行过程。",
+        "h2": "通过逐步调试验证结果。"
+      },
+      "python": {
+        "label": "Python",
+        "summary": "用于个人项目中的脚本、分析和工具。",
+        "purpose": "为研究工具快速编写脚本和分析。",
+        "h1": "自动化了数据解析和实验流程。",
+        "h2": "把脚本接入 XR 可视化流程。"
+      },
+      "kotlin": {
+        "label": "Kotlin",
+        "summary": "用于大学移动开发练习。",
+        "purpose": "Android 课程作业和应用原型。",
+        "h1": "为课程作业构建了界面流程。",
+        "h2": "应用了 Android 应用架构的基础知识。"
+      },
+      "jsTs": {
+        "label": "JavaScript / TypeScript",
+        "summary": "我做网页工具和界面的主要语言。",
+        "purpose": "带类型的网页开发和界面工具。",
+        "h1": "用带类型的模块组织界面逻辑。",
+        "h2": "接入构建工具，让前端易于维护。"
+      },
+      "htmlCss": {
+        "label": "HTML / CSS",
+        "summary": "用于编写无障碍布局和响应式界面。",
+        "purpose": "结构化布局和响应式界面设计。",
+        "h1": "构建了响应式页面和界面区块。",
+        "h2": "用工具类样式保持视觉一致。"
+      },
+      "javascript": {
+        "label": "JavaScript",
+        "summary": "我做网页时用得最多的语言，无论是工具还是界面。",
+        "purpose": "前端脚本和动态网页行为。",
+        "h1": "实现了动态界面逻辑和工具集成。",
+        "h2": "既用于运行时，也用于构建工具。"
+      },
+      "typescript": {
+        "label": "TypeScript",
+        "summary": "带类型的 JavaScript，让前端在扩展时不易出错。",
+        "purpose": "带类型的网页开发和工具。",
+        "h1": "用带类型的模块组织界面逻辑。",
+        "h2": "把类型检查接入构建流程。"
+      },
+      "html": {
+        "label": "HTML",
+        "summary": "用于编写无障碍布局和语义结构。",
+        "purpose": "为无障碍界面编写结构化标记。",
+        "h1": "构建了语义清晰、无障碍的页面结构。",
+        "h2": "针对 SEO 和屏幕阅读器优化了标记。"
+      },
+      "css": {
+        "label": "CSS",
+        "summary": "用于响应式布局和视觉样式。",
+        "purpose": "样式、布局和响应式设计。",
+        "h1": "构建了响应式页面和界面区块。",
+        "h2": "用工具类样式保持视觉一致。"
+      },
+      "matlab": {
+        "label": "MATLAB",
+        "summary": "在大学课程中用于数值计算。",
+        "purpose": "课程练习中的数值计算。",
+        "h1": "解决了信号处理和数学练习题。",
+        "h2": "将输出可视化以验证结果。"
+      },
+      "go": {
+        "label": "Go",
+        "summary": "用于后端练习和轻量工具的尝试。",
+        "purpose": "学习系统工具和并发基础。",
+        "h1": "在课程中编写了小型命令行工具。",
+        "h2": "用 goroutine 练习了并发基础。"
+      },
+      "django": {
+        "label": "Django",
+        "summary": "用于为项目构建 API 和网站后端。",
+        "purpose": "大学和个人的后端项目。",
+        "h1": "设计了 REST 端点和数据模型。",
+        "h2": "实现了身份验证和后台管理流程。"
+      },
+      "express": {
+        "label": "Express.js",
+        "summary": "VBGroup 的 OBT 后端以及个人项目中轻量 API 所用的 Node.js 框架。",
+        "purpose": "用于内部工具和原型的 REST API。",
+        "h1": "用 TypeScript 构建了 OBT 的 REST API，配有 Swagger 文档和 JWT 保护的流程。",
+        "h2": "组合中间件来处理校验和基于角色的访问。"
+      },
+      "react": {
+        "label": "React",
+        "summary": "我做个人网页产品的主要界面库。",
+        "purpose": "为网页产品构建可复用的界面系统。",
+        "h1": "构建了可复用的组件系统。",
+        "h2": "用 hooks 和状态模式改善了用户体验。"
+      },
+      "vite": {
+        "label": "Vite",
+        "summary": "用于前端原型的快速迭代。",
+        "purpose": "前端快速迭代和工具。",
+        "h1": "配置了构建流程，让改动立即可见。",
+        "h2": "用现代工具优化了开发流程。"
+      },
+      "tailwind": {
+        "label": "Tailwind CSS",
+        "summary": "我保持设计一致的主要样式方案。",
+        "purpose": "让整个界面保持同样的样式。",
+        "h1": "用工具类构建了响应式布局。",
+        "h2": "保持了一致的视觉风格。"
+      },
+      "bootstrap": {
+        "label": "Bootstrap",
+        "summary": "在大学项目中用于快速搭建界面。",
+        "purpose": "课程作业中的快速界面原型。",
+        "h1": "快速制作了布局和组件原型。",
+        "h2": "为课程演示定制了主题。"
+      },
+      "aframe": {
+        "label": "A-Frame",
+        "summary": "用于构建可视化的 XR 场景。",
+        "purpose": "用于研究演示的 XR 原型。",
+        "h1": "把指标映射到可交互的 3D 场景。",
+        "h2": "为研究制作了 XR 演示原型。"
+      },
+      "babiaXr": {
+        "label": "Babia-XR",
+        "summary": "配合 Code-XR 用于 XR 数据可视化。",
+        "purpose": "在 XR 中展示 Code-XR 的指标。",
+        "h1": "把代码指标带入 XR 场景。",
+        "h2": "配置了每个指标在场景中的呈现方式。"
+      },
+      "ros2": {
+        "label": "ROS 2",
+        "summary": "在大学课程中接触过的机器人中间件。",
+        "purpose": "课程中的机器人中间件基础。",
+        "h1": "使用过节点、话题和仿真。",
+        "h2": "为课程作业做了简单的集成。"
+      },
+      "sql": {
+        "label": "SQL",
+        "summary": "用于关系建模和结构化查询。",
+        "purpose": "结构化数据的建模和查询。",
+        "h1": "为课程项目设计了数据表结构。",
+        "h2": "编写了用于报表的连接和聚合查询。"
+      },
+      "postgresql": {
+        "label": "PostgreSQL",
+        "summary": "用于需要关系型存储的个人项目。",
+        "purpose": "为 API 提供可靠的关系型存储。",
+        "h1": "为 API 管理了表结构和迁移。",
+        "h2": "把服务连接到数据库。"
+      },
+      "azureCosmos": {
+        "label": "Azure Cosmos DB",
+        "summary": "在课程中接触过的云端文档存储。",
+        "purpose": "云端文档存储的实验。",
+        "h1": "为分布式存储进行了数据建模。",
+        "h2": "评估了访问模式和查询。"
+      },
+      "azureBlob": {
+        "label": "Azure Blob Storage",
+        "summary": "用于云存储的实验和演示。",
+        "purpose": "在云实验课中练习对象存储。",
+        "h1": "上传并管理了 blob 文件。",
+        "h2": "测试了访问控制和生命周期的基础功能。"
+      },
+      "git": {
+        "label": "Git",
+        "summary": "日常用于版本控制和协作的工具。",
+        "purpose": "日常开发中的版本控制。",
+        "h1": "管理分支和代码审查。",
+        "h2": "保持清晰的提交历史。"
+      },
+      "linux": {
+        "label": "Linux",
+        "summary": "我做系统和开发工作的主要环境。",
+        "purpose": "开发和编写脚本的主要操作系统。",
+        "h1": "配置了工具和脚本流程。",
+        "h2": "排查了系统层面的问题。"
+      },
+      "vscode": {
+        "label": "VS Code",
+        "summary": "我用于开发和工具的主要 IDE。",
+        "purpose": "日常编写代码和扩展的 IDE。",
+        "h1": "用扩展定制了自己的工作流程。",
+        "h2": "开发并测试了 Code-XR 的功能。"
+      },
+      "androidStudio": {
+        "label": "Android Studio",
+        "summary": "用于大学的移动应用作业。",
+        "purpose": "课程所用的 Android 工具。",
+        "h1": "为课程作业构建了 Android 界面流程。",
+        "h2": "用模拟器调试了应用。"
+      },
+      "wireshark": {
+        "label": "Wireshark",
+        "summary": "用于查看和理解网络流量。",
+        "purpose": "实验课中的网络分析。",
+        "h1": "抓取数据包来分析协议。",
+        "h2": "验证了网络实验练习。"
+      },
+      "nmap": {
+        "label": "nmap",
+        "summary": "在课程中用于网络扫描练习。",
+        "purpose": "实验课中的安全扫描基础。",
+        "h1": "梳理了实验环境中的服务。",
+        "h2": "记录了安全实验的结果。"
+      },
+      "openssl": {
+        "label": "OpenSSL",
+        "summary": "用于密码学实验和工具。",
+        "purpose": "在课程中练习密码学工具。",
+        "h1": "生成了密钥和证书。",
+        "h2": "在实践中学习了加密基础。"
+      },
+      "gpg": {
+        "label": "GPG",
+        "summary": "用于加密练习和安全流程。",
+        "purpose": "签名和加密练习。",
+        "h1": "为文件签名并验证其完整性。",
+        "h2": "练习了安全的密钥管理。"
+      },
+      "iptables": {
+        "label": "iptables",
+        "summary": "在课程中用于理解防火墙规则。",
+        "purpose": "在实验课中练习防火墙规则。",
+        "h1": "为实验环境配置了规则集。",
+        "h2": "验证了流量过滤的效果。"
+      },
+      "ufw": {
+        "label": "UFW",
+        "summary": "在实验课中用于简化防火墙管理。",
+        "purpose": "基本的防火墙管理。",
+        "h1": "应用了基础安全策略。",
+        "h2": "为课程作业记录了配置。"
+      },
+      "promptEngineering": {
+        "label": "提示词工程",
+        "summary": "用于改进 AI 辅助的工作流程和研究。",
+        "purpose": "打磨提示词，让 AI 的输出更可靠。",
+        "h1": "打磨提示词以获得稳定的输出。",
+        "h2": "记录了可复用的提示词模板。"
+      },
+      "aiModels": {
+        "label": "多种 AI 模型",
+        "summary": "我用它们来比较结果，并更快地想出点子。",
+        "purpose": "比较各模型的表现，为任务选择合适的一个。",
+        "h1": "针对具体任务评估了模型的表现。",
+        "h2": "把 AI 辅助融入了工作流程。"
+      },
+      "githubCopilot": {
+        "label": "GitHub Copilot",
+        "summary": "用于加快编码和探索。",
+        "purpose": "加快编码和快速迭代。",
+        "h1": "快速生成了代码骨架和重构。",
+        "h2": "检查了建议的准确性和风格。"
+      },
+      "claudeCode": {
+        "label": "Claude Code",
+        "summary": "Anthropic 的智能体编程工具，我在终端和编辑器中用它进行 AI 辅助开发。",
+        "purpose": "以智能体方式进行 AI 辅助开发。",
+        "h1": "与 GitHub Copilot 一起用于重构、审查和重复性的工程任务。",
+        "h2": "合并之前，我会审查每一处生成的改动。"
+      },
+      "mcp": {
+        "label": "MCP (Model Context Protocol)",
+        "summary": "通过 MCP 服务器把 AI 助手连接到外部工具、数据和服务的开放协议。",
+        "purpose": "把 MCP 服务器接入 AI 辅助开发流程。",
+        "h1": "接入 MCP 服务器，让助手以受控的方式访问项目的工具和数据。",
+        "h2": "为日常开发配置并维护了服务器。"
+      },
+      "azureDevOps": {
+        "label": "Microsoft Azure DevOps",
+        "summary": "用于流水线、仓库和看板的 CI/CD 与项目交付平台。",
+        "purpose": "持续集成、交付和项目自动化。",
+        "h1": "配置了流水线和自动发布。",
+        "h2": "把仓库、构建产物和任务跟踪整合到交付中。"
+      },
+      "agileScrum": {
+        "label": "敏捷（Scrum）",
+        "summary": "用于产品迭代开发的敏捷交付实践（Scrum）。",
+        "purpose": "增量交付、冲刺计划和团队合作。",
+        "h1": "实践了冲刺计划、回顾会议和增量交付。",
+        "h2": "用待办列表、用户故事和验收标准来组织工作。"
+      },
+      "nodejs": {
+        "label": "Node.js",
+        "summary": "用于 API、脚本和项目工具的 JavaScript 运行时。",
+        "purpose": "用于 API 和开发者工具的后端运行时。",
+        "h1": "在 Node.js 上构建了 API 和工具流程。",
+        "h2": "是 Code-XR 和我后端工作的运行基础。"
+      },
+      "nestjs": {
+        "label": "Nest.js",
+        "summary": "由模块、控制器和服务构成的结构化 Node.js 框架，用于带类型的 API。",
+        "purpose": "模块化、带类型的后端架构。",
+        "h1": "熟悉它的模块、控制器和服务分层。",
+        "h2": "在用 TypeScript 做 REST API 时与 Express.js 互补。"
+      },
+      "swagger": {
+        "label": "Swagger",
+        "summary": "用于描述和测试后端端点的 API 文档工具。",
+        "purpose": "便于开发和审查的清晰 API 契约。",
+        "h1": "为后端协作编写了 REST 端点文档。",
+        "h2": "这样更容易检查 API 的行为。"
+      },
+      "jwt": {
+        "label": "JWT",
+        "summary": "基于令牌的安全机制，用于受保护的操作和邮件流程。",
+        "purpose": "无需保存会话，根据用户角色保护操作。",
+        "h1": "保护了交互式审批操作。",
+        "h2": "把令牌校验接入后端路由。"
+      },
+      "restApi": {
+        "label": "REST API",
+        "summary": "后端和全栈项目中使用的 API 设计风格。",
+        "purpose": "前后端之间清晰的 HTTP 契约。",
+        "h1": "围绕资源和流程组织端点。",
+        "h2": "把界面流程与后端操作连接起来。"
+      },
+      "room": {
+        "label": "Room",
+        "summary": "StepByStep 中用于保存路线和轨迹点的 Android 持久化层。",
+        "purpose": "在 Android 本地结构化保存路线数据。",
+        "h1": "把路线和轨迹点建模为持久化实体。",
+        "h2": "用级联行为保持路线数据一致。"
+      },
+      "json": {
+        "label": "JSON",
+        "summary": "用于工具和项目清单的数据交换与持久化格式。",
+        "purpose": "供应用和工具使用的可移植结构化数据。",
+        "h1": "保存了分析结果和项目元数据。",
+        "h2": "把分析数据与界面和 XR 渲染连接起来。"
+      },
+      "googleMaps": {
+        "label": "Google 地图",
+        "summary": "StepByStep 路线记录界面使用的地图平台。",
+        "purpose": "在地图上创建和查看路线。",
+        "h1": "在路线界面上显示实时位置。",
+        "h2": "把地图交互与记录指标结合起来。"
+      },
+      "gpx": {
+        "label": "GPX",
+        "summary": "StepByStep 导入步行路线时解析的路线交换格式。",
+        "purpose": "导入并解读路线轨迹。",
+        "h1": "解析了轨迹点、海拔和时间戳。",
+        "h2": "根据导入的文件计算路线统计。"
+      },
+      "foregroundService": {
+        "label": "前台服务",
+        "summary": "用于实时跟踪路线的 Android 后台执行方式。",
+        "purpose": "应用不在前台时仍保持跟踪。",
+        "h1": "用常驻通知维持记录。",
+        "h2": "处理了路线跟踪服务的生命周期。"
+      },
+      "fusedLocation": {
+        "label": "Fused Location Provider",
+        "summary": "用于高精度更新路线的 Android 定位 API。",
+        "purpose": "为路线指标提供可靠的位置更新。",
+        "h1": "根据定位数据计算距离和海拔。",
+        "h2": "在更新频率和记录行为之间取得平衡。"
+      },
+      "mpAndroidChart": {
+        "label": "MPAndroidChart",
+        "summary": "用于展示路线和个人指标的 Android 图表库。",
+        "purpose": "在应用中直观展示路线指标。",
+        "h1": "展示了个人和活动统计。",
+        "h2": "让步行数据更容易理解。"
+      },
+      "doxygen": {
+        "label": "Doxygen",
+        "summary": "C++ 项目 GreenHouse 所用的文档生成工具。",
+        "purpose": "根据代码注释生成技术文档。",
+        "h1": "记录了各个类的职责和关系。",
+        "h2": "提高了最终 C++ 交付的可读性。"
+      },
+      "uml": {
+        "label": "UML",
+        "summary": "用于思考面向对象架构的建模语言。",
+        "purpose": "在编码之前表示类和关系。",
+        "h1": "定义了 GreenHouse 的对象模型。",
+        "h2": "帮助我在 C++ 中做出更好的设计决策。"
+      },
+      "umlet": {
+        "label": "UMLET",
+        "summary": "用于为 GreenHouse 架构建模的 UML 绘图工具。",
+        "purpose": "记录类的结构和组织。",
+        "h1": "为 AST 课程的最终交付绘制了图表。",
+        "h2": "帮助验证了模块之间的职责划分。"
+      },
+      "makefile": {
+        "label": "Makefile",
+        "summary": "C++ 大学项目中使用的构建自动化工具。",
+        "purpose": "自动执行编译和项目命令。",
+        "h1": "简化了重复的构建步骤。",
+        "h2": "让命令行流程可以重现。"
+      },
+      "shellScripting": {
+        "label": "Shell 脚本",
+        "summary": "用于开发和项目流程的命令行自动化。",
+        "purpose": "自动执行本地任务和技术检查。",
+        "h1": "用脚本辅助构建和小工具。",
+        "h2": "让重复的任务每次都以同样的方式执行。"
+      },
+      "filePersistence": {
+        "label": "文件持久化",
+        "summary": "GreenHouse 中用于保存用户和传感器的文本与二进制存储。",
+        "purpose": "不用数据库也能保存结构化状态。",
+        "h1": "把用户和传感器保存到文本和二进制文件。",
+        "h2": "练习了序列化和恢复流程。"
+      },
+      "vsCodeExtensionApi": {
+        "label": "VS Code 扩展 API",
+        "summary": "在 Visual Studio Code 中构建 Code-XR 所用的扩展平台。",
+        "purpose": "把自制工具集成到编辑器中。",
+        "h1": "围绕代码分析构建了命令和流程。",
+        "h2": "把编辑器操作与 XR 可视化连接起来。"
+      },
+      "webxr": {
+        "label": "WebXR",
+        "summary": "用于沉浸式软件可视化的浏览器 XR 层。",
+        "purpose": "把软件指标带入沉浸式环境。",
+        "h1": "让人可以在 XR 中探索项目的结构。",
+        "h2": "把网页场景与开发者工具连接起来。"
+      },
+      "mvvm": {
+        "label": "MVVM",
+        "summary": "用于 Android 界面和视图模型的应用架构模式。",
+        "purpose": "把界面状态与应用逻辑分开。",
+        "h1": "围绕视图模型组织了 StepByStep 的界面。",
+        "h2": "这样每条路线的数据更容易跟踪。"
+      }
+    },
+    "kicker": "技术",
+    "legend": {
+      "label": "水平说明"
+    },
+    "categoryModal": {
+      "distribution": "水平分布",
+      "skills": "本组技术"
+    },
+    "categoryDetails": {
+      "languages": {
+        "summary": "我在课程、开源项目、系统练习和产品原型中用过的语言。",
+        "h1": "我最熟悉的是 TypeScript、JavaScript 和 Python。大学期间也写过不少 C 和 C++。",
+        "h2": "我也列出了底层语言和大学里用过的语言，因为它们帮助我理解了系统的工作方式。"
+      },
+      "backend": {
+        "summary": "应用在我项目中的 API 设计、Node.js 和文档编写。",
+        "h1": "我在项目中用过 Express、REST API、Swagger、JWT 和 Django，也了解 Nest.js。",
+        "h2": "我尽量让端点易于维护、契约清晰，并与前端和存储衔接良好。"
+      },
+      "frontend": {
+        "summary": "我在这个作品集、仪表盘、内部工具和研究界面中用到的技术。",
+        "h1": "我最熟悉的是 React、Vite、Tailwind 和界面组合。",
+        "h2": "我会确保布局适配各种屏幕、组件可以复用、网站用起来舒服。"
+      },
+      "xrRobotics": {
+        "summary": "我围绕 Code-XR 所做的 XR 工作：WebXR 场景、VS Code 扩展和研究原型。",
+        "h1": "软件分析、3D 可视化和交互式开发者工具在这里汇合。",
+        "h2": "我了解机器人学的基础，项目工作主要在 XR 方面。"
+      },
+      "databasesCloud": {
+        "summary": "我在内部工具、Android 和大学中用过的存储与云技术。",
+        "h1": "根据项目需要，我用过 Room、SQL、PostgreSQL、JSON、Cosmos DB 和 Azure Blob 保存数据。",
+        "h2": "我主要负责数据建模、数据持久化，并根据产品需要选择存储方式。"
+      },
+      "tools": {
+        "summary": "在项目和实习中使用的开发、系统、移动、文档、安全和交付工具。",
+        "h1": "这一组范围很广，因为它涵盖了代码之外需要的一切。",
+        "h2": "有些我每天都用，另一些来自大学、安全工作或某个项目的文档。"
+      },
+      "methodologies": {
+        "summary": "我在大学和实际项目中如何组织工作、界面状态、交付和协作。",
+        "h1": "我在 Android 上用过 MVVM，并用敏捷和 Azure DevOps 组织交付。",
+        "h2": "它们帮助我保持工作有序、追踪每个改动，并在迭代中改进。"
+      },
+      "other": {
+        "summary": "我用 AI 辅助开发，并加快一些任务。",
+        "h1": "它帮助我探索、审查和更快推进。技术决策由我来做。",
+        "h2": "使用之前，我会对照项目检查它生成的内容。"
+      }
+    }
+  },
+  "projects": {
+    "title": "精选项目",
+    "subtitle": "来自工作、科研和大学的项目，以及我在每个项目中做了什么。",
+    "ctaAll": "查看详情",
+    "empty": "项目即将上线。",
+    "back": "返回项目列表",
+    "overview": "概览",
+    "highlights": "亮点",
+    "role": "我做了什么",
+    "tech": "技术栈",
+    "links": {
+      "repo": "仓库",
+      "web": "网站",
+      "marketplace": "扩展商店",
+      "doi": "DOI（论文）",
+      "ieee": "IEEE Xplore",
+      "award": "奖项",
+      "certificate": "证书"
+    },
+    "linksTitle": "链接",
+    "publication": "论文",
+    "publicationVenue": "VISSOFT @ ICSME 2025 (IEEE)",
+    "publicationDoi": "DOI:{doi}",
+    "detail": {
+      "summaryTitle": "关于项目",
+      "milestones": "版本与里程碑"
+    },
+    "release": {
+      "watch": "观看演示",
+      "tutorial": "完整教程（12:24）",
+      "close": "关闭视频",
+      "youtube": "在 YouTube 上打开",
+      "docs": "阅读指南",
+      "writtenTutorial": "文字教程"
+    },
+    "quickFacts": {
+      "title": "项目速览",
+      "type": "类型",
+      "period": "时间",
+      "roleLabel": "角色"
+    },
+    "types": {
+      "openSource": "开源",
+      "academic": "大学项目",
+      "personal": "个人项目",
+      "internal": "工作",
+      "research": "科研"
+    },
+    "navigation": {
+      "prev": "上一个项目",
+      "next": "下一个项目"
+    },
+    "gallery": "项目图集",
+    "kicker": "我的作品"
+  },
+  "journey": {
+    "title": "职业经历",
+    "subtitle": "我在哪里工作过、学过什么、取得了什么",
+    "present": "至今",
+    "hoverHint": "选择一项查看详情",
+    "selectedMilestone": "已选里程碑",
+    "ongoing": "进行中",
+    "upcoming": "即将开始",
+    "ended": "结束",
+    "startsOn": "{date} 开始",
+    "viewMore": "查看更多",
+    "clickYearHint": "选择年份查看每月详情",
+    "legend": {
+      "education": "教育",
+      "work": "工作经历",
+      "project": "精选项目",
+      "achievement": "成就与发表",
+      "learning": "学习与证书"
+    },
+    "entries": {
+      "urjc": {
+        "role": "远程信息工程学士",
+        "org": "胡安·卡洛斯国王大学（URJC）",
+        "desc": "涵盖软件工程、网络和系统的学位，我在其中逐渐专注于全栈开发和 XR 技术。毕业设计与 VISSOFT 2025 相关。",
+        "highlights": {
+          "ast": "AST 课程最高荣誉（C++）",
+          "lsmu": "LSMU 课程最高荣誉（Kotlin）"
+        }
+      },
+      "adyra": {
+        "role": "技术协作者",
+        "org": "Adyra Ingeniería（家族企业）",
+        "desc": "我用脚本和数字工具把内部流程自动化，以节省时间并减少日常工作中的人工错误。"
+      },
+      "vbgroup": {
+        "role": "初级全栈开发者",
+        "org": "VBGroup（课程实习）",
+        "desc": "从头到尾开发一款内部管理和运营工具。后端使用 Express.js 和 TypeScript，配合 Azure Cosmos DB 和 Blob Storage；前端使用 React 和 Tailwind。我们以敏捷/Scrum 方式团队协作。",
+        "highlights": {
+          "fullstack": "升为全栈开发"
+        }
+      },
+      "codexr": {
+        "role": "作者兼首席开发者",
+        "org": "Code-XR（开源）",
+        "desc": "用于在 XR/3D 中可视化软件指标的 VS Code 扩展。它最初是我的毕业设计，并被 VISSOFT @ ICSME 2025 接收。1.1.0 版在毕业设计之外发布；2026 年 7 月的 1.2.0 版加入了依赖图、两种 Git 分析和跨网络会话；11 月的 1.2.1 版带来了自己的指标引擎。我仍在继续开发。",
+        "highlights": {
+          "v008Poster": "v0.0.8 - VISSOFT 海报环节",
+          "v100Defense": "v1.0.0 - 大学答辩",
+          "v110Release": "v1.1.0 - 公开发布",
+          "v120Release": "v1.2.0 - 公开发布",
+          "v121Release": "v1.2.1 - 公开发布"
+        }
+      },
+      "vissoft": {
+        "role": "VISSOFT 2025 杰出工件奖（Distinguished Artifact Award）",
+        "org": "IEEE VISSOFT @ ICSME 2025",
+        "desc": "关于在 XR 中可视化软件指标的研究论文，发表于 IEEE VISSOFT 2025（与 ICSME 2025 同期举办），并获得杰出工件奖（Distinguished Artifact Award）。"
+      },
+      "hackathonUrjc": {
+        "role": "Hackathon URJC 2024：循环经济挑战",
+        "org": "胡安·卡洛斯国王大学（URJC）",
+        "desc": "首届 URJC 黑客松（2024 年 3 月 1 日至 2 日，Móstoles 校区）。我参与了循环经济挑战中大学代币方案的构思、原型和最终展示：学生通过贡献（辅导、笔记、活动）获得代币，并用于校园服务。"
+      },
+      "oxfordC1": {
+        "role": "Oxford Test of English Advanced — C1 认证",
+        "org": "牛津大学出版社 · 由牛津大学认证",
+        "desc": "2026 年 9 月 4 日参加考试：总成绩 CEFR C1（146/170）。第三方可通过牛津大学出版社的官方服务验证。"
+      },
+      "satecCloud": {
+        "role": "N2 系统 / 云工程师",
+        "org": "SATEC（课外实习）",
+        "desc": "系统方向的课外实习：N2 支持、云环境、基础设施运维和专业文档。2026 年 3 月 14 日至 9 月 28 日。"
+      },
+      "masterTelecomUPM": {
+        "role": "电信工程硕士",
+        "org": "马德里理工大学（UPM）",
+        "desc": "UPM 的官方硕士学位，2026 年 9 月开始，在电信工程中选择机器学习与大数据方向。自 2026 年 10 月起，同时在 URJC 的科研项目中担任专业技术员。"
+      },
+      "urjcResearch": {
+        "role": "专业技术员（科研）",
+        "org": "胡安·卡洛斯国王大学（URJC）",
+        "desc": "在科研项目“Dependencies in complex collections of software modules”（PID2022-139551NB-I00）中担任专业技术员，项目由西班牙国家研究署（AEI）资助，由 Jesús M. González Barahona 和 Francisco Gortázar 主持。自 2026 年 10 月 8 日起，与 UPM 的硕士学习同时进行。"
+      },
+      "fosdem": {
+        "role": "FOSDEM 2027 演讲者",
+        "org": "FOSDEM（布鲁塞尔），Nix 与 NixOS 分会场",
+        "desc": "演讲“Every public Nix repository on GitHub and GitLab”，介绍我们在 Dependentium 对 GitHub 和 GitLab 上公开 Nix 仓库的分析。FOSDEM 是在布鲁塞尔举办的国际自由与开源软件活动。"
+      }
+    },
+    "kicker": "履历",
+    "today": "今天",
+    "back": "返回",
+    "start": "起点",
+    "yearDetails": "查看 {year} 年详情",
+    "closeDetails": "关闭详情",
+    "legendLabel": "时间线图例",
+    "legendHide": "隐藏{lane}",
+    "legendShow": "显示{lane}"
+  },
+  "buttons": {
+    "view": "查看",
+    "demo": "演示",
+    "repo": "仓库",
+    "download": "下载"
+  },
+  "footer": {
+    "copyright": "保留所有权利。",
+    "by": "使用 Next.js、Tailwind CSS 和 Framer Motion 构建",
+    "sections": {
+      "navigation": "导航",
+      "connect": "联系",
+      "resources": "资源"
+    },
+    "links": {
+      "home": "作品集",
+      "profile": "关于我",
+      "projects": "精选项目",
+      "skills": "技能",
+      "journey": "职业经历",
+      "testimonials": "推荐信",
+      "certifications": "证书与成就",
+      "contact": "联系",
+      "uses": "我的装备",
+      "cv": "下载简历（英文）",
+      "source": "源代码"
+    },
+    "brand": "远程信息工程师。我做全栈开发、开发者工具和 XR 软件可视化。"
+  },
+  "contact": {
+    "kicker": "联系",
+    "title": "聊一聊",
+    "subtitle": "如果你有项目想法，或者想问我什么，请写信给我。",
+    "cta": "给我发邮件",
+    "email": "电子邮件",
+    "or": "或通过以下方式联系我",
+    "available": "欢迎合作和自由职业项目。",
+    "availabilityLabel": "欢迎联系"
+  },
+  "uses": {
+    "title": "我的装备",
+    "metaDescription": "Adrián Montes 用于开发产品、XR 可视化和全栈项目的工具、硬件和软件。",
+    "subtitle": "我每天用于开发的工具、软件和硬件。",
+    "backHome": "回到首页",
+    "categories": {
+      "editor": "编辑器与 IDE",
+      "terminal": "终端与 Shell",
+      "devTools": "开发工具",
+      "design": "设计与效率",
+      "hardware": "硬件",
+      "browser": "浏览器与扩展"
+    },
+    "items": {
+      "vscode": {
+        "name": "Visual Studio Code",
+        "desc": "我的主要编辑器，配有我自己的主题、扩展和快捷键。"
+      },
+      "copilot": {
+        "name": "GitHub Copilot",
+        "desc": "它帮助我更快地写代码，并尝试不同的做法。"
+      },
+      "claudeCode": {
+        "name": "Claude Code",
+        "desc": "Anthropic 的智能体编程工具。在终端中进行 AI 辅助开发，并用 MCP 服务器扩展。"
+      },
+      "windowsTerminal": {
+        "name": "Windows Terminal",
+        "desc": "带标签页、分屏和 GPU 加速渲染的现代终端。"
+      },
+      "git": {
+        "name": "Git + GitHub",
+        "desc": "版本控制和协作。用 GitHub 管理仓库，用 Actions 做 CI/CD。"
+      },
+      "node": {
+        "name": "Node.js",
+        "desc": "用于后端服务、脚本和工具的 JavaScript 运行时。"
+      },
+      "docker": {
+        "name": "Docker",
+        "desc": "容器，让开发和生产使用相同的环境。"
+      },
+      "postman": {
+        "name": "Postman",
+        "desc": "用于 REST/GraphQL 端点的 API 测试和文档工具。"
+      },
+      "figma": {
+        "name": "Figma",
+        "desc": "用于 UI/UX 设计、原型以及设计系统的协作。"
+      },
+      "notion": {
+        "name": "Notion",
+        "desc": "用于笔记、计划和项目管理。"
+      },
+      "obsidian": {
+        "name": "Obsidian",
+        "desc": "本地优先的 Markdown 知识库，用于个人笔记和学习。"
+      },
+      "dellMonitor": {
+        "name": "戴尔 27 英寸 4K 显示器",
+        "desc": "用于编码和设计。USB-C 接口，支持 65W 充电。"
+      },
+      "keyboard": {
+        "name": "机械键盘",
+        "desc": "紧凑布局，段落轴。"
+      },
+      "chrome": {
+        "name": "Google Chrome",
+        "desc": "我开发时的主要浏览器。DevTools、Lighthouse 和扩展。"
+      },
+      "reactDevtools": {
+        "name": "React Developer Tools",
+        "desc": "用于调试 React 组件树和性能。"
+      }
+    }
+  },
+  "testimonials": {
+    "kicker": "推荐",
+    "title": "推荐信",
+    "subtitle": "经过核实的推荐信，出于隐私在此只作摘要。如果你想阅读全文，请告诉我。",
+    "availableOnRequest": "可应要求提供完整信件。",
+    "types": {
+      "professional": "职业实习",
+      "academic": "学术指导",
+      "formal": "正式推荐"
+    },
+    "recommendations": {
+      "satec-luis": {
+        "role": "云服务总监",
+        "relationship": "来自 SATEC 云服务管理层的推荐",
+        "summary": "Luis 认可我在 SATEC 云与 N2 系统实习期间的工作，并推荐我担任任何职位。他的信中强调了主动、负责、投入的态度，很强的学习能力以及对变化和挑战的快速适应能力，对不同环境和工作方式的适应性，以及自然融入团队、促进协作、尊重和有效沟通的表现。",
+        "strengths": {
+          "learning": "学得快",
+          "teamwork": "团队合作",
+          "adaptability": "适应能力",
+          "attitude": "态度主动"
+        }
+      },
+      "vbgroup-abner": {
+        "role": "开发负责人",
+        "relationship": "VBGroup 实习期间的直接主管",
+        "summary": "Abner 强调了我从早期阶段起对一个后端项目的完整贡献，包括用 Node.js 和 TypeScript 设计 REST API、Azure Cosmos DB、Blob Storage、Git/GitHub 工作流程，以及用 React 和 Vite 支持前端工作。信中着重提到扎实的初级技术基础、逐步提升的自主性、清晰的文档、责任心和积极合作的态度。",
+        "strengths": {
+          "backend": "承担后端工作",
+          "cloud": "Azure 数据工作",
+          "autonomy": "自主性逐步提升",
+          "attitude": "职业态度"
+        }
+      },
+      "david-moreno": {
+        "role": "助理教授",
+        "relationship": "毕业设计指导老师",
+        "summary": "David 指导了我的毕业设计，认为我具备扎实的软件与电信工程师的思维方式。他的推荐着重于独立性、有条理地解决问题、动手执行、沟通、协作，以及在项目需要时超出最低要求的能力。",
+        "strengths": {
+          "autonomy": "独立性",
+          "method": "有条理地解决问题",
+          "communication": "沟通",
+          "collaboration": "协作"
+        }
+      },
+      "vbgroup-formal": {
+        "role": "开发部门的推荐",
+        "relationship": "VBGroup 正式推荐",
+        "summary": "VBGroup 的正式推荐信确认了我 2025 年 11 月至 2026 年 1 月在 IT 开发部门的工作，并指出我对所负责工作的投入非常出色。它是一份简洁的机构认可，与更详细的技术推荐互为补充。",
+        "strengths": {
+          "commitment": "投入出色",
+          "it": "IT 开发部门",
+          "reference": "机构认可"
+        }
+      }
+    }
+  },
+  "certificates": {
+    "title": "证书与成就",
+    "subtitle": "学位、证书、论文和奖项",
+    "kicker": "专业履历",
+    "completed": "已完成",
+    "inProgress": "进行中",
+    "planned": "计划中",
+    "statusDescriptions": {
+      "completed": "我的学位、英语 C1、奖项和荣誉。",
+      "in-progress": "我正在学习的内容。",
+      "planned": "我接下来想取得的。"
+    },
+    "oxfordC1": "Oxford Test of English Advanced — CEFR C1",
+    "oxfordC1Issuer": "牛津大学出版社 · 由牛津大学认证",
+    "verify": "验证",
+    "masterTelecomUPM": "电信工程硕士",
+    "masterTelecomUPMIssuer": "马德里理工大学（UPM）",
+    "telematicsDegree": "远程信息工程学士",
+    "telematicsDegreeIssuer": "胡安·卡洛斯国王大学（URJC）",
+    "codeXrAward": "Code-XR — VISSOFT 2025 杰出工件奖",
+    "codeXrAwardIssuer": "IEEE VISSOFT 2025（与 ICSME 2025 同期举办）",
+    "greenhouseHighDistinction": "GreenHouse — AST 课程最高荣誉",
+    "greenhouseHighDistinctionIssuer": "Ampliación de Sistemas Telemáticos (URJC)",
+    "stepByStepHighDistinction": "StepByStep — LSMU 课程最高荣誉",
+    "stepByStepHighDistinctionIssuer": "Laboratorio de Sistemas Móviles y Ubicuos (URJC)"
+  },
+  "language": {
+    "browserHint": "本网站提供英语、西班牙语、中文、印地语、阿拉伯语和法语版本。你的浏览器可以把它翻译成你的语言。",
+    "dismiss": "关闭提示",
+    "skipToContent": "跳到主要内容",
+    "selection": "选择语言",
+    "switchTo": "切换到 {language}",
+    "current": "（当前语言）"
+  },
+  "carousel": {
+    "gallery": "{title} 图集",
+    "expandedGallery": "{title} — 放大图集",
+    "imageOf": "{title} — 第 {current} 张，共 {total} 张",
+    "previous": "上一张图片",
+    "next": "下一张图片",
+    "goTo": "前往第 {index} 张图片",
+    "close": "关闭图集",
+    "placeholderAlt": "占位图片"
+  },
+  "notFound": {
+    "kicker": "错误 404",
+    "title": "此页面不存在",
+    "description": "链接可能已过期或有拼写错误。你可以从首页继续浏览，或直接前往项目。",
+    "home": "回到首页",
+    "projects": "查看项目"
+  }
+}

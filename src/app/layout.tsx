@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, Noto_Sans_Arabic, Noto_Sans_Devanagari } from 'next/font/google'
 import './globals.css'
 import { SITE } from '@/lib/constants'
 import { OG_IMAGE } from '@/lib/seo'
@@ -66,6 +66,10 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
+// For Arabic and Hindi, whose letters Inter does not have. Not preloaded: the browser asks for them only where they appear
+const arabic = Noto_Sans_Arabic({ subsets: ['arabic'], display: 'swap', preload: false, variable: '--font-arabic' })
+const devanagari = Noto_Sans_Devanagari({ subsets: ['devanagari'], display: 'swap', preload: false, variable: '--font-devanagari' })
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -79,7 +83,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    // The build sets the language and the direction of the other versions (postprocess-static-export.mjs)
+    <html lang="en" dir="ltr" className={`${inter.variable} ${arabic.variable} ${devanagari.variable}`} suppressHydrationWarning>
       <head>
         {/* The hero portrait (Avatar size="hero") is the largest image on the first screen */}
         <link

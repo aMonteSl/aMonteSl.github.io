@@ -17,7 +17,7 @@ export function ProjectName({ title }: { title: string }) {
   return (
     // The label keeps screen readers from spelling the name out letter by letter
     <h1 aria-label={title} className="flex flex-wrap items-baseline gap-x-[2.2cqw] font-semibold text-[var(--fg)]">
-      <span aria-hidden="true" className="project-name hero-word" style={projectNameSize(name)}>
+      <span aria-hidden="true" dir="ltr" translate="no" className="project-name hero-word" style={projectNameSize(name)}>
         {Array.from(name, (letter, index) => (
           <span key={index} className="hero-letter" style={{ '--i': index } as CSSProperties}>
             {letter}

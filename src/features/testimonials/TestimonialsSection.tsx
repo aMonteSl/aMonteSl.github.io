@@ -39,7 +39,7 @@ function RecommendationPanel({ recommendation }: { recommendation: Recommendatio
       <div className="grid gap-6 border-t border-[var(--border)]/60 pt-6 lg:grid-cols-2 lg:items-end">
         <div {...revealPart('fade', 2)}>
           <h3 className="text-balance text-2xl font-semibold leading-tight tracking-tight text-[var(--fg)] lg:text-3xl">
-            {recommendation.name}
+            <bdi>{recommendation.name}</bdi>
           </h3>
           <p className="mt-2 text-sm font-medium text-[var(--accent)]/85 sm:text-base">
             {t(recommendation.roleKey)}

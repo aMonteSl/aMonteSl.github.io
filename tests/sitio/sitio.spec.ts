@@ -1,10 +1,12 @@
+import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import type { Page } from '@playwright/test'
 import sharp from 'sharp'
 import { expect, test } from '../utils/base'
 import { extraer } from '../utils/extraer'
 import { comprobarContenido, referencia } from '../utils/referencia'
-import { ETIQUETAS, IDIOMAS, RUTAS } from '../utils/rutas'
+import { ETIQUETAS, IDIOMAS, OTROS_IDIOMAS, RUTAS, RUTAS_OTROS_IDIOMAS, type Idioma } from '../utils/rutas'
 
 // Iconos de la plantilla de Next.js y notas internas: no son contenido de la web
 const AJENOS = ['file.svg', 'globe.svg', 'next.svg', 'vercel.svg', 'window.svg', 'cv/README.md', 'images/README.md']
@@ -95,7 +97,7 @@ test('ningún enlace interno está roto', async ({ page, request, baseURL }) => 
   const anclas = new Map<string, Set<string>>()
   const internos = new Map<string, string>()
 
-  for (const { ruta } of RUTAS) {
+  for (const { ruta } of [...RUTAS, ...RUTAS_OTROS_IDIOMAS]) {
     await page.goto(ruta)
     const { ids, enlaces } = await page.evaluate(() => ({
       ids: [...document.querySelectorAll('[id]')].map((el) => el.id),
@@ -127,6 +129,11 @@ test('el dominio propio sigue configurado', () => {
   expect(readFileSync('out/CNAME', 'utf8').trim()).toBe('adrianmonteslinares.com')
 })
 
+async function cambiarIdioma(page: Page, idioma: Idioma, otro: Idioma) {
+  await page.getByRole('button', { name: ETIQUETAS[idioma].elegirIdioma }).first().click()
+  await page.getByRole('link', { name: ETIQUETAS[idioma].cambiarA[otro] }).first().click()
+}
+
 test.describe('idioma', () => {
   for (const { ruta, idioma } of RUTAS) {
     test(`cambiar de idioma en ${ruta} lleva a la misma página`, async ({ page }) => {
@@ -136,7 +143,7 @@ test.describe('idioma', () => {
       const alternativa = await page.locator(`link[rel=alternate][hreflang=${otro}]`).getAttribute('href')
       expect(new URL(alternativa ?? '').pathname).toBe(destino)
 
-      await page.getByLabel(ETIQUETAS[idioma].cambiarA[otro]).first().click()
+      await cambiarIdioma(page, idioma, otro)
       await expect.poll(() => new URL(page.url()).pathname.replace(/\/?$/, '/')).toBe(destino)
       expect(await page.evaluate(() => localStorage.getItem('preferred-locale'))).toBe(otro)
     })
@@ -173,8 +180,8 @@ test.describe('idioma', () => {
     })
 
     test('manda el primer idioma del navegador que tenga la web', async ({ page }) => {
-      await page.goto('/?browserLanguages=fr-FR,es-MX,en')
-      await expect(page).toHaveURL('/es/?browserLanguages=fr-FR,es-MX,en')
+      await page.goto('/?browserLanguages=de-DE,es-MX,en')
+      await expect(page).toHaveURL('/es/?browserLanguages=de-DE,es-MX,en')
     })
 
     test('al pasar a español se conserva el resto del enlace', async ({ page }) => {
@@ -183,13 +190,59 @@ test.describe('idioma', () => {
       await expect(page.locator('#projects')).toBeInViewport()
     })
 
+    for (const { idioma, navegador } of OTROS_IDIOMAS) {
+      test(`un navegador en ${navegador} va a /${idioma}/`, async ({ page }) => {
+        await page.goto(`/?browserLanguages=${navegador},en`)
+        await expect(page).toHaveURL(`/${idioma}/?browserLanguages=${navegador},en`)
+      })
+    }
+
     for (const idioma of IDIOMAS) {
-      test(`en otro idioma se avisa de que la web está en inglés y español (${idioma})`, async ({ page }) => {
+      test(`a quien habla otro idioma se le avisa de los que tiene la web (${idioma})`, async ({ page }) => {
         const ruta = RUTAS.find((r) => r.idioma === idioma && r.nombre === 'uses')?.ruta
-        await page.goto(`${ruta}?browserLanguages=fr-FR`)
+        await page.goto(`${ruta}?browserLanguages=de-DE`)
         await expect(page.getByRole('note')).toContainText(ETIQUETAS[idioma].aviso)
       })
     }
+  })
+})
+
+test.describe('otros idiomas', () => {
+  for (const { ruta, idioma, direccion } of RUTAS_OTROS_IDIOMAS) {
+    test(`${ruta} está en su idioma, con su dirección y sin salirse de la pantalla`, async ({ page, request }) => {
+      // Lo que llega antes de ejecutar nada, que es lo que lee un buscador
+      const html = await (await request.get(ruta)).text()
+      expect(html).toContain(`<html lang="${idioma}" dir="${direccion}"`)
+      expect(html).toContain(`hrefLang="${idioma}"`)
+
+      await page.goto(ruta)
+      await expect(page.locator('html')).toHaveAttribute('lang', idioma)
+      await expect(page.locator('html')).toHaveAttribute('dir', direccion)
+      await expect(page.locator('main')).toBeVisible()
+      for (const width of [360, 820, 1280]) {
+        await page.setViewportSize({ width, height: 900 })
+        const sobra = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+        await expect.poll(sobra, `Ancho sobrante a ${width} px`).toBeLessThanOrEqual(0)
+      }
+    })
+  }
+
+  test('de español a árabe y de vuelta: la página se da la vuelta y recuerda la elección', async ({ page }) => {
+    await page.goto('/es/uses/')
+    await page.getByRole('button', { name: ETIQUETAS.es.elegirIdioma }).click()
+    await page.locator('a[hreflang=ar]').click()
+    await expect(page).toHaveURL('/ar/uses/')
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+    expect(await page.evaluate(() => localStorage.getItem('preferred-locale'))).toBe('ar')
+
+    await page.locator('button[aria-expanded]').click()
+    await page.locator('a[hreflang=es]').click()
+    await expect(page).toHaveURL('/es/uses/')
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
+  })
+
+  test('todos los idiomas tienen los mismos textos', () => {
+    execFileSync(process.execPath, ['scripts/check-translations.mjs'])
   })
 })
 
@@ -228,7 +281,7 @@ test.describe('almacenamiento bloqueado', () => {
       await expect(page.locator('main')).toBeVisible()
     }
     await page.goto('/es/')
-    await page.getByLabel(ETIQUETAS.es.cambiarA.en).first().click()
+    await cambiarIdioma(page, 'es', 'en')
     await expect(page).toHaveURL('/')
     await page.waitForTimeout(500)
     await expect(page).toHaveURL('/')

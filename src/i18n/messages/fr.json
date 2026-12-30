@@ -1,0 +1,1114 @@
+{
+  "meta": {
+    "title": "Adrián Montes Linares | Ingénieur en télématique, auteur de Code-XR",
+    "description": "Ingénieur en télématique et étudiant en master d'ingénierie des télécommunications à l'UPM. Auteur de Code-XR, une extension open source de VS Code pour visualiser des logiciels en XR, publiée à IEEE VISSOFT 2025."
+  },
+  "nav": {
+    "home": "Portfolio",
+    "about": "À propos",
+    "profile": "À propos de moi",
+    "skills": "Compétences",
+    "projects": "Projets phares",
+    "journey": "Parcours professionnel",
+    "experience": "Expérience",
+    "education": "Formation",
+    "publications": "Publications",
+    "testimonials": "Références professionnelles",
+    "certifications": "Certifications et distinctions",
+    "contact": "Contact",
+    "emailCopied": "Adresse copiée",
+    "openMenu": "Ouvrir le menu de navigation",
+    "closeMenu": "Fermer le menu de navigation",
+    "menuLabel": "Menu de navigation",
+    "mainNavigation": "Navigation principale",
+    "sidebarNavigation": "Navigation latérale",
+    "goHome": "Aller à l'accueil",
+    "menu": "Menu"
+  },
+  "hero": {
+    "name": "Adrián Montes Linares",
+    "headline": "Ingénieur en télématique · Étudiant en master d'ingénierie des télécommunications",
+    "headlineSub": "Systèmes, cloud, full-stack et outils XR pour développeurs",
+    "aboutMe": "Je suis ingénieur en télématique, diplômé de l'URJC en janvier 2026, avec de l'expérience en développement logiciel, en systèmes et en visualisation de données. Je suis l'auteur de Code-XR, une extension open source de VS Code qui permet d'analyser visuellement les métriques du code dans des environnements XR, publiée à IEEE VISSOFT 2025. Je suis actuellement le master d'ingénierie des télécommunications de l'UPM, spécialité Machine Learning et Big Data, et je travaille comme technicien spécialiste dans un projet de recherche de l'URJC sur les dépendances dans les collections complexes de modules logiciels. Avant cela, j'ai fait un stage extracurriculaire Cloud et Systèmes N2 chez SATEC. Je m'intéresse à l'analyse de logiciels, aux dépôts de code et à la recherche appliquée.",
+    "aboutMeUpcoming": "Je suis ingénieur en télématique, diplômé de l'URJC en janvier 2026, avec de l'expérience en développement logiciel, en systèmes et en visualisation de données. Je suis l'auteur de Code-XR, une extension open source de VS Code qui permet d'analyser visuellement les métriques du code dans des environnements XR, publiée à IEEE VISSOFT 2025. Je suis actuellement le master d'ingénierie des télécommunications de l'UPM, spécialité Machine Learning et Big Data, et je travaille comme technicien spécialiste dans un projet de recherche de l'URJC sur les dépendances dans les collections complexes de modules logiciels. Avant cela, j'ai fait un stage extracurriculaire Cloud et Systèmes N2 chez SATEC. Je m'intéresse à l'analyse de logiciels, aux dépôts de code et à la recherche appliquée.",
+    "readMore": "Lire la suite",
+    "readLess": "Réduire",
+    "ctaProjects": "Voir les projets",
+    "ctaResume": "Télécharger le CV (en anglais)",
+    "availabilityLabel": "En ce moment",
+    "availabilityLabelUpcoming": "Bientôt",
+    "availabilityText": "Recherche à l'URJC, depuis oct. 2026",
+    "availabilityTextUpcoming": "Recherche à l'URJC, à partir du 8 oct.",
+    "location": "Madrid, ES",
+    "featuredProject": {
+      "badge": "À la une",
+      "codeXr": {
+        "title": "Code-XR",
+        "subtitle": "Extension VS Code : votre code devient une ville 3D que vous parcourez pendant que vous l'éditez",
+        "vissoft": "Lié à VISSOFT @ ICSME 2025",
+        "metric": "Plus de {downloads} téléchargements"
+      },
+      "dependentium": {
+        "title": "Dependentium",
+        "subtitle": "Recherche sur les paquets Nix, leurs dépendances et leurs vulnérabilités connues au fil du temps, dans les dépôts publics de GitHub et GitLab.",
+        "metric": "Technicien spécialiste"
+      },
+      "obt": {
+        "title": "OBT",
+        "subtitle": "Outil interne de VBGroup pour réserver des voyages : backend Express/TypeScript avec services cloud et frontend React + Tailwind.",
+        "metric": "Outil interne"
+      },
+      "greenhouse": {
+        "title": "GreenHouse",
+        "subtitle": "Système de serre en C++ réalisé à l'université : utilisateurs avec rôles, capteurs, caméras et persistance dans des fichiers.",
+        "metric": "Mention d'honneur"
+      },
+      "stepbystep": {
+        "title": "StepByStep",
+        "subtitle": "Application Android/Kotlin de randonnée : enregistre les parcours en temps réel, importe des fichiers GPX et calcule distance, durée et dénivelé.",
+        "metric": "Mention d'honneur"
+      },
+      "github": "GitHub",
+      "docs": "Docs",
+      "website": "Site web",
+      "internal": "Interne",
+      "marketplace": "Marketplace",
+      "goTo": "Aller au projet {index}",
+      "pauseRotation": "Mettre en pause le défilement des projets",
+      "resumeRotation": "Reprendre le défilement des projets"
+    },
+    "links": {
+      "doi": "DOI"
+    },
+    "publication": "Publication",
+    "kicker": "Portfolio",
+    "metrics": {
+      "current": {
+        "label": "Actuellement",
+        "value": "Technicien spécialiste",
+        "detail": "Recherche à l'URJC · depuis oct. 2026"
+      },
+      "upcoming": {
+        "label": "À venir",
+        "value": "Technicien spécialiste",
+        "detail": "Recherche à l'URJC · à partir du 8 oct. 2026"
+      },
+      "research": {
+        "label": "Recherche",
+        "value": "VISSOFT 2025",
+        "detail": "Publication de Code-XR"
+      },
+      "next": {
+        "label": "Master",
+        "value": "UPM · en cours",
+        "detail": "Télécommunications · ML et Big Data"
+      }
+    },
+    "social": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "email": "E-mail"
+    }
+  },
+  "profile": {
+    "title": "À propos de moi",
+    "subtitle": "Ce que j'ai fait jusqu'ici et ce sur quoi je travaille",
+    "imageAlt": "Photo de profil d'Adrián Montes",
+    "name": "Adrián Montes Linares",
+    "role": "Ingénieur en télématique et étudiant en master d'ingénierie des télécommunications (UPM), avec de l'expérience en cloud, systèmes N2, développement full-stack et visualisation de logiciels en XR",
+    "bio1": "Je suis ingénieur en télématique, diplômé de l'Universidad Rey Juan Carlos en janvier 2026. J'ai travaillé en développement logiciel, en systèmes, en exploitation cloud et en visualisation de données. Je tiens à créer des outils faciles à maintenir et bien documentés.",
+    "bio2": "Je combine actuellement le master de l'UPM avec un poste de technicien spécialiste dans le projet de recherche de l'URJC « Dependencies in complex collections of software modules » (PID2022-139551NB-I00), financé par l'Agence d'État espagnole pour la recherche. Ce travail me mène à FOSDEM 2027, à Bruxelles, où je présenterai la conférence « Every public Nix repository on GitHub and GitLab ». Avant ce poste, de mars à septembre 2026, j'ai fait un stage extracurriculaire Cloud et Systèmes N2 chez SATEC, où je me suis occupé de demandes de support, d'incidents, d'exploitation d'infrastructure, de machines virtuelles, de correctifs de vulnérabilités, d'accès SSH/RDP et d'outils comme Nagios, AMS, Veeam Backup, NetApp et VMware.",
+    "bio2Upcoming": "Je combine actuellement le master de l'UPM avec un poste de technicien spécialiste dans le projet de recherche de l'URJC « Dependencies in complex collections of software modules » (PID2022-139551NB-I00), financé par l'Agence d'État espagnole pour la recherche. Ce travail me mène à FOSDEM 2027, à Bruxelles, où je présenterai la conférence « Every public Nix repository on GitHub and GitLab ». Avant ce poste, de mars à septembre 2026, j'ai fait un stage extracurriculaire Cloud et Systèmes N2 chez SATEC, où je me suis occupé de demandes de support, d'incidents, d'exploitation d'infrastructure, de machines virtuelles, de correctifs de vulnérabilités, d'accès SSH/RDP et d'outils comme Nagios, AMS, Veeam Backup, NetApp et VMware.",
+    "stats": {
+      "experience": "Expérience",
+      "experienceValue": "Recherche à l'URJC (technicien spécialiste), Cloud et Systèmes N2 chez SATEC, stage full-stack chez VBGroup, Code-XR, VISSOFT 2025",
+      "experienceValueUpcoming": "Cloud et Systèmes N2 chez SATEC, stage full-stack chez VBGroup, Code-XR, VISSOFT 2025",
+      "education": "Formation",
+      "educationValue": "Ingénierie télématique (URJC, janv. 2026) · Master d'ingénierie des télécommunications à l'UPM, en cours depuis sept. 2026",
+      "focus": "Mes domaines",
+      "focusValue": "Systèmes, cloud, outils pour développeurs, visualisation XR, Machine Learning et Big Data",
+      "languages": "Langues",
+      "languagesValue": "Espagnol langue maternelle, anglais C1 (Oxford Test of English Advanced)",
+      "mindset": "État d'esprit",
+      "mindsetValue": "Curiosité technique, souci de la qualité, apprentissage continu"
+    },
+    "kicker": "Profil",
+    "operatingKicker": "En bref",
+    "bio3": "Avant cela, pendant mon stage curriculaire chez VBGroup, j'ai été développeur full-stack junior sur OBT, une plateforme interne construite avec Express.js, TypeScript, Cosmos DB, Azure Blob Storage, React, Vite et Tailwind. Le master que je suis maintenant à l'UPM est le master d'ingénierie des télécommunications, spécialité Machine Learning et Big Data.",
+    "pills": {
+      "research": "Recherche à l'URJC · Technicien spécialiste",
+      "researchUpcoming": "À venir : recherche à l'URJC",
+      "satec": "Cloud et Systèmes N2 chez SATEC",
+      "vbgroup": "Stage full-stack chez VBGroup",
+      "upm": "Master UPM · ML et Big Data",
+      "english": "Anglais C1 (Oxford)"
+    },
+    "snapshotTitle": "Où je vais",
+    "snapshotBody": "Je viens des systèmes, du cloud et du développement full-stack. Je veux continuer à faire de la recherche et à créer des outils en XR, analyse de logiciels, Machine Learning et Big Data.",
+    "proof": {
+      "vbgroup": {
+        "label": "Stage curriculaire",
+        "value": "Full-stack chez VBGroup"
+      },
+      "codexr": {
+        "label": "Outil de recherche",
+        "value": "Code-XR / VISSOFT 2025"
+      },
+      "english": {
+        "label": "Certificat de langue",
+        "value": "Anglais C1 · Oxford Test of English"
+      }
+    },
+    "transition": {
+      "label": "Descendre à « À propos de moi »"
+    }
+  },
+  "skills": {
+    "title": "Compétences",
+    "subtitle": "Les technologies que j'ai utilisées, regroupées par type, avec mon niveau actuel dans chacune.",
+    "actions": {
+      "viewDetails": "Voir les détails",
+      "close": "Fermer",
+      "back": "Retour à la vue d'ensemble",
+      "next": "Compétence suivante",
+      "prev": "Compétence précédente",
+      "viewCategory": "Voir le groupe"
+    },
+    "drawer": {
+      "title": "Détails"
+    },
+    "carousel": {
+      "goTo": "Aller à la diapositive {index}"
+    },
+    "showcase": {
+      "viewMore": "Voir les détails",
+      "nextGroup": "Catégorie suivante",
+      "prevGroup": "Catégorie précédente"
+    },
+    "proficiency": {
+      "basic": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé"
+    },
+    "proficiencyLabel": "Niveau",
+    "highlights": "Points clés",
+    "categories": {
+      "languages": {
+        "label": "Langages",
+        "desc": "Langages de programmation de base, appris en cours et dans mes propres outils."
+      },
+      "backend": {
+        "label": "Backend",
+        "desc": "Frameworks côté serveur et outils d'API utilisés dans des projets personnels."
+      },
+      "frontend": {
+        "label": "Frontend",
+        "desc": "Frameworks d'interface et outils de build pour le web moderne."
+      },
+      "xrRobotics": {
+        "label": "XR et robotique",
+        "desc": "Visualisation XR et bases de robotique, appliquées à des prototypes de recherche."
+      },
+      "databasesCloud": {
+        "label": "Bases de données et cloud",
+        "desc": "Bases de données relationnelles et services cloud vus en cours."
+      },
+      "tools": {
+        "label": "Outils",
+        "desc": "Outils du quotidien pour les systèmes, la sécurité et la livraison."
+      },
+      "methodologies": {
+        "label": "Méthodologies",
+        "desc": "Pratiques de développement et de livraison utilisées dans mes projets (CI/CD, Agile)."
+      },
+      "other": {
+        "label": "Autres",
+        "desc": "Développement assisté par IA, prompt engineering et intégrations MCP."
+      }
+    },
+    "items": {
+      "pascal": {
+        "label": "Pascal",
+        "summary": "Utilisé en cours pour pratiquer la programmation structurée.",
+        "purpose": "Apprendre les bases de la programmation structurée.",
+        "h1": "J'ai implémenté des algorithmes de base en travaux pratiques.",
+        "h2": "J'ai pratiqué un débogage méthodique et le contrôle de flux."
+      },
+      "c": {
+        "label": "C",
+        "summary": "Utilisé pour des exercices de bas niveau et des cours de systèmes.",
+        "purpose": "Acquérir les bases du bas niveau et de la gestion mémoire.",
+        "h1": "J'ai écrit des utilitaires et des travaux pratiques attentifs à la mémoire.",
+        "h2": "J'ai mieux compris les pointeurs et l'organisation des données."
+      },
+      "cpp": {
+        "label": "C++",
+        "summary": "Utilisé dans des projets universitaires de structures de données et d'algorithmes.",
+        "purpose": "Pratiquer la POO et les structures de données en cours.",
+        "h1": "J'ai appliqué des patrons orientés objet dans les travaux de cours.",
+        "h2": "J'ai utilisé la STL pour manipuler les données efficacement."
+      },
+      "riscv": {
+        "label": "RISC-V ASM",
+        "summary": "Bases de l'assembleur vues en cours d'architecture.",
+        "purpose": "Comprendre l'exécution au niveau de l'instruction et le fonctionnement du CPU.",
+        "h1": "J'ai écrit de petites routines pour comprendre l'enchaînement des instructions.",
+        "h2": "J'ai vérifié les résultats en débogage pas à pas."
+      },
+      "python": {
+        "label": "Python",
+        "summary": "Utilisé pour des scripts, de l'analyse et des outils dans des projets personnels.",
+        "purpose": "Scripts et analyses rapides pour des outils de recherche.",
+        "h1": "J'ai automatisé le traitement de données et des séries d'expériences.",
+        "h2": "J'ai intégré des scripts à des flux de visualisation XR."
+      },
+      "kotlin": {
+        "label": "Kotlin",
+        "summary": "Utilisé en cours de développement mobile.",
+        "purpose": "Travaux Android et prototypes d'applications.",
+        "h1": "J'ai construit des parcours d'interface pour des travaux de cours.",
+        "h2": "J'ai appliqué les bases de l'architecture des applications Android."
+      },
+      "jsTs": {
+        "label": "JavaScript / TypeScript",
+        "summary": "Mon langage principal pour les outils web et les interfaces.",
+        "purpose": "Développement web typé et outils d'interface.",
+        "h1": "J'ai structuré la logique d'interface en modules typés.",
+        "h2": "J'ai intégré des outils de build pour des frontends faciles à maintenir."
+      },
+      "htmlCss": {
+        "label": "HTML / CSS",
+        "summary": "Utilisés pour des mises en page accessibles et des interfaces responsives.",
+        "purpose": "Mises en page structurées et design responsive.",
+        "h1": "J'ai construit des pages et des sections responsives.",
+        "h2": "J'ai gardé une cohérence visuelle avec des classes utilitaires."
+      },
+      "javascript": {
+        "label": "JavaScript",
+        "summary": "Le langage que j'utilise le plus pour le web, pour les outils comme pour les interfaces.",
+        "purpose": "Scripts et comportement dynamique côté frontend.",
+        "h1": "J'ai développé de la logique d'interface dynamique et des intégrations d'outils.",
+        "h2": "Je l'utilise à l'exécution et dans les outils de build."
+      },
+      "typescript": {
+        "label": "TypeScript",
+        "summary": "JavaScript avec des types, pour des frontends qui grandissent sans casser.",
+        "purpose": "Développement web et outils avec des types.",
+        "h1": "J'ai organisé la logique d'interface en modules typés.",
+        "h2": "J'ai intégré la vérification des types aux pipelines de build."
+      },
+      "html": {
+        "label": "HTML",
+        "summary": "Utilisé pour des mises en page accessibles et une structure sémantique.",
+        "purpose": "Un balisage structuré pour des interfaces accessibles.",
+        "h1": "J'ai construit des pages sémantiques et accessibles.",
+        "h2": "J'ai optimisé le balisage pour le SEO et les lecteurs d'écran."
+      },
+      "css": {
+        "label": "CSS",
+        "summary": "Utilisé pour la mise en page responsive et le style visuel.",
+        "purpose": "Style, mise en page et design responsive.",
+        "h1": "J'ai construit des pages et des sections responsives.",
+        "h2": "J'ai gardé une cohérence visuelle avec des classes utilitaires."
+      },
+      "matlab": {
+        "label": "MATLAB",
+        "summary": "Utilisé à l'université pour le calcul numérique.",
+        "purpose": "Calcul numérique pour des exercices de cours.",
+        "h1": "J'ai résolu des exercices de traitement du signal et de mathématiques.",
+        "h2": "J'ai visualisé les sorties pour valider les résultats."
+      },
+      "go": {
+        "label": "Go",
+        "summary": "Découvert avec des exercices de backend et de petits outils.",
+        "purpose": "Apprendre les outils système et les bases de la concurrence.",
+        "h1": "J'ai créé de petits utilitaires en ligne de commande en cours.",
+        "h2": "J'ai pratiqué les bases de la concurrence avec les goroutines."
+      },
+      "django": {
+        "label": "Django",
+        "summary": "Utilisé pour créer des API et des backends web.",
+        "purpose": "Projets backend universitaires et personnels.",
+        "h1": "J'ai conçu des endpoints REST et des modèles de données.",
+        "h2": "J'ai mis en place l'authentification et l'administration."
+      },
+      "express": {
+        "label": "Express.js",
+        "summary": "Framework Node.js derrière le backend d'OBT chez VBGroup et de petites API dans des projets personnels.",
+        "purpose": "API REST pour des outils internes et des prototypes.",
+        "h1": "J'ai construit l'API REST d'OBT avec TypeScript, une documentation Swagger et des actions protégées par JWT.",
+        "h2": "J'ai enchaîné des middlewares pour la validation et l'accès par rôles."
+      },
+      "react": {
+        "label": "React",
+        "summary": "Ma bibliothèque d'interface principale pour mes produits web.",
+        "purpose": "Des systèmes d'interface réutilisables pour des produits web.",
+        "h1": "J'ai construit des systèmes de composants réutilisables.",
+        "h2": "J'ai amélioré l'expérience utilisateur avec des hooks et des patrons d'état."
+      },
+      "vite": {
+        "label": "Vite",
+        "summary": "Utilisé pour itérer vite sur des prototypes frontend.",
+        "purpose": "Itération rapide et outils frontend.",
+        "h1": "J'ai configuré le build pour voir les changements rapidement.",
+        "h2": "J'ai optimisé le flux de développement avec des outils modernes."
+      },
+      "tailwind": {
+        "label": "Tailwind CSS",
+        "summary": "Mon système de styles principal pour garder un design cohérent.",
+        "purpose": "Garder les mêmes styles dans toute l'interface.",
+        "h1": "J'ai construit des mises en page responsives avec des classes utilitaires.",
+        "h2": "J'ai gardé un style visuel cohérent."
+      },
+      "bootstrap": {
+        "label": "Bootstrap",
+        "summary": "Utilisé à l'université pour monter rapidement des interfaces.",
+        "purpose": "Prototypage rapide d'interfaces en cours.",
+        "h1": "J'ai prototypé rapidement des mises en page et des composants.",
+        "h2": "J'ai personnalisé des thèmes pour des démos de cours."
+      },
+      "aframe": {
+        "label": "A-Frame",
+        "summary": "Utilisé pour construire des scènes XR de visualisation.",
+        "purpose": "Prototypes XR pour des démos de recherche.",
+        "h1": "J'ai représenté des métriques dans des scènes 3D interactives.",
+        "h2": "J'ai prototypé des démos XR pour la recherche."
+      },
+      "babiaXr": {
+        "label": "Babia-XR",
+        "summary": "Utilisé pour visualiser des données en XR avec Code-XR.",
+        "purpose": "Montrer les métriques de Code-XR en XR.",
+        "h1": "J'ai porté les métriques du code dans des scènes XR.",
+        "h2": "J'ai configuré l'apparence de chaque métrique dans la scène."
+      },
+      "ros2": {
+        "label": "ROS 2",
+        "summary": "Middleware de robotique découvert à l'université.",
+        "purpose": "Bases du middleware de robotique en cours.",
+        "h1": "J'ai travaillé avec des nœuds, des topics et la simulation.",
+        "h2": "J'ai fait des intégrations simples pour les cours."
+      },
+      "sql": {
+        "label": "SQL",
+        "summary": "Utilisé pour la modélisation relationnelle et les requêtes.",
+        "purpose": "Modélisation et interrogation de données structurées.",
+        "h1": "J'ai conçu des schémas pour des projets de cours.",
+        "h2": "J'ai écrit des jointures et des agrégations pour des rapports."
+      },
+      "postgresql": {
+        "label": "PostgreSQL",
+        "summary": "Utilisé dans des projets personnels ayant besoin de stockage relationnel.",
+        "purpose": "Un stockage relationnel fiable pour des API.",
+        "h1": "J'ai géré des schémas et des migrations pour des API.",
+        "h2": "J'ai connecté des services à la base de données."
+      },
+      "azureCosmos": {
+        "label": "Azure Cosmos DB",
+        "summary": "Stockage de documents dans le cloud, découvert en cours.",
+        "purpose": "Essais de stockage de documents dans le cloud.",
+        "h1": "J'ai modélisé des données pour un stockage distribué.",
+        "h2": "J'ai évalué des modes d'accès et des requêtes."
+      },
+      "azureBlob": {
+        "label": "Azure Blob Storage",
+        "summary": "Utilisé pour des essais et des démos de stockage cloud.",
+        "purpose": "Pratique du stockage d'objets en travaux pratiques.",
+        "h1": "J'ai téléversé et géré des fichiers blob.",
+        "h2": "J'ai testé les contrôles d'accès et les bases du cycle de vie."
+      },
+      "git": {
+        "label": "Git",
+        "summary": "Outil quotidien de gestion de versions et de collaboration.",
+        "purpose": "Gestion de versions au quotidien.",
+        "h1": "J'ai géré des branches et des revues de code.",
+        "h2": "J'ai gardé un historique de commits propre."
+      },
+      "linux": {
+        "label": "Linux",
+        "summary": "Mon environnement principal pour les systèmes et le développement.",
+        "purpose": "Système principal pour développer et écrire des scripts.",
+        "h1": "J'ai configuré des outils et des flux de scripts.",
+        "h2": "J'ai résolu des problèmes au niveau du système."
+      },
+      "vscode": {
+        "label": "VS Code",
+        "summary": "Mon IDE principal pour le développement et les outils.",
+        "purpose": "IDE du quotidien pour coder et créer des extensions.",
+        "h1": "J'ai personnalisé mon flux de travail avec des extensions.",
+        "h2": "J'ai développé et testé les fonctionnalités de Code-XR."
+      },
+      "androidStudio": {
+        "label": "Android Studio",
+        "summary": "Utilisé dans des travaux universitaires d'applications mobiles.",
+        "purpose": "Outils Android pour les cours.",
+        "h1": "J'ai construit des parcours d'interface Android en cours.",
+        "h2": "J'ai débogué des applications avec l'émulateur."
+      },
+      "wireshark": {
+        "label": "Wireshark",
+        "summary": "Utilisé pour inspecter et comprendre le trafic réseau.",
+        "purpose": "Analyse réseau en travaux pratiques.",
+        "h1": "J'ai capturé des paquets pour analyser des protocoles.",
+        "h2": "J'ai validé des exercices de réseaux."
+      },
+      "nmap": {
+        "label": "nmap",
+        "summary": "Utilisé en cours pour des exercices d'analyse de réseaux.",
+        "purpose": "Bases de l'analyse de sécurité en travaux pratiques.",
+        "h1": "J'ai cartographié les services d'environnements de test.",
+        "h2": "J'ai documenté les résultats de travaux pratiques de sécurité."
+      },
+      "openssl": {
+        "label": "OpenSSL",
+        "summary": "Utilisé pour des travaux pratiques et des outils de cryptographie.",
+        "purpose": "Pratique des outils de cryptographie en cours.",
+        "h1": "J'ai généré des clés et des certificats.",
+        "h2": "J'ai vu en pratique les bases du chiffrement."
+      },
+      "gpg": {
+        "label": "GPG",
+        "summary": "Utilisé pour des exercices de chiffrement et des flux sécurisés.",
+        "purpose": "Pratique de la signature et du chiffrement.",
+        "h1": "J'ai signé des fichiers et vérifié leur intégrité.",
+        "h2": "J'ai pratiqué la gestion sûre des clés."
+      },
+      "iptables": {
+        "label": "iptables",
+        "summary": "Utilisé en cours pour comprendre les règles de pare-feu.",
+        "purpose": "Pratique des règles de pare-feu en travaux pratiques.",
+        "h1": "J'ai configuré des ensembles de règles pour des labos.",
+        "h2": "J'ai vérifié le filtrage du trafic."
+      },
+      "ufw": {
+        "label": "UFW",
+        "summary": "Utilisé en travaux pratiques pour gérer le pare-feu plus simplement.",
+        "purpose": "Gestion de base du pare-feu.",
+        "h1": "J'ai appliqué des politiques de sécurité de base.",
+        "h2": "J'ai documenté des configurations pour les cours."
+      },
+      "promptEngineering": {
+        "label": "Prompt Engineering",
+        "summary": "Utilisé pour améliorer le travail assisté par IA et la recherche.",
+        "purpose": "Affiner les prompts pour obtenir des réponses fiables de l'IA.",
+        "h1": "J'ai affiné des prompts pour obtenir des résultats constants.",
+        "h2": "J'ai documenté des modèles de prompts réutilisables."
+      },
+      "aiModels": {
+        "label": "Plusieurs modèles d'IA",
+        "summary": "Je les utilise pour comparer des résultats et trouver des idées plus vite.",
+        "purpose": "Comparer les modèles pour choisir le plus adapté à chaque tâche.",
+        "h1": "J'ai évalué le comportement de modèles sur des tâches précises.",
+        "h2": "J'ai intégré l'aide de l'IA à mon travail."
+      },
+      "githubCopilot": {
+        "label": "GitHub Copilot",
+        "summary": "Utilisé pour coder et explorer plus vite.",
+        "purpose": "Écrire du code et itérer plus vite.",
+        "h1": "J'ai généré rapidement des bases de code et des refactorisations.",
+        "h2": "J'ai vérifié l'exactitude et le style des suggestions."
+      },
+      "claudeCode": {
+        "label": "Claude Code",
+        "summary": "L'outil de programmation par agents d'Anthropic, que j'utilise pour développer avec l'aide de l'IA depuis le terminal et l'éditeur.",
+        "purpose": "Développement assisté par IA avec un agent.",
+        "h1": "Je l'ai utilisé avec GitHub Copilot pour des refactorisations, des revues et des tâches répétitives.",
+        "h2": "J'ai relu chaque changement généré avant de l'intégrer."
+      },
+      "mcp": {
+        "label": "MCP (Model Context Protocol)",
+        "summary": "Protocole ouvert qui connecte les assistants d'IA à des outils, des données et des services externes via des serveurs MCP.",
+        "purpose": "Intégrer des serveurs MCP au développement assisté par IA.",
+        "h1": "J'ai intégré des serveurs MCP pour que les assistants accèdent de façon contrôlée aux outils et aux données du projet.",
+        "h2": "J'ai configuré et maintenu des serveurs pour le développement quotidien."
+      },
+      "azureDevOps": {
+        "label": "Microsoft Azure DevOps",
+        "summary": "Plateforme de CI/CD et de gestion de projets, utilisée pour les pipelines, les dépôts et les tableaux.",
+        "purpose": "Intégration continue, livraison et automatisation de projets.",
+        "h1": "J'ai configuré des pipelines et des versions automatisées.",
+        "h2": "J'ai intégré dépôts, artefacts et suivi du travail pour la livraison."
+      },
+      "agileScrum": {
+        "label": "Agile (Scrum)",
+        "summary": "Pratiques agiles (Scrum) pour développer des produits par itérations.",
+        "purpose": "Livraison incrémentale, planification de sprints et travail d'équipe.",
+        "h1": "J'ai appliqué la planification de sprints, les rétrospectives et la livraison incrémentale.",
+        "h2": "J'ai organisé le travail avec des backlogs, des user stories et des critères d'acceptation."
+      },
+      "nodejs": {
+        "label": "Node.js",
+        "summary": "Environnement d'exécution JavaScript utilisé pour des API, des scripts et des outils de projet.",
+        "purpose": "Environnement backend pour des API et des outils de développement.",
+        "h1": "J'ai construit des API et des outils sur Node.js.",
+        "h2": "Il sert de base à Code-XR et à mon travail backend."
+      },
+      "nestjs": {
+        "label": "Nest.js",
+        "summary": "Framework Node.js structuré en modules, contrôleurs et services pour des API typées.",
+        "purpose": "Architecture backend modulaire et typée.",
+        "h1": "Je connais son organisation en modules, contrôleurs et services.",
+        "h2": "Il complète Express.js pour les API REST en TypeScript."
+      },
+      "swagger": {
+        "label": "Swagger",
+        "summary": "Outil de documentation d'API utilisé pour décrire et tester les endpoints du backend.",
+        "purpose": "Des contrats d'API lisibles pour le développement et la revue.",
+        "h1": "J'ai documenté des endpoints REST pour travailler à plusieurs sur le backend.",
+        "h2": "Il est ainsi plus facile de vérifier le comportement de l'API."
+      },
+      "jwt": {
+        "label": "JWT",
+        "summary": "Sécurité par jetons, utilisée pour des actions protégées et des flux par e-mail.",
+        "purpose": "Protéger des actions sans garder de session, selon le rôle de l'utilisateur.",
+        "h1": "J'ai protégé des actions d'approbation interactives.",
+        "h2": "J'ai intégré la validation des jetons aux routes du backend."
+      },
+      "restApi": {
+        "label": "REST API",
+        "summary": "Style de conception d'API utilisé dans des projets backend et full-stack.",
+        "purpose": "Des contrats HTTP clairs entre frontend et backend.",
+        "h1": "J'ai structuré les endpoints autour de ressources et de processus.",
+        "h2": "J'ai relié l'interface aux opérations du backend."
+      },
+      "room": {
+        "label": "Room",
+        "summary": "Couche de persistance Android qui stocke les parcours et les points dans StepByStep.",
+        "purpose": "Stockage local structuré pour les parcours sur Android.",
+        "h1": "J'ai modélisé les parcours et les points comme entités persistantes.",
+        "h2": "J'ai utilisé la suppression en cascade pour garder des données cohérentes."
+      },
+      "json": {
+        "label": "JSON",
+        "summary": "Format d'échange et de persistance utilisé dans des outils et des manifestes de projet.",
+        "purpose": "Des données structurées et portables pour applications et outils.",
+        "h1": "J'ai stocké des résultats d'analyse et des métadonnées de projet.",
+        "h2": "J'ai relié les données d'analyse à l'interface et au rendu XR."
+      },
+      "googleMaps": {
+        "label": "Google Maps",
+        "summary": "Plateforme de cartes utilisée dans les écrans d'enregistrement de StepByStep.",
+        "purpose": "Créer et consulter des parcours sur une carte.",
+        "h1": "J'ai affiché la position en direct sur l'écran du parcours.",
+        "h2": "J'ai combiné la carte avec les métriques d'enregistrement."
+      },
+      "gpx": {
+        "label": "GPX",
+        "summary": "Format d'échange de parcours que StepByStep lit pour importer des randonnées.",
+        "purpose": "Importer et interpréter des tracés.",
+        "h1": "J'ai lu les points, l'altitude et les heures du tracé.",
+        "h2": "J'ai calculé les statistiques des parcours importés."
+      },
+      "foregroundService": {
+        "label": "Foreground Service",
+        "summary": "Mode d'exécution Android en arrière-plan, utilisé pour suivre les parcours en direct.",
+        "purpose": "Garder le suivi actif quand l'application n'est pas au premier plan.",
+        "h1": "J'ai maintenu l'enregistrement avec une notification persistante.",
+        "h2": "J'ai géré le cycle de vie du service de suivi."
+      },
+      "fusedLocation": {
+        "label": "Fused Location Provider",
+        "summary": "API de localisation Android utilisée pour un suivi de haute précision.",
+        "purpose": "Des positions fiables pour les métriques du parcours.",
+        "h1": "J'ai calculé distance et dénivelé à partir des positions.",
+        "h2": "J'ai ajusté la fréquence de mise à jour à l'enregistrement."
+      },
+      "mpAndroidChart": {
+        "label": "MPAndroidChart",
+        "summary": "Bibliothèque de graphiques Android utilisée pour les métriques de parcours et de profil.",
+        "purpose": "Présenter visuellement les métriques dans l'application.",
+        "h1": "J'ai affiché des statistiques de profil et d'activité.",
+        "h2": "J'ai rendu les données de marche plus faciles à comprendre."
+      },
+      "doxygen": {
+        "label": "Doxygen",
+        "summary": "Générateur de documentation utilisé dans le projet C++ GreenHouse.",
+        "purpose": "Générer la documentation technique à partir des commentaires du code.",
+        "h1": "J'ai documenté les responsabilités des classes et leurs relations.",
+        "h2": "J'ai amélioré la lisibilité du rendu final en C++."
+      },
+      "uml": {
+        "label": "UML",
+        "summary": "Langage de modélisation utilisé pour réfléchir à l'architecture orientée objet.",
+        "purpose": "Représenter classes et relations avant de coder.",
+        "h1": "J'ai défini le modèle objet de GreenHouse.",
+        "h2": "Il m'a aidé à prendre de meilleures décisions de conception en C++."
+      },
+      "umlet": {
+        "label": "UMLET",
+        "summary": "Outil de diagrammes UML utilisé pour modéliser l'architecture de GreenHouse.",
+        "purpose": "Documenter la structure et l'organisation des classes.",
+        "h1": "J'ai créé les diagrammes du rendu final d'AST.",
+        "h2": "Il m'a aidé à valider les responsabilités entre modules."
+      },
+      "makefile": {
+        "label": "Makefile",
+        "summary": "Automatisation du build dans des projets universitaires en C++.",
+        "purpose": "Automatiser la compilation et les commandes du projet.",
+        "h1": "J'ai simplifié les étapes de build répétées.",
+        "h2": "J'ai gardé des commandes reproductibles."
+      },
+      "shellScripting": {
+        "label": "Scripts shell",
+        "summary": "Automatisation en ligne de commande pour le développement et les projets.",
+        "purpose": "Automatiser des tâches locales et des vérifications techniques.",
+        "h1": "J'ai utilisé des scripts pour les builds et les utilitaires.",
+        "h2": "J'ai fait en sorte que les tâches répétées s'exécutent toujours de la même façon."
+      },
+      "filePersistence": {
+        "label": "Persistance dans des fichiers",
+        "summary": "Stockage texte et binaire utilisé dans GreenHouse pour les utilisateurs et les capteurs.",
+        "purpose": "Conserver un état structuré sans base de données.",
+        "h1": "J'ai stocké utilisateurs et capteurs dans des fichiers texte et binaires.",
+        "h2": "J'ai pratiqué la sérialisation et la récupération."
+      },
+      "vsCodeExtensionApi": {
+        "label": "VS Code Extension API",
+        "summary": "La plateforme d'extensions avec laquelle Code-XR est construit dans Visual Studio Code.",
+        "purpose": "Intégrer des outils sur mesure à l'éditeur.",
+        "h1": "J'ai créé des commandes et des flux autour de l'analyse de code.",
+        "h2": "J'ai relié les actions de l'éditeur à la visualisation XR."
+      },
+      "webxr": {
+        "label": "WebXR",
+        "summary": "Couche XR du navigateur, utilisée pour visualiser des logiciels en immersion.",
+        "purpose": "Amener les métriques de logiciels dans des environnements immersifs.",
+        "h1": "J'ai permis d'explorer la structure d'un projet en XR.",
+        "h2": "J'ai relié des scènes web à des outils pour développeurs."
+      },
+      "mvvm": {
+        "label": "MVVM",
+        "summary": "Patron d'architecture utilisé dans les écrans et les view models Android.",
+        "purpose": "Séparer l'état de l'interface de la logique de l'application.",
+        "h1": "J'ai structuré les écrans de StepByStep autour de view models.",
+        "h2": "Les données de chaque parcours sont ainsi plus faciles à suivre."
+      }
+    },
+    "kicker": "Technologies",
+    "legend": {
+      "label": "Échelle de niveaux"
+    },
+    "categoryModal": {
+      "distribution": "Répartition des niveaux",
+      "skills": "Technologies de ce groupe"
+    },
+    "categoryDetails": {
+      "languages": {
+        "summary": "Les langages que j'ai utilisés en cours, en open source, dans des exercices de systèmes et des prototypes de produits.",
+        "h1": "Ceux que je connais le mieux sont TypeScript, JavaScript et Python. J'ai aussi fait pas mal de C et de C++ à l'université.",
+        "h2": "J'indique aussi ceux de bas niveau et ceux de l'université, car ils m'ont aidé à comprendre le fonctionnement des systèmes."
+      },
+      "backend": {
+        "summary": "Conception d'API, Node.js et documentation, appliqués à mes projets.",
+        "h1": "J'ai utilisé Express, des API REST, Swagger, JWT et Django dans mes projets. Je connais Nest.js en complément.",
+        "h2": "J'essaie de garder des endpoints faciles à maintenir, avec des contrats clairs et bien reliés au frontend et au stockage."
+      },
+      "frontend": {
+        "summary": "Ce que j'ai utilisé pour ce portfolio, des tableaux de bord, des outils internes et des interfaces de recherche.",
+        "h1": "Ce que je connais le mieux, c'est React, Vite, Tailwind et la composition d'interfaces.",
+        "h2": "Je veille à ce que les mises en page s'adaptent à chaque écran, que les composants soient réutilisables et que le site soit agréable à utiliser."
+      },
+      "xrRobotics": {
+        "summary": "Mon travail en XR autour de Code-XR : scènes WebXR, extension VS Code et prototypes de recherche.",
+        "h1": "C'est ici que se rejoignent l'analyse de logiciels, la visualisation 3D et les outils interactifs pour développeurs.",
+        "h2": "Je connais les bases de la robotique. L'essentiel du travail en projet est en XR."
+      },
+      "databasesCloud": {
+        "summary": "Les technologies de stockage et de cloud que j'ai utilisées dans des outils internes, sur Android et à l'université.",
+        "h1": "J'ai stocké des données avec Room, SQL, PostgreSQL, JSON, Cosmos DB et Azure Blob, selon le projet.",
+        "h2": "Le plus souvent, je modélise les données, je les fais persister et je choisis le stockage selon les besoins du produit."
+      },
+      "tools": {
+        "summary": "Outils de développement, de systèmes, de mobile, de documentation, de sécurité et de livraison utilisés dans mes projets et mes stages.",
+        "h1": "C'est un groupe large parce qu'il couvre tout ce dont on a besoin autour du code.",
+        "h2": "J'en utilise certains tous les jours ; d'autres viennent de l'université, de la sécurité ou de la documentation d'un projet précis."
+      },
+      "methodologies": {
+        "summary": "Comment j'organise le travail, l'état de l'interface, la livraison et la collaboration dans des projets universitaires et pratiques.",
+        "h1": "J'ai utilisé MVVM sur Android, ainsi qu'Agile et Azure DevOps pour organiser la livraison.",
+        "h2": "Elles m'aident à garder le travail en ordre, à suivre chaque changement et à améliorer par itérations."
+      },
+      "other": {
+        "summary": "J'utilise l'IA comme appui au développement et pour accélérer certaines tâches.",
+        "h1": "Elle m'aide à explorer, à relire et à avancer plus vite. Les décisions techniques sont les miennes.",
+        "h2": "Je vérifie ce qu'elle génère par rapport au projet avant de l'utiliser."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projets phares",
+    "subtitle": "Des projets de travail, de recherche et d'université, avec ce que j'ai fait dans chacun.",
+    "ctaAll": "Voir les détails",
+    "empty": "Projets à venir.",
+    "back": "Retour aux projets",
+    "overview": "Vue d'ensemble",
+    "highlights": "Points forts",
+    "role": "Ce que j'ai fait",
+    "tech": "Technologies",
+    "links": {
+      "repo": "Dépôt",
+      "web": "Site web",
+      "marketplace": "Marketplace",
+      "doi": "DOI (publication)",
+      "ieee": "IEEE Xplore",
+      "award": "Prix",
+      "certificate": "Certificat"
+    },
+    "linksTitle": "Liens",
+    "publication": "Publication",
+    "publicationVenue": "VISSOFT @ ICSME 2025 (IEEE)",
+    "publicationDoi": "DOI : {doi}",
+    "detail": {
+      "summaryTitle": "À propos du projet",
+      "milestones": "Versions et étapes"
+    },
+    "release": {
+      "watch": "Voir la démo",
+      "tutorial": "Tutoriel complet (12:24)",
+      "close": "Fermer la vidéo",
+      "youtube": "Ouvrir sur YouTube",
+      "docs": "Lire le guide",
+      "writtenTutorial": "Tutoriel écrit"
+    },
+    "quickFacts": {
+      "title": "En quelques mots",
+      "type": "Type",
+      "period": "Période",
+      "roleLabel": "Rôle"
+    },
+    "types": {
+      "openSource": "Open source",
+      "academic": "Universitaire",
+      "personal": "Personnel",
+      "internal": "Travail",
+      "research": "Recherche"
+    },
+    "navigation": {
+      "prev": "Projet précédent",
+      "next": "Projet suivant"
+    },
+    "gallery": "Galerie du projet",
+    "kicker": "Ce que j'ai construit"
+  },
+  "journey": {
+    "title": "Parcours professionnel",
+    "subtitle": "Où j'ai travaillé, ce que j'ai étudié et ce que j'ai obtenu",
+    "present": "Aujourd'hui",
+    "hoverHint": "Sélectionnez un élément pour voir les détails",
+    "selectedMilestone": "Étape sélectionnée",
+    "ongoing": "En cours",
+    "upcoming": "À venir",
+    "ended": "Fin",
+    "startsOn": "Commence le {date}",
+    "viewMore": "En savoir plus",
+    "clickYearHint": "Sélectionnez une année pour voir le détail par mois",
+    "legend": {
+      "education": "Formation",
+      "work": "Expérience professionnelle",
+      "project": "Projets phares",
+      "achievement": "Distinctions et publications",
+      "learning": "Apprentissage et certifications"
+    },
+    "entries": {
+      "urjc": {
+        "role": "Diplôme d'ingénierie télématique",
+        "org": "Universidad Rey Juan Carlos (URJC)",
+        "desc": "Une formation en génie logiciel, réseaux et systèmes, où je me suis peu à peu spécialisé dans le développement full-stack et les technologies XR. Mon projet de fin d'études est lié à VISSOFT 2025.",
+        "highlights": {
+          "ast": "Mention d'honneur en AST (C++)",
+          "lsmu": "Mention d'honneur en LSMU (Kotlin)"
+        }
+      },
+      "adyra": {
+        "role": "Collaborateur technique",
+        "org": "Adyra Ingeniería (entreprise familiale)",
+        "desc": "J'ai automatisé des processus internes avec des scripts et des outils numériques, pour gagner du temps et réduire les erreurs manuelles au quotidien."
+      },
+      "vbgroup": {
+        "role": "Développeur full-stack junior",
+        "org": "VBGroup (stage curriculaire)",
+        "desc": "Développement de bout en bout d'un outil interne de gestion et d'exploitation. Le backend utilise Express.js et TypeScript avec Azure Cosmos DB et Blob Storage ; le frontend, React et Tailwind. Nous avons travaillé en équipe avec Agile/Scrum.",
+        "highlights": {
+          "fullstack": "Passage à full-stack"
+        }
+      },
+      "codexr": {
+        "role": "Auteur et développeur principal",
+        "org": "Code-XR (open source)",
+        "desc": "Extension VS Code pour visualiser des métriques de logiciels en XR/3D. Elle est née comme projet de fin d'études et a été acceptée à VISSOFT @ ICSME 2025. La version 1.1.0 est sortie en dehors du projet universitaire ; la 1.2.0, en juillet 2026, a ajouté le graphe de dépendances, les deux analyses Git et les sessions entre réseaux ; la 1.2.1, en novembre, a apporté son propre moteur de métriques. Je continue à la développer.",
+        "highlights": {
+          "v008Poster": "v0.0.8 - session poster de VISSOFT",
+          "v100Defense": "v1.0.0 - soutenance universitaire",
+          "v110Release": "v1.1.0 - version publique",
+          "v120Release": "v1.2.0 - version publique",
+          "v121Release": "v1.2.1 - version publique"
+        }
+      },
+      "vissoft": {
+        "role": "Distinguished Artifact Award à VISSOFT 2025",
+        "org": "IEEE VISSOFT @ ICSME 2025",
+        "desc": "Article de recherche sur la visualisation en XR de métriques de logiciels, publié à IEEE VISSOFT 2025 (organisé avec ICSME 2025) et récompensé par le Distinguished Artifact Award."
+      },
+      "hackathonUrjc": {
+        "role": "Hackathon URJC 2024 : défi sur l'économie circulaire",
+        "org": "Universidad Rey Juan Carlos (URJC)",
+        "desc": "Premier Hackathon URJC (1er et 2 mars 2024, campus de Móstoles). J'ai participé à l'idée, au prototype et à la présentation finale d'un système de jetons universitaires pour le défi sur l'économie circulaire : les étudiants gagnent des jetons en contribuant (tutorat, notes de cours, activités) et les dépensent dans les services du campus."
+      },
+      "oxfordC1": {
+        "role": "Oxford Test of English Advanced — niveau C1 certifié",
+        "org": "Oxford University Press · certifié par l'Université d'Oxford",
+        "desc": "Examen passé le 4 septembre 2026 : niveau global C1 du CECR (146/170). Des tiers peuvent le vérifier avec le service officiel d'Oxford University Press."
+      },
+      "satecCloud": {
+        "role": "Ingénieur Systèmes N2 / Cloud",
+        "org": "SATEC (stage extracurriculaire)",
+        "desc": "Stage extracurriculaire en systèmes : support N2, environnements cloud, exploitation d'infrastructure et documentation professionnelle. Du 14 mars au 28 septembre 2026."
+      },
+      "masterTelecomUPM": {
+        "role": "Master d'ingénierie des télécommunications",
+        "org": "Universidad Politécnica de Madrid (UPM)",
+        "desc": "Master officiel de l'UPM, commencé en septembre 2026, spécialité Machine Learning et Big Data au sein de l'ingénierie des télécommunications. Depuis octobre 2026, je le combine avec un poste de technicien spécialiste dans un projet de recherche de l'URJC."
+      },
+      "urjcResearch": {
+        "role": "Technicien spécialiste (recherche)",
+        "org": "Universidad Rey Juan Carlos (URJC)",
+        "desc": "Technicien spécialiste dans le projet de recherche « Dependencies in complex collections of software modules » (PID2022-139551NB-I00), financé par l'Agence d'État espagnole pour la recherche (AEI) et dirigé par Jesús M. González Barahona et Francisco Gortázar. Depuis le 8 octobre 2026, en parallèle du master de l'UPM."
+      },
+      "fosdem": {
+        "role": "Conférencier à FOSDEM 2027",
+        "org": "FOSDEM (Bruxelles), salle Nix et NixOS",
+        "desc": "Conférence « Every public Nix repository on GitHub and GitLab », sur l'analyse des dépôts Nix publics de GitHub et GitLab que nous faisons dans Dependentium. FOSDEM est un événement international sur le logiciel libre et open source qui a lieu à Bruxelles."
+      }
+    },
+    "kicker": "Parcours",
+    "today": "Aujourd'hui",
+    "back": "Retour",
+    "start": "Début",
+    "yearDetails": "Voir {year} en détail",
+    "closeDetails": "Fermer les détails",
+    "legendLabel": "Légende de la chronologie",
+    "legendHide": "Masquer {lane}",
+    "legendShow": "Afficher {lane}"
+  },
+  "buttons": {
+    "view": "Voir",
+    "demo": "Démo",
+    "repo": "Dépôt",
+    "download": "Télécharger"
+  },
+  "footer": {
+    "copyright": "Tous droits réservés.",
+    "by": "Créé avec Next.js, Tailwind CSS et Framer Motion",
+    "sections": {
+      "navigation": "Navigation",
+      "connect": "Contact",
+      "resources": "Ressources"
+    },
+    "links": {
+      "home": "Portfolio",
+      "profile": "À propos de moi",
+      "projects": "Projets phares",
+      "skills": "Compétences",
+      "journey": "Parcours professionnel",
+      "testimonials": "Références professionnelles",
+      "certifications": "Certifications et distinctions",
+      "contact": "Contact",
+      "uses": "Mes outils",
+      "cv": "Télécharger le CV (en anglais)",
+      "source": "Code source"
+    },
+    "brand": "Ingénieur en télématique. Je travaille en développement full-stack, en outils pour développeurs et en visualisation de logiciels en XR."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Parlons-en",
+    "subtitle": "Si vous avez un projet en tête ou une question à me poser, écrivez-moi.",
+    "cta": "M'envoyer un e-mail",
+    "email": "E-mail",
+    "or": "ou retrouvez-moi sur",
+    "available": "Disponible pour des collaborations et des missions freelance.",
+    "availabilityLabel": "Ouvert aux propositions"
+  },
+  "uses": {
+    "title": "Mes outils",
+    "metaDescription": "Les outils, le matériel et les logiciels qu'Adrián Montes utilise pour développer des produits, des visualisations XR et des projets full-stack.",
+    "subtitle": "Les outils, les logiciels et le matériel que j'utilise chaque jour pour développer.",
+    "backHome": "Retour à l'accueil",
+    "categories": {
+      "editor": "Éditeur et IDE",
+      "terminal": "Terminal et shell",
+      "devTools": "Outils de développement",
+      "design": "Design et productivité",
+      "hardware": "Matériel",
+      "browser": "Navigateur et extensions"
+    },
+    "items": {
+      "vscode": {
+        "name": "Visual Studio Code",
+        "desc": "Mon éditeur principal, avec mes thèmes, mes extensions et mes raccourcis."
+      },
+      "copilot": {
+        "name": "GitHub Copilot",
+        "desc": "Il m'aide à écrire du code plus vite et à essayer d'autres façons de faire."
+      },
+      "claudeCode": {
+        "name": "Claude Code",
+        "desc": "L'outil de programmation par agents d'Anthropic. Développement assisté par IA depuis le terminal, étendu avec des serveurs MCP."
+      },
+      "windowsTerminal": {
+        "name": "Windows Terminal",
+        "desc": "Terminal moderne avec onglets, panneaux et rendu accéléré par GPU."
+      },
+      "git": {
+        "name": "Git + GitHub",
+        "desc": "Gestion de versions et collaboration. GitHub pour les dépôts, Actions pour la CI/CD."
+      },
+      "node": {
+        "name": "Node.js",
+        "desc": "Environnement JavaScript pour les services backend, les scripts et les outils."
+      },
+      "docker": {
+        "name": "Docker",
+        "desc": "Des conteneurs, pour avoir le même environnement en développement et en production."
+      },
+      "postman": {
+        "name": "Postman",
+        "desc": "Test et documentation d'API pour des endpoints REST/GraphQL."
+      },
+      "figma": {
+        "name": "Figma",
+        "desc": "Pour le design UI/UX, les prototypes et le travail à plusieurs sur des design systems."
+      },
+      "notion": {
+        "name": "Notion",
+        "desc": "Pour les notes, la planification et la gestion de projets."
+      },
+      "obsidian": {
+        "name": "Obsidian",
+        "desc": "Base de connaissances locale en Markdown pour mes notes personnelles et mes études."
+      },
+      "dellMonitor": {
+        "name": "Écran Dell 27\" 4K",
+        "desc": "Pour coder et faire du design. USB-C avec charge de 65 W."
+      },
+      "keyboard": {
+        "name": "Clavier mécanique",
+        "desc": "Compact, avec switchs tactiles."
+      },
+      "chrome": {
+        "name": "Google Chrome",
+        "desc": "Mon navigateur principal pour développer. DevTools, Lighthouse et extensions."
+      },
+      "reactDevtools": {
+        "name": "React Developer Tools",
+        "desc": "Pour déboguer les arbres de composants React et leurs performances."
+      }
+    }
+  },
+  "testimonials": {
+    "kicker": "Recommandations",
+    "title": "Références professionnelles",
+    "subtitle": "Des lettres de recommandation vérifiées, résumées ici par respect de la vie privée. Si vous voulez en lire une en entier, demandez-la-moi.",
+    "availableOnRequest": "Lettre complète disponible sur demande.",
+    "types": {
+      "professional": "Stage professionnel",
+      "academic": "Encadrement universitaire",
+      "formal": "Référence officielle"
+    },
+    "recommendations": {
+      "satec-luis": {
+        "role": "Directeur des services cloud",
+        "relationship": "Référence de la direction des services cloud de SATEC",
+        "summary": "Luis soutient mon travail pendant le stage Cloud et Systèmes N2 chez SATEC et me recommande pour n'importe quel poste. Sa lettre souligne une attitude proactive, responsable et engagée, une grande capacité à apprendre et à s'adapter vite aux changements et aux défis, une aptitude à évoluer dans différents contextes et façons de travailler, et une intégration naturelle dans l'équipe, qui favorise la collaboration, le respect et une communication efficace.",
+        "strengths": {
+          "learning": "Apprend vite",
+          "teamwork": "Travail d'équipe",
+          "adaptability": "Capacité d'adaptation",
+          "attitude": "Attitude proactive"
+        }
+      },
+      "vbgroup-abner": {
+        "role": "Responsable du développement",
+        "relationship": "Responsable direct pendant le stage chez VBGroup",
+        "summary": "Abner souligne ma contribution de bout en bout à un projet backend depuis ses débuts : conception d'API REST avec Node.js et TypeScript, Azure Cosmos DB, Blob Storage, travail avec Git/GitHub et appui au frontend avec React et Vite. La lettre insiste sur une base technique solide pour un profil junior, une autonomie croissante, une documentation claire, le sens des responsabilités et une attitude positive et collaborative.",
+        "strengths": {
+          "backend": "Prise en charge du backend",
+          "cloud": "Données sur Azure",
+          "autonomy": "Autonomie croissante",
+          "attitude": "Attitude professionnelle"
+        }
+      },
+      "david-moreno": {
+        "role": "Maître de conférences",
+        "relationship": "Directeur du projet de fin d'études",
+        "summary": "David a dirigé mon projet de fin d'études et décrit un profil ayant l'état d'esprit d'un solide ingénieur en logiciel et en télécommunications. Sa recommandation porte sur l'indépendance, la résolution méthodique des problèmes, la mise en pratique, la communication, la collaboration et la capacité à aller au-delà du minimum demandé quand le projet en a besoin.",
+        "strengths": {
+          "autonomy": "Indépendance",
+          "method": "Résolution méthodique des problèmes",
+          "communication": "Communication",
+          "collaboration": "Collaboration"
+        }
+      },
+      "vbgroup-formal": {
+        "role": "Référence du département de développement",
+        "relationship": "Recommandation officielle de VBGroup",
+        "summary": "La référence officielle de VBGroup confirme mon travail dans le département IT-Développement de novembre 2025 à janvier 2026 et indique que mon engagement dans les responsabilités confiées a été excellent. C'est un appui institutionnel concis, à côté de la recommandation technique plus détaillée.",
+        "strengths": {
+          "commitment": "Engagement excellent",
+          "it": "Département IT-Développement",
+          "reference": "Appui institutionnel"
+        }
+      }
+    }
+  },
+  "certificates": {
+    "title": "Certifications et distinctions",
+    "subtitle": "Diplômes, certificats, publications et prix",
+    "kicker": "Dossier professionnel",
+    "completed": "Obtenu",
+    "inProgress": "En cours",
+    "planned": "Prévu",
+    "statusDescriptions": {
+      "completed": "Mon diplôme, l'anglais C1, les prix et les mentions.",
+      "in-progress": "Ce que j'étudie en ce moment.",
+      "planned": "Ce que je veux obtenir ensuite."
+    },
+    "oxfordC1": "Oxford Test of English Advanced — C1 du CECR",
+    "oxfordC1Issuer": "Oxford University Press · certifié par l'Université d'Oxford",
+    "verify": "Vérifier",
+    "masterTelecomUPM": "Master d'ingénierie des télécommunications",
+    "masterTelecomUPMIssuer": "Universidad Politécnica de Madrid (UPM)",
+    "telematicsDegree": "Diplôme d'ingénierie télématique",
+    "telematicsDegreeIssuer": "Universidad Rey Juan Carlos (URJC)",
+    "codeXrAward": "Code-XR — Distinguished Artifact Award, VISSOFT 2025",
+    "codeXrAwardIssuer": "IEEE VISSOFT 2025 (organisé avec ICSME 2025)",
+    "greenhouseHighDistinction": "GreenHouse — Mention d'honneur en AST",
+    "greenhouseHighDistinctionIssuer": "Ampliación de Sistemas Telemáticos (URJC)",
+    "stepByStepHighDistinction": "StepByStep — Mention d'honneur en LSMU",
+    "stepByStepHighDistinctionIssuer": "Laboratorio de Sistemas Móviles y Ubicuos (URJC)"
+  },
+  "language": {
+    "browserHint": "Ce site est écrit en anglais, espagnol, chinois, hindi, arabe et français. Votre navigateur peut le traduire dans votre langue.",
+    "dismiss": "Fermer l'avis",
+    "skipToContent": "Aller au contenu principal",
+    "selection": "Choix de la langue",
+    "switchTo": "Passer en {language}",
+    "current": "(langue actuelle)"
+  },
+  "carousel": {
+    "gallery": "Galerie de {title}",
+    "expandedGallery": "{title} — galerie agrandie",
+    "imageOf": "{title} — image {current} sur {total}",
+    "previous": "Image précédente",
+    "next": "Image suivante",
+    "goTo": "Aller à l'image {index}",
+    "close": "Fermer la galerie",
+    "placeholderAlt": "Image provisoire"
+  },
+  "notFound": {
+    "kicker": "Erreur 404",
+    "title": "Cette page n'existe pas",
+    "description": "Le lien est peut-être ancien ou contient une erreur. Vous pouvez repartir de l'accueil ou aller directement aux projets.",
+    "home": "Aller à l'accueil",
+    "projects": "Voir les projets"
+  }
+}

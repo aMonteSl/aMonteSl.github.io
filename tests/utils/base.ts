@@ -28,7 +28,7 @@ export const test = base.extend<{ sinErrores: void; preferencia: 'pagina' | 'es'
       if (preferencia) {
         await page.addInitScript((idioma) => {
           if (localStorage.getItem('preferred-locale')) return
-          const deLaPagina = location.pathname.startsWith('/es/') ? 'es' : 'en'
+          const deLaPagina = location.pathname.match(/^\/([a-z]{2})\//)?.[1] ?? 'en'
           localStorage.setItem('preferred-locale', idioma === 'pagina' ? deLaPagina : idioma)
         }, preferencia)
       }

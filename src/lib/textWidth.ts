@@ -3,8 +3,17 @@ function glyphWidth(glyph: string) {
   if (/[ .,:'’iíljIt·]/.test(glyph)) return 0.31
   if (/[frJ]/.test(glyph)) return 0.41
   if (/[mwMW]/.test(glyph)) return 0.93
-  if (/[A-ZÁÉÍÓÚÑ]/.test(glyph)) return 0.75
+  if (/[A-ZÁÉÍÓÚÑÀÂÇÈÊËÎÏÔÙÛ]/.test(glyph)) return 0.75
   return 0.62
+}
+
+/** The other scripts are set without tracking (globals.css) and in fonts of their own */
+function otherScriptWidth(glyph: string) {
+  if (/[\u3000-\u9fff\uff00-\uffef]/.test(glyph)) return 1.02
+  if (/\p{Mn}/u.test(glyph)) return 0
+  if (/\p{Script=Devanagari}/u.test(glyph)) return 0.66
+  if (/\p{Script=Arabic}/u.test(glyph)) return 0.56
+  return null
 }
 
 /** Tracking of the display type (`.display-title` in globals.css) */
@@ -15,7 +24,7 @@ const TRACKING = -0.045
  * sized with it fills its column without overflowing, and it works in the server's HTML.
  */
 export function estimateWidth(text: string) {
-  return [...text].reduce((width, glyph) => width + glyphWidth(glyph) + TRACKING, 0)
+  return [...text].reduce((width, glyph) => width + (otherScriptWidth(glyph) ?? glyphWidth(glyph) + TRACKING), 0)
 }
 
 /**

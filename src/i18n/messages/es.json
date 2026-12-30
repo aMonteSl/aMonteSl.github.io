@@ -45,7 +45,8 @@
       "codeXr": {
         "title": "Code-XR",
         "subtitle": "Extensión de VS Code: tu código como una ciudad 3D que recorres mientras editas",
-        "vissoft": "Vinculado a VISSOFT @ ICSME 2025"
+        "vissoft": "Vinculado a VISSOFT @ ICSME 2025",
+        "metric": "+{downloads} descargas"
       },
       "dependentium": {
         "title": "Dependentium",
@@ -929,6 +930,7 @@
   },
   "uses": {
     "title": "Herramientas",
+    "metaDescription": "Herramientas, hardware y software que Adrián Montes usa para desarrollar productos, visualizaciones XR y proyectos full-stack.",
     "subtitle": "Software, herramientas y hardware que uso a diario para desarrollar.",
     "backHome": "Volver al Inicio",
     "categories": {
@@ -1085,7 +1087,7 @@
     "stepByStepHighDistinctionIssuer": "Laboratorio de Sistemas Móviles y Ubicuos (URJC)"
   },
   "language": {
-    "browserHint": "Este sitio está escrito en inglés y español. Tu navegador puede traducirlo a tu idioma.",
+    "browserHint": "Este sitio está escrito en inglés, español, chino, hindi, árabe y francés. Tu navegador puede traducirlo a tu idioma.",
     "dismiss": "Cerrar",
     "skipToContent": "Saltar al contenido",
     "selection": "Selección de idioma",

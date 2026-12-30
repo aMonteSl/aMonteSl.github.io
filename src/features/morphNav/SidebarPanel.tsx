@@ -142,7 +142,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
       </motion.div>
 
       <nav
-        className={cn(inDrawer ? 'flex-none overflow-visible pr-1' : 'flex-none overflow-visible')}
+        className={cn(inDrawer ? 'flex-none overflow-visible pe-1' : 'flex-none overflow-visible')}
         role="navigation"
         aria-label={t('sidebarNavigation')}
       >
@@ -172,7 +172,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
                   type="button"
                   onClick={() => navigateTo(sectionId)}
                   className={cn(
-                    'group relative flex w-full items-center gap-3 rounded-xl border border-transparent text-left font-medium transition-colors duration-200',
+                    'group relative flex w-full items-center gap-3 rounded-xl border border-transparent text-start font-medium transition-colors duration-200',
                     inDrawer
                       ? 'min-h-11 px-3 py-2.5 text-sm'
                       : 'min-h-9 px-3 py-1.5 text-xs pointer-coarse:min-h-11 [@media(max-height:50rem)]:min-h-8 [@media(max-height:50rem)]:py-1',
@@ -215,7 +215,7 @@ export function SidebarPanel({ inDrawer = false }: SidebarPanelProps) {
         style={aroundStyle}
       >
         <div className="flex items-center justify-center">
-          <LanguageSwitcher />
+          <LanguageSwitcher variant="row" />
         </div>
       </motion.div>
     </div>

@@ -84,10 +84,8 @@ function FeaturedLink({ href, label, icon, title }: FeaturedLinkProps) {
   )
 }
 
-function formatDownloadMetric(locale: string) {
-  const displayValue = marketplaceStats.codeXr.displayDownloads.replace('+', '')
-  return locale === 'es' ? `+${displayValue} descargas` : `${displayValue}+ downloads`
-}
+/** Only Code-XR's text uses it */
+const DOWNLOADS = marketplaceStats.codeXr.displayDownloads.replace('+', '')
 
 interface FeaturedProjectPanelProps {
   project: FeaturedProject
@@ -98,9 +96,9 @@ interface FeaturedProjectPanelProps {
 
 function FeaturedProjectPanel({ project, isActive, restingOffset }: FeaturedProjectPanelProps) {
   const t = useTranslations('hero')
-  const { locale } = useLocale()
+  const { inlineSign } = useLocale()
   const isCodeXr = project.id === 'codeXr'
-  const metric = isCodeXr ? formatDownloadMetric(locale) : t(`featuredProject.${project.i18nKey}.metric`)
+  const metric = t(`featuredProject.${project.i18nKey}.metric`, { downloads: DOWNLOADS })
   const links = [
     project.links?.github && {
       href: project.links.github,
@@ -134,7 +132,7 @@ function FeaturedProjectPanel({ project, isActive, restingOffset }: FeaturedProj
     <motion.div
       className={cn('col-start-1 row-start-1 flex min-w-0 flex-col', !isActive && 'pointer-events-none')}
       initial={false}
-      animate={{ opacity: isActive ? 1 : 0, x: isActive ? 0 : restingOffset }}
+      animate={{ opacity: isActive ? 1 : 0, x: isActive ? 0 : restingOffset * inlineSign }}
       transition={{ duration: 0.3 }}
       inert={!isActive}
       aria-hidden={isActive ? undefined : true}
@@ -220,14 +218,14 @@ export function FeaturedProjectCard({
 
   return (
     <div ref={rootRef} className={cn('relative flex w-full flex-col', className)}>
-      <div className="absolute -top-3 right-4 z-10">
+      <div className="absolute -top-3 end-4 z-10">
         <div className="relative">
           <div className="rounded-t-md border border-b-0 border-[var(--border)]/80 bg-[var(--surface)]/55 px-3 py-1 ring-1 ring-[var(--border)]/40 backdrop-blur-md">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
               {t('featuredProject.badge')}
             </span>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--surface)]/55" />
+          <div className="absolute bottom-0 start-0 end-0 h-px bg-[var(--surface)]/55" />
         </div>
       </div>
 
@@ -259,10 +257,10 @@ export function FeaturedProjectCard({
 
         {total > 1 && (
           <div className="relative flex h-11 shrink-0 items-center justify-center border-t border-[var(--border)]/80">
-            <div className="absolute left-0 right-0 top-0 h-0.5 overflow-hidden bg-black/20" aria-hidden>
+            <div className="absolute start-0 end-0 top-0 h-0.5 overflow-hidden bg-black/20" aria-hidden>
               <motion.div
                 className={cn(
-                  'h-full origin-left transition-colors duration-200',
+                  'h-full origin-left rtl:origin-right transition-colors duration-200',
                   isPaused ? 'bg-[var(--warning)]' : 'bg-[var(--accent)]'
                 )}
                 style={{ scaleX: progress }}
@@ -301,7 +299,7 @@ export function FeaturedProjectCard({
               aria-pressed={isUserPaused}
               aria-label={pauseLabel}
               title={pauseLabel}
-              className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+              className="absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
             >
               {isUserPaused ? <PlayIcon className="h-4 w-4" /> : <PauseIcon className="h-4 w-4" />}
             </button>

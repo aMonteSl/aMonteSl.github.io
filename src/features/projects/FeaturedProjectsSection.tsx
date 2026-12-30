@@ -20,11 +20,11 @@ const SECONDARY_POSES: ScatterPose[] = [
 
 export function FeaturedProjectsSection() {
   const t = useTranslations('projects')
-  const { locale } = useLocale()
+  const { locale, projectTexts } = useLocale()
 
   const projects = useMemo(() => {
-    return getLocalizedProjects(locale)
-  }, [locale])
+    return getLocalizedProjects(locale, projectTexts)
+  }, [locale, projectTexts])
 
   const [featuredProject, ...secondaryProjects] = projects
 

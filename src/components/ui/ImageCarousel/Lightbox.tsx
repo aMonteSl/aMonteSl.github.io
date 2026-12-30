@@ -127,6 +127,8 @@ export function Lightbox({
         >
           <motion.div
             ref={panelRef}
+            // Previous is always on the left, as the arrow keys and the swipe expect
+            dir="ltr"
             className="relative flex w-full max-w-[min(92vw,82rem)] flex-col gap-3 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
             initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 14, scale: prefersReducedMotion ? 1 : 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -136,7 +138,7 @@ export function Lightbox({
           >
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-white/90">{title}</p>
+                <p dir="auto" className="truncate text-left text-sm font-semibold text-white/90">{title}</p>
                 {hasMultipleImages && (
                   <p className="mt-0.5 text-xs text-white/55">
                     {currentIndex + 1} / {total}

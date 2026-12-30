@@ -13,7 +13,7 @@
       "Referencias profesionales",
       "Certificaciones y Logros",
       "Contacto",
-      "(idioma actual)"
+      "ES"
     ],
     "home": [
       "Portfolio",
@@ -52,7 +52,7 @@
       "Sobremí",
       "Qué he hecho hasta ahora y en qué estoy trabajando",
       "Hacia dónde voy",
-      "Tengobaseensistemas,cloudydesarrollofull-stack.QuieroseguirinvestigandoycreandoherramientasdeXR,analíticadesoftware,MachineLearningyBigData.",
+      "Tengo base en sistemas, cloud y desarrollo full-stack.Quiero seguir investigando y creando herramientas de XR, analítica de software, Machine Learning y Big Data.",
       "En resumen",
       "Adrián Montes Linares",
       "Ingeniero Telemático y estudiante del Máster en Ingeniería de Telecomunicación (UPM), con experiencia en Cloud, Sistemas N2, desarrollo Full-Stack y visualización XR de software",
@@ -500,6 +500,7 @@
     "#profile",
     "#projects",
     "/",
+    "/ar/",
     "/cv/CV_Color_Adrian_Montes_Linares_NTF.pdf",
     "/documents/distinghuished_artifact_award.pdf",
     "/es/",
@@ -517,6 +518,9 @@
     "/es/projects/honor-course-2/",
     "/es/projects/obt/",
     "/es/uses/",
+    "/fr/",
+    "/hi/",
+    "/zh/",
     "https://code-xr.adrianmonteslinares.com/",
     "https://conf.researchr.org/info/icsme-2025/icsme-2025-awards",
     "https://dependentium.github.io/",

@@ -1,0 +1,204 @@
+{
+  "code-xr": {
+    "title": "Code-XR",
+    "period": "Janv. 2025 - Aujourd'hui",
+    "status": "En développement actif",
+    "badges": [
+      "Meilleur projet",
+      "Projet primé"
+    ],
+    "summary": "Code-XR est une extension open source de VS Code qui transforme un code source en une ville 3D que vous parcourez dans votre navigateur et qui se met à jour pendant que vous éditez. Aucun casque n'est nécessaire, mais elle fonctionne en VR. La version actuelle, 1.2.1, réunit quatre analyses sur la même table : la ville de code, un graphe de dépendances navigable, la comparaison côte à côte de deux révisions Git et un film de toute l'histoire du projet, ainsi que des salles à partager avec quelqu'un qui n'est pas sur votre réseau.",
+    "detailSummary": "Code-XR est né pour rendre les métriques de logiciels plus faciles à comprendre qu'avec un tableau de bord statique classique. Le premier objectif était de relier l'analyse du code en direct à une scène XR immersive, pour pouvoir explorer dans l'espace des fichiers, des dossiers et des projets complets depuis Visual Studio Code, avec une scène qui suit les changements du code. La version 0.0.8 a été la version de recherche liée à VISSOFT @ ICSME 2025. En octobre 2025, j'ai présenté la version 1.0.0 devant le jury universitaire, avec l'analyse de base des fichiers et des dossiers déjà fonctionnelle. Le 22 mars 2026, j'ai publié la version 1.1.0, avec de meilleures performances et une meilleure collaboration, des écrans virtuels, une réaffectation plus sûre des graphiques dans la scène, des métriques plus complètes, un travail amélioré sur les fichiers, les dossiers et les projets, et une configuration de Python plus robuste.\nLe 30 juillet 2026, j'ai publié la version 1.2.0, « Threads, Timelines & Global Networks », qui a transformé l'extension en espace de travail XR partagé. Le même socle sert désormais à quatre analyses entre lesquelles on passe sans perdre l'état d'aucune : la ville de code classique, un graphe de dépendances 3D navigable avec trois dispositions, une double table qui compare deux points de l'historique Git, et Project Evolution, qui rejoue tout le dépôt comme un film. La collaboration a gagné des identités persistantes et des avatars inclus. Une session peut s'ouvrir à quelqu'un hors de votre réseau par un tunnel Cloudflare sortant, protégé par un code d'appairage à six chiffres. Et un guide d'utilisation de six onglets se trouve dans la salle, pour chercher une information sans enlever le casque. Le comportement immersif a été débogué de bout en bout dans des sessions WebXR émulées avec l'Immersive Web Emulator de Meta, sur des navigateurs de bureau et l'émulateur plutôt que sur des casques physiques. L'extension empaquetée est aussi passée de 39,2 Mo à 6,1 Mo.\nLe 27 novembre 2026, j'ai publié la version 1.2.1, « Sharper Metrics, Same Code-XR », une version de maintenance. Toutes les métriques viennent maintenant du moteur d'analyse propre à Code-XR, qui remplace Lizard et corrige certaines valeurs. Elle ajoute trois métriques par fonction (complexité cognitive, Halstead et indice de maintenabilité) et cinq langages : Rust, Dart, Shell, PowerShell et R. On peut aussi passer d'un fichier à sa place dans la scène, ouvrir un fichier dans l'éditeur depuis le graphe de dépendances et ouvrir la scène sur un casque avec un code QR.",
+    "highlights": [
+      "Problème -> Avec un tableau de bord statique, il est difficile de comprendre un grand code source, de comparer des métriques et d'expliquer les points sensibles de la structure lors d'une revue ou dans une recherche.",
+      "Solution -> Code-XR analyse le code en direct depuis VS Code et porte les métriques dans une scène XR. Sans en sortir, on peut partager une salle, utiliser des écrans virtuels et réaffecter les graphiques en toute sécurité.",
+      "Impact -> L'article a été publié à IEEE VISSOFT 2025 (organisé avec ICSME 2025) et a reçu le Distinguished Artifact Award. L'extension est sur le VS Code Marketplace et je la maintiens comme outil open source pour développeurs."
+    ],
+    "role": "Je suis le seul auteur et j'ai tout construit : l'extension VS Code, le pipeline d'analyse en Python, la couche de persistance JSON, la génération de scènes XR avec A-Frame/BabiaXR, la publication sur le Marketplace et le site de documentation. La version 1.1.0 a porté sur les performances, les salles partagées, les commandes des écrans virtuels et une réaffectation plus sûre des métriques. La version 1.2.0 a ajouté les adaptateurs de dépendances par langage, l'extraction sûre d'instantanés Git qui n'exécute jamais checkout ni fetch, le tunnel Cloudflare et l'appairage par code à six chiffres des sessions entre réseaux, et le guide d'utilisation dans la salle. La version 1.2.1 a remplacé la bibliothèque externe de métriques par un moteur d'analyse propre. Encadrement universitaire de David Moreno Lumbreras (docteur, directeur du projet de fin d'études).",
+    "milestones": [
+      {
+        "date": "VISSOFT @ ICSME 2025",
+        "title": "Version de recherche acceptée à VISSOFT",
+        "description": "Version de recherche liée à la publication à VISSOFT @ ICSME 2025 et premier flux de visualisation de métriques en XR."
+      },
+      {
+        "date": "Octobre 2025",
+        "title": "Version de la soutenance universitaire",
+        "description": "Version de la soutenance, avec une analyse stable des fichiers et des dossiers dans l'extension VS Code."
+      },
+      {
+        "date": "22 mars 2026",
+        "title": "Version performances et collaboration",
+        "description": "Pipeline 18 fois plus rapide, salles partagées, écrans virtuels, réaffectation plus sûre, métriques plus riches et meilleure configuration de Python."
+      },
+      {
+        "date": "30 juillet 2026",
+        "title": "Threads, Timelines & Global Networks",
+        "description": "Le graphe de dépendances, la comparaison historique et Project Evolution rejoignent l'analyse classique sur une même table XR, avec la collaboration 2.0, les sessions entre réseaux et un VSIX passé de 39,2 Mo à 6,1 Mo."
+      },
+      {
+        "date": "27 novembre 2026",
+        "title": "Sharper Metrics, Same Code-XR",
+        "description": "Son propre moteur de métriques, trois nouvelles métriques par fonction, cinq langages de plus et un téléchargement passé de 6,45 Mo à 3,24 Mo."
+      }
+    ],
+    "release": {
+      "date": "30 juillet 2026",
+      "title": "Les nouveautés de la v1.2.0",
+      "codename": "Threads, Timelines & Global Networks",
+      "intro": "Les « Threads » sont le nouveau graphe de dépendances : les fils qui relient un code source. Les « Timelines » sont les deux analyses Git, l'une qui compare deux points de l'historique et l'autre qui le rejoue en entier. Les « Global Networks » sont les sessions qui peuvent maintenant s'ouvrir à quelqu'un qui n'est pas du tout sur votre réseau. La version 1.2.1, de novembre 2026, garde tout cela et change la façon de calculer les métriques.",
+      "features": [
+        {
+          "title": "Graphe de dépendances : l'architecture du projet",
+          "description": "Une nouvelle analyse qui répond à deux questions : qu'est-ce qui dépend de quoi, et qu'est-ce qui casse si on y touche. Les relations sont lues directement dans le code de votre dossier de travail et affichées comme un graphe 3D navigable.",
+          "bullets": [
+            "Trois dispositions (force-3d, hierarchical et metric-space avec de vrais axes), calculées dans un Web Worker pour qu'un grand graphe ne bloque jamais la scène.",
+            "Sept métriques de nœud (fan-in, fan-out, degré, relations, rayon d'impact, taille du cycle, lignes totales) peuvent régler la taille, la hauteur, la couleur ou la position.",
+            "Limité à 600 nœuds et 2 000 arêtes : au-delà, le graphe s'ouvre groupé par dossier et on entre dans un groupe."
+          ]
+        },
+        {
+          "title": "Comparaison historique : ce qui a changé entre deux moments",
+          "description": "Choisissez deux sources (la copie de travail, une branche, un tag ou un commit) et les deux états arrivent sur une double table avec le même graphique, la même affectation et la même échelle : une différence de hauteur est donc une vraie différence.",
+          "bullets": [
+            "Une fiche de comparaison donne le nombre d'éléments ajoutés, supprimés, modifiés et inchangés, avec l'écart signé de chaque métrique.",
+            "Elle n'exécute jamais checkout ni fetch et n'écrit jamais dans .git : votre branche, votre index et vos fichiers restent tels quels.",
+            "Elle utilise le git local, donc GitHub, GitLab, Bitbucket ou un serveur auto-hébergé fonctionnent de la même façon."
+          ]
+        },
+        {
+          "title": "Project Evolution : l'historique Git comme un film",
+          "description": "Un graphique en grand format qui joue le dépôt comme un film, de sa première révision à l'état actuel de la branche.",
+          "bullets": [
+            "La chronologie est échantillonnée régulièrement dans le temps, en privilégiant les fusions et les tags. Vous pouvez aussi choisir une plage, ou les images exactes, dans l'ordre que vous voulez.",
+            "Lecture, pause, image précédente ou suivante, changement de vitesse, et un clic sur la chronologie pour aller à n'importe quel point.",
+            "Chaque image est une analyse complète, avec la révision, la date et le numéro d'image affichés."
+          ]
+        },
+        {
+          "title": "Analyse classique : changer de graphique sans la relancer",
+          "description": "L'analyse d'origine de Code-XR, un bâtiment par fichier dont la taille et la couleur viennent des métriques choisies, n'a plus besoin d'être relancée pour être vue autrement.",
+          "bullets": [
+            "Changez le type de graphique en direct depuis le panneau Field Mapping, en pleine session.",
+            "Chaque type de graphique s'affiche maintenant correctement sur la table, et les grands projets restent lisibles en montrant les premiers fichiers de chaque métrique.",
+            "Un sélecteur dans la scène passe d'une analyse à l'autre parmi les quatre, en gardant l'état de chacune."
+          ]
+        },
+        {
+          "title": "Collaboration 2.0 et sessions entre réseaux",
+          "description": "Des identités persistantes, des rôles d'hôte et d'invité bien définis et un avatar animé inclus qui fonctionne hors ligne. Chaque participant a sa couleur et une étiquette à son nom qui se tourne toujours vers vous.",
+          "bullets": [
+            "Une session atteint quelqu'un hors de votre réseau par un tunnel Cloudflare sortant : votre routeur n'a jamais à accepter de nouvelle connexion entrante.",
+            "L'accès passe par un code d'appairage à six chiffres qui expire, limite les tentatives et s'annule à la première erreur.",
+            "cloudflared est fixé à une version, téléchargé seulement avec votre accord et vérifié par SHA-256 avant de s'exécuter."
+          ]
+        },
+        {
+          "title": "Un guide d'utilisation dans la salle, et un LivePanel à jour",
+          "description": "Pour savoir « qu'est-ce que je regarde », il n'est plus nécessaire d'enlever le casque, et le panneau 2D dans VS Code offre maintenant les mêmes analyses que la salle.",
+          "bullets": [
+            "Six onglets, chacun de la couleur de l'analyse qu'il explique, et un glossaire de 24 métriques généré à partir des vrais contrats d'analyse.",
+            "LivePanel a gagné un résumé des dépendances et une comparaison historique en 2D, avec un tableau des écarts par élément où l'on peut chercher.",
+            "Le même guide existe en page guide.html, pour le lire hors de la XR."
+          ]
+        }
+      ]
+    }
+  },
+  "dependentium": {
+    "title": "Dependentium",
+    "period": "Oct. 2026 - Aujourd'hui",
+    "status": "Recherche en cours",
+    "summary": "Projet de recherche de l'URJC sur les paquets Nix, leurs dépendances et leurs vulnérabilités connues au fil du temps. Son premier résultat public est le Nix Census : tous les dépôts publics avec des fichiers .nix qui ont pu être trouvés sur GitHub et gitlab.com, près de 200 000 sur GitHub et 19 000 sur GitLab, mis à jour par un nouveau balayage chaque mois.",
+    "detailSummary": "Dependentium étudie l'écosystème Nix : de quels paquets dépendent les projets publics, comment ces dépendances changent et quelles vulnérabilités connues elles portent au fil du temps. Il fait partie du projet de recherche de l'URJC « Dependencies in complex collections of software modules » (PID2022-139551NB-I00).\nLa première étape est un recensement du code Nix dans les dépôts publics. GitHub a une recherche de code : on trouve donc les fichiers .nix tranche de taille par tranche de taille, puis on liste l'arbre git de chaque dépôt à partir de son dernier commit. gitlab.com n'a pas de recherche de code globale : on liste donc tous les projets publics par identifiant, et ceux dont les langages comprennent Nix deviennent candidats. Les deux balayages donnent le même format : un enregistrement JSONL par dépôt avec les chemins .nix de son arbre, et les SHA des blobs dans un fichier à part.\nLe recensement est publié sur dependentium.github.io avec sa méthode, ses limites et des graphiques interactifs, et il est répété chaque mois pour mesurer la croissance de l'usage de Nix. Il sert de base à l'analyse des dépendances et des vulnérabilités qui viendra ensuite.",
+    "highlights": [
+      "Recensement de GitHub : 196 811 dépôts et 3 489 824 fichiers .nix, trouvés avec la recherche de code découpée en tranches de taille pour dépasser sa limite de 1 000 résultats par requête.",
+      "Recensement de GitLab : 7,1 millions de projets publics listés par identifiant pour trouver 19 182 dépôts et 2 180 525 fichiers .nix, sans recherche de code globale disponible.",
+      "Des balayages mensuels comparés entre eux, publiés avec leur méthode, leurs limites et des graphiques interactifs sur dependentium.github.io.",
+      "Conférence à FOSDEM 2027 (Bruxelles), dans la salle Nix et NixOS : « Every public Nix repository on GitHub and GitLab »."
+    ],
+    "role": "Technicien spécialiste dans le projet depuis octobre 2026. Je travaille sur le pipeline de collecte de données en Python : balayage de GitHub et GitLab avec leurs API REST et GraphQL, liste des arbres git sans télécharger les blobs, récupération de sources archivées dans Software Heritage, stockage des jeux de données en JSONL et exécution des longs balayages dans Docker. Je travaille aussi avec Nix et NixOS pour lire les paquets et leurs dépendances."
+  },
+  "obt": {
+    "title": "OBT — Online Booking Tool",
+    "period": "Nov. 2025–Janv. 2026",
+    "summary": "Plateforme SaaS interne développée pendant mon stage chez VBGroup pour gérer les demandes de réservation de voyages d'entreprises clientes. Le système couvre la réception des demandes, les devis préparés par les agents, les approbations, le traitement des réservations, les notifications automatiques par e-mail et l'accès par rôles avec cinq niveaux d'utilisateurs.",
+    "detailSummary": "OBT a été créé comme outil interne de VBGroup pendant mon stage curriculaire. Son but était de centraliser les demandes de réservation de voyages des entreprises clientes et de donner aux agents un processus structuré pour étudier les besoins, préparer des devis, traiter les réservations approuvées et envoyer les confirmations.\nLe backend a été conçu avec une architecture MVC claire et un accès par rôles pour cinq profils : SuperAdmin, Admin, Agent, Manager et Employee. J'ai travaillé sur l'API REST, l'autorisation par middleware, la documentation Swagger, les collections Cosmos DB, les conteneurs Azure Blob Storage et les actions protégées par JWT pour approuver directement depuis l'e-mail.\nLe projet est ensuite devenu full-stack. J'ai travaillé sur le frontend React et Vite, relié l'interface à l'API et aidé sur les réservations en plusieurs étapes, avec gestion d'état et Tailwind CSS.",
+    "highlights": [
+      "J'ai conçu un backend par rôles avec cinq profils (SuperAdmin, Admin, Agent, Manager et Employee), pensé pour grandir, avec MVC et un contrôle d'accès par middleware.",
+      "J'ai mis en place des actions interactives par e-mail protégées par JWT pour approuver des devis, notifier des voyages et confirmer des réservations.",
+      "J'ai commencé par le backend et la base de données, puis j'ai aussi travaillé sur le frontend React : gestion d'état, processus de réservation et intégration de l'API REST."
+    ],
+    "role": "J'ai commencé par l'architecture et le développement du backend, puis je suis passé au full-stack quand la plateforme a grandi. J'ai conçu l'architecture de l'API REST avec Express.js, TypeScript et Swagger ; mis en place la sécurité des e-mails avec JWT, un middleware RBAC et des patrons MVC ; et structuré les collections Cosmos DB et les conteneurs Azure Blob Storage pour les données de voyage, les devis et les documents des utilisateurs. J'ai ensuite travaillé sur le frontend React + Vite : réservations en plusieurs étapes, gestion d'état, interface Tailwind et intégration de l'API."
+  },
+  "honor-course-1": {
+    "title": "GreenHouse — Mention d'honneur en AST",
+    "period": "Mai 2024",
+    "status": "Mention d'honneur",
+    "summary": "Système de serre en C++ réalisé pour AST (Ampliación de Sistemas Telemáticos), un cours de télématique de l'URJC où l'on construit des applications télématiques par des travaux pratiques progressifs. Le projet final réunit conception orientée objet, utilisateurs avec rôles, capteurs, caméras, abstraction du matériel, persistance dans des fichiers, diagrammes UML avec UMLET et documentation Doxygen. Il a reçu la « Matrícula de Honor », la plus haute distinction du cours.",
+    "detailSummary": "GreenHouse a été le projet final d'AST, une matière de l'URJC où le code évoluait au fil de travaux pratiques successifs. Le but était de construire en C++ un système complet de gestion de serre, avec la programmation orientée objet. La version finale a réuni utilisateurs, capteurs, caméras, interfaces matérielles, persistance, documentation et conception UML dans un seul système.\nL'architecture s'organise autour d'une classe principale GreenHouse qui coordonne AlarmSensors, ManageCameras, MonitoringSystem et UsersServer. Le système comprend des utilisateurs Admin, Employee et Guest ; une couche de base de données et de serveur d'utilisateurs ; des caméras RGB et thermiques ; des capteurs de température, de qualité de l'air, d'humidité, de pression, de lumière et de pH ; et des abstractions matérielles pour l'écran, le clavier et l'interrupteur. Il conserve aussi les utilisateurs et les capteurs dans des fichiers texte et binaires comme users.txt, users.dat, sensors.txt et sensors.dat.\nVers le milieu du cours, on m'a dit clairement qu'avec ce que j'avais, je ne pouvais pas dépasser 5/10. J'ai revu où mon C++ et ma conception orientée objet échouaient, j'ai reconstruit l'architecture avec plus de rigueur pendant les vacances de Pâques, j'ai amélioré la documentation et les diagrammes, et le rendu final m'a valu ma première « Matrícula de Honor ». C'est l'un des projets universitaires dont je suis le plus fier, parce qu'il vient d'avoir corrigé mes propres erreurs de conception.",
+    "highlights": [
+      "Architecture orientée objet de la serre, avec un coordinateur central GreenHouse et des modules séparés pour les alarmes, les caméras, la surveillance et les utilisateurs.",
+      "Utilisateurs avec rôles (Admin, Employee et Guest), appuyés sur une couche serveur/base de données et une persistance dans des fichiers.",
+      "Abstraction des capteurs et du matériel en C++, avec des commentaires Doxygen et des diagrammes UMLET pour documenter la structure des classes."
+    ],
+    "role": "Seul développeur du système GreenHouse final. J'ai conçu la structure orientée objet, écrit les classes C++, relié la gestion des utilisateurs par rôles, les capteurs, les caméras, le matériel de surveillance, la persistance binaire et texte et la documentation Doxygen. J'ai utilisé UMLET pour modéliser l'organisation des classes et j'ai itéré des premiers travaux pratiques jusqu'au rendu final intégré.",
+    "milestones": [
+      {
+        "date": "Début du cours",
+        "title": "Travaux pratiques progressifs de C++ et de POO",
+        "description": "Le système de serre a évolué des premiers travaux pratiques vers un projet final intégré."
+      },
+      {
+        "date": "Retour à mi-parcours",
+        "title": "Refonte orientée objet",
+        "description": "On m'a montré les points faibles de ma première approche en C++/POO et j'ai revu la conception en profondeur."
+      },
+      {
+        "date": "Vacances de Pâques 2024",
+        "title": "Reconstruction de l'architecture et documentation",
+        "description": "Travail centré sur la structure des classes, les diagrammes UMLET, les commentaires Doxygen et la persistance dans des fichiers."
+      },
+      {
+        "date": "Mai 2024",
+        "title": "Matrícula de Honor",
+        "description": "Rendu final intégré, récompensé par la plus haute distinction de la matière."
+      }
+    ]
+  },
+  "honor-course-2": {
+    "title": "StepByStep — Mention d'honneur en LSMU",
+    "period": "Mai 2025",
+    "status": "Mention d'honneur",
+    "summary": "Application Android/Kotlin de randonnée, projet final de LSMU. StepByStep enregistre des parcours en temps réel, importe des fichiers GPX, conserve les données, calcule distance, durée, altitude et dénivelé, et présente les statistiques du profil avec des thèmes clair et sombre.",
+    "detailSummary": "StepByStep a été mon projet final de LSMU (Laboratorio de Sistemas Móviles y Ubicuos), un cours de systèmes mobiles et ubiquitaires centré sur le développement Android. En AST, le projet grandissait travail après travail ; ici, je devais livrer une application mobile complète de randonnée, de la création de parcours et l'import GPX au suivi en direct, aux métriques, à la persistance, aux statistiques du profil et aux thèmes.\nLe cœur de l'application est l'enregistrement de parcours en temps réel. Un ForegroundService garde le suivi actif quand l'application passe en arrière-plan, avec FusedLocationProviderClient pour des positions de haute précision, une notification persistante pour revenir au parcours en cours, le comportement START_STICKY et un PARTIAL_WAKE_LOCK qui garde le CPU disponible pendant l'enregistrement. Le service calcule la distance entre les positions successives, le temps écoulé, l'altitude actuelle et le dénivelé positif, puis envoie les mises à jour à l'écran d'enregistrement.\nLe projet comprend aussi l'import GPX avec un parseur sur mesure qui lit les points, l'altitude et les heures du tracé, calcule les statistiques et stocke le résultat avec Room. Les parcours et les points sont des entités séparées avec suppression en cascade, ce qui permet de lister les parcours enregistrés ou importés, d'afficher les statistiques du profil et de conserver l'historique. L'application utilise Google Maps avec un style de carte sombre, des thèmes Android clair et sombre, et des écrans séparés pour créer, importer et enregistrer des parcours, voir les métriques du profil et consulter chaque parcours en détail.",
+    "highlights": [
+      "Enregistrement de randonnées en temps réel avec un service au premier plan, une localisation de haute précision, une notification persistante et la gestion du wake lock.",
+      "Import GPX avec un parseur XML sur mesure, calcul des statistiques du parcours et persistance des parcours et des points avec Room.",
+      "Interface mobile avec liste de parcours, carte d'enregistrement en direct, statistiques du profil, thèmes clair et sombre et style de carte."
+    ],
+    "role": "Développeur du projet Android final de LSMU. J'ai conçu et réalisé la structure de l'application Kotlin, les entités et dépôts Room, le parseur GPX, le service d'enregistrement, l'intégration de Google Maps, le calcul des métriques, les statistiques du profil, les thèmes et les écrans pour lister, importer, enregistrer, sauvegarder et consulter les parcours.",
+    "milestones": [
+      {
+        "date": "Travail final",
+        "title": "Définition de l'application de randonnée",
+        "description": "Le projet a été défini comme une application Android complète pour enregistrer, importer, stocker et consulter des randonnées."
+      },
+      {
+        "date": "Développement principal",
+        "title": "Enregistrement en arrière-plan",
+        "description": "ForegroundService, Fused Location, la notification, les broadcasts et la gestion du wake lock ont gardé les métriques actives pendant l'enregistrement."
+      },
+      {
+        "date": "Traitement des données",
+        "title": "Import GPX et persistance avec Room",
+        "description": "Un parseur GPX sur mesure et des entités Room ont stocké les parcours et les points avec leurs statistiques."
+      },
+      {
+        "date": "Mai 2025",
+        "title": "Mention d'honneur en LSMU",
+        "description": "Rendu final avec enregistrement de parcours, import, métriques, statistiques du profil, thèmes et écrans avec carte."
+      }
+    ]
+  }
+}

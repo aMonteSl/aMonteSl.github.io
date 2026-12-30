@@ -100,7 +100,7 @@ export function Footer({ className }: FooterProps = {}) {
               <h3 className="mb-4 text-sm font-semibold text-[var(--fg)]">
                 {t('sections.connect')}
               </h3>
-              <div className="-ml-3.5 flex flex-wrap items-center">
+              <div className="-ms-3.5 flex flex-wrap items-center">
                 {socialLinks.map((link) => (
                   <motion.a
                     key={link.icon}
@@ -132,7 +132,7 @@ export function Footer({ className }: FooterProps = {}) {
 
           <div className="mb-6 h-px bg-[var(--border)]/60" />
 
-          <div className="flex flex-col items-start justify-between gap-3 text-left sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-3 text-start sm:flex-row sm:items-center">
             <p className="text-xs text-[var(--fg-muted)]/60">
               &copy; {currentYear} <span translate="no">{SITE.author}</span>. {t('copyright')}
             </p>

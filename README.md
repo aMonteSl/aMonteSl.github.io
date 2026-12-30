@@ -28,8 +28,9 @@ Open [http://localhost:3000](http://localhost:3000) for development. Static prev
 ## Routes And i18n
 
 - English canonical routes live at `/`, `/uses/`, and `/projects/[slug]/`.
-- Spanish SEO routes live at `/es/`, `/es/uses/`, and `/es/projects/[slug]/`.
-- Messages are stored in `src/i18n/messages/{locale}.json`.
+- The other languages have the same routes under their code: `/es/`, `/zh/`, `/hi/`, `/ar/` (right to left) and `/fr/`. They are listed in `src/i18n/config.ts`.
+- Messages are stored in `src/i18n/messages/{locale}.json`. Project texts live in `src/content/projects.json` (English and Spanish) and `src/content/projectTexts/{locale}.json` (the rest).
+- A new or changed text has to be written in every language: `npm run check-translations` fails if one is missing.
 - The language switcher navigates between equivalent localized URLs.
 
 ## Project Structure

@@ -26,16 +26,16 @@ export function ProjectMilestones({ title, milestones }: ProjectMilestonesProps)
           <li
             key={milestone.version}
             {...revealByParts(index * 0.12)}
-            className="relative pb-9 pl-7 last:pb-0 lg:pb-0 lg:pl-0 lg:pr-8 lg:pt-9"
+            className="relative pb-9 ps-7 last:pb-0 lg:pb-0 lg:ps-0 lg:pe-8 lg:pt-9"
           >
             {/* Down the side on phones and tablets, up to the next dot; across the top from there up */}
             {index < milestones.length - 1 && (
-              <span className="absolute bottom-0 left-[5px] top-3 w-px bg-[var(--copper)]/55 lg:hidden" aria-hidden="true" />
+              <span className="absolute bottom-0 start-[5px] top-3 w-px bg-[var(--copper)]/55 lg:hidden" aria-hidden="true" />
             )}
             <span {...revealPart('draw')} className="milestone-line absolute inset-x-0 top-[5px] h-px max-lg:hidden" aria-hidden="true" />
             <span
               {...revealPart('light', 1)}
-              className="absolute left-0 top-2.5 size-[11px] rounded-full bg-[var(--accent)] shadow-[0_0_0_5px_var(--bg)] lg:top-0"
+              className="absolute start-0 top-2.5 size-[11px] rounded-full bg-[var(--accent)] shadow-[0_0_0_5px_var(--bg)] lg:top-0"
               aria-hidden="true"
             />
             <div {...revealPart('fade', 2)}>

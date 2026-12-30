@@ -4,20 +4,23 @@ import { useEffect, useState } from 'react'
 import { LocalizedShell } from '@/components/common'
 import { ArrowRightIcon, Container, Kicker, LinkButton } from '@/components/ui'
 import { getPreferredLocale, LanguageSwitcher } from '@/features/language'
+import { enBundle } from '@/i18n/bundles/en'
+import { loadBundle } from '@/i18n/bundles/load'
 import { defaultLocale, getLocaleFromPathname, localizeHash, localizePath, useLocale, useTranslations, type Locale } from '@/i18n'
 
 /** GitHub Pages serves this same file for every address that does not exist, so its language is only known here */
 export function NotFoundPageClient() {
-  const [locale, setLocale] = useState<Locale>(defaultLocale)
+  const [bundle, setBundle] = useState(enBundle)
+  const showIn = (locale: Locale) => loadBundle[locale]().then(setBundle)
 
   useEffect(() => {
     const fromPath = getLocaleFromPathname(window.location.pathname)
-    setLocale(fromPath === defaultLocale ? getPreferredLocale() : fromPath)
+    showIn(fromPath === defaultLocale ? getPreferredLocale() : fromPath)
   }, [])
 
   return (
-    <LocalizedShell locale={locale}>
-      <NotFoundContent onLocaleChange={setLocale} />
+    <LocalizedShell bundle={bundle}>
+      <NotFoundContent onLocaleChange={showIn} />
     </LocalizedShell>
   )
 }

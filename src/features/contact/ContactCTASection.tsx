@@ -50,7 +50,7 @@ export function ContactCTASection() {
                 >
                   <EmailIcon className="h-4 w-4" />
                   <span>{t('cta')}</span>
-                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
                 </motion.a>
                 <p
                   aria-live="polite"
@@ -66,7 +66,7 @@ export function ContactCTASection() {
               <p className="text-sm text-[var(--fg-soft)] first-letter:uppercase">
                 {t('or')}
               </p>
-              <div className="-ml-3 mt-2 flex">
+              <div className="-ms-3 mt-2 flex">
                 <motion.a
                   href={LINKS.github}
                   target="_blank"

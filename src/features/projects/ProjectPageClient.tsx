@@ -30,7 +30,9 @@ import { ProjectMilestones } from './components/ProjectMilestones'
 import { ProjectReleaseHighlights } from './components/ProjectReleaseHighlights'
 import { ProjectTechRail } from './components/ProjectTechRail'
 import type { Project } from './types'
-import { getLocalizedProjectPeriod, getLocalizedProjectTitle, getProjectImagePaths } from './types'
+import { getProjectImagePaths, getProjectText } from './types'
+
+const opposite = (side: Side): Side => (side === 1 ? -1 : 1)
 
 /** Set when a project is opened from the panel at the end of another: going back returns the picture there */
 let openedFromPanel: { from: string; to: string } | null = null
@@ -41,14 +43,13 @@ interface ProjectPageClientProps {
 
 export function ProjectPageClient({ project }: ProjectPageClientProps) {
   const t = useTranslations('projects')
-  const { locale } = useLocale()
+  const { locale, inlineSign, projectTexts } = useLocale()
   const router = useRouter()
   const projects = useMemo(() => getProjects(), [])
   const { prev, next } = getAdjacentProjects(project.slug, projects)
-  const content = getLocalizedProjectDetail(project, locale)
-  const title = getLocalizedProjectTitle(project, locale)
+  const content = getLocalizedProjectDetail(project, locale, projectTexts)
+  const { title, period } = getProjectText(project, locale, projectTexts)
   const [name, rest] = splitProjectTitle(title)
-  const period = getLocalizedProjectPeriod(project, locale)
   const galleryImages = getProjectImagePaths(project)
   const detailLinks = buildProjectDetailLinks(project, {
     repo: t('links.repo'),
@@ -89,11 +90,11 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
           .filter((target) => target.slug !== project.slug)
           .map((target) => [
             localizePath(`/projects/${target.slug}`, locale),
-            toProject(target, projects.indexOf(target) > position ? 1 : -1),
+            toProject(target, projects.indexOf(target) > position ? inlineSign : opposite(inlineSign)),
           ])
       ),
     })
-  }, [locale, project.slug, projects])
+  }, [locale, inlineSign, project.slug, projects])
 
   // The pictures of the projects next to this one, ready to come in
   useEffect(
@@ -112,8 +113,8 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
   // The last project leads to the first one
   const following = next ?? projects.find((item) => item.slug !== project.slug)
 
-  const prevTitle = prev ? getLocalizedProjectTitle(prev, locale) : undefined
-  const nextTitle = next ? getLocalizedProjectTitle(next, locale) : undefined
+  const prevTitle = prev ? getProjectText(prev, locale, projectTexts).title : undefined
+  const nextTitle = next ? getProjectText(next, locale, projectTexts).title : undefined
 
   const nav = (
     <nav className="sticky top-0 z-30 border-b border-[var(--border)]/55 bg-[var(--bg)]/82 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
@@ -132,7 +133,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
           {prev && (
             <Link
               href={localizePath(`/projects/${prev.slug}`, locale)}
-              onNavigate={() => turnTo(prev, -1)}
+              onNavigate={() => turnTo(prev, opposite(inlineSign))}
               className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] lg:min-w-0 lg:max-w-44 lg:justify-start lg:px-2.5"
               aria-label={t('navigation.prev')}
               title={prevTitle}
@@ -161,7 +162,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
           {next && (
             <Link
               href={localizePath(`/projects/${next.slug}`, locale)}
-              onNavigate={() => turnTo(next, 1)}
+              onNavigate={() => turnTo(next, inlineSign)}
               className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] lg:min-w-0 lg:max-w-44 lg:justify-start lg:px-2.5"
               aria-label={t('navigation.next')}
               title={nextTitle}
@@ -170,7 +171,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
               <ChevronRightIcon className="h-4 w-4 shrink-0 lg:h-3.5 lg:w-3.5" />
             </Link>
           )}
-          <LanguageSwitcher compact />
+          <LanguageSwitcher />
         </div>
       </div>
     </nav>
@@ -223,7 +224,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
           following && (
             <ProjectNextPanel
               slug={following.slug}
-              title={getLocalizedProjectTitle(following, locale)}
+              title={getProjectText(following, locale, projectTexts).title}
               image={openingImage(following).src}
               href={localizePath(`/projects/${following.slug}`, locale)}
               label={t('navigation.next')}

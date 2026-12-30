@@ -39,6 +39,7 @@ cada día. Antes de publicar `out/` a mano, compila con `npm run build`.
 - **Pantalla completa**: los títulos llenan el ancho sin salirse, Code-XR tapa el suyo al subir, la frase de «Sobre mí» se ilumina y las referencias caben enteras.
 - **Teclado**: el foco nunca cae en algo invisible y las fichas de competencias lo retienen mientras están abiertas.
 - **Funcionamiento**: sin errores en consola, sin imágenes ni enlaces internos rotos, sin desbordamiento horizontal, cambio de idioma.
+- **Chino, hindi, árabe y francés**: ningún texto sin traducir, cada página en su idioma y su dirección, sin salirse de la pantalla, y cada navegador llega a su versión. No se guarda referencia de sus textos ni de su aspecto.
 - **Aspecto**: capturas en los tres tamaños, con el movimiento reducido. Solo se comparan en Linux.
 - **Apertura de proyectos**: la imagen viaja de la tarjeta a la cabecera y vuelve, sin dejar restos ni perder la posición; de un proyecto a otro, las dos imágenes se cruzan; no lo hace con movimiento reducido ni sin soporte del navegador.
 - **Con animaciones activas**: tras recorrer la página, ningún texto se queda oculto.

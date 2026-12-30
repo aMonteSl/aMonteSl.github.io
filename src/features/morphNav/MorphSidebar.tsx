@@ -33,7 +33,7 @@ export function MorphSidebar() {
       {/* Desktop sidebar */}
       <motion.aside
         style={{ pointerEvents: isMorphed ? 'auto' : 'none' }}
-        className={cn('fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-transparent pt-16 xl:flex', SIDEBAR_WIDTH_CLASS)}
+        className={cn('fixed inset-y-0 start-0 z-30 hidden flex-col border-e border-transparent pt-16 xl:flex', SIDEBAR_WIDTH_CLASS)}
         // Invisible until the header hands over, so the keyboard skips it too
         inert={!isMorphed}
         aria-hidden={!isMorphed}
@@ -41,12 +41,12 @@ export function MorphSidebar() {
         <motion.div
           aria-hidden="true"
           style={{ scaleY: backdropHeight, opacity: backdropOpacity }}
-          className="absolute inset-0 -right-px origin-top border-r border-[var(--border)]/70 bg-[var(--bg)]/92 backdrop-blur-xl"
+          className="absolute inset-0 -end-px origin-top border-e border-[var(--border)]/70 bg-[var(--bg)]/92 backdrop-blur-xl"
         />
         <motion.div
           aria-hidden="true"
           style={{ opacity: edgeOpacity }}
-          className="pointer-events-none absolute bottom-0 right-[-1px] top-0 w-px bg-[var(--border)]/35"
+          className="pointer-events-none absolute bottom-0 end-[-1px] top-0 w-px bg-[var(--border)]/35"
         >
           <motion.div
             className="h-full w-px origin-top bg-[var(--accent)] shadow-[0_0_18px_rgba(220,162,147,0.45)]"
