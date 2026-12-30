@@ -1,6 +1,6 @@
 import { LINKS } from '@/lib/constants'
 import type { Locale } from '@/i18n'
-import type { Project, ProjectMilestone } from './types'
+import { getProjectText, localizeMilestones, type LocalizedProjectMilestone, type Project, type ProjectTexts } from './types'
 
 export interface ProjectDetailLink {
   label: string
@@ -35,13 +35,7 @@ export interface LocalizedProjectDetail {
   role: string
   status?: string
   badges?: string[]
-  milestones: Array<{
-    version: string
-    date: string
-    title: string
-    description: string
-    status?: ProjectMilestone['status']
-  }>
+  milestones: LocalizedProjectMilestone[]
   release?: LocalizedProjectRelease
 }
 
@@ -54,39 +48,27 @@ export function getAdjacentProjects(currentSlug: string, projects: Project[]): {
   }
 }
 
-export function getLocalizedProjectDetail(project: Project, locale: Locale): LocalizedProjectDetail {
-  const isSpanish = locale === 'es'
+export function getLocalizedProjectDetail(project: Project, locale: Locale, texts: ProjectTexts): LocalizedProjectDetail {
+  const text = getProjectText(project, locale, texts)
+  const { release } = project
 
   return {
-    summary: isSpanish ? project.summary_es : project.summary_en,
-    detailSummary: (isSpanish ? project.detailSummary_es : project.detailSummary_en) ?? (isSpanish ? project.summary_es : project.summary_en),
-    highlights: isSpanish ? project.highlights_es : project.highlights_en,
-    role: isSpanish ? project.role_es : project.role_en,
-    status: isSpanish ? project.status_es : project.status_en,
-    badges: isSpanish ? project.badges_es : project.badges_en,
-    milestones: project.milestones?.map((milestone) => ({
-      version: milestone.version,
-      date: isSpanish ? milestone.date_es : milestone.date_en,
-      title: isSpanish ? milestone.title_es : milestone.title_en,
-      description: isSpanish ? milestone.description_es : milestone.description_en,
-      status: milestone.status,
-    })) ?? [],
-    release: project.release && {
-      version: project.release.version,
-      date: isSpanish ? project.release.date_es : project.release.date_en,
-      title: isSpanish ? project.release.title_es : project.release.title_en,
-      codename: isSpanish ? project.release.codename_es : project.release.codename_en,
-      intro: isSpanish ? project.release.intro_es : project.release.intro_en,
-      tutorialUrl: project.release.tutorialUrl,
-      writtenTutorialUrl: project.release.writtenTutorialUrl,
-      features: project.release.features.map((feature) => ({
-        id: feature.id,
-        title: isSpanish ? feature.title_es : feature.title_en,
-        description: isSpanish ? feature.description_es : feature.description_en,
-        bullets: (isSpanish ? feature.bullets_es : feature.bullets_en) ?? [],
-        videoUrl: feature.videoUrl,
-        docsUrl: feature.docsUrl,
-      })),
+    summary: text.summary,
+    detailSummary: text.detailSummary ?? text.summary,
+    highlights: text.highlights,
+    role: text.role,
+    status: text.status,
+    badges: text.badges,
+    milestones: localizeMilestones(project, text.milestones) ?? [],
+    release: release && text.release && {
+      ...text.release,
+      version: release.version,
+      tutorialUrl: release.tutorialUrl,
+      writtenTutorialUrl: release.writtenTutorialUrl,
+      features: release.features.map(({ id, videoUrl, docsUrl }, index) => {
+        const { title = '', description = '', bullets = [] } = text.release?.features[index] ?? {}
+        return { id, title, description, bullets, videoUrl, docsUrl }
+      }),
     },
   }
 }

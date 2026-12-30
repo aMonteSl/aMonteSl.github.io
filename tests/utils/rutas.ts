@@ -17,6 +17,18 @@ export const RUTAS = IDIOMAS.flatMap((idioma) =>
   PAGINAS.map(({ nombre, ruta }) => ({ idioma, id: `${idioma}-${nombre}`, nombre, ruta: conIdioma(ruta, idioma) })),
 )
 
+/** Idiomas que no guardan referencia de textos: se comprueba que están completos y que sus páginas funcionan */
+export const OTROS_IDIOMAS = [
+  { idioma: 'zh', navegador: 'zh-CN', direccion: 'ltr' },
+  { idioma: 'hi', navegador: 'hi-IN', direccion: 'ltr' },
+  { idioma: 'ar', navegador: 'ar-EG', direccion: 'rtl' },
+  { idioma: 'fr', navegador: 'fr-CA', direccion: 'ltr' },
+] as const
+
+export const RUTAS_OTROS_IDIOMAS = OTROS_IDIOMAS.flatMap(({ idioma, direccion }) =>
+  PAGINAS.map(({ nombre, ruta }) => ({ idioma, direccion, nombre, ruta: `/${idioma}${ruta}` })),
+)
+
 /** Nombres accesibles por los que los tests encuentran los controles, como los oye un lector de pantalla */
 export const ETIQUETAS = {
   es: {
@@ -28,7 +40,8 @@ export const ETIQUETAS = {
     cerrarGaleria: 'Cerrar la galería',
     correoCopiado: 'Correo copiado',
     cambiarA: { en: 'Cambiar a English', es: 'Cambiar a Español' },
-    aviso: 'Este sitio está escrito en inglés y español',
+    elegirIdioma: /^Selección de idioma/,
+    aviso: 'Este sitio está escrito en inglés, español, chino, hindi, árabe y francés',
     noExiste: 'Esta página no existe',
   },
   en: {
@@ -40,7 +53,8 @@ export const ETIQUETAS = {
     cerrarGaleria: 'Close image gallery',
     correoCopiado: 'Email copied',
     cambiarA: { en: 'Switch to English', es: 'Switch to Español' },
-    aviso: 'This site is written in English and Spanish',
+    elegirIdioma: /^Language selection/,
+    aviso: 'This site is written in English, Spanish, Chinese, Hindi, Arabic and French',
     noExiste: 'This page does not exist',
   },
 } as const

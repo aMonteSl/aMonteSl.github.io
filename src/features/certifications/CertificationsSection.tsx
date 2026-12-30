@@ -103,7 +103,7 @@ function HeadlineAward({ cert }: { cert: Certification }) {
       <p className="text-base font-medium text-[var(--fg)] sm:text-xl">{formatMonth(cert.date, locale)}</p>
 
       <div>
-        <h3 className="text-balance font-semibold leading-none tracking-[-0.04em] text-[var(--fg)] text-[clamp(2.4rem,min(8.2cqw,15svh),8rem)]">
+        <h3 className="text-balance font-semibold leading-none tracking-[-0.04em] [&:lang(ar,hi)]:leading-[1.2] [&:lang(zh)]:leading-[1.1] text-[var(--fg)] text-[clamp(2.4rem,min(8.2cqw,15svh),8rem)]">
           {name}
         </h3>
         <p className="mt-5 text-base text-[var(--fg-muted)] sm:text-xl">{issuer}</p>
@@ -128,7 +128,7 @@ function CertificationTags({ tags = [], className }: { tags?: string[]; classNam
   return (
     <MetaLine className={className}>
       {tags.map((tag) => (
-        <span key={tag}>{tag}</span>
+        <span key={tag}><bdi>{tag}</bdi></span>
       ))}
     </MetaLine>
   )
@@ -180,7 +180,7 @@ function CertificationCard({
   delay?: number
 }) {
   const t = useTranslations('certificates')
-  const { locale } = useLocale()
+  const { locale, inlineSign } = useLocale()
   const { name, issuer } = useCertificationNames(cert)
   const href = cert.linkType === 'internal' && cert.link ? localizePath(cert.link, locale) : cert.link
 
@@ -203,7 +203,7 @@ function CertificationCard({
             target={cert.linkType === 'internal' ? undefined : '_blank'}
             rel={cert.linkType === 'internal' ? undefined : 'noopener noreferrer'}
             className="-my-2.5 inline-flex min-h-10 w-fit items-center gap-1.5 py-2.5 text-sm font-semibold text-[var(--accent)] transition-colors hover:text-[var(--fg)]"
-            whileHover={{ x: 2 }}
+            whileHover={{ x: 2 * inlineSign }}
           >
             {t('verify')}
             <ExternalLinkIcon className="h-3.5 w-3.5" />

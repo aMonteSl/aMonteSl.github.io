@@ -45,7 +45,8 @@
       "codeXr": {
         "title": "Code-XR",
         "subtitle": "VS Code extension: your codebase as a 3D city you walk through as you edit",
-        "vissoft": "Linked to VISSOFT @ ICSME 2025"
+        "vissoft": "Linked to VISSOFT @ ICSME 2025",
+        "metric": "{downloads}+ downloads"
       },
       "dependentium": {
         "title": "Dependentium",
@@ -929,6 +930,7 @@
   },
   "uses": {
     "title": "Uses",
+    "metaDescription": "Tools, hardware, and software Adrián Montes uses to build products, XR visualizations, and full-stack projects.",
     "subtitle": "Tools, software, and hardware I use daily for development.",
     "backHome": "Back to Home",
     "categories": {
@@ -1085,7 +1087,7 @@
     "stepByStepHighDistinctionIssuer": "Laboratorio de Sistemas Móviles y Ubicuos (URJC)"
   },
   "language": {
-    "browserHint": "This site is written in English and Spanish. Your browser can translate it into your language.",
+    "browserHint": "This site is written in English, Spanish, Chinese, Hindi, Arabic and French. Your browser can translate it into your language.",
     "dismiss": "Dismiss",
     "skipToContent": "Skip to main content",
     "selection": "Language selection",

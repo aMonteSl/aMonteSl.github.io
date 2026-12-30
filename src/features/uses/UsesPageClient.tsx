@@ -31,7 +31,7 @@ export function UsesPageClient() {
           >
             <a
               href={localizePath('/', locale)}
-              className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="-ms-2 inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />

@@ -1,11 +1,9 @@
 import { MetadataRoute } from 'next'
 import { getProjects } from '@/features/projects'
 import { absoluteUrl, LAST_MODIFIED } from '@/lib/seo'
-import { localizePath, type Locale } from '@/i18n'
+import { defaultLocale, locales, localizePath, type Locale } from '@/i18n'
 
 export const dynamic = 'force-static'
-
-const locales: Locale[] = ['en', 'es']
 
 function localizedEntry(
   pathname: string,
@@ -20,9 +18,8 @@ function localizedEntry(
     priority,
     alternates: {
       languages: {
-        en: absoluteUrl(localizePath(pathname, 'en')),
-        es: absoluteUrl(localizePath(pathname, 'es')),
-        'x-default': absoluteUrl(localizePath(pathname, 'en')),
+        ...Object.fromEntries(locales.map((other) => [other, absoluteUrl(localizePath(pathname, other))])),
+        'x-default': absoluteUrl(localizePath(pathname, defaultLocale)),
       },
     },
   }

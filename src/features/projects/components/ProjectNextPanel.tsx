@@ -30,10 +30,10 @@ export function ProjectNextPanel({ slug, title, image, href, label, onNavigate }
       <div className="@container min-w-0 max-lg:order-1">
         <p className="inline-flex items-center gap-2.5 text-sm font-medium text-[var(--accent)]">
           {label}
-          <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+          <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5" />
         </p>
         <p className="mt-2 font-semibold text-[var(--fg)] transition-colors duration-300 group-hover:text-[var(--accent)]">
-          <span className="project-name block" style={projectNameSize(name)}>
+          <span translate="no" className="project-name block" style={projectNameSize(name)}>
             {name}
           </span>
           {rest && ' '}

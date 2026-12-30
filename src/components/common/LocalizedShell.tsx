@@ -3,12 +3,12 @@
 import type { ReactNode } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Footer } from '@/components/common/Footer'
-import { I18nProvider, useTranslations, type Locale } from '@/i18n'
+import { I18nProvider, useTranslations, type LocaleBundle } from '@/i18n'
 import { BrowserTranslateHint, LocalePreferenceGate } from '@/features/language'
 
 export interface LocalizedShellProps {
   children: ReactNode
-  locale: Locale
+  bundle: LocaleBundle
   showFooter?: boolean
   /** Extra classes for the footer, e.g. the sidebar offset on the home page. */
   footerClassName?: string
@@ -26,12 +26,12 @@ function SkipToContentLink() {
 
 export function LocalizedShell({
   children,
-  locale,
+  bundle,
   showFooter = true,
   footerClassName,
 }: LocalizedShellProps) {
   return (
-    <I18nProvider locale={locale}>
+    <I18nProvider bundle={bundle}>
       {/* Visitors who ask for reduced motion get every framer transform/layout animation disabled at once */}
       <MotionConfig reducedMotion="user">
         <LocalePreferenceGate />

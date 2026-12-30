@@ -3,7 +3,7 @@
     "general": [
       "Saltar al contenido",
       "Volver al Inicio",
-      "(idioma actual)",
+      "ES",
       "Herramientas",
       "Software, herramientas y hardware que uso a diario para desarrollar.",
       "Editor & IDE",
@@ -66,6 +66,7 @@
   },
   "enlaces": [
     "#main-content",
+    "/ar/uses/",
     "/cv/CV_Color_Adrian_Montes_Linares_NTF.pdf",
     "/es/",
     "/es/#certifications",
@@ -77,7 +78,10 @@
     "/es/#skills",
     "/es/#testimonials",
     "/es/uses/",
+    "/fr/uses/",
+    "/hi/uses/",
     "/uses/",
+    "/zh/uses/",
     "https://claude.com/product/claude-code",
     "https://code.visualstudio.com",
     "https://git-scm.com",

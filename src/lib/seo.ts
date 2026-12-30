@@ -1,16 +1,10 @@
 import type { Metadata } from 'next'
 import { LINKS, SITE } from '@/lib/constants'
-import { localizePath, type Locale } from '@/i18n'
-import { getLocalizedProjectTitle, type Project } from '@/features/projects'
+import { defaultLocale, localeInfo, locales, localizePath, type Locale } from '@/i18n'
+import { allBundles } from '@/i18n/bundles/all'
+import { getProjectText, type Project } from '@/features/projects'
 import { isUpcomingEntry } from '@/features/journey/timelineMath'
 import { BUILD_DATE, CURRENT_ROLE_ID, JOURNEY_ENTRIES } from '@/content/journey'
-import enMessages from '@/i18n/messages/en.json'
-import esMessages from '@/i18n/messages/es.json'
-
-const messages = {
-  en: enMessages,
-  es: esMessages,
-} as const
 
 export const OG_IMAGE = '/images/og/portfolio.png'
 export const LAST_MODIFIED = '2026-12-07'
@@ -29,17 +23,6 @@ function getPersonDescription(): string {
   return `${PERSON_SUMMARY} Specialist Technician in a URJC research project on dependencies in complex collections of software modules; former Cloud & Systems N2 intern at SATEC.`
 }
 
-const localeMeta = {
-  en: {
-    ogLocale: 'en_US',
-    alternateLocale: 'es_ES',
-  },
-  es: {
-    ogLocale: 'es_ES',
-    alternateLocale: 'en_US',
-  },
-} as const satisfies Record<Locale, { ogLocale: string; alternateLocale: string }>
-
 export function absoluteUrl(pathname = '/'): string {
   return new URL(pathname, `${SITE.url}/`).toString()
 }
@@ -52,9 +35,8 @@ export function getAlternates(pathname: string, locale: Locale): Metadata['alter
   return {
     canonical: getRouteUrl(pathname, locale),
     languages: {
-      en: getRouteUrl(pathname, 'en'),
-      es: getRouteUrl(pathname, 'es'),
-      'x-default': getRouteUrl(pathname, 'en'),
+      ...Object.fromEntries(locales.map((other) => [other, getRouteUrl(pathname, other)])),
+      'x-default': getRouteUrl(pathname, defaultLocale),
     },
   }
 }
@@ -85,8 +67,8 @@ export function buildPageMetadata({
     alternates: getAlternates(pathname, locale),
     openGraph: {
       type,
-      locale: localeMeta[locale].ogLocale,
-      alternateLocale: localeMeta[locale].alternateLocale,
+      locale: localeInfo[locale].openGraph,
+      alternateLocale: locales.filter((other) => other !== locale).map((other) => localeInfo[other].openGraph),
       url,
       title,
       description,
@@ -124,24 +106,17 @@ export function buildHomeMetadata(locale: Locale): Metadata {
   return buildPageMetadata({
     locale,
     pathname: '/',
-    title: messages[locale].meta.title,
-    description: messages[locale].meta.description,
+    title: allBundles[locale].messages.meta.title,
+    description: allBundles[locale].messages.meta.description,
   })
 }
 
 export function buildUsesMetadata(locale: Locale): Metadata {
-  const title = locale === 'es'
-    ? `Uses | ${SITE.author}`
-    : `Uses | ${SITE.author}`
-  const description = locale === 'es'
-    ? 'Herramientas, hardware y software que Adrián Montes usa para desarrollar productos, visualizaciones XR y proyectos full-stack.'
-    : 'Tools, hardware, and software Adrián Montes uses to build products, XR visualizations, and full-stack projects.'
-
   return buildPageMetadata({
     locale,
     pathname: '/uses',
-    title,
-    description,
+    title: `Uses | ${SITE.author}`,
+    description: allBundles[locale].messages.uses.metaDescription,
   })
 }
 
@@ -150,8 +125,7 @@ export function buildProjectMetadata(
   locale: Locale,
   image?: string,
 ): Metadata {
-  const description = locale === 'es' ? project.summary_es : project.summary_en
-  const title = getLocalizedProjectTitle(project, locale)
+  const { title, summary: description } = getProjectText(project, locale, allBundles[locale].projects)
 
   return buildPageMetadata({
     locale,
@@ -173,8 +147,8 @@ export function buildHomeJsonLd(locale: Locale): Record<string, unknown> {
         '@type': 'ProfilePage',
         '@id': `${url}#profile`,
         url,
-        name: messages[locale].meta.title,
-        description: messages[locale].meta.description,
+        name: allBundles[locale].messages.meta.title,
+        description: allBundles[locale].messages.meta.description,
         inLanguage: locale,
         mainEntity: {
           '@id': `${SITE.url}/#person`,
@@ -264,7 +238,7 @@ export function buildHomeJsonLd(locale: Locale): Record<string, unknown> {
         '@id': `${SITE.url}/#website`,
         url: SITE.url,
         name: SITE.name,
-        description: messages[locale].meta.description,
+        description: allBundles[locale].messages.meta.description,
         publisher: {
           '@id': `${SITE.url}/#person`,
         },
@@ -280,8 +254,7 @@ export function buildProjectJsonLd(
   image?: string,
 ): Record<string, unknown> {
   const url = getRouteUrl(`/projects/${project.slug}`, locale)
-  const description = locale === 'es' ? project.summary_es : project.summary_en
-  const title = getLocalizedProjectTitle(project, locale)
+  const { title, summary: description } = getProjectText(project, locale, allBundles[locale].projects)
   const type = project.slug === 'code-xr' ? 'SoftwareApplication' : 'CreativeWork'
 
   return {

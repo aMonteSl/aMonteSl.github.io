@@ -86,9 +86,9 @@ function ReleaseFeatureCard({
           {feature.bullets.length > 0 && (
             <ul className="mt-3 space-y-1.5">
               {feature.bullets.map((bullet) => (
-                <li key={bullet} className="relative pl-4 text-sm leading-relaxed text-[var(--fg-muted)]">
+                <li key={bullet} className="relative ps-4 text-sm leading-relaxed text-[var(--fg-muted)]">
                   <span
-                    className="absolute left-0 top-[0.75em] h-px w-2 bg-[var(--accent)]"
+                    className="absolute start-0 top-[0.75em] h-px w-2 bg-[var(--accent)]"
                     aria-hidden
                   />
                   {bullet}
@@ -143,7 +143,7 @@ function ReleaseFeatureCard({
                 type="button"
                 onClick={onClose}
                 aria-label={closeLabel}
-                className="-my-2 -mr-2 inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:bg-white/10 hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
+                className="-my-2 -me-2 inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:bg-white/10 hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
               >
                 <CloseIcon className="h-4 w-4" />
               </button>

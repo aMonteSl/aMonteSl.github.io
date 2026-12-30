@@ -1,94 +1,83 @@
 #!/usr/bin/env node
 
-import { readFile, stat } from 'fs/promises'
-import { join } from 'path'
-import { pathToFileURL } from 'url'
+import { readdir, readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 /**
- * Script de verificación de traducción para i18n
- * Verifica si es necesario traducir en.json a es.json
+ * Comprueba que cada idioma tiene los mismos textos que el inglés: ni una clave
+ * de menos ni de más, y con los mismos huecos ({year}, {title}...).
  */
 
-const DICTIONARIES_PATH = './src/i18n/messages'
-const EN_FILE = join(DICTIONARIES_PATH, 'en.json')
-const ES_FILE = join(DICTIONARIES_PATH, 'es.json')
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const MESSAGES = path.join(ROOT, 'src/i18n/messages')
+const PROJECT_TEXTS = path.join(ROOT, 'src/content/projectTexts')
 
-/**
- * Función principal
- */
-async function main() {
-  try {
-    console.log('🌍 Verificando estado de traducciones...')
+const readJson = async file => JSON.parse(await readFile(file, 'utf8'))
 
-    // Leer archivo inglés
-    const enContent = await readFile(EN_FILE, 'utf-8')
-    const enData = JSON.parse(enContent)
-    const enKeys = Object.keys(enData).filter(key => key !== '_comment')
+function flatten(value, prefix = '', result = new Map()) {
+  if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      if (key !== '_comment') flatten(child, prefix ? `${prefix}.${key}` : key, result)
+    }
+  } else {
+    result.set(prefix, value)
+  }
+  return result
+}
 
-    // Verificar archivo español
-    let shouldTranslate = false
-    let esData = {}
-    
-    try {
-      const esContent = await readFile(ES_FILE, 'utf-8')
-      esData = JSON.parse(esContent)
-      const esKeys = Object.keys(esData).filter(key => key !== '_comment')
-      
-      // Comparar estructura
-      if (enKeys.length !== esKeys.length) {
-        console.log(`📊 Diferencia en número de claves: EN(${enKeys.length}) vs ES(${esKeys.length})`)
-        shouldTranslate = true
-      } else {
-        console.log(`✅ Ambos archivos tienen ${enKeys.length} claves principales`)
-        
-        // Verificar fechas de modificación
-        const esStat = await stat(ES_FILE)
-        const enStat = await stat(EN_FILE)
-        
-        if (enStat.mtime > esStat.mtime) {
-          console.log('⏰ El archivo inglés es más reciente que el español')
-          shouldTranslate = true
-        } else {
-          console.log('⏰ El archivo español está actualizado')
-        }
+const placeholders = text => (String(text).match(/\{\w+\}/g) ?? []).sort().join(' ')
+
+function compare(name, reference, translated) {
+  const problems = []
+  for (const [key, text] of reference) {
+    if (!translated.has(key)) problems.push(`${name}: falta "${key}"`)
+    else if (String(translated.get(key)).trim() === '' && String(text).trim() !== '') problems.push(`${name}: "${key}" está vacío`)
+    else if (placeholders(text) !== placeholders(translated.get(key))) problems.push(`${name}: "${key}" no tiene los mismos huecos que el inglés`)
+  }
+  for (const key of translated.keys()) {
+    if (!reference.has(key)) problems.push(`${name}: sobra "${key}"`)
+  }
+  return problems
+}
+
+const problems = []
+
+const english = flatten(await readJson(path.join(MESSAGES, 'en.json')))
+const languages = (await readdir(MESSAGES)).filter(file => file.endsWith('.json') && file !== 'en.json')
+for (const file of languages) {
+  problems.push(...compare(`messages/${file}`, english, flatten(await readJson(path.join(MESSAGES, file)))))
+}
+
+// Los textos de los proyectos en inglés y español viven en projects.json; los
+// demás idiomas tienen todos el mismo esquema en projectTexts.
+const projects = await readJson(path.join(ROOT, 'src/content/projects.json'))
+const texts = (await readdir(PROJECT_TEXTS)).filter(file => file.endsWith('.json'))
+const first = flatten(await readJson(path.join(PROJECT_TEXTS, texts[0])))
+for (const file of texts) {
+  const translated = await readJson(path.join(PROJECT_TEXTS, file))
+  problems.push(...compare(`projectTexts/${file}`, first, flatten(translated)))
+
+  for (const project of projects) {
+    const text = translated[project.slug]
+    if (!text) {
+      problems.push(`projectTexts/${file}: falta el proyecto "${project.slug}"`)
+      continue
+    }
+    for (const key of Object.keys(project).filter(key => key.endsWith('_en'))) {
+      const translatedText = text[key.slice(0, -'_en'.length)]
+      if (translatedText === undefined) {
+        problems.push(`projectTexts/${file}: a "${project.slug}" le falta "${key.slice(0, -'_en'.length)}"`)
+      } else if (Array.isArray(project[key]) && project[key].length !== translatedText.length) {
+        problems.push(`projectTexts/${file}: "${project.slug}.${key}" no tiene el mismo número de elementos`)
       }
-      
-    } catch {
-      console.log('📄 Archivo español no existe o es inválido')
-      shouldTranslate = true
     }
-
-    if (shouldTranslate) {
-      console.log('⚠️ Se requiere traducción, pero no hay APIs configuradas')
-      console.log('💡 Opciones:')
-      console.log('   1. Configurar OPENAI_API_KEY o DEEPL_API_KEY')
-      console.log('   2. Traducir manualmente el archivo es.json')
-      console.log('   3. El archivo actual es funcional para el desarrollo')
-      
-      // No fallar - el archivo español actual es funcional
-      console.log('✅ Continuando con el archivo español existente')
-    } else {
-      console.log('✅ No se requiere traducción - archivos sincronizados')
-    }
-
-    // Verificar contenido básico
-    if (Object.keys(esData).length > 1) {
-      console.log(`📚 Archivo español contiene ${Object.keys(esData).length} secciones`)
-      console.log('✅ Traducciones disponibles y funcionales')
-    }
-    
-  } catch (error) {
-    console.error('❌ Error en verificación:', error)
-    // No salir con error si es solo un problema de traducción
-    console.log('⚠️ Continuando sin nueva traducción')
   }
 }
 
-function isMainModule() {
-  return import.meta.url === pathToFileURL(process.argv[1]).href
+if (problems.length > 0) {
+  console.error(problems.join('\n'))
+  process.exit(1)
 }
 
-// Ejecutar si es llamado directamente
-if (isMainModule()) {
-  main()
-}
+console.log(`Los textos de ${languages.length + 1} idiomas tienen las mismas claves (${english.size}).`)

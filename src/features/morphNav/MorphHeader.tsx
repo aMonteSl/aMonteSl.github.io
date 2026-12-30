@@ -54,13 +54,13 @@ export function MorphHeader() {
       inert={isMorphed}
       style={{ opacity, y, pointerEvents: isMorphed ? 'none' : 'auto' }}
       // Top inset keeps the bar clear of the status bar / island when installed as an app
-      className="fixed top-0 left-0 right-0 z-40 w-full pt-[env(safe-area-inset-top)]"
+      className="fixed top-0 inset-x-0 z-40 w-full pt-[env(safe-area-inset-top)]"
     >
       <motion.div
         aria-hidden="true"
         style={{ scaleX: barWidth }}
         className={cn(
-          'absolute inset-0 origin-left border-b backdrop-blur-md transition-colors duration-300',
+          'absolute inset-0 origin-left rtl:origin-right border-b backdrop-blur-md transition-colors duration-300',
           isSolid
             ? 'bg-[var(--bg)]/80 border-[var(--border)]/50 shadow-sm'
             : 'bg-transparent border-transparent'
@@ -85,7 +85,7 @@ export function MorphHeader() {
                 eight nav items, the divider and the language switcher fit in one 1216px row. */}
             <NavFlight name="name" order={1}>
               <span className="hidden sm:inline">Adrián Montes</span>
-              <span className="sm:hidden">Adrián M.</span>
+              <span dir="ltr" className="sm:hidden">Adrián M.</span>
             </NavFlight>
           </span>
         </Link>

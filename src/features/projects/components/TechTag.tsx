@@ -123,7 +123,7 @@ function getTechIcon(tech: string): IconType {
 
 /** Name of a technology on a card */
 export function TechTag({ tech }: { tech: string }) {
-  return <span translate="no">{tech}</span>
+  return <span translate="no"><bdi>{tech}</bdi></span>
 }
 
 /**

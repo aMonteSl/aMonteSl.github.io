@@ -52,9 +52,9 @@ function RowContent({ row, journey }: { row: LogRow; journey: JourneyState }) {
             HEAD
           </span>
           <p className="text-sm font-semibold text-[var(--fg)]">
-            {t('today')} <time className="ml-1 font-normal text-[var(--fg-muted)]">{journey.todayLabel}</time>
+            {t('today')} <time className="ms-1 font-normal text-[var(--fg-muted)]">{journey.todayLabel}</time>
           </p>
-          <p className="w-full text-xs text-[var(--fg-muted)]/75 sm:ml-auto sm:w-auto">{t('hoverHint')}</p>
+          <p className="w-full text-xs text-[var(--fg-muted)]/75 sm:ms-auto sm:w-auto">{t('hoverHint')}</p>
         </div>
       )
     case 'year':
@@ -69,7 +69,7 @@ function RowContent({ row, journey }: { row: LogRow; journey: JourneyState }) {
         <p className="text-xs text-[var(--fg-muted)]/80">
           <span className={LANE_STYLES[row.item.lane].text}>{t('ended')}</span>{' '}
           {journey.getTitle(row.item)}{' '}
-          <time className="ml-1 whitespace-nowrap text-[var(--fg-muted)]/65">{journey.format.monthAndYear(row.item.end)}</time>
+          <time className="ms-1 whitespace-nowrap text-[var(--fg-muted)]/65">{journey.format.monthAndYear(row.item.end)}</time>
         </p>
       )
     case 'root':
@@ -142,7 +142,7 @@ function Commit({ row, journey, milestoneId, heading = false, children, summary 
 
   return (
     <div className="journey-commit" data-open={isOpen}>
-      <div className={cn('relative pl-3 pr-10 sm:pl-4 sm:pr-12', heading ? 'py-3' : 'py-2 pointer-coarse:py-2.5')}>
+      <div className={cn('relative ps-3 pe-10 sm:ps-4 sm:pe-12', heading ? 'py-3' : 'py-2 pointer-coarse:py-2.5')}>
         <Title>
           {/* The button covers the whole summary through ::after */}
           <button
@@ -150,7 +150,7 @@ function Commit({ row, journey, milestoneId, heading = false, children, summary 
             aria-expanded={isOpen}
             aria-controls={panelId}
             onClick={() => journey.toggleRow(row.id)}
-            className="text-left after:absolute after:inset-0 after:cursor-pointer after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[var(--accent)]"
+            className="text-start after:absolute after:inset-0 after:cursor-pointer after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[var(--accent)]"
           >
             {children}
           </button>

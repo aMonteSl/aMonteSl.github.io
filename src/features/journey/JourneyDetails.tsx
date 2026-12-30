@@ -34,7 +34,7 @@ export function JourneyDetails({ journey, item, milestoneId }: JourneyDetailsPro
           {item.milestones.map(({ id, date }) => (
             <li
               key={id}
-              className="flex flex-wrap items-baseline gap-x-3 border-l-2 border-[var(--color)] py-0.5 pl-3 text-sm data-[current=true]:bg-[var(--color)]/10"
+              className="flex flex-wrap items-baseline gap-x-3 border-s-2 border-[var(--color)] py-0.5 ps-3 text-sm data-[current=true]:bg-[var(--color)]/10"
               data-current={id === milestoneId}
             >
               <span className="font-medium text-[var(--fg)]">{journey.getMilestoneLabel(item, id)}</span>
@@ -47,7 +47,7 @@ export function JourneyDetails({ journey, item, milestoneId }: JourneyDetailsPro
       {tags.length > 0 && (
         <MetaLine>
           {tags.map((tag) => (
-            <span key={tag}>{tag}</span>
+            <span key={tag}><bdi>{tag}</bdi></span>
           ))}
         </MetaLine>
       )}
@@ -61,7 +61,7 @@ export function JourneyDetails({ journey, item, milestoneId }: JourneyDetailsPro
         >
           {t('viewMore')}
           <span className="sr-only">: {journey.getTitle(item)}</span>
-          <span aria-hidden="true" className="transition-transform group-hover/link:translate-x-0.5">&rarr;</span>
+          <span aria-hidden="true" className="points-forward inline-block transition-transform group-hover/link:translate-x-0.5 rtl:group-hover/link:-translate-x-0.5">&rarr;</span>
         </a>
       )}
     </div>

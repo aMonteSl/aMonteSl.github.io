@@ -38,16 +38,16 @@ export const floatingButtonVariants = {
 }
 
 /**
- * Mobile drawer variants
+ * Mobile drawer variants. `custom` is the `inlineSign` of the language: it comes from the side where lines start.
  */
 export const drawerVariants = {
-  closed: {
-    x: '-100%',
+  closed: (inlineSign: number) => ({
+    x: `${-100 * inlineSign}%`,
     transition: {
       duration: 0.3,
       ease: EASING,
     },
-  },
+  }),
   open: {
     x: 0,
     transition: {

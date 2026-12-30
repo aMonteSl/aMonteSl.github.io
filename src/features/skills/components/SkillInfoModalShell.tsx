@@ -146,7 +146,7 @@ export function SkillInfoModalShell({
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="-mr-2 -mt-2 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:bg-[var(--border)]/30 hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
+              className="-me-2 -mt-2 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-[var(--fg-muted)] transition-colors hover:bg-[var(--border)]/30 hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
               aria-label={t('actions.close')}
             >
               <CloseIcon className="h-5 w-5" />

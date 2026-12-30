@@ -1,9 +1,15 @@
-import { existsSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const OUT_DIR = path.resolve('out');
-const SPANISH_OUT_DIR = path.join(OUT_DIR, 'es');
+/** Every language but English, which is the one Next writes. Same list as src/i18n/config.ts. */
+const TRANSLATIONS = [
+  { locale: 'es', dir: 'ltr' },
+  { locale: 'zh', dir: 'ltr' },
+  { locale: 'hi', dir: 'ltr' },
+  { locale: 'ar', dir: 'rtl' },
+  { locale: 'fr', dir: 'ltr' },
+];
 
 async function findHtmlFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -22,30 +28,23 @@ async function findHtmlFiles(dir) {
   return files.flat();
 }
 
-async function updateSpanishHtmlLang() {
-  if (!existsSync(SPANISH_OUT_DIR)) {
-    console.log('postbuild: no Spanish export directory found, skipping lang patch.');
-    return;
-  }
-
-  const htmlFiles = await findHtmlFiles(SPANISH_OUT_DIR);
-  let updated = 0;
+/** Next writes the same <html> for the whole site, so each language gets its own `lang` and `dir` here */
+async function updateHtmlLang({ locale, dir }) {
+  const htmlFiles = await findHtmlFiles(path.join(OUT_DIR, locale));
 
   await Promise.all(
     htmlFiles.map(async (filePath) => {
       const html = await readFile(filePath, 'utf8');
       const nextHtml = html
-        .replace('<html lang="en"', '<html lang="es"')
-        .replaceAll('\\"lang\\":\\"en\\"', '\\"lang\\":\\"es\\"');
+        .replace('<html lang="en" dir="ltr"', `<html lang="${locale}" dir="${dir}"`)
+        .replaceAll('\\"lang\\":\\"en\\",\\"dir\\":\\"ltr\\"', `\\"lang\\":\\"${locale}\\",\\"dir\\":\\"${dir}\\"`);
 
-      if (nextHtml !== html) {
-        await writeFile(filePath, nextHtml);
-        updated += 1;
-      }
+      if (nextHtml === html) throw new Error(`postbuild: no <html lang="en" dir="ltr"> in ${filePath}.`);
+      await writeFile(filePath, nextHtml);
     }),
   );
 
-  console.log(`postbuild: patched lang="es" in ${updated} Spanish HTML file(s).`);
+  console.log(`postbuild: set lang="${locale}" dir="${dir}" in ${htmlFiles.length} HTML file(s).`);
 }
 
 /**
@@ -85,5 +84,5 @@ async function inlineSuspenseBlocks() {
   console.log(`postbuild: put ${moved} Suspense block(s) back in place.`);
 }
 
-await updateSpanishHtmlLang();
+for (const translation of TRANSLATIONS) await updateHtmlLang(translation);
 await inlineSuspenseBlocks();

@@ -1,74 +1,158 @@
 'use client'
 
+import { useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useLocale, useTranslations, locales, localeNames, localizePath, Locale } from '@/i18n'
+import { useLocale, useTranslations, locales, localeInfo, localizePath, type Locale } from '@/i18n'
 import { cn } from '@/lib/utils'
-import { GB, ES } from 'country-flag-icons/react/3x2'
-import type { ReactElement } from 'react'
 import { savePreferredLocale } from './preference'
 
-// Map locales to their flag components
-const FlagComponents: Record<Locale, () => ReactElement> = {
-  en: () => <GB className="w-6 h-4 rounded-sm" />,
-  es: () => <ES className="w-6 h-4 rounded-sm" />,
-}
-
 interface LanguageSwitcherProps {
-  /** Below `md` it only shows the other language, where there is no room for both */
-  compact?: boolean
+  /** `menu`: a button that opens the list. `row`: every language in sight, in one row. */
+  variant?: 'menu' | 'row'
   /** Changes the language in place, for a page that has no address of its own in each one */
   onSelect?: (locale: Locale) => void
 }
 
-export function LanguageSwitcher({ compact = false, onSelect }: LanguageSwitcherProps) {
-  const { locale } = useLocale()
-  const pathname = usePathname()
+const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]'
+
+export function LanguageSwitcher({ variant = 'menu', onSelect }: LanguageSwitcherProps) {
+  return variant === 'row' ? <LanguageRow onSelect={onSelect} /> : <LanguageMenu onSelect={onSelect} />
+}
+
+function LanguageRow({ onSelect }: Pick<LanguageSwitcherProps, 'onSelect'>) {
   const t = useTranslations('language')
 
   return (
-    <div
-      className="flex items-center gap-0.5"
-      role="group"
-      aria-label={t('selection')}
-    >
-      {locales.map((loc) => {
-        const isActive = locale === loc
-        const FlagIcon = FlagComponents[loc]
-        return (
-          <Link
-            key={loc}
-            href={localizePath(pathname, loc)}
-            // In place there is no page to fetch ahead: the address does not exist
-            prefetch={onSelect ? false : undefined}
-            onClick={(event) => {
-              savePreferredLocale(loc)
-              if (!onSelect) return
-              event.preventDefault()
-              onSelect(loc)
-            }}
-            aria-label={t('switchTo', { language: localeNames[loc] })}
-            aria-pressed={isActive}
-            title={localeNames[loc]}
-            className={cn(
-              'relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2.5 py-1.5',
-              'transition-all duration-200',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]',
-              isActive
-                ? 'bg-[var(--accent)]/15'
-                : 'opacity-60 hover:opacity-100 hover:bg-[var(--card)]',
-              compact && isActive && 'max-md:hidden'
-            )}
-          >
-            <span aria-hidden="true">
-              <FlagIcon />
-            </span>
-            {isActive && (
-              <span className="sr-only">{t('current')}</span>
-            )}
-          </Link>
-        )
-      })}
+    <div className="grid w-full grid-cols-6" role="group" aria-label={t('selection')}>
+      {locales.map((option) => (
+        <LanguageLink
+          key={option}
+          option={option}
+          onSelect={onSelect}
+          className="flex min-h-11 items-center justify-center rounded-lg text-sm font-medium"
+        >
+          {localeInfo[option].shortName}
+        </LanguageLink>
+      ))}
     </div>
   )
+}
+
+function LanguageMenu({ onSelect }: Pick<LanguageSwitcherProps, 'onSelect'>) {
+  const { locale } = useLocale()
+  const t = useTranslations('language')
+  const [isOpen, setIsOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const listId = useId()
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const closeOutside = (event: Event) => {
+      if (event.target instanceof Node && !rootRef.current?.contains(event.target)) setIsOpen(false)
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setIsOpen(false)
+      buttonRef.current?.focus()
+    }
+    // Leaving with the keyboard closes it too
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('focusin', closeOutside)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside)
+      document.removeEventListener('focusin', closeOutside)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [isOpen])
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-expanded={isOpen}
+        aria-controls={listId}
+        aria-label={`${t('selection')}: ${localeInfo[locale].name}`}
+        className={cn(
+          'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]',
+          FOCUS_RING,
+        )}
+      >
+        {localeInfo[locale].shortName}
+        <svg className={cn('size-3 transition-transform', isOpen && 'rotate-180')} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path d="M2.5 4.5 6 8l3.5-3.5" />
+        </svg>
+      </button>
+      {/* Always in the page, so search engines find the other languages */}
+      <ul
+        id={listId}
+        hidden={!isOpen}
+        className="absolute end-0 top-full z-50 min-w-36 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1 shadow-lg shadow-black/50"
+      >
+        {locales.map((option) => (
+          <li key={option}>
+            <LanguageLink
+              option={option}
+              onSelect={(selected) => {
+                setIsOpen(false)
+                onSelect?.(selected)
+              }}
+              inPlace={Boolean(onSelect)}
+              className="flex min-h-11 items-center rounded-md px-3 text-sm"
+            >
+              {localeInfo[option].name}
+            </LanguageLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+interface LanguageLinkProps {
+  option: Locale
+  onSelect?: (locale: Locale) => void
+  /** `onSelect` replaces the visit to the other page */
+  inPlace?: boolean
+  className: string
+  children: string
+}
+
+function LanguageLink({ option, onSelect, inPlace = Boolean(onSelect), className, children }: LanguageLinkProps) {
+  const { locale } = useLocale()
+  const pathname = usePathname()
+  const t = useTranslations('language')
+  const { name, direction } = localeInfo[option]
+  const isActive = option === locale
+
+  const props = {
+    href: localizePath(pathname, option),
+    hrefLang: option,
+    'aria-label': isActive ? `${name} ${t('current')}` : t('switchTo', { language: name }),
+    'aria-current': isActive || undefined,
+    title: name,
+    className: cn(
+      'transition-colors duration-200',
+      FOCUS_RING,
+      isActive ? 'bg-[var(--accent)]/15 text-[var(--fg)]' : 'text-[var(--fg-muted)] hover:bg-[var(--card)] hover:text-[var(--fg)]',
+      className,
+    ),
+    onClick: (event: { preventDefault: () => void }) => {
+      savePreferredLocale(option)
+      onSelect?.(option)
+      if (inPlace) event.preventDefault()
+    },
+    children: <span lang={option}>{children}</span>,
+  }
+
+  // A page that turns around has to be laid out again from the start: it is loaded whole
+  if (direction !== localeInfo[locale].direction) return <a {...props} />
+
+  // Not fetched ahead: every link in sight would download a whole language
+  return <Link {...props} prefetch={false} />
 }

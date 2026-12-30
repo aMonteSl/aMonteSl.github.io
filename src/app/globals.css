@@ -57,6 +57,9 @@
   --border: #1a1a1a;
   --grid-line: rgba(239, 210, 188, 0.045);
 
+  /* -1 where text reads right to left: turns horizontal movements around */
+  --inline-sign: 1;
+
   /* Animation tokens; src/lib/motion/tokens.ts holds the same values for JavaScript */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -64,6 +67,10 @@
   --dur-base: 240ms;
   --dur-slow: 320ms;
   --dur-enter: 550ms;
+}
+
+[dir='rtl'] {
+  --inline-sign: -1;
 }
 
 html {
@@ -87,7 +94,7 @@ body {
     radial-gradient(circle at 70% 8%, rgba(166, 107, 87, 0.12), transparent 32rem),
     linear-gradient(180deg, #060403 0%, var(--bg) 36%, #070504 100%);
   color: var(--fg);
-  font-family: var(--font-inter), Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-family: var(--font-inter), Inter, var(--font-script, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   line-height: 1.6;
   letter-spacing: 0.01em;
   position: relative;
@@ -109,7 +116,7 @@ body::before {
 }
 
 /*
- * Facts in a row, set as text with a hairline between them. Each one carries the hairline on its left
+ * Facts in a row, set as text with a hairline between them. Each one carries the hairline before it
  * and the frame hides the one that starts a line, so it also reads well when it wraps.
  */
 .meta-line {
@@ -119,16 +126,16 @@ body::before {
     display: flex;
     flex-wrap: wrap;
     row-gap: 0.25rem;
-    margin-left: -1.5rem;
+    margin-inline-start: -1.5rem;
 
     > * {
       position: relative;
-      padding-left: 1.5rem;
+      padding-inline-start: 1.5rem;
 
       &::before {
         content: "";
         position: absolute;
-        left: 0.75rem;
+        inset-inline-start: 0.75rem;
         top: 0.3em;
         bottom: 0.3em;
         width: 1px;
@@ -182,7 +189,7 @@ body::before {
 .skip-to-content {
   position: absolute;
   top: -40px;
-  left: 6px;
+  inset-inline-start: 6px;
   background: var(--card);
   color: var(--fg);
   padding: 8px 16px;
@@ -496,6 +503,10 @@ body::before {
     animation-name: reveal-draw;
     animation-duration: calc(var(--dur-enter) * 1.6);
     transform-origin: left;
+
+    &:dir(rtl) {
+      transform-origin: right;
+    }
   }
 
   [data-reveal="entering"] [data-reveal-part="light"] {
@@ -697,7 +708,7 @@ body::before {
     display: block;
     position: fixed;
     z-index: 39;
-    left: calc(max(1rem, env(safe-area-inset-left)) + 4.5rem);
+    inset-inline-start: calc(max(1rem, env(safe-area-inset-left)) + 4.5rem);
     bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 0.625rem);
     padding: 0.5rem 0.875rem;
     border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
@@ -722,14 +733,14 @@ body::before {
 @keyframes nav-item-enter {
   from {
     opacity: 0;
-    translate: -16px 0;
+    translate: calc(-16px * var(--inline-sign)) 0;
   }
 }
 
 @keyframes section-toast {
   0% {
     opacity: 0;
-    translate: -20px 0;
+    translate: calc(-20px * var(--inline-sign)) 0;
   }
   15%,
   80% {
@@ -738,6 +749,42 @@ body::before {
   }
   100% {
     opacity: 0;
-    translate: -8px 0;
+    translate: calc(-8px * var(--inline-sign)) 0;
   }
+}
+
+/*
+ * Other scripts. Chinese uses the font of the device, as every system that reads it has a good one and a
+ * downloaded one weighs megabytes; the fonts for Hindi and Arabic are only fetched where they are used.
+ */
+:lang(zh) {
+  --font-script: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC";
+}
+
+:lang(hi) {
+  --font-script: var(--font-devanagari);
+}
+
+:lang(ar) {
+  --font-script: var(--font-arabic);
+}
+
+/* Tight or loose tracking breaks the joined letters of Arabic and Hindi, and crowds Chinese */
+:lang(ar, hi) :not([translate="no"], [translate="no"] *),
+:lang(zh) :is(.display-title, .display-title *, .lit-word) {
+  letter-spacing: 0;
+}
+
+/* Arrows drawn for a text that reads left to right; the ones turned to point up or down stay as they are */
+.points-forward:dir(rtl):not([class*="rotate-90"]) {
+  scale: -1 1;
+}
+
+/* Their marks go further above and below the line than Latin letters do */
+:lang(ar, hi) .display-title {
+  line-height: 1.3;
+}
+
+:lang(ar, hi) [data-reveal-part="rise"] {
+  padding-block: 0.1em;
 }

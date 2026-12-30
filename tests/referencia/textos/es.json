@@ -1,5 +1,6 @@
 [
   "(idioma actual)",
+  "+{downloads} descargas",
   "A-Frame",
   "API Android de ubicación usada para actualizaciones de alta precisión.",
   "APIs REST para herramientas internas y prototipos.",
@@ -226,7 +227,7 @@
   "Escribí rutinas básicas para entender instrucciones.",
   "Español nativo, inglés C1 (Oxford Test of English Advanced)",
   "Esta página no existe",
-  "Este sitio está escrito en inglés y español. Tu navegador puede traducirlo a tu idioma.",
+  "Este sitio está escrito en inglés, español, chino, hindi, árabe y francés. Tu navegador puede traducirlo a tu idioma.",
   "Estilado, layout y diseño responsivo.",
   "Estilo de diseño API usado en proyectos backend y full-stack.",
   "Estructuré endpoints alrededor de recursos y flujos.",
@@ -318,6 +319,7 @@
   "Herramientas de Desarrollo",
   "Herramientas de desarrollo, sistemas, móvil, documentación, seguridad y entrega usadas en proyectos y prácticas.",
   "Herramientas diarias para sistemas, seguridad y entrega.",
+  "Herramientas, hardware y software que Adrián Montes usa para desarrollar productos, visualizaciones XR y proyectos full-stack.",
   "Hice que la estructura de un proyecto se pueda explorar en XR.",
   "Hice que las tareas repetidas salgan siempre igual.",
   "Hice que los datos de cada caminata se entiendan mejor.",

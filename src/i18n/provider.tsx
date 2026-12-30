@@ -2,44 +2,39 @@
 
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
 import { NextIntlClientProvider } from 'next-intl'
-import { Locale, defaultLocale } from './config'
-
-// Import messages statically
-import enMessages from './messages/en.json'
-import esMessages from './messages/es.json'
-
-const messages: Record<Locale, typeof enMessages> = {
-  en: enMessages,
-  es: esMessages
-}
+import type { ProjectTexts } from '@/features/projects/types'
+import type { LocaleBundle } from './bundle'
+import { localeInfo, type Locale } from './config'
 
 interface LocaleContextType {
   locale: Locale
+  /** 1 when the language reads left to right, -1 when it reads right to left: multiplies horizontal movements */
+  inlineSign: 1 | -1
+  /** For the functions of features/projects that ask for them */
+  projectTexts: ProjectTexts
 }
 
 const LocaleContext = createContext<LocaleContextType | null>(null)
 
 interface I18nProviderProps {
   children: ReactNode
-  locale?: Locale
+  bundle: LocaleBundle
 }
 
-export function I18nProvider({ children, locale = defaultLocale }: I18nProviderProps) {
-  const currentLocale = locale
-  const currentMessages = messages[currentLocale]
+export function I18nProvider({ children, bundle }: I18nProviderProps) {
+  const { locale, messages, projects } = bundle
+  const { direction } = localeInfo[locale]
 
   useEffect(() => {
+    const root = document.documentElement
     // Even with the same value, writing it recalculates the style of the whole page
-    if (document.documentElement.lang !== currentLocale) document.documentElement.lang = currentLocale
-  }, [currentLocale])
+    if (root.lang !== locale) root.lang = locale
+    if (root.dir !== direction) root.dir = direction
+  }, [locale, direction])
 
   return (
-    <LocaleContext.Provider value={{ locale: currentLocale }}>
-      <NextIntlClientProvider
-        locale={currentLocale}
-        messages={currentMessages}
-        timeZone="Europe/Madrid"
-      >
+    <LocaleContext.Provider value={{ locale, inlineSign: direction === 'rtl' ? -1 : 1, projectTexts: projects }}>
+      <NextIntlClientProvider locale={locale} messages={messages} timeZone="Europe/Madrid">
         {children}
       </NextIntlClientProvider>
     </LocaleContext.Provider>

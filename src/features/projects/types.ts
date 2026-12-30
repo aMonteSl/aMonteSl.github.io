@@ -93,14 +93,71 @@ export interface ProjectRelease {
   features: ProjectReleaseFeature[]
 }
 
-// Localized project for display
-export interface LocalizedProject extends Omit<Project, 'period_es' | 'title_en' | 'title_es' | 'summary_en' | 'summary_es' | 'detailSummary_en' | 'detailSummary_es' | 'highlights_en' | 'highlights_es' | 'role_en' | 'role_es' | 'status_en' | 'status_es' | 'badges_en' | 'badges_es' | 'milestones' | 'release'> {
+/** Everything a project says in one language */
+export interface ProjectText {
+  title: string
+  period: string
+  status?: string
+  badges?: string[]
   summary: string
   detailSummary?: string
   highlights: string[]
   role: string
-  status?: string
-  badges?: string[]
+  /** In the same order as the project's milestones */
+  milestones?: Array<{ date: string; title: string; description: string }>
+  release?: {
+    date: string
+    title: string
+    codename?: string
+    intro: string
+    /** In the same order as the release's features */
+    features: Array<{ title: string; description: string; bullets?: string[] }>
+  }
+}
+
+/** Texts of the languages that do not live in projects.json, by project slug */
+export type ProjectTexts = Record<string, ProjectText>
+
+/** English and Spanish come from projects.json; the rest, from `texts` */
+export function getProjectText(project: Project, locale: string, texts: ProjectTexts): ProjectText {
+  const text = texts[project.slug]
+  if (text) return text
+
+  const isSpanish = locale === 'es'
+  const { milestones, release } = project
+
+  return {
+    title: (isSpanish ? project.title_es : project.title_en) ?? project.title,
+    period: isSpanish ? project.period_es : project.period,
+    status: isSpanish ? project.status_es : project.status_en,
+    badges: isSpanish ? project.badges_es : project.badges_en,
+    summary: isSpanish ? project.summary_es : project.summary_en,
+    detailSummary: isSpanish ? project.detailSummary_es : project.detailSummary_en,
+    highlights: isSpanish ? project.highlights_es : project.highlights_en,
+    role: isSpanish ? project.role_es : project.role_en,
+    milestones: milestones?.map((milestone) => ({
+      date: isSpanish ? milestone.date_es : milestone.date_en,
+      title: isSpanish ? milestone.title_es : milestone.title_en,
+      description: isSpanish ? milestone.description_es : milestone.description_en,
+    })),
+    release: release && {
+      date: isSpanish ? release.date_es : release.date_en,
+      title: isSpanish ? release.title_es : release.title_en,
+      codename: isSpanish ? release.codename_es : release.codename_en,
+      intro: isSpanish ? release.intro_es : release.intro_en,
+      features: release.features.map((feature) => ({
+        title: isSpanish ? feature.title_es : feature.title_en,
+        description: isSpanish ? feature.description_es : feature.description_en,
+        bullets: isSpanish ? feature.bullets_es : feature.bullets_en,
+      })),
+    },
+  }
+}
+
+// Localized project for display
+export interface LocalizedProject
+  extends Pick<Project, 'slug' | 'featured' | 'type' | 'tags' | 'repoUrl' | 'demoUrl' | 'imageDir' | 'images' | 'heroImage' | 'tech'>,
+    Omit<ProjectText, 'milestones'> {
   milestones?: LocalizedProjectMilestone[]
 }
 
@@ -112,20 +169,13 @@ export interface LocalizedProjectMilestone {
   status?: ProjectMilestone['status']
 }
 
-export function getLocalizedProjectTitle(project: Project, locale: string): string {
-  return (locale === 'es' ? project.title_es : project.title_en) ?? project.title
-}
-
-export function getLocalizedProjectPeriod(project: Project, locale: string): string {
-  return locale === 'es' ? project.period_es : project.period
-}
-
 // Get localized content from project
-export function getLocalizedProject(project: Project, locale: string): LocalizedProject {
+export function getLocalizedProject(project: Project, locale: string, texts: ProjectTexts): LocalizedProject {
+  const text = getProjectText(project, locale, texts)
+
   return {
+    ...text,
     slug: project.slug,
-    title: getLocalizedProjectTitle(project, locale),
-    period: getLocalizedProjectPeriod(project, locale),
     featured: project.featured,
     type: project.type,
     tags: project.tags,
@@ -135,20 +185,15 @@ export function getLocalizedProject(project: Project, locale: string): Localized
     images: project.images,
     heroImage: project.heroImage,
     tech: project.tech,
-    status: locale === 'es' ? project.status_es : project.status_en,
-    badges: locale === 'es' ? project.badges_es : project.badges_en,
-    summary: locale === 'es' ? project.summary_es : project.summary_en,
-    detailSummary: locale === 'es' ? project.detailSummary_es : project.detailSummary_en,
-    highlights: locale === 'es' ? project.highlights_es : project.highlights_en,
-    role: locale === 'es' ? project.role_es : project.role_en,
-    milestones: project.milestones?.map((milestone) => ({
-      version: milestone.version,
-      date: locale === 'es' ? milestone.date_es : milestone.date_en,
-      title: locale === 'es' ? milestone.title_es : milestone.title_en,
-      description: locale === 'es' ? milestone.description_es : milestone.description_en,
-      status: milestone.status,
-    })),
+    milestones: localizeMilestones(project, text.milestones),
   }
+}
+
+export function localizeMilestones(
+  project: Project,
+  texts: ProjectText['milestones'] = [],
+): LocalizedProjectMilestone[] | undefined {
+  return project.milestones?.map(({ version, status }, index) => ({ version, status, ...texts[index] }))
 }
 
 // Get full image paths for a project (dynamically from manifest)

@@ -1,4 +1,4 @@
-import type { Locale } from '@/i18n'
+import { localeInfo, type Locale } from '@/i18n'
 import { toLocalDate, type JourneyDate } from './timelineMath'
 import type { JourneyEntry } from './types'
 
@@ -13,7 +13,7 @@ export interface JourneyFormat {
 
 /** Every date text of the journey, in the visitor's language */
 export function createJourneyFormat(locale: Locale): JourneyFormat {
-  const localeCode = locale === 'es' ? 'es-ES' : 'en-US'
+  const localeCode = localeInfo[locale].intl
   const monthFormat = new Intl.DateTimeFormat(localeCode, { month: 'short' })
   const dateFormat = new Intl.DateTimeFormat(localeCode, { month: 'short', day: 'numeric', year: 'numeric' })
 
@@ -21,7 +21,11 @@ export function createJourneyFormat(locale: Locale): JourneyFormat {
     const label = monthFormat.format(new Date(2026, value - 1, 1)).replace('.', '')
     return `${label.charAt(0).toUpperCase()}${label.slice(1)}`
   }
-  const monthAndYear = (year: number, value?: number) => (value ? `${month(value)} ${year}` : `${year}`)
+  const monthAndYear = (year: number, value?: number) => {
+    if (!value) return `${year}`
+    // Chinese puts the year first, as one word: 2026年9月
+    return locale === 'zh' ? `${year}年${value}月` : `${month(value)} ${year}`
+  }
 
   return {
     monthAndYear: (date) => monthAndYear(date.year, date.month),
