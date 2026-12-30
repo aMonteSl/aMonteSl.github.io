@@ -14,6 +14,7 @@
     "og:image:width: 1200",
     "og:locale: en_US",
     "og:locale:alternate: ar_AR",
+    "og:locale:alternate: de_DE",
     "og:locale:alternate: es_ES",
     "og:locale:alternate: fr_FR",
     "og:locale:alternate: hi_IN",
@@ -32,6 +33,7 @@
   ],
   "enlaces": [
     "alternate ar https://adrianmonteslinares.com/ar/talks/fosdem-2027/",
+    "alternate de https://adrianmonteslinares.com/de/talks/fosdem-2027/",
     "alternate en https://adrianmonteslinares.com/talks/fosdem-2027/",
     "alternate es https://adrianmonteslinares.com/es/talks/fosdem-2027/",
     "alternate fr https://adrianmonteslinares.com/fr/talks/fosdem-2027/",
