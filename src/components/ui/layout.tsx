@@ -3,7 +3,7 @@
 import { Fragment } from 'react'
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react'
 import { revealByParts, revealPart } from '@/lib/motion'
-import { estimateWidth } from '@/lib/textWidth'
+import { estimateWidth, sideBearing } from '@/lib/textWidth'
 import { cn } from '@/lib/utils'
 
 type SectionTone = 'default' | 'band'
@@ -60,6 +60,7 @@ export interface SectionHeaderProps {
 
 const displaySize = (title: string) =>
   ({
+    '--bearing-em': sideBearing(title),
     '--line-em': estimateWidth(title).toFixed(2),
     '--word-em': Math.max(...title.split(' ').map(estimateWidth)).toFixed(2),
   }) as CSSProperties
@@ -98,7 +99,7 @@ export function SectionHeader({ kicker, title, subtitle, align = 'center', size 
         ))}
       </h2>
       {subtitle && (
-        <p {...revealPart('fade', words.length + 2)} className={cn('mt-4 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base', isDisplay && 'mt-6 text-base sm:text-xl', align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-3xl')}>
+        <p {...revealPart('fade', words.length + 2)} className={cn('mt-4 text-balance text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base', align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-3xl', isDisplay && 'mt-6 max-w-5xl text-base sm:text-xl')}>
           {subtitle}
         </p>
       )}

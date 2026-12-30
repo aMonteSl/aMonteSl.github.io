@@ -19,6 +19,7 @@
       "GitHub census: 196,811 repositories and 3,489,824 .nix files, found with code search split into size windows to get past its 1,000-results-per-query limit.",
       "GitLab census: 7.1 million public projects listed by id to find 19,182 repositories and 2,180,525 .nix files, with no global code search available.",
       "Monthly sweeps compared with each other, published with their method, limits and interactive charts at dependentium.github.io.",
+      "Talk at FOSDEM 2027 (Brussels), in the Nix and NixOS devroom: “Every public Nix repository on GitHub and GitLab”.",
       "About the project",
       "DependentiumstudiestheNixecosystem:whichpackagespublicprojectsdependon,howthosedependencieschange,andwhichknownvulnerabilitiestheycarryovertime.",
       "It is part of the URJC research project \"Dependencies in complex collections of software modules\" (PID2022-139551NB-I00).",

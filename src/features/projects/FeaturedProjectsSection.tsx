@@ -61,7 +61,7 @@ export function FeaturedProjectsSection() {
 
       <SecondaryProjectsGrid className="mt-5 sm:mt-6 xl:mt-8">
         {secondaryProjects.map((project, index) => (
-          <div key={project.slug} {...scatterOnScroll(SECONDARY_POSES[index % SECONDARY_POSES.length])} className="h-full">
+          <div key={project.slug} {...scatterOnScroll(SECONDARY_POSES[index % SECONDARY_POSES.length])} className="h-full lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
             <SecondaryProjectCard
               slug={project.slug}
               title={project.title}

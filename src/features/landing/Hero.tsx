@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { Fragment, useId, useState } from 'react'
 import {
   ArrowRightIcon,
   Avatar,
@@ -120,7 +120,13 @@ export function Hero() {
 
         <div className="flex flex-col items-start max-lg:order-1 lg:justify-center xl:order-2">
           <h2 className="hero-enter max-w-3xl text-balance text-xl font-medium leading-snug text-[var(--fg)] [animation-delay:80ms] sm:text-3xl sm:leading-snug lg:text-[clamp(1.5rem,2.3vw,2.75rem)] lg:leading-tight lg:low:text-2xl">
-            {t('headline')}
+            {/* Each title on its own line; the dot between them is only for whoever does not see the lines */}
+            {t('headline').split(' · ').map((title, index) => (
+              <Fragment key={title}>
+                {index > 0 && <span className="sr-only"> · </span>}
+                <span className="block text-balance">{title}</span>
+              </Fragment>
+            ))}
           </h2>
 
           <MetaLine className="hero-enter mt-6 [animation-delay:120ms] lg:short:mt-4">

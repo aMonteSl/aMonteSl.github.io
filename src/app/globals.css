@@ -149,6 +149,13 @@ body::before {
     outline-offset: 2px;
   }
 
+  /* No single word left alone on the last line */
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
   ::selection {
     background-color: rgba(220, 162, 147, 0.3);
     color: var(--fg);
@@ -260,6 +267,7 @@ body::before {
     font-size: min(calc(97cqw / var(--word-em)), 23cqw);
     line-height: 0.98;
     letter-spacing: -0.045em;
+    margin-inline-start: calc(var(--bearing-em, 0) * -1em);
 
     @media (width >= 40rem) {
       font-size: min(calc(102cqw / var(--line-em)), 18.5cqw, 30svh);
