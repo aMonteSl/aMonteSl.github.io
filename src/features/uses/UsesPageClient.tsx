@@ -1,12 +1,11 @@
 'use client'
 
 import { useMemo } from 'react'
-import { motion } from 'framer-motion'
 import { Container, SectionHeading } from '@/components/ui'
 import { LanguageSwitcher } from '@/features/language'
 import { localizePath, useLocale, useTranslations } from '@/i18n'
 import { USES_ITEMS, USES_CATEGORIES} from '@/content/uses'
-import { revealOnScroll, EASING, DURATION } from '@/lib/motion'
+import { revealOnScroll } from '@/lib/motion'
 
 export function UsesPageClient() {
   const t = useTranslations('uses')
@@ -42,6 +41,7 @@ export function UsesPageClient() {
           </div>
 
           <SectionHeading
+            as="h1"
             title={t('title')}
             subtitle={t('subtitle')}
             centered={false}
@@ -55,25 +55,20 @@ export function UsesPageClient() {
                 {...revealOnScroll(catIndex * 0.05)}
               >
                 {/* Category header */}
-                <h3 className="text-lg sm:text-xl font-semibold text-[var(--fg)] mb-5">
+                <h2 className="text-lg sm:text-xl font-semibold text-[var(--fg)] mb-5">
                   {t(`categories.${category}`)}
-                </h3>
+                </h2>
 
                 {/* Items grid */}
                 <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
                   {items.map((item) => {
                     const content = (
-                      <motion.div
-                        className="group h-full border-t border-[var(--copper)]/40 pb-2 pt-4 transition-colors duration-200 hover:border-[var(--accent)]"
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.985 }}
-                        transition={{ duration: DURATION.fast, ease: EASING }}
-                      >
+                      <div className="group h-full border-t border-[var(--copper)]/40 pb-2 pt-4 transition duration-200 ease-[var(--ease)] hover:border-[var(--accent)] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.985]">
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex-1 min-w-0">
-                            <h4 className="text-base font-medium text-[var(--fg)] mb-1 group-hover:text-[var(--accent)] transition-colors">
+                            <h3 className="text-base font-medium text-[var(--fg)] mb-1 group-hover:text-[var(--accent)] transition-colors">
                               {t(`items.${item.id}.name`)}
-                            </h4>
+                            </h3>
                             <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
                               {t(`items.${item.id}.desc`)}
                             </p>
@@ -84,7 +79,7 @@ export function UsesPageClient() {
                             </svg>
                           )}
                         </div>
-                      </motion.div>
+                      </div>
                     )
 
                     // A bare inline <a> as a grid item breaks equal heights, so

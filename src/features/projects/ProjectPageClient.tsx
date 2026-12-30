@@ -135,7 +135,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
               href={localizePath(`/projects/${prev.slug}`, locale)}
               onNavigate={() => turnTo(prev, opposite(inlineSign))}
               className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] lg:min-w-0 lg:max-w-44 lg:justify-start lg:px-2.5"
-              aria-label={t('navigation.prev')}
+              aria-label={`${t('navigation.prev')}: ${prevTitle}`}
               title={prevTitle}
             >
               <ChevronLeftIcon className="h-4 w-4 shrink-0 lg:h-3.5 lg:w-3.5" />
@@ -164,7 +164,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
               href={localizePath(`/projects/${next.slug}`, locale)}
               onNavigate={() => turnTo(next, inlineSign)}
               className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface)]/55 hover:text-[var(--fg)] lg:min-w-0 lg:max-w-44 lg:justify-start lg:px-2.5"
-              aria-label={t('navigation.next')}
+              aria-label={`${t('navigation.next')}: ${nextTitle}`}
               title={nextTitle}
             >
               <span className="hidden truncate lg:inline">{nextTitle}</span>

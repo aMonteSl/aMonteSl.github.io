@@ -24,7 +24,7 @@ function Bar({ clock: { interval, isRunning, isDisabled, getElapsed }, className
   return (
     <div
       ref={ref}
-      className={cn('h-full origin-left scale-x-0 transition-colors duration-300', isRunning ? className : 'bg-red-500')}
+      className={cn('h-full origin-left scale-x-0 transition-colors duration-300', isRunning ? className : 'bg-[var(--warning)]')}
       style={isDisabled ? undefined : {
         animation: `carousel-progress ${interval}ms linear infinite`,
         animationPlayState: isRunning ? 'running' : 'paused',

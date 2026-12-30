@@ -7,7 +7,6 @@
       "StepByStep — LSMU High Distinction",
       "Academic",
       "High Distinction",
-      "EN",
       "StepByStep",
       "— LSMU High Distinction",
       "1 / 4",
@@ -68,6 +67,7 @@
     "#main-content",
     "/#projects",
     "/ar/projects/honor-course-2/",
+    "/de/projects/honor-course-2/",
     "/es/projects/honor-course-2/",
     "/fr/projects/honor-course-2/",
     "/hi/projects/honor-course-2/",
@@ -81,6 +81,13 @@
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/projects/code-xr/xr-room-v1-2-0.webp | ",
     "http://localhost:4183/projects/honor-course-2/01-routes-list.webp | StepByStep — LSMU High Distinction — image 1 of 4"
   ]

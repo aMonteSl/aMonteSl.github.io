@@ -6,7 +6,6 @@
     "cabecera": [
       "Adrián MontesAdrián M.",
       "PortfolioSobre míProyectos destacadosCompetenciasTrayectoria profesionalReferencias profesionalesCertificaciones y LogrosContacto",
-      "ES",
       "English",
       "Español",
       "中文",
@@ -14,7 +13,6 @@
       "العربية",
       "Français",
       "Deutsch",
-      "ES",
       "English",
       "Español",
       "中文",
@@ -522,6 +520,13 @@
     "mailto:adrian.adyra@gmail.com?subject=Contact%20-%20Adrian%20Montes%20Linares"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/images/profile/avatar-40.jpg | Portrait of Adrián Montes",
     "/images/profile/hero-196.jpg | Portrait of Adrián Montes",
     "/images/profile/hero-320.jpg | Portrait of Adrián Montes",
