@@ -46,6 +46,7 @@ test('la ficha de una competencia se queda con el teclado y lo devuelve al cerra
 
   const dialogo = page.getByRole('dialog')
   await expect(dialogo).toBeVisible()
+  await expect(dialogo.getByRole('heading').first()).toHaveText('Pascal')
   for (let i = 0; i < 4; i++) {
     await expect(dialogo.locator(':focus')).toHaveCount(1)
     await page.keyboard.press('Tab')
