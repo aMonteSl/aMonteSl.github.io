@@ -19,6 +19,20 @@ export function LanguageSwitcher({ variant = 'menu', onSelect }: LanguageSwitche
   return variant === 'row' ? <LanguageRow onSelect={onSelect} /> : <LanguageMenu onSelect={onSelect} />
 }
 
+/** Files and not emoji: Chrome on Windows does not draw flag emoji. Arabic has the Arab League's, as no one country stands for it. */
+function Flag({ locale }: { locale: Locale }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/images/flags/${locale}.svg`}
+      alt=""
+      width={20}
+      height={15}
+      className="h-[15px] w-5 shrink-0 rounded-[2px] ring-1 ring-white/20"
+    />
+  )
+}
+
 function LanguageRow({ onSelect }: Pick<LanguageSwitcherProps, 'onSelect'>) {
   const t = useTranslations('language')
 
@@ -29,7 +43,7 @@ function LanguageRow({ onSelect }: Pick<LanguageSwitcherProps, 'onSelect'>) {
           key={option}
           option={option}
           onSelect={onSelect}
-          className="flex min-h-11 items-center justify-center rounded-lg text-sm font-medium"
+          className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg text-xs font-medium"
         >
           {localeInfo[option].shortName}
         </LanguageLink>
@@ -82,7 +96,7 @@ function LanguageMenu({ onSelect }: Pick<LanguageSwitcherProps, 'onSelect'>) {
           FOCUS_RING,
         )}
       >
-        {localeInfo[locale].shortName}
+        <Flag locale={locale} />
         <svg className={cn('size-3 transition-transform', isOpen && 'rotate-180')} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
           <path d="M2.5 4.5 6 8l3.5-3.5" />
         </svg>
@@ -102,7 +116,7 @@ function LanguageMenu({ onSelect }: Pick<LanguageSwitcherProps, 'onSelect'>) {
                 onSelect?.(selected)
               }}
               inPlace={Boolean(onSelect)}
-              className="flex min-h-11 items-center rounded-md px-3 text-sm"
+              className="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm"
             >
               {localeInfo[option].name}
             </LanguageLink>
@@ -154,7 +168,12 @@ function LanguageLink({ option, onSelect, inPlace = Boolean(onSelect), className
         router.push(href)
       }
     },
-    children: <span lang={option}>{children}</span>,
+    children: (
+      <>
+        <Flag locale={option} />
+        <span lang={option}>{children}</span>
+      </>
+    ),
   }
 
   // The page is loaded whole: the browser reads its language only then, and its translator needs it.

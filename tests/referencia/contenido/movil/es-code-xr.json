@@ -3,7 +3,6 @@
     "general": [
       "Saltar al contenido",
       "Code-XR",
-      "ES",
       "Code-XR",
       "1 / 14",
       "Código abierto",
@@ -136,6 +135,7 @@
   "enlaces": [
     "#main-content",
     "/ar/projects/code-xr/",
+    "/de/projects/code-xr/",
     "/documents/distinghuished_artifact_award.pdf",
     "/es/#projects",
     "/es/projects/code-xr/",
@@ -165,6 +165,13 @@
     "mailto:adrian.adyra@gmail.com"
   ],
   "imagenes": [
+    "/images/flags/ar.svg | ",
+    "/images/flags/de.svg | ",
+    "/images/flags/en.svg | ",
+    "/images/flags/es.svg | ",
+    "/images/flags/fr.svg | ",
+    "/images/flags/hi.svg | ",
+    "/images/flags/zh.svg | ",
     "/projects/dependentium/01-nix-file-size-density.webp | ",
     "http://localhost:4183/projects/code-xr/xr-room-v1-2-0.webp | Code-XR — imagen 1 de 14"
   ]
