@@ -90,7 +90,7 @@ function LanguageMenu({ onSelect }: Pick<LanguageSwitcherProps, 'onSelect'>) {
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-controls={listId}
-        aria-label={`${t('selection')}: ${localeInfo[locale].name}`}
+        aria-label={`${t('selection')}: ${localeInfo[locale].name}, ${localeInfo[locale].shortName}`}
         className={cn(
           'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]',
           FOCUS_RING,
@@ -142,6 +142,8 @@ function LanguageLink({ option, onSelect, inPlace = Boolean(onSelect), className
   const router = useRouter()
   const t = useTranslations('language')
   const { name } = localeInfo[option]
+  // The spoken name also has what is on screen, so voice control finds the link by it
+  const visible = children === name ? '' : `, ${children}`
   const isActive = option === locale
 
   const href = localizePath(pathname, option)
@@ -149,7 +151,7 @@ function LanguageLink({ option, onSelect, inPlace = Boolean(onSelect), className
   const props = {
     href,
     hrefLang: option,
-    'aria-label': isActive ? `${name} ${t('current')}` : t('switchTo', { language: name }),
+    'aria-label': (isActive ? `${name} ${t('current')}` : t('switchTo', { language: name })) + visible,
     'aria-current': isActive || undefined,
     title: name,
     className: cn(

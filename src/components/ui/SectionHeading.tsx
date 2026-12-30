@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils'
 export interface SectionHeadingProps {
   title: string
   subtitle?: string
+  /** `h1` where it names the whole page */
+  as?: 'h1' | 'h2'
   centered?: boolean
   className?: string
   titleClassName?: string
@@ -15,6 +17,7 @@ export interface SectionHeadingProps {
 export function SectionHeading({
   title,
   subtitle,
+  as: Heading = 'h2',
   centered = true,
   className = '',
   titleClassName,
@@ -23,7 +26,7 @@ export function SectionHeading({
 
   return (
     <div className={cn('mb-10 sm:mb-12 lg:mb-16', centered && 'text-center', className)}>
-      <h2
+      <Heading
         {...revealOnScroll(0)}
         className={cn(
           'mt-3 text-2xl sm:text-3xl md:text-4xl font-semibold tracking-normal text-[var(--fg)] mb-3 sm:mb-4',
@@ -31,7 +34,7 @@ export function SectionHeading({
         )}
       >
         {title}
-      </h2>
+      </Heading>
       {subtitle && (
         <p
           {...revealOnScroll(0.05)}

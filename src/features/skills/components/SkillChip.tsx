@@ -1,6 +1,5 @@
 'use client'
 
-import type { MouseEvent } from 'react'
 import type { IconType } from 'react-icons'
 import type { ProficiencyLevel } from '@/content/skills'
 import { useTranslations } from '@/i18n'
@@ -12,7 +11,7 @@ interface SkillChipProps {
   label: string
   icon: IconType
   proficiency: ProficiencyLevel
-  onClick?: (event: MouseEvent<HTMLButtonElement>) => void
+  onClick?: () => void
   /** Seconds the chip waits before popping in */
   revealDelay?: number
   className?: string

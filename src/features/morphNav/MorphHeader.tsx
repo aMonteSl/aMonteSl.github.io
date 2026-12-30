@@ -72,9 +72,9 @@ export function MorphHeader() {
         {/* Brand: Avatar + Name */}
         <Link
           href={localizePath('/', locale)}
-          aria-label={t('goHome')}
           className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] rounded-lg group"
         >
+          <span className="sr-only">{t('goHome')}: </span>
           <NavFlight name="avatar" order={0}>
             <Avatar size="sm" />
           </NavFlight>

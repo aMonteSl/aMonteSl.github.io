@@ -53,26 +53,15 @@ export function BentoCategoryCard({
     <div
       {...revealOnScroll(revealDelay)}
       className={cn(
-        'group @container relative flex cursor-pointer flex-col rounded-2xl p-5 lg:min-h-[min(34svh,20rem)] lg:p-6',
+        'group @container relative flex flex-col rounded-2xl p-5 lg:min-h-[min(34svh,20rem)] lg:p-6',
         'bg-[var(--surface)]/50',
         'border',
         'hover:bg-[var(--surface-strong)]/55',
         'transition-[background-color,border-color] duration-300',
-        'focus-visible:outline-none focus-visible:ring-2',
+        'has-[[data-card-action]:focus-visible]:ring-2 has-[[data-card-action]:focus-visible]:ring-[var(--accent)]',
         'border-[var(--copper)]/25 hover:border-[var(--copper)]/60',
-        categoryTone.ring,
         sizeClasses[size]
       )}
-      role="button"
-      tabIndex={0}
-      aria-label={`${t(titleKey)}: ${t('actions.viewCategory')}`}
-      onClick={() => onCategoryClick?.(categoryId)}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault()
-          onCategoryClick?.(categoryId)
-        }
-      }}
     >
       <CardGlow />
 
@@ -80,7 +69,16 @@ export function BentoCategoryCard({
         {/* Narrow cards leave the count and the level under the description; wide ones put them on the title's line. */}
         <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <h3 className="min-w-0 grow basis-full text-balance text-2xl font-semibold leading-8 tracking-tight text-[var(--fg)] @sm:basis-0 @md:text-3xl @md:leading-8">
-            {t(titleKey)}
+            {/* Its ::after covers the card, padding included, so all of it opens the group; the chips stay above */}
+            <button
+              type="button"
+              data-card-action
+              onClick={() => onCategoryClick?.(categoryId)}
+              aria-label={`${t(titleKey)}: ${t('actions.viewCategory')}`}
+              className="cursor-pointer text-start after:absolute after:-inset-5 after:content-[''] focus-visible:outline-none lg:after:-inset-6"
+            >
+              {t(titleKey)}
+            </button>
           </h3>
           {descriptionKey && (
             <p className="basis-full text-sm text-[var(--fg-muted)]/80 @sm:order-last">
@@ -104,10 +102,8 @@ export function BentoCategoryCard({
                 icon={Icon}
                 proficiency={skill.proficiency}
                 revealDelay={Math.min(revealDelay + CHIPS_AFTER_CARD + chipIndex * CHIP_STEP, CHIP_MAX_DELAY)}
-                onClick={(event) => {
-                  event.stopPropagation()
-                  onSkillClick?.(skillId)
-                }}
+                onClick={() => onSkillClick?.(skillId)}
+                className="relative z-10"
               />
             )
           })}

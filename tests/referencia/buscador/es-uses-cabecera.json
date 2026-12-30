@@ -46,5 +46,7 @@
     "manifest  /favicons/site.webmanifest"
   ],
   "datosEstructurados": [],
-  "titulares": []
+  "titulares": [
+    "Herramientas"
+  ]
 }

@@ -10,6 +10,8 @@ const FRAME_INTERVAL_SLACK_MS = 2
 /** Longest step the shader clock may take; a longer gap (tab switch, hitch) must not jump the pattern. */
 const MAX_FRAME_DELTA_S = 0.1
 const FADE_IN_MS = 900
+/** On touch screens the pattern holds still while the page scrolls, and this long after the last movement */
+const SCROLL_REST_MS = 150
 
 const VERTEX_SHADER = `
 attribute vec2 position;
@@ -162,10 +164,22 @@ function startSilk(container: HTMLElement, props: SilkSettings, onReady: () => v
   let lastFrame: number | null = null
   let rafId = 0
   let isStopped = false
+  let lastScroll = -Infinity
+
+  // Phones have the least power to spare, and nobody sees such a slow pattern move under a moving page
+  const holdsOnScroll = window.matchMedia('(pointer: coarse)').matches
+  const handleScroll = () => {
+    lastScroll = performance.now()
+  }
+  if (holdsOnScroll) window.addEventListener('scroll', handleScroll, { passive: true })
 
   // Time advances by real elapsed time, so the motion keeps the same speed at any frame rate.
   const tick = (now: number) => {
     rafId = requestAnimationFrame(tick)
+    if (now - lastScroll < SCROLL_REST_MS) {
+      lastFrame = now
+      return
+    }
     const elapsed = lastFrame === null ? 0 : now - lastFrame
     if (lastFrame !== null && elapsed < FRAME_INTERVAL_MS - FRAME_INTERVAL_SLACK_MS) return
     lastFrame = now
@@ -214,6 +228,7 @@ function startSilk(container: HTMLElement, props: SilkSettings, onReady: () => v
     isStopped = true
     cancelAnimationFrame(rafId)
     resizeObserver.disconnect()
+    window.removeEventListener('scroll', handleScroll)
     canvas.removeEventListener('webglcontextlost', handleContextLost)
     canvas.removeEventListener('webglcontextrestored', handleContextRestored)
     gl.getExtension('WEBGL_lose_context')?.loseContext()
