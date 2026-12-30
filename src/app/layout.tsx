@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Noto_Sans_Arabic, Noto_Sans_Devanagari } from 'next/font/google'
 import './globals.css'
+import { defaultLocale } from '@/i18n'
 import { SITE } from '@/lib/constants'
-import { OG_IMAGE } from '@/lib/seo'
+import { getHomeOgImage } from '@/lib/seo'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     images: [
       {
-        url: OG_IMAGE,
+        url: getHomeOgImage(defaultLocale),
         width: 1200,
         height: 630,
         alt: `${SITE.author} portfolio preview`,
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${SITE.author} | Telematics & Software Engineer`,
     description: 'Portfolio of Adrián Montes Linares, Telematics & Software Engineer focused on TypeScript, React, Node.js, DevTools and XR.',
-    images: [OG_IMAGE],
+    images: [getHomeOgImage(defaultLocale)],
   },
   robots: {
     index: true,

@@ -1,15 +1,15 @@
 {
   "idioma": "es",
-  "titulo": "OBT — Online Booking Tool | Adrián Montes Linares",
+  "titulo": "OBT: herramienta de reservas de viajes de empresa | Adrián Montes Linares",
   "metas": [
     "author: Adrián Montes Linares",
     "creator: Adrián Montes Linares",
-    "description: Plataforma SaaS interna desarrollada durante mis prácticas en VBGroup para gestionar solicitudes de reserva de viajes de empresas cliente. El sistema cubre la recepción de solicitudes, presupuestos gestionados por agentes, flujos de aprobación, procesamiento de reservas, notificaciones automáticas por email y control de acceso por roles en cinco niveles de usuario.",
+    "description: Plataforma SaaS interna desarrollada en mis prácticas en VBGroup para gestionar viajes de empresa: solicitudes, presupuestos, aprobaciones y reservas.",
     "googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
     "keywords: Adrián Montes Linares,Adrián Montes,Telematics Engineer,Software Engineer,React,TypeScript,Node.js,XR,WebXR,Code-XR,VISSOFT,ICSME 2025,Universidad Politécnica de Madrid,UPM,Machine Learning,Big Data,Cloud,Systems N2,Model Context Protocol,MCP,Oxford Test of English C1,Portfolio",
-    "og:description: Plataforma SaaS interna desarrollada durante mis prácticas en VBGroup para gestionar solicitudes de reserva de viajes de empresas cliente. El sistema cubre la recepción de solicitudes, presupuestos gestionados por agentes, flujos de aprobación, procesamiento de reservas, notificaciones automáticas por email y control de acceso por roles en cinco niveles de usuario.",
-    "og:image: https://adrianmonteslinares.com/projects/obt/logo.jpg",
-    "og:image:alt: OBT — Online Booking Tool | Adrián Montes Linares",
+    "og:description: Plataforma SaaS interna desarrollada en mis prácticas en VBGroup para gestionar viajes de empresa: solicitudes, presupuestos, aprobaciones y reservas.",
+    "og:image: https://adrianmonteslinares.com/images/og/obt.png",
+    "og:image:alt: OBT: herramienta de reservas de viajes de empresa | Adrián Montes Linares",
     "og:image:height: 630",
     "og:image:width: 1200",
     "og:locale: es_ES",
@@ -19,15 +19,15 @@
     "og:locale:alternate: hi_IN",
     "og:locale:alternate: zh_CN",
     "og:site_name: Adrián Montes Portfolio",
-    "og:title: OBT — Online Booking Tool | Adrián Montes Linares",
+    "og:title: OBT: herramienta de reservas de viajes de empresa | Adrián Montes Linares",
     "og:type: website",
     "og:url: https://adrianmonteslinares.com/es/projects/obt/",
     "robots: index, follow",
     "theme-color: #040304",
     "twitter:card: summary_large_image",
-    "twitter:description: Plataforma SaaS interna desarrollada durante mis prácticas en VBGroup para gestionar solicitudes de reserva de viajes de empresas cliente. El sistema cubre la recepción de solicitudes, presupuestos gestionados por agentes, flujos de aprobación, procesamiento de reservas, notificaciones automáticas por email y control de acceso por roles en cinco niveles de usuario.",
-    "twitter:image: https://adrianmonteslinares.com/projects/obt/logo.jpg",
-    "twitter:title: OBT — Online Booking Tool | Adrián Montes Linares",
+    "twitter:description: Plataforma SaaS interna desarrollada en mis prácticas en VBGroup para gestionar viajes de empresa: solicitudes, presupuestos, aprobaciones y reservas.",
+    "twitter:image: https://adrianmonteslinares.com/images/og/obt.png",
+    "twitter:title: OBT: herramienta de reservas de viajes de empresa | Adrián Montes Linares",
     "viewport: width=device-width, initial-scale=1, viewport-fit=cover"
   ],
   "enlaces": [
@@ -46,19 +46,40 @@
   "datosEstructurados": [
     {
       "@context": "https://schema.org",
-      "@type": "CreativeWork",
-      "@id": "https://adrianmonteslinares.com/es/projects/obt/#project",
-      "name": "OBT — Online Booking Tool",
-      "description": "Plataforma SaaS interna desarrollada durante mis prácticas en VBGroup para gestionar solicitudes de reserva de viajes de empresas cliente. El sistema cubre la recepción de solicitudes, presupuestos gestionados por agentes, flujos de aprobación, procesamiento de reservas, notificaciones automáticas por email y control de acceso por roles en cinco niveles de usuario.",
-      "url": "https://adrianmonteslinares.com/es/projects/obt/",
-      "image": "https://adrianmonteslinares.com/projects/obt/logo.jpg",
-      "author": {
-        "@id": "https://adrianmonteslinares.com/#person",
-        "@type": "Person",
-        "name": "Adrián Montes Linares"
-      },
-      "inLanguage": "es",
-      "sameAs": []
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": "https://adrianmonteslinares.com/es/projects/obt/#project",
+          "name": "OBT — Online Booking Tool",
+          "description": "Plataforma SaaS interna desarrollada durante mis prácticas en VBGroup para gestionar solicitudes de reserva de viajes de empresas cliente. El sistema cubre la recepción de solicitudes, presupuestos gestionados por agentes, flujos de aprobación, procesamiento de reservas, notificaciones automáticas por email y control de acceso por roles en cinco niveles de usuario.",
+          "url": "https://adrianmonteslinares.com/es/projects/obt/",
+          "image": "https://adrianmonteslinares.com/projects/obt/logo.jpg",
+          "author": {
+            "@id": "https://adrianmonteslinares.com/#person",
+            "@type": "Person",
+            "name": "Adrián Montes Linares"
+          },
+          "inLanguage": "es",
+          "sameAs": []
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Adrián Montes Linares",
+              "item": "https://adrianmonteslinares.com/es/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OBT — Online Booking Tool",
+              "item": "https://adrianmonteslinares.com/es/projects/obt/"
+            }
+          ]
+        }
+      ]
     }
   ],
   "titulares": [
