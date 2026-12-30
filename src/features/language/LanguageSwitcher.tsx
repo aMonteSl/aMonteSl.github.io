@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useLocale, useTranslations, locales, localeInfo, localizePath, type Locale } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { savePreferredLocale } from './preference'
@@ -126,12 +125,15 @@ interface LanguageLinkProps {
 function LanguageLink({ option, onSelect, inPlace = Boolean(onSelect), className, children }: LanguageLinkProps) {
   const { locale } = useLocale()
   const pathname = usePathname()
+  const router = useRouter()
   const t = useTranslations('language')
-  const { name, direction } = localeInfo[option]
+  const { name } = localeInfo[option]
   const isActive = option === locale
 
+  const href = localizePath(pathname, option)
+
   const props = {
-    href: localizePath(pathname, option),
+    href,
     hrefLang: option,
     'aria-label': isActive ? `${name} ${t('current')}` : t('switchTo', { language: name }),
     'aria-current': isActive || undefined,
@@ -143,16 +145,19 @@ function LanguageLink({ option, onSelect, inPlace = Boolean(onSelect), className
       className,
     ),
     onClick: (event: { preventDefault: () => void }) => {
-      savePreferredLocale(option)
+      const isRemembered = savePreferredLocale(option)
       onSelect?.(option)
       if (inPlace) event.preventDefault()
+      else if (!isRemembered) {
+        // With storage blocked, a new page would not know the choice and could go back to the browser's language
+        event.preventDefault()
+        router.push(href)
+      }
     },
     children: <span lang={option}>{children}</span>,
   }
 
-  // A page that turns around has to be laid out again from the start: it is loaded whole
-  if (direction !== localeInfo[locale].direction) return <a {...props} />
-
-  // Not fetched ahead: every link in sight would download a whole language
-  return <Link {...props} prefetch={false} />
+  // The page is loaded whole: the browser reads its language only then, and its translator needs it.
+  // Arabic also turns the page around, which has to be laid out from the start.
+  return <a {...props} />
 }

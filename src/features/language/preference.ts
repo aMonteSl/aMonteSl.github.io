@@ -14,12 +14,15 @@ function readStored(): string | null {
   }
 }
 
-export function savePreferredLocale(locale: Locale) {
+/** Tells whether it will be remembered after leaving the page */
+export function savePreferredLocale(locale: Locale): boolean {
   remembered = locale
   try {
     window.localStorage.setItem(STORAGE_KEY, locale)
+    return true
   } catch {
     // Storage unavailable: `remembered` still covers this visit.
+    return false
   }
 }
 
