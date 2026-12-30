@@ -65,6 +65,9 @@ const displaySize = (title: string) =>
     '--word-em': Math.max(...title.split(' ').map(estimateWidth)).toFixed(2),
   }) as CSSProperties
 
+/** Capitals with a mark on top (Ü, É) stand taller than the line of a display title */
+const startsWithMarkedCapital = (title: string) => /^\p{Lu}\p{M}/u.test(title.normalize('NFD'))
+
 /** Title of a section. It is uncovered word by word as it scrolls into view. */
 export function SectionHeader({ kicker, title, subtitle, align = 'center', size = 'default', className }: SectionHeaderProps) {
   const isDisplay = size === 'display'
@@ -86,7 +89,8 @@ export function SectionHeader({ kicker, title, subtitle, align = 'center', size 
         style={isDisplay ? displaySize(title) : undefined}
         className={cn(
           'mt-3 font-semibold text-[var(--fg)]',
-          isDisplay ? 'display-title' : 'text-2xl tracking-normal sm:text-3xl lg:text-4xl'
+          isDisplay ? 'display-title' : 'text-2xl tracking-normal sm:text-3xl lg:text-4xl',
+          isDisplay && startsWithMarkedCapital(title) && 'pt-[0.16em]'
         )}
       >
         {words.map((word, index) => (

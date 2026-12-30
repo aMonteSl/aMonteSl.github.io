@@ -8,7 +8,7 @@ function baseLanguage(tag: string): string {
 
 /**
  * Picks the first supported locale from a list of BCP-47 tags (most preferred first).
- * `fr-CA, es-MX, en` -> `es`; `fr, de` -> the default locale.
+ * `fr-CA, es-MX, en` -> `es`; `it, pt` -> the default locale.
  */
 export function negotiateLocale(
   tags: readonly string[],

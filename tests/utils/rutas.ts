@@ -23,6 +23,7 @@ export const OTROS_IDIOMAS = [
   { idioma: 'hi', navegador: 'hi-IN', direccion: 'ltr' },
   { idioma: 'ar', navegador: 'ar-EG', direccion: 'rtl' },
   { idioma: 'fr', navegador: 'fr-CA', direccion: 'ltr' },
+  { idioma: 'de', navegador: 'de-AT', direccion: 'ltr' },
 ] as const
 
 export const RUTAS_OTROS_IDIOMAS = OTROS_IDIOMAS.flatMap(({ idioma, direccion }) =>
@@ -41,7 +42,7 @@ export const ETIQUETAS = {
     correoCopiado: 'Correo copiado',
     cambiarA: { en: 'Cambiar a English', es: 'Cambiar a Español' },
     elegirIdioma: /^Selección de idioma/,
-    aviso: 'Este sitio está escrito en inglés, español, chino, hindi, árabe y francés',
+    aviso: 'Este sitio está escrito en inglés, español, chino, hindi, árabe, francés y alemán',
     noExiste: 'Esta página no existe',
   },
   en: {
@@ -54,7 +55,7 @@ export const ETIQUETAS = {
     correoCopiado: 'Email copied',
     cambiarA: { en: 'Switch to English', es: 'Switch to Español' },
     elegirIdioma: /^Language selection/,
-    aviso: 'This site is written in English, Spanish, Chinese, Hindi, Arabic and French',
+    aviso: 'This site is written in English, Spanish, Chinese, Hindi, Arabic, French and German',
     noExiste: 'This page does not exist',
   },
 } as const

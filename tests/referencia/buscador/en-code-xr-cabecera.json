@@ -14,6 +14,7 @@
     "og:image:width: 1200",
     "og:locale: en_US",
     "og:locale:alternate: ar_AR",
+    "og:locale:alternate: de_DE",
     "og:locale:alternate: es_ES",
     "og:locale:alternate: fr_FR",
     "og:locale:alternate: hi_IN",
@@ -32,6 +33,7 @@
   ],
   "enlaces": [
     "alternate ar https://adrianmonteslinares.com/ar/projects/code-xr/",
+    "alternate de https://adrianmonteslinares.com/de/projects/code-xr/",
     "alternate en https://adrianmonteslinares.com/projects/code-xr/",
     "alternate es https://adrianmonteslinares.com/es/projects/code-xr/",
     "alternate fr https://adrianmonteslinares.com/fr/projects/code-xr/",

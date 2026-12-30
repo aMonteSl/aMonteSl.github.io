@@ -9,4 +9,5 @@ export const loadBundle: Record<Locale, () => Promise<LocaleBundle>> = {
   hi: () => import('./hi').then((module) => module.hiBundle),
   ar: () => import('./ar').then((module) => module.arBundle),
   fr: () => import('./fr').then((module) => module.frBundle),
+  de: () => import('./de').then((module) => module.deBundle),
 }
