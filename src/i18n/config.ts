@@ -1,4 +1,4 @@
-export const locales = ['en', 'es', 'zh', 'hi', 'ar', 'fr'] as const
+export const locales = ['en', 'es', 'zh', 'hi', 'ar', 'fr', 'de'] as const
 export type Locale = (typeof locales)[number]
 
 export const defaultLocale: Locale = 'en'
@@ -21,4 +21,5 @@ export const localeInfo: Record<Locale, LocaleInfo> = {
   hi: { name: 'हिन्दी', shortName: 'हि', direction: 'ltr', intl: 'hi-IN-u-nu-latn', openGraph: 'hi_IN' },
   ar: { name: 'العربية', shortName: 'ع', direction: 'rtl', intl: 'ar-u-nu-latn', openGraph: 'ar_AR' },
   fr: { name: 'Français', shortName: 'FR', direction: 'ltr', intl: 'fr-FR', openGraph: 'fr_FR' },
+  de: { name: 'Deutsch', shortName: 'DE', direction: 'ltr', intl: 'de-DE', openGraph: 'de_DE' },
 }

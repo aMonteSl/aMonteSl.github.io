@@ -199,8 +199,8 @@ test.describe('idioma', () => {
     })
 
     test('manda el primer idioma del navegador que tenga la web', async ({ page }) => {
-      await page.goto('/?browserLanguages=de-DE,es-MX,en')
-      await expect(page).toHaveURL('/es/?browserLanguages=de-DE,es-MX,en')
+      await page.goto('/?browserLanguages=it-IT,es-MX,en')
+      await expect(page).toHaveURL('/es/?browserLanguages=it-IT,es-MX,en')
     })
 
     test('al pasar a español se conserva el resto del enlace', async ({ page }) => {
@@ -219,7 +219,7 @@ test.describe('idioma', () => {
     for (const idioma of IDIOMAS) {
       test(`a quien habla otro idioma se le avisa de los que tiene la web (${idioma})`, async ({ page }) => {
         const ruta = RUTAS.find((r) => r.idioma === idioma && r.nombre === 'uses')?.ruta
-        await page.goto(`${ruta}?browserLanguages=de-DE`)
+        await page.goto(`${ruta}?browserLanguages=it-IT`)
         await expect(page.getByRole('note')).toContainText(ETIQUETAS[idioma].aviso)
       })
     }

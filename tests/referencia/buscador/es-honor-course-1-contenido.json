@@ -13,6 +13,7 @@
       "हिन्दी",
       "العربية",
       "Français",
+      "Deutsch",
       "GreenHouse— Matrícula de Honor en AST",
       "1 / 5",
       "AcadémicoMatrícula de Honor",
@@ -69,6 +70,7 @@
   "enlaces": [
     "#main-content",
     "/ar/projects/honor-course-1/",
+    "/de/projects/honor-course-1/",
     "/es/#projects",
     "/es/projects/honor-course-1/",
     "/es/projects/honor-course-2/",

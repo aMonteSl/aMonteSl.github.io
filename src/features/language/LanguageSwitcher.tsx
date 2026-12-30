@@ -23,7 +23,7 @@ function LanguageRow({ onSelect }: Pick<LanguageSwitcherProps, 'onSelect'>) {
   const t = useTranslations('language')
 
   return (
-    <div className="grid w-full grid-cols-6" role="group" aria-label={t('selection')}>
+    <div className="grid w-full grid-cols-7" role="group" aria-label={t('selection')}>
       {locales.map((option) => (
         <LanguageLink
           key={option}
