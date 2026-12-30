@@ -221,7 +221,7 @@ export function FeaturedProjectCard({
       <div className="absolute -top-3 end-4 z-10">
         <div className="relative">
           <div className="rounded-t-md border border-b-0 border-[var(--border)]/80 bg-[var(--surface)]/55 px-3 py-1 ring-1 ring-[var(--border)]/40 backdrop-blur-md">
-            <h2 className="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <h2 className="inline text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
               {t('featuredProject.badge')}
             </h2>
           </div>
