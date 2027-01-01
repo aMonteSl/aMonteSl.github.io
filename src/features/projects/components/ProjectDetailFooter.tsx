@@ -30,7 +30,7 @@ export function ProjectDetailFooter() {
         <div className="min-w-0">
           <p className="text-sm font-semibold text-[var(--fg)]">{SITE.author}</p>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--fg-muted)]">{t('brand')}</p>
-          <p className="mt-2 text-[11px] text-[var(--fg-muted)]/60">
+          <p className="mt-2 text-[11px] text-[var(--fg-soft)]">
             &copy; {year} {SITE.author}. {t('copyright')} &middot; {t('by')}
           </p>
         </div>

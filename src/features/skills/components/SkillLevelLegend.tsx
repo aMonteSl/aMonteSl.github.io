@@ -18,6 +18,7 @@ export function SkillLevelLegend({ className }: SkillLevelLegendProps) {
         'text-sm text-[var(--fg-muted)]',
         className
       )}
+      role="group"
       aria-label={t('legend.label')}
     >
       <span className="text-[var(--fg-soft)]">
