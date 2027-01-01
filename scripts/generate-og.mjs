@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * Draws the images shown when a page is shared (LinkedIn, WhatsApp, X), all 1200x630:
- *   public/images/og/portfolio[-<locale>].png  the home, one per language, with the texts of its hero
+ *   public/images/og/portfolio-<locale>.png  the home, one per language, with the texts of its hero
  *   public/images/og/<slug>.png                one per project, valid for every language
  *
  * Chromium draws them (Playwright, already used by the tests) because it shapes Arabic and Hindi properly.
  * The fonts come from Google Fonts, so every computer draws the same. Run it after changing the hero
  * headline, adding a language or adding a project: `npm run gen:og`. It is not part of the build.
+ * LinkedIn keeps an image by its address: a redrawn one only shows there under a new file name.
  */
 import { readdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
@@ -80,7 +81,7 @@ async function homeCards() {
       const [role, studies] = hero.headline.split(' · ')
 
       return {
-        file: locale === 'en' ? 'portfolio.png' : `portfolio-${locale}.png`,
+        file: `portfolio-${locale}.png`,
         html: page({
           locale,
           body: `<div class="text">

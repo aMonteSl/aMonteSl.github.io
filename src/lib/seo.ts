@@ -8,7 +8,7 @@ import { BUILD_DATE, CURRENT_ROLE_ID, JOURNEY_ENTRIES } from '@/content/journey'
 
 /** Share images, 1200x630, drawn by scripts/generate-og.mjs: the home in each language and one per project */
 export function getHomeOgImage(locale: Locale): string {
-  return locale === defaultLocale ? '/images/og/portfolio.png' : `/images/og/portfolio-${locale}.png`
+  return `/images/og/portfolio-${locale}.png`
 }
 
 export function getProjectOgImage(project: Project): string {

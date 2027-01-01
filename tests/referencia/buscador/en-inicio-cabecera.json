@@ -8,7 +8,7 @@
     "googlebot: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
     "keywords: Adrián Montes Linares,Adrián Montes,Telematics Engineer,Software Engineer,React,TypeScript,Node.js,XR,WebXR,Code-XR,VISSOFT,ICSME 2025,Universidad Politécnica de Madrid,UPM,Machine Learning,Big Data,Cloud,Systems N2,Model Context Protocol,MCP,Oxford Test of English C1,Portfolio",
     "og:description: Telematics Engineer and Master's student at UPM. Author of Code-XR, an open-source VS Code extension for XR software visualization (IEEE VISSOFT 2025).",
-    "og:image: https://adrianmonteslinares.com/images/og/portfolio.png",
+    "og:image: https://adrianmonteslinares.com/images/og/portfolio-en.png",
     "og:image:alt: Adrián Montes Linares | Telematics Engineer, author of Code-XR",
     "og:image:height: 630",
     "og:image:width: 1200",
@@ -27,7 +27,7 @@
     "theme-color: #040304",
     "twitter:card: summary_large_image",
     "twitter:description: Telematics Engineer and Master's student at UPM. Author of Code-XR, an open-source VS Code extension for XR software visualization (IEEE VISSOFT 2025).",
-    "twitter:image: https://adrianmonteslinares.com/images/og/portfolio.png",
+    "twitter:image: https://adrianmonteslinares.com/images/og/portfolio-en.png",
     "twitter:title: Adrián Montes Linares | Telematics Engineer, author of Code-XR",
     "viewport: width=device-width, initial-scale=1, viewport-fit=cover"
   ],
