@@ -278,6 +278,26 @@ test.describe('otros idiomas', () => {
   })
 })
 
+// Si el HTML y el navegador no coinciden en algo, React tira la página, la monta otra vez y la entrada se repite
+test.describe('la página servida no se vuelve a montar al arrancar', () => {
+  for (const { ruta } of [...RUTAS, ...RUTAS_OTROS_IDIOMAS]) {
+    test(`${ruta}, abierta un año después de compilarla`, async ({ page }) => {
+      await page.clock.setFixedTime(new Date('2028-01-01T00:30:00+01:00'))
+      await page.addInitScript(() => {
+        document.addEventListener('DOMContentLoaded', () => {
+          Object.assign(window, { tituloServido: document.querySelector('h1') })
+        })
+      })
+      await page.goto(ruta, { waitUntil: 'networkidle' })
+      // El pie pasa al año del visitante cuando React ya ha arrancado
+      await expect(page.getByText(/©\s*2028/).first()).toBeAttached()
+      expect(
+        await page.evaluate(() => (window as unknown as { tituloServido: Element }).tituloServido === document.querySelector('h1')),
+      ).toBe(true)
+    })
+  }
+})
+
 test.describe('visitante que ya eligió español', () => {
   test.use({ preferencia: 'es', locale: 'en-GB' })
 

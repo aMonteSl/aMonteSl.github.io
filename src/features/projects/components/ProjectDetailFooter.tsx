@@ -8,6 +8,7 @@ import {
 } from '@/components/ui'
 import { localizeHash, useLocale, useTranslations } from '@/i18n'
 import { LINKS, SITE } from '@/lib/constants'
+import { useCurrentYear } from '@/lib/hooks/useCurrentYear'
 import { useEmailCopyFeedback } from '@/lib/hooks/useEmailCopyFeedback'
 
 const contactLinks = [
@@ -20,7 +21,7 @@ export function ProjectDetailFooter() {
   const t = useTranslations('footer')
   const tNav = useTranslations('nav')
   const { locale } = useLocale()
-  const year = new Date().getFullYear()
+  const year = useCurrentYear()
   const { copiedEmail, copyEmail } = useEmailCopyFeedback()
 
   return (
