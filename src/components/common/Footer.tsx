@@ -3,6 +3,7 @@
 import { localizeHash, localizePath, useTranslations, useLocale } from '@/i18n'
 import { Container, EmailIcon, ExternalLinkIcon, GitHubIcon, GoogleScholarIcon, LinkedInIcon, OrcidIcon } from '@/components/ui'
 import { LINKS, SITE, getCvUrl } from '@/lib/constants'
+import { useCurrentYear } from '@/lib/hooks/useCurrentYear'
 import { useEmailCopyFeedback } from '@/lib/hooks/useEmailCopyFeedback'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
@@ -15,7 +16,7 @@ export function Footer({ className }: FooterProps = {}) {
   const t = useTranslations('footer')
   const tNav = useTranslations('nav')
   const { locale } = useLocale()
-  const currentYear = new Date().getFullYear()
+  const currentYear = useCurrentYear()
   const { copiedEmail, copyEmail } = useEmailCopyFeedback()
 
   const navLinks = [
