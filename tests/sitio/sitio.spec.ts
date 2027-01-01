@@ -280,20 +280,36 @@ test.describe('otros idiomas', () => {
 
 // Si el HTML y el navegador no coinciden en algo, React tira la página, la monta otra vez y la entrada se repite
 test.describe('la página servida no se vuelve a montar al arrancar', () => {
-  for (const { ruta } of [...RUTAS, ...RUTAS_OTROS_IDIOMAS]) {
-    test(`${ruta}, abierta un año después de compilarla`, async ({ page }) => {
-      await page.clock.setFixedTime(new Date('2028-01-01T00:30:00+01:00'))
-      await page.addInitScript(() => {
-        document.addEventListener('DOMContentLoaded', () => {
-          Object.assign(window, { tituloServido: document.querySelector('h1') })
+  // La web de los tests se compila con fecha del 27 de diciembre de 2026 en Madrid
+  const VISITAS = [
+    { cuando: 'al día siguiente', fecha: '2026-12-28T00:30:00+01:00', huso: 'Europe/Madrid' },
+    { cuando: 'al mes siguiente', fecha: '2027-01-31T23:30:00+01:00', huso: 'Europe/Madrid' },
+    { cuando: 'un año después', fecha: '2028-01-01T00:30:00+01:00', huso: 'Europe/Madrid' },
+    { cuando: 'donde ya es el día siguiente', fecha: '2026-12-27T12:00:00+01:00', huso: 'Pacific/Kiritimati' },
+    { cuando: 'donde aún es el día anterior', fecha: '2026-12-27T00:30:00+01:00', huso: 'America/Los_Angeles' },
+  ]
+
+  for (const { cuando, fecha, huso } of VISITAS) {
+    test.describe(cuando, () => {
+      test.use({ timezoneId: huso })
+
+      for (const { ruta } of [...RUTAS, ...RUTAS_OTROS_IDIOMAS]) {
+        test(`${ruta}, abierta ${cuando}`, async ({ page }) => {
+          await page.clock.setFixedTime(new Date(fecha))
+          await page.addInitScript(() => {
+            document.addEventListener('DOMContentLoaded', () => {
+              Object.assign(window, { tituloServido: document.querySelector('h1') })
+            })
+          })
+          await page.goto(ruta, { waitUntil: 'networkidle' })
+          // El pie pasa al año del visitante cuando React ya ha arrancado
+          const anyo = await page.evaluate(() => new Date().getFullYear())
+          await expect(page.getByText(new RegExp(`©\\s*${anyo}`)).first()).toBeAttached()
+          expect(
+            await page.evaluate(() => (window as unknown as { tituloServido: Element }).tituloServido === document.querySelector('h1')),
+          ).toBe(true)
         })
-      })
-      await page.goto(ruta, { waitUntil: 'networkidle' })
-      // El pie pasa al año del visitante cuando React ya ha arrancado
-      await expect(page.getByText(/©\s*2028/).first()).toBeAttached()
-      expect(
-        await page.evaluate(() => (window as unknown as { tituloServido: Element }).tituloServido === document.querySelector('h1')),
-      ).toBe(true)
+      }
     })
   }
 })
