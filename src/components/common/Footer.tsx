@@ -134,10 +134,10 @@ export function Footer({ className }: FooterProps = {}) {
           <div className="mb-6 h-px bg-[var(--border)]/60" />
 
           <div className="flex flex-col items-start justify-between gap-3 text-start sm:flex-row sm:items-center">
-            <p className="text-xs text-[var(--fg-muted)]/60">
+            <p className="text-xs text-[var(--fg-soft)]">
               &copy; {currentYear} <span translate="no">{SITE.author}</span>. {t('copyright')}
             </p>
-            <p className="text-xs text-[var(--fg-muted)]/40">
+            <p className="text-xs text-[var(--fg-soft)]">
               {t('by')}
             </p>
           </div>
